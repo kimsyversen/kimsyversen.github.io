@@ -160,20 +160,18 @@ The designated approver may revoke approval at any time and records the decision
 
 ### Recommended controls
 
-When an MCP client starts a local server with `npx`, it runs code from an npm package. Apply the same controls you use for other third-party packages and reuse the review evidence for that version.
-
-MCP also lets a model choose which tools to call. Malicious instructions in one tool's description can steer the model into misusing a tool from another server. Review [the tools available to the model and their combined permissions](#permissions-and-tool-surface).
+Apply your existing third-party software controls to MCP server packages, and review what the model can do with the tools it can call together.
 
 | Control | Recommendation |
 |---|---|
-| Package governance | Approved publishers and packages |
+| Package governance | Use approved publishers and packages. When launching a local server with `npx`, reuse the third-party package review evidence for that version. |
 | Software distribution | Controlled internal artifact registry |
 | Version management | Pinned versions and locked dependencies |
 | Supply chain security | Verify package provenance and scan the package and its direct and transitive dependencies for vulnerabilities and malware. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
 | Network security | Restricted outbound connectivity |
 | Identity | Dedicated, least-privileged credentials per server |
-| MCP governance | Approved servers and tools |
+| Tool approval and permissions | Approve servers and tools, and [review their combined permissions](#permissions-and-tool-surface). A malicious tool description can steer the model into misusing another server's tool. |
 | Change management | Review package and tool definition changes |
 
 ## Security assessment methodology

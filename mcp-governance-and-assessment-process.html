@@ -632,19 +632,18 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major" aria-labelledby="recommended-controls">
           <h3 id="recommended-controls"><a class="sec-link" href="#recommended-controls">Recommended controls</a></h3>
-          <p>When an MCP client starts a local server with <code>npx</code>, it runs code from an npm package. Apply the same controls you use for other third-party packages and reuse the review evidence for that version.</p>
-          <p>MCP also lets a model choose which tools to call. Malicious instructions in one tool's description can steer the model into misusing a tool from another server. Review <a href="#permissions-and-tool-surface">the tools available to the model and their combined permissions</a>.</p>
+          <p>Apply your existing third-party software controls to MCP server packages, and review what the model can do with the tools it can call together.</p>
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Enterprise controls table"><table>
             <thead><tr><th scope="col">Control</th><th scope="col">Recommendation</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Package governance</th><td>Approved publishers and packages</td></tr>
+              <tr><th scope="row">Package governance</th><td>Use approved publishers and packages. When launching a local server with <code>npx</code>, reuse the third-party package review evidence for that version.</td></tr>
               <tr><th scope="row">Software distribution</th><td>Controlled internal artifact registry</td></tr>
               <tr><th scope="row">Version management</th><td>Pinned versions and locked dependencies</td></tr>
               <tr><th scope="row">Supply chain security</th><td>Verify package provenance and scan the package and its direct and transitive dependencies for vulnerabilities and malware.</td></tr>
               <tr><th scope="row">Execution isolation</th><td>Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process.</td></tr>
               <tr><th scope="row">Network security</th><td>Restricted outbound connectivity</td></tr>
               <tr><th scope="row">Identity</th><td>Dedicated, least-privileged credentials per server</td></tr>
-              <tr><th scope="row">MCP governance</th><td>Approved servers and tools</td></tr>
+              <tr><th scope="row">Tool approval and permissions</th><td>Approve servers and tools, and <a href="#permissions-and-tool-surface">review their combined permissions</a>. A malicious tool description can steer the model into misusing another server's tool.</td></tr>
               <tr><th scope="row">Change management</th><td>Review package and tool definition changes</td></tr>
             </tbody>
           </table></div>
