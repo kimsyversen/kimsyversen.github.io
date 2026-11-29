@@ -20,6 +20,8 @@ On 29 November 2026, the intake example’s repository link was verified against
 
 On 29 November 2026, all seven assessment activities and all 18 production controls matched between HTML and Markdown after the execution sequence was edited. The control names, applicability and link targets were preserved. At 320, 390, 700, 701 and 1280 CSS pixels, Chrome followed the links from the sequence to evidence selection, verification methods, mandatory controls, the evidence record and release checks. The checklist fit without horizontal scrolling or console errors.
 
+The 29 November 2026 readability review preserved all 15 deployment checks and all 41 domain signals with their automation ratings. The nine revised reference tables matched the Markdown. The artifact integrity record is an illustrative example. Chrome checks at 320, 390, 700, 701 and 1280 CSS pixels covered table labels and overflow, opening and closing all domains, direct links and the links from supporting documentation. With JavaScript disabled, the map’s verification-methods link and the identity disclosure also worked.
+
 ### Earlier source checks
 
 On 29 November 2026, [OWASP's prompt injection mitigation guidance](https://genai.owasp.org/llm2026/llm012026-prompt-injection/#prevention-and-mitigation-strategies) was checked for the supply chain recommendation. OWASP calls for auditing MCP tool descriptions for hidden instructions. The page recommends scanning and manually reviewing server instructions, tool descriptions and prompts, investigating scanner findings and checking sensitive tool behavior before approval.
