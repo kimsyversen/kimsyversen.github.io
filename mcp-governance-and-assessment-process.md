@@ -165,14 +165,14 @@ Apply your existing third-party software controls to MCP server packages, and re
 | Control | Recommendation |
 |---|---|
 | Package governance | Use approved publishers and packages. When launching a local server with `npx`, reuse the third-party package review evidence for that version. |
-| Software distribution | Controlled internal artifact registry |
+| Software distribution | Configure deployments to install approved MCP server packages and dependencies only from a controlled internal registry. |
 | Version pinning and dependency locking | Pin MCP server packages to exact, approved versions. Install from a reviewed lockfile that fixes direct and transitive dependency versions. This reduces the risk that a compromised release is picked up automatically through a version range. For npm, install with `npm ci` and launch the installed server. |
 | Supply chain security | Verify package provenance and scan the server software and its direct and transitive dependencies for known vulnerabilities and malware. Scan server instructions, tool descriptions and prompts for signs of prompt injection. Manually review them before approval, investigate scanner findings and check that sensitive tools behave as described. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
 | Network security | Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use. |
-| Identity | Dedicated, least-privileged credentials per server |
+| Identity | Give each MCP server you operate a dedicated identity with only the permissions it needs, and prevent it from inheriting unrelated credentials. |
 | Tool approval and permissions | Approve servers and tools, and [review their combined permissions](#permissions-and-tool-surface). A malicious tool description can steer the model into misusing another server's tool. |
-| Change management | Review package and tool definition changes |
+| Change management | Compare deployed versions, configuration and tool definitions with the approved baseline, and reassess and reapprove material changes before enabling them. |
 
 ## Security assessment methodology
 
