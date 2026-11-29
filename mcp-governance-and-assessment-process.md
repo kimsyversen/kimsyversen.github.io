@@ -250,7 +250,7 @@ If evidence is missing for an applicable control, record UNKNOWN and assess alte
 | Runtime behavioral analysis | Required | Required for observable behavior |
 | Third-party operator security assessment | As applicable | Required |
 | Update mechanism analysis | Required | Operator evidence and inspection of observable changes |
-| MCP client configuration scanning | Required | Required |
+| Verify how the client connects to the MCP server | Required | Required |
 | Change baseline and runtime enforcement verification | Required | Required |
 | Action traceability | Required | Required |
 
@@ -258,11 +258,13 @@ For externally hosted servers, check whether available audit reports, security t
 
 Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.
 
-#### MCP client configuration scanning
+<a id="mcp-client-configuration-scanning"></a>
 
-Inspect user, workspace and centrally managed configurations, including startup executables and arguments, package versions or digests, remote URLs, credential references and inherited environment settings. Verify policy precedence and whether user or repository configuration can bypass the approved configuration. Do not collect raw credential values.
+#### Verify how the client connects to the MCP server
 
-During assessment, inspect the proposed configuration. To detect configuration drift, repeat discovery and compare settings with the approval baseline. Verify enforcement separately at the relevant client, endpoint or gateway.
+Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.
+
+Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.
 
 <a id="1-security-signals-and-verification-methods"></a>
 

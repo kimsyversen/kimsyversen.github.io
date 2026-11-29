@@ -724,7 +724,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Runtime behavioral analysis</th><td>Required</td><td>Required for observable behavior</td></tr>
           <tr><th scope="row">Third-party operator security assessment</th><td>As applicable</td><td>Required</td></tr>
           <tr><th scope="row">Update mechanism analysis</th><td>Required</td><td>Operator evidence and inspection of observable changes</td></tr>
-          <tr><th scope="row">MCP client configuration scanning</th><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row">Verify how the client connects to the MCP server</th><td>Required</td><td>Required</td></tr>
           <tr><th scope="row">Change baseline and runtime enforcement verification</th><td>Required</td><td>Required</td></tr>
           <tr><th scope="row">Action traceability</th><td>Required</td><td>Required</td></tr>
         </tbody>
@@ -733,9 +733,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </details>
           <p>For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.</p>
         <p>Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.</p>
-          <details id="mcp-client-configuration-scanning"><summary>MCP client configuration scanning</summary><div class="details-content">
-          <p>Inspect user, workspace and centrally managed configurations, including startup executables and arguments, package versions or digests, remote URLs, credential references and inherited environment settings. Verify policy precedence and whether user or repository configuration can bypass the approved configuration. Do not collect raw credential values.</p>
-        <p>During assessment, inspect the proposed configuration. To detect configuration drift, repeat discovery and compare settings with the approval baseline. Verify enforcement separately at the relevant client, endpoint or gateway.</p>
+          <details id="mcp-client-configuration-scanning"><summary>Verify how the client connects to the MCP server</summary><div class="details-content">
+          <p>Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.</p>
+        <p>Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.</p>
             </div>
           </details>
         </section>
