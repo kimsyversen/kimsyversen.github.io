@@ -91,3 +91,7 @@ Belongs to [index.html](index.html). Plan: [index.plan.md](index.plan.md).
 - **Headings that are links to another page are left alone.** The index entries already have ids on their rows (n1 to n9).
 - **Index dates not moved.** Ids and links add no content, so no entry date or footer date changed.
 
+28 Nov 2026, entry 17
+
+- Add "Security Architecture Methodology" as entry 17, category Method, updated 28 Nov 2026. The count reads 11 pages.
+- The drawing shows five phase boxes, the third in red, with a return line to the first.

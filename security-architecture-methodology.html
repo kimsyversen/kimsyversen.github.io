@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Architecture Methodology</title>
+<meta name="description" content="A five-phase security architecture lifecycle with deliverables, exit gates, governing principles and framework integration.">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f8f7f2;--ink:#162b29;--muted:#4e635e;--line:#d0dad1;--green:#145b49;
+  --dark:#122c29;--dark-line:#4c6760;--mint:#d8f99f;--white:#fffefa;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.57 var(--sans)}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:1rem}
+.wrap{width:min(1220px,calc(100% - clamp(28px,8vw,110px)));margin-inline:auto}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap;padding-block:1.05rem;border-bottom:1px solid var(--line)}
+.mast a{font-size:.88rem;font-weight:650;text-decoration:none}
+.mast a:hover{text-decoration:underline}
+.mast nav{display:flex;gap:.6rem 1.25rem;flex-wrap:wrap}
+.hero{padding-block:clamp(2rem,4vw,3.75rem) clamp(1.65rem,3.8vw,3.25rem)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,.pane h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.035em}
+h1{font-size:clamp(2.55rem,6.7vw,5.15rem)}
+.hero-copy{margin-top:1.1rem;color:var(--muted);font-size:clamp(1rem,1.7vw,1.25rem)}
+h2{font-size:clamp(2rem,4vw,3.6rem)}
+h3{font-size:1.3rem;line-height:1.25}
+h4{font-size:1.04rem}
+p+p,p+ul,ul+p,dl+p,table+p{margin-top:.8rem}
+ol,ul{padding-left:1.35rem}
+.flow{
+  padding:clamp(1rem,3vw,2.2rem);
+  background:linear-gradient(120deg,#1b3b34,var(--dark) 63%);
+  color:var(--white);border-radius:1.15rem;
+}
+.flow-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.flow h2{font-size:clamp(1.75rem,3vw,2.65rem)}
+.step-number{font:650 .82rem/1.2 var(--mono);letter-spacing:.08em}
+.pane{
+  background:var(--white);color:var(--ink);border-radius:.8rem;padding:clamp(1rem,3vw,2.15rem);
+  display:grid;grid-template-columns:minmax(10rem,.83fr) minmax(0,2.25fr);gap:clamp(1rem,3.5vw,2.7rem)
+}
+.pane:not([hidden]) ~ .pane:not([hidden]){margin-top:1rem}
+.pane h3:focus{outline:none}
+.pane-meta{padding-right:clamp(.7rem,2vw,1.6rem);border-right:1px solid var(--line)}
+.pane .step-number{color:var(--green);display:block;margin-bottom:.55rem}
+.pane h3{font-size:clamp(1.8rem,3.4vw,3rem);margin-bottom:1rem}
+.pane dl{margin:0}
+.pane dt,.eyebrow{font:700 .73rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--green)}
+.pane dd{margin:.19rem 0 .7rem}
+.pane-content>:first-child{margin-top:0}
+.pane-content>:last-child{margin-bottom:0}
+.pane-content h4{margin-block:.95rem .4rem}
+.pane-nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;border-top:1px solid var(--line);padding-top:.75rem;font-size:.86rem;font-weight:650}
+.pane-nav a{padding-block:.2rem}
+.pane-nav a+a{margin-left:auto}
+.table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:.45rem;margin:.6rem 0}
+.table-scroll:focus-visible{outline-color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.91rem}
+.table-scroll.roomy table{min-width:35rem}
+th,td{text-align:left;vertical-align:top;padding:.62rem .78rem;overflow-wrap:anywhere}
+thead th{background:#e7f0e5;color:#204c3e}
+tbody th{font-weight:650}
+tbody tr+tr>*{border-top:1px solid var(--line)}
+tbody tr:nth-child(even){background:#f3f6ef}
+.reference{padding:clamp(1rem,3.4vw,2.25rem);background:var(--white);border:1px solid var(--line);border-radius:.85rem;min-width:0}
+.reference>h2{margin-bottom:1.1rem}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 2.5rem;color:var(--muted);font-size:.85rem}
+.skip{position:absolute;left:1rem;top:1rem;translate:0 -200%;z-index:1;background:var(--white);padding:.6rem}
+.skip:focus{translate:0}
+
+.map-view .wrap{width:min(1510px,calc(100% - clamp(28px,6.7vw,100px)))}
+.map-view .hero{padding-block:clamp(1.5rem,2.5vw,2.15rem) 1.25rem}
+.map-view h1{font-size:clamp(2.45rem,5vw,4.6rem)}
+.map-view .hero-copy{margin-top:.75rem}
+.map-view .flow{background:none;color:var(--ink);padding:1.1rem 0 0;border-top:1px solid var(--line);border-radius:0}
+.map-view .flow-head{margin-bottom:.65rem}
+.map-view .pane{margin-top:1.2rem;border:1px solid var(--line)}
+.workflow-map{
+  --map-gap:clamp(1.2rem,2vw,2rem);
+  --half-card:calc((100% - 4 * var(--map-gap)) / 10);
+  --connector:#6c817a;
+  --loop:#744b80;
+}
+.map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
+.map-steps{margin:0;padding:0;list-style:none}
+.map-card{
+  --accent:#8b4120;--tint:#f7e9de;
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:.65rem;padding:clamp(.65rem,1.15vw,1.15rem);
+}
+.map-card:nth-child(2){--accent:#2d538d;--tint:#eaf0fa}
+.map-card:nth-child(3){--accent:#1c6450;--tint:#e5f1e9}
+.map-card:nth-child(4){--accent:#765525;--tint:#f5eddb}
+.map-card:nth-child(5){--accent:#744b80;--tint:#f2eaf5}
+.map-card:not(:last-child)::after{
+  content:"";position:absolute;top:3.8rem;left:100%;width:calc(var(--map-gap) + 2px);height:.65rem;
+  background:var(--connector);clip-path:polygon(0 41%,76% 41%,76% 0,100% 50%,76% 100%,76% 59%,0 59%);
+  pointer-events:none;
+}
+.map-card-head{border-bottom:1px solid var(--line);padding-bottom:.65rem;min-height:6rem}
+.map-number{
+  display:inline-block;margin-bottom:.36rem;padding:.3rem .45rem;border-radius:.3rem;
+  background:var(--tint);color:var(--accent);font:700 .76rem/1 var(--mono);
+}
+.map-card h3{font-size:clamp(1.08rem,1.48vw,1.43rem);letter-spacing:-.025em;overflow-wrap:anywhere}
+.map-owner{margin-top:.2rem;color:var(--muted);font-size:.76rem}
+.map-actions{flex:1;display:flex;flex-direction:column;padding-block:.32rem .5rem}
+.map-action{flex:1;margin:0;border:0;border-bottom:1px solid #e8ede6;border-radius:0;background:transparent}
+.map-action:last-child{border-bottom:0}
+.map-action :is(summary,button),.map-route summary{
+  list-style:none;position:relative;padding:.6rem 1rem .6rem 0;
+  font-size:.87rem;line-height:1.3;color:var(--ink);
+}
+.map-action button{display:block;width:100%;border:0;background:transparent;text-align:left;font-family:inherit;font-weight:650;cursor:pointer}
+.map-action summary::-webkit-details-marker,.map-route summary::-webkit-details-marker{display:none}
+.map-action :is(summary,button)::after,.map-route summary::after{
+  content:"+";position:absolute;right:0;top:.61rem;font-weight:700;color:var(--accent);
+}
+.map-action button[aria-expanded="true"]{color:var(--accent)}
+.map-action button[aria-expanded="true"]::after{content:"−"}
+.map-action[open]>summary::after,.map-route[open]>summary::after{content:"−"}
+.map-action :is(summary,button):hover,.map-action[open]>summary,.map-route summary:hover,.map-route[open]>summary{
+  color:var(--accent);background:transparent;border-bottom:0;
+}
+.map-action small{display:block;margin-top:.2rem;color:var(--muted);font-size:.77rem;font-weight:400;line-height:1.34}
+.map-action p,.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
+.action-pop{
+  --accent:var(--green);--tint:#e7f0e5;
+  position:fixed;inset:auto;margin:0;width:min(46rem,calc(100vw - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
+  padding:1rem 1.15rem 1.15rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white);color:var(--ink);
+  box-shadow:0 10px 32px #162b2924,0 1px 3px #162b291a;
+}
+.action-pop:focus{outline:none}
+.action-pop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.action-pop-stage{display:inline-block;margin:0 0 .4rem;padding:.28rem .45rem;border-radius:.3rem;background:var(--tint);color:var(--accent);font:700 .74rem/1 var(--mono)}
+#action-pop-title{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
+.action-pop-meta{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin:.45rem 0 0;font-size:.82rem}
+.action-pop-meta dt{display:inline;color:var(--muted);font-weight:650}
+.action-pop-meta dt::after{content:": "}
+.action-pop-meta dd{display:inline;margin:0}
+.action-pop-close{
+  display:grid;place-items:center;flex:none;width:2rem;height:2rem;margin:-.3rem -.45rem 0 0;padding:0;border:0;border-radius:.3rem;
+  background:transparent;color:var(--muted);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;
+}
+.action-pop-close:hover{background:var(--paper);color:var(--ink)}
+.action-pop-controls{display:flex;align-items:center;gap:.2rem;flex:none}
+.action-pop-step{display:grid;place-items:center;width:2rem;height:2rem;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--muted);font:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+.action-pop-step:hover:not(:disabled){background:var(--paper);color:var(--ink)}
+.action-pop-step:disabled{opacity:.35;cursor:default}
+.action-pop-controls .action-pop-close{margin:0}
+.action-pop-body{font-size:.88rem;line-height:1.5}
+.action-pop-body .pane-content>:first-child{margin-top:0}
+.action-pop-body .pane-content>:last-child{margin-bottom:0}
+.action-pop-body h4{margin-block:.9rem .35rem;font-size:.95rem}
+.action-pop-body table{font-size:.85rem}
+.action-pop-body th,.action-pop-body td{padding:.45rem .65rem;overflow-wrap:normal}
+.action-pop-body th:first-child{width:24%}
+.action-pop-body tr.is-current>*{background:var(--tint)}
+.action-pop-body tr.is-current>th{box-shadow:inset 3px 0 0 var(--accent)}
+.action-pop-body .table-scroll.is-current tbody th{box-shadow:inset 3px 0 0 var(--accent)}
+.action-pop-body tr.is-current>th,.action-pop-body .table-scroll.is-current tbody th{box-shadow:none}
+.map-outcome{
+  display:block;padding:.5rem .65rem;border-radius:.35rem;background:var(--tint);color:var(--accent);
+  font-size:.77rem;line-height:1.35;font-weight:750;text-decoration:none;
+}
+.map-outcome::after{content:" ↗";white-space:nowrap}
+.map-outcome:hover{text-decoration:underline}
+.map-outcome[aria-current="step"]{outline:1px solid var(--accent)}
+.map-route{
+  position:relative;width:fit-content;max-width:min(100%,38rem);margin:0 auto;
+  border-color:var(--route-line);background:var(--tint);
+}
+.map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--accent);font-size:.82rem}
+.map-route summary::after{right:.7rem;top:.55rem}
+.map-route p{padding:0 .75rem}
+.map-branches{position:relative;padding-bottom:.1rem}
+.map-branches::before{
+  content:"";position:absolute;inset:0 var(--half-card) 1.18rem calc(50% - 1px);
+  border:1px dashed var(--loop);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
+}
+.map-branches::after{
+  content:"";position:absolute;top:0;left:calc(50% - 4px);
+  border:4px solid transparent;border-bottom-color:var(--loop);border-top:0;pointer-events:none;
+}
+.map-return{grid-column:3/6;--accent:var(--loop);--tint:#f2eaf5;--route-line:#d4bddb}
+.map-branches a{font-weight:700}
+
+@media(max-width:1080px){
+  .map-view .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
+  .map-steps,.map-branches{display:block}
+  .map-card{padding:.9rem 1rem}
+  .map-card+.map-card{margin-top:1.4rem}
+  .map-card-head{min-height:0}
+  .map-card h3{font-size:1.25rem}
+  .map-card:not(:last-child)::after{top:100%;left:50%;width:1.45rem;transform-origin:left center;transform:rotate(90deg);translate:0 -.32rem}
+  .map-action :is(summary,button){font-size:.93rem}
+  .map-action small,.map-action p,.map-route p,.map-outcome{font-size:.85rem}
+  .map-branches::before,.map-branches::after{display:none}
+  .map-route{width:auto;max-width:none}
+}
+@media(max-width:640px){
+  .pane{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .pane-meta{border-right:0;border-bottom:1px solid var(--line);padding:0 0 .4rem}
+  .pane dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.45rem}
+  .pane h3{margin-bottom:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+@media print{
+  .wrap,.map-view .wrap{width:auto}
+  .flow,.pane,.reference{color:#000;background:#fff;border:0;padding:.5rem 0}
+  .flow h2{color:#000}
+  .pane[hidden]{display:grid!important}
+  .pane{display:block!important;border-top:1px solid #999;border-radius:0}
+  .pane-meta{border:0;padding:0}
+  .pane dl{display:flex;gap:1.4rem}
+  .map-view .panes[hidden]{display:block!important}
+  .mast,.pane-nav,.workflow-map,.action-pop,footer a{display:none!important}
+  .hero{padding:0}
+  .reference{margin-top:.5rem}
+  details::details-content{content-visibility:visible;display:block}
+  .table-scroll.roomy table{min-width:0}
+  h2,h3,h4,summary{break-after:avoid}
+  tr{break-inside:avoid}
+}
+/* business context band, core phase and feedback loop */
+.context-band{margin:0;padding:.8rem 1rem;border-radius:.65rem;background:linear-gradient(120deg,#1b3b34,var(--dark) 63%);color:var(--white);text-align:center}
+.context-band strong{display:block;font:400 1.35rem/1.2 var(--serif)}
+.context-band span{font-size:.85rem;color:var(--mint)}
+.context-arrows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap);height:1.5rem;padding-block:.2rem}
+.context-arrows i{justify-self:center;width:.65rem;background:var(--connector);clip-path:polygon(41% 0,59% 0,59% 55%,100% 55%,50% 100%,0 55%,41% 55%)}
+.map-card.is-core{border:2px solid var(--accent);background:linear-gradient(var(--tint),var(--white) 9rem)}
+.is-core .map-number{background:var(--accent);color:var(--white)}
+.map-branches{padding-top:1.7rem}
+.map-branches::before{inset:0 var(--half-card) 1.18rem var(--half-card)}
+.map-branches::after{left:calc(var(--half-card) - 5px);border-width:0 5px 8px}
+.map-return{grid-column:2/5;--accent:var(--loop);--tint:#f2eaf5;--route-line:#d4bddb}
+.pane-content .table-scroll th:first-child{width:22%}
+.phase-col{white-space:nowrap}
+q{font-style:normal}
+.source{display:block;margin-top:.25rem;font-size:.8rem}
+@media(max-width:1080px){
+  .context-arrows{display:flex;justify-content:center}
+  .context-arrows i+i{display:none}
+  .map-branches{padding-top:.9rem}
+}
+@media(max-width:640px){
+  .pane-content .table-scroll table{min-width:30rem}
+  .pane-content .table-scroll th:first-child,.reference th:first-child{width:8rem;min-width:8rem;overflow-wrap:normal;word-break:normal}
+  .pane-content .table-scroll thead th,.reference thead th{overflow-wrap:normal;word-break:normal}
+}
+@media print{
+  .context-band{background:#fff;color:#000;border:1px solid #999}
+  .context-band span{color:#000}
+  .context-arrows{display:none}
+}
+.frameworks th:first-child{width:17%}
+.frameworks th:nth-child(2){width:47%}
+.frameworks th:last-child{width:8%}
+.principles th:first-child{width:22%}
+.reference+.reference{margin-top:1rem}
+.reference h3{margin:1.3rem 0 .3rem}
+.flow+.reference{margin-top:1.4rem}
+/* section links */
+h2 a.sec-link,h3 a.sec-link,h4 a.sec-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
+h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{content:"#";margin-left:.45em;font-weight:400;opacity:0;transition:opacity .12s}
+h2:hover a.sec-link::after,h3:hover a.sec-link::after,h4:hover a.sec-link::after,a.sec-link:focus-visible::after{opacity:.5}
+a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+@media (hover:none){h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{opacity:.35}}
+@media print{h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{display:none}}
+</style>
+</head>
+<body id="top" class="map-view">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header>
+    <div class="mast">
+      <a href="index.html">← All pages</a>
+      <nav aria-label="On this page">
+        <a href="#process-overview">Process</a>
+        <a href="#governing-principles">Principles</a>
+        <a href="#framework-integration">Frameworks</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>Security Architecture Methodology</h1>
+      <p class="hero-copy">A five-phase lifecycle that is technology-agnostic, risk-driven and continuously adaptive.</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="flow" aria-labelledby="process-overview">
+      <div class="flow-head">
+        <h2 id="process-overview"><a class="sec-link" href="#process-overview">Process overview</a></h2>
+      </div>
+      <div class="workflow-map" id="workflow-map" tabindex="-1">
+        <p class="context-band"><strong>Business context and risk appetite</strong><span>Governance, compliance and strategic goals guide all five phases</span></p>
+        <div class="context-arrows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <ol class="map-steps" role="list" aria-label="Five phases, in order">
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">01</span>
+              <h3 id="map-discover"><a class="sec-link" href="#map-discover">Discover and contextualize</a></h3>
+              <p class="map-owner">Security architect</p>
+            </header>
+            <div class="map-actions">
+              <details class="map-action" data-detail="discover-context">
+                <summary>Business context<small>Goals, processes and risk appetite</small></summary>
+                <p>Record business goals, critical processes, risk appetite, scope and who makes the decisions.</p>
+              </details>
+              <details class="map-action" data-detail="discover-assets">
+                <summary>Asset register<small>Systems, data, identities and dependencies</small></summary>
+                <p>List the systems, data, identities and external dependencies in scope. Give each an owner and a criticality rating.</p>
+              </details>
+              <details class="map-action" data-detail="discover-compliance">
+                <summary>Compliance map<small>Obligations and the assets they reach</small></summary>
+                <p>List the laws, contracts and standards that apply, and the assets each one reaches.</p>
+              </details>
+            </div>
+            <a class="map-outcome" href="#phase-1-discover" data-step>Scope, owners and obligations agreed</a>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">02</span>
+              <h3 id="map-analyze"><a class="sec-link" href="#map-analyze">Analyze and assess</a></h3>
+              <p class="map-owner">Security architect and risk owners</p>
+            </header>
+            <div class="map-actions">
+              <details class="map-action" data-detail="analyze-threats">
+                <summary>Threat model<small>Data flows, trust boundaries and attack paths</small></summary>
+                <p>Draw the data flows and trust boundaries. Record credible threats and attack paths against critical assets.</p>
+              </details>
+              <details class="map-action" data-detail="analyze-risks">
+                <summary>Risk register<small>Rated scenarios, owners and treatment</small></summary>
+                <p>Rate the likelihood and impact of each scenario against the risk appetite. Name an owner who chooses to avoid, reduce, share or accept it.</p>
+              </details>
+              <details class="map-action" data-detail="analyze-gaps">
+                <summary>Gap analysis<small>Current controls against what is needed</small></summary>
+                <p>Compare current controls with what the risks and obligations require.</p>
+              </details>
+            </div>
+            <a class="map-outcome" href="#phase-2-analyze" data-step>Treatment decided for every risk above appetite</a>
+          </li>
+          <li class="map-card is-core">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">03</span>
+              <h3 id="map-design"><a class="sec-link" href="#map-design">Design and architect</a></h3>
+              <p class="map-owner">Security architect</p>
+            </header>
+            <div class="map-actions">
+              <details class="map-action" data-detail="design-target">
+                <summary>Target architecture<small>Future state and the steps to reach it</small></summary>
+                <p>Design trust boundaries, identity, data protection, network, logging and recovery. Show interim states if the change takes several steps.</p>
+              </details>
+              <details class="map-action" data-detail="design-controls">
+                <summary>Control framework<small>Controls with a reason, owner and test</small></summary>
+                <p>Select controls and map each to risks and obligations. Name an owner and state how the control will be verified.</p>
+              </details>
+              <details class="map-action" data-detail="design-adrs">
+                <summary>Architecture decision records (ADRs)<small>Choices, reasons and exceptions</small></summary>
+                <p>For each significant choice, record the context, options, decision and consequences. Give every exception an expiry date.</p>
+              </details>
+            </div>
+            <a class="map-outcome" href="#phase-3-design" data-step>Design approved by architecture and risk owners</a>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">04</span>
+              <h3 id="map-implement"><a class="sec-link" href="#map-implement">Implement and integrate</a></h3>
+              <p class="map-owner">Delivery and platform teams</p>
+            </header>
+            <div class="map-actions">
+              <details class="map-action" data-detail="implement-impl">
+                <summary>Implemented controls<small>Built, configured and operated</small></summary>
+                <p>Build and configure the controls. Add them to delivery pipelines and operating routines.</p>
+              </details>
+              <details class="map-action" data-detail="implement-records">
+                <summary>Governance records<small>Approvals, exceptions and deviations</small></summary>
+                <p>Record approvals, risk acceptances, changes and deviations from the design. Update the affected decision record when the design changes.</p>
+              </details>
+              <details class="map-action" data-detail="implement-evidence">
+                <summary>Assurance evidence<small>Proof that each control works</small></summary>
+                <p>Run the test stated for each control. Keep results, configuration exports and logs.</p>
+              </details>
+            </div>
+            <a class="map-outcome" href="#phase-4-implement" data-step>Controls running, with evidence</a>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">05</span>
+              <h3 id="map-validate"><a class="sec-link" href="#map-validate">Validate and evolve</a></h3>
+              <p class="map-owner">Security assurance and operations</p>
+            </header>
+            <div class="map-actions">
+              <details class="map-action" data-detail="validate-reports">
+                <summary>Assurance reports<small>Effectiveness and remaining risk</small></summary>
+                <p>Test whether controls are designed well and keep working. Use someone who did not build them where possible. Report failures and remaining risk.</p>
+              </details>
+              <details class="map-action" data-detail="validate-metrics">
+                <summary>Metrics dashboard<small>A few measures with thresholds</small></summary>
+                <p>Track control coverage, control failures, time to fix and expired exceptions. Set thresholds from the risk appetite.</p>
+              </details>
+              <details class="map-action" data-detail="validate-roadmap">
+                <summary>Improvement roadmap<small>Changes ordered by risk</small></summary>
+                <p>Order fixes and design changes by risk. Include lessons from incidents and tests.</p>
+              </details>
+            </div>
+            <a class="map-outcome" href="#phase-5-validate" data-step>Remaining risk reported and roadmap agreed</a>
+          </li>
+        </ol>
+        <div class="map-branches">
+          <details class="map-route map-return" id="feedback-loop">
+            <summary>05 → 01: Threat intelligence and lessons learned</summary>
+            <p>Feed new threats, incidents, failed tests and business changes from <a href="#map-validate">Validate and evolve</a> back into <a href="#map-discover">Discover and contextualize</a>. Rework only the affected assets, risks, design and controls.</p>
+          </details>
+        </div>
+      </div>
+      <div class="panes">
+        <article class="pane" id="phase-1-discover" aria-labelledby="phase-1-discover-heading">
+          <div class="pane-meta">
+            <span class="step-number">Phase 01</span>
+            <h3 id="phase-1-discover-heading" tabindex="-1"><a class="sec-link" href="#phase-1-discover-heading">Discover and contextualize</a></h3>
+            <dl>
+              <div><dt>Lead</dt><dd>Security architect</dd></div>
+              <div><dt>Move on when</dt><dd>Scope, owners and obligations agreed</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>Establish what the business needs protected and which obligations apply.</p>
+          <p><strong>Start with:</strong> Business strategy and risk appetite. On later rounds, the improvement roadmap and new threat intelligence.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Phase 1 deliverables"><table>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col">Do this</th><th scope="col">Done when</th></tr></thead>
+          <tbody>
+            <tr data-for="discover-context"><th scope="row">Business context</th><td>Record business goals, critical processes, risk appetite, scope and who makes the decisions.</td><td>The business owner agrees the scope and risk appetite.</td></tr>
+            <tr data-for="discover-assets"><th scope="row">Asset register</th><td>List the systems, data, identities and external dependencies in scope. Give each an owner and a criticality rating.</td><td>Every critical process maps to assets that have owners.</td></tr>
+            <tr data-for="discover-compliance"><th scope="row">Compliance map</th><td>List the laws, contracts and standards that apply, and the assets each one reaches.</td><td>Each obligation has an owner and affected assets. Open questions about applicability are with legal.</td></tr>
+          </tbody>
+        </table></div>
+          </div>
+          <nav class="pane-nav" aria-label="Phase 1 navigation"><a href="#workflow-map">↑ All phases</a> <a href="#phase-2-analyze" data-step>Analyze →</a></nav>
+        </article>
+        <article class="pane" id="phase-2-analyze" aria-labelledby="phase-2-analyze-heading">
+          <div class="pane-meta">
+            <span class="step-number">Phase 02</span>
+            <h3 id="phase-2-analyze-heading" tabindex="-1"><a class="sec-link" href="#phase-2-analyze-heading">Analyze and assess</a></h3>
+            <dl>
+              <div><dt>Lead</dt><dd>Security architect and risk owners</dd></div>
+              <div><dt>Move on when</dt><dd>Treatment decided for every risk above appetite</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>Find what can go wrong, how much it matters and where current protection falls short.</p>
+          <p><strong>Start with:</strong> Business context, asset register, compliance map and current threat intelligence.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Phase 2 deliverables"><table>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col">Do this</th><th scope="col">Done when</th></tr></thead>
+          <tbody>
+            <tr data-for="analyze-threats"><th scope="row">Threat model</th><td>Draw the data flows and trust boundaries. Record credible threats and attack paths against critical assets.</td><td>The flows that touch critical assets have recorded threats.</td></tr>
+            <tr data-for="analyze-risks"><th scope="row">Risk register</th><td>Rate the likelihood and impact of each scenario against the risk appetite. Name an owner who chooses to avoid, reduce, share or accept it.</td><td>Every risk above appetite has an owner and a treatment decision.</td></tr>
+            <tr data-for="analyze-gaps"><th scope="row">Gap analysis</th><td>Compare current controls with what the risks and obligations require.</td><td>Each gap links to a risk or an obligation.</td></tr>
+          </tbody>
+        </table></div>
+          </div>
+          <nav class="pane-nav" aria-label="Phase 2 navigation"><a href="#workflow-map">↑ All phases</a> <a href="#phase-3-design" data-step>Design →</a></nav>
+        </article>
+        <article class="pane" id="phase-3-design" aria-labelledby="phase-3-design-heading">
+          <div class="pane-meta">
+            <span class="step-number">Phase 03</span>
+            <h3 id="phase-3-design-heading" tabindex="-1"><a class="sec-link" href="#phase-3-design-heading">Design and architect</a></h3>
+            <dl>
+              <div><dt>Lead</dt><dd>Security architect</dd></div>
+              <div><dt>Move on when</dt><dd>Design approved by architecture and risk owners</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>Turn treatment decisions into a design that teams can build and test.</p>
+          <p><strong>Start with:</strong> Risk register, gap analysis, compliance map and the <a href="#governing-principles">governing principles</a>.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Phase 3 deliverables"><table>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col">Do this</th><th scope="col">Done when</th></tr></thead>
+          <tbody>
+            <tr data-for="design-target"><th scope="row">Target architecture</th><td>Design trust boundaries, identity, data protection, network, logging and recovery. Show interim states if the change takes several steps.</td><td>The design addresses every risk marked for reduction.</td></tr>
+            <tr data-for="design-controls"><th scope="row">Control framework</th><td>Select controls and map each to risks and obligations. Name an owner and state how the control will be verified.</td><td>Each control has a reason, an owner and a test.</td></tr>
+            <tr data-for="design-adrs"><th scope="row">Architecture decision records (ADRs)</th><td>For each significant choice, record the context, options, decision and consequences. Give every exception an expiry date.</td><td>Each significant decision and exception has a record.</td></tr>
+          </tbody>
+        </table></div>
+          </div>
+          <nav class="pane-nav" aria-label="Phase 3 navigation"><a href="#workflow-map">↑ All phases</a> <a href="#phase-4-implement" data-step>Implement →</a></nav>
+        </article>
+        <article class="pane" id="phase-4-implement" aria-labelledby="phase-4-implement-heading">
+          <div class="pane-meta">
+            <span class="step-number">Phase 04</span>
+            <h3 id="phase-4-implement-heading" tabindex="-1"><a class="sec-link" href="#phase-4-implement-heading">Implement and integrate</a></h3>
+            <dl>
+              <div><dt>Lead</dt><dd>Delivery and platform teams</dd></div>
+              <div><dt>Move on when</dt><dd>Controls running, with evidence</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>Build the controls into systems, delivery pipelines and daily operations.</p>
+          <p><strong>Start with:</strong> Target architecture, control framework and architecture decision records.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Phase 4 deliverables"><table>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col">Do this</th><th scope="col">Done when</th></tr></thead>
+          <tbody>
+            <tr data-for="implement-impl"><th scope="row">Implemented controls</th><td>Build and configure the controls. Add them to delivery pipelines and operating routines.</td><td>Each control runs in its target environment and has an operating owner.</td></tr>
+            <tr data-for="implement-records"><th scope="row">Governance records</th><td>Record approvals, risk acceptances, changes and deviations from the design. Update the affected decision record when the design changes.</td><td>Every deviation has a decision from the risk owner.</td></tr>
+            <tr data-for="implement-evidence"><th scope="row">Assurance evidence</th><td>Run the test stated for each control. Keep results, configuration exports and logs.</td><td>Each control has evidence from its test.</td></tr>
+          </tbody>
+        </table></div>
+          </div>
+          <nav class="pane-nav" aria-label="Phase 4 navigation"><a href="#workflow-map">↑ All phases</a> <a href="#phase-5-validate" data-step>Validate →</a></nav>
+        </article>
+        <article class="pane" id="phase-5-validate" aria-labelledby="phase-5-validate-heading">
+          <div class="pane-meta">
+            <span class="step-number">Phase 05</span>
+            <h3 id="phase-5-validate-heading" tabindex="-1"><a class="sec-link" href="#phase-5-validate-heading">Validate and evolve</a></h3>
+            <dl>
+              <div><dt>Lead</dt><dd>Security assurance and operations</dd></div>
+              <div><dt>Move on when</dt><dd>Remaining risk reported and roadmap agreed</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>Check that protection still works and decide what to change next.</p>
+          <p><strong>Start with:</strong> Implemented controls, governance records and assurance evidence.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Phase 5 deliverables"><table>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col">Do this</th><th scope="col">Done when</th></tr></thead>
+          <tbody>
+            <tr data-for="validate-reports"><th scope="row">Assurance reports</th><td>Test whether controls are designed well and keep working. Use someone who did not build them where possible. Report failures and remaining risk.</td><td>Risk owners have received the findings and remaining risk.</td></tr>
+            <tr data-for="validate-metrics"><th scope="row">Metrics dashboard</th><td>Track control coverage, control failures, time to fix and expired exceptions. Set thresholds from the risk appetite.</td><td>Each measure has an owner, a threshold and an action when it is crossed.</td></tr>
+            <tr data-for="validate-roadmap"><th scope="row">Improvement roadmap</th><td>Order fixes and design changes by risk. Include lessons from incidents and tests.</td><td>Each item has an owner and target date.</td></tr>
+          </tbody>
+        </table></div>
+          </div>
+          <nav class="pane-nav" aria-label="Phase 5 navigation"><a href="#workflow-map">↑ All phases</a> <a href="#phase-1-discover" data-step>Feed back into Discover →</a></nav>
+        </article>
+      </div>
+    </section>
+    <section class="reference" aria-labelledby="governing-principles">
+      <h2 id="governing-principles"><a class="sec-link" href="#governing-principles">Governing principles</a></h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Principles table"><table class="principles">
+        <thead><tr><th scope="col">Principle</th><th scope="col">Apply it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Risk-proportionate</th><td>Match the depth of each phase and the strength of each control to asset criticality and risk appetite.</td></tr>
+          <tr><th scope="row">Business-aligned</th><td>Trace every control to a business goal, risk or obligation. Remove or question controls that trace to none.</td></tr>
+          <tr><th scope="row">Zero trust</th><td>Decide access per request from verified identity and context.<br><q>Zero trust assumes there is no implicit trust granted to assets or user accounts based solely on their physical or network location (i.e., local area networks versus the internet) or based on asset ownership (enterprise or personally owned).</q><a class="source" href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207, abstract</a></td></tr>
+          <tr><th scope="row">Defense in depth</th><td>Layer independent controls that prevent, detect and recover, so one failure does not expose an asset.</td></tr>
+          <tr><th scope="row">Privacy by design</th><td>Choose privacy measures while choosing how personal data will be processed. GDPR Article 25(1) sets the timing:<br><q>both at the time of the determination of the means for processing and at the time of the processing itself</q><a class="source" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR, Article 25(1)</a></td></tr>
+          <tr><th scope="row">Continuously adaptive</th><td>Revisit affected work when threats, systems, business goals or obligations change.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="reference" aria-labelledby="framework-integration">
+      <h2 id="framework-integration"><a class="sec-link" href="#framework-integration">Framework integration</a></h2>
+      <p>Start with the smallest set that covers your obligations and risks. Use one threat modeling method per system and one maturity model.</p>
+        <div class="major">
+        <h3 id="architecture-and-risk"><a class="sec-link" href="#architecture-and-risk">Architecture and risk</a></h3>
+        <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Architecture and risk frameworks"><table class="frameworks">
+        <thead><tr><th scope="col">Framework</th><th scope="col">Source says</th><th scope="col">Use it to</th><th scope="col">Phases</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">SABSA</th><td><q>SABSA is a proven methodology for developing business-driven, risk and opportunity focused Security Architectures at both enterprise and solutions level that traceably support business objectives.</q><a class="source" href="https://sabsa.org/sabsa-executive-summary/">SABSA executive summary</a></td><td>Trace business needs to the security design.</td><td class="phase-col">1, 3</td></tr>
+          <tr><th scope="row">TOGAF</th><td><q>The TOGAF® Standard, a standard of The Open Group, is a proven Enterprise Architecture methodology and framework used by the world’s leading organizations to improve business efficiency.</q><a class="source" href="https://www.opengroup.org/togaf">The Open Group</a></td><td>Fit security work into the enterprise architecture process.</td><td class="phase-col">3, 4</td></tr>
+          <tr><th scope="row">NIST CSF 2.0</th><td><q>The NIST Cybersecurity Framework (CSF) 2.0 provides guidance to industry, government agencies, and other organizations to manage cybersecurity risks.</q><a class="source" href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf">NIST CSWP 29, abstract</a></td><td>Describe current and target outcomes in shared terms.</td><td class="phase-col">1, 2, 5</td></tr>
+          <tr><th scope="row">NIST SP 800-53 Rev. 5</th><td><q>This publication provides a catalog of security and privacy controls for information systems and organizations</q><a class="source" href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53, abstract</a></td><td>Select detailed controls.</td><td class="phase-col">3, 4</td></tr>
+          <tr><th scope="row">NIST SP 800-207</th><td><a href="#governing-principles">Quoted under Zero trust</a></td><td>Design zero trust access.</td><td class="phase-col">3</td></tr>
+          <tr><th scope="row">ISO/IEC 27005:2022</th><td>Guidance to <q>perform information security risk management activities, specifically information security risk assessment and treatment.</q><a class="source" href="https://webstore.iec.ch/en/publication/79713">IEC webstore</a></td><td>Run risk assessment and treatment.</td><td class="phase-col">2</td></tr>
+          <tr><th scope="row">ISO/IEC 27001:2022</th><td><q>This document specifies the requirements for establishing, implementing, maintaining and continually improving an information security management system within the context of the organization.</q><a class="source" href="https://webstore.iec.ch/en/publication/79694">IEC webstore</a></td><td>Place the methodology inside a management system.</td><td class="phase-col">1, 5</td></tr>
+          <tr><th scope="row">ISO/IEC 27002:2022</th><td><q>This document provides a reference set of generic information security controls including implementation guidance.</q><a class="source" href="https://webstore.iec.ch/en/publication/74287">IEC webstore</a></td><td>Choose controls and plan how to implement them.</td><td class="phase-col">3, 4</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+        <div class="major">
+        <h3 id="threat-intelligence-and-modeling"><a class="sec-link" href="#threat-intelligence-and-modeling">Threat intelligence and modeling</a></h3>
+        <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Threat intelligence and modeling frameworks"><table class="frameworks">
+        <thead><tr><th scope="col">Framework</th><th scope="col">Source says</th><th scope="col">Use it to</th><th scope="col">Phases</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MITRE ATT&amp;CK</th><td>A <q>globally-accessible knowledge base of adversary tactics and techniques based on real-world observations.</q><a class="source" href="https://attack.mitre.org/">MITRE ATT&amp;CK</a></td><td>Ground threats and detection tests in adversary behavior.</td><td class="phase-col">2, 5</td></tr>
+          <tr><th scope="row">OWASP</th><td>A <q>nonprofit foundation that works to improve the security of software.</q><a class="source" href="https://owasp.org/about/">About OWASP</a></td><td>Find application risks, requirements and test guidance.</td><td class="phase-col">2, 3, 4</td></tr>
+          <tr><th scope="row">STRIDE</th><td><q>Microsoft uses the STRIDE model, which categorizes different types of threats and simplifies the overall security conversations.</q><a class="source" href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats">Microsoft Learn</a></td><td>Check each data flow and component by threat category.</td><td class="phase-col">2</td></tr>
+          <tr><th scope="row">PASTA</th><td>VerSprite on PASTA: <q>we designed it around seven stages instead of a checklist of threat categories</q><a class="source" href="https://versprite.com/blog/what-is-pasta-threat-modeling/">VerSprite</a></td><td>Use when threat modeling must start from business impact.</td><td class="phase-col">2</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+        <div class="major">
+        <h3 id="capability-maturity"><a class="sec-link" href="#capability-maturity">Capability maturity</a></h3>
+        <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Capability maturity frameworks"><table class="frameworks">
+        <thead><tr><th scope="col">Framework</th><th scope="col">Source says</th><th scope="col">Use it to</th><th scope="col">Phases</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">C2M2</th><td>A model that <q>enables organizations to evaluate their cybersecurity capabilities and optimize security investments.</q><a class="source" href="https://www.energy.gov/ceser/cybersecurity-capability-maturity-model-c2m2">US Department of Energy</a></td><td>Assess cybersecurity maturity and prioritize investment.</td><td class="phase-col">2, 5</td></tr>
+          <tr><th scope="row">CMMI</th><td><q>a proven set of global best practices that drives business performance through building and benchmarking key capabilities.</q><a class="source" href="https://cmmiinstitute.com/cmmi/intro">CMMI Institute</a></td><td>Benchmark and improve organizational capability.</td><td class="phase-col">5</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+        <div class="major">
+        <h3 id="regulatory-compliance-and-privacy"><a class="sec-link" href="#regulatory-compliance-and-privacy">Regulatory compliance and privacy</a></h3>
+        <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Regulatory compliance and privacy frameworks"><table class="frameworks">
+        <thead><tr><th scope="col">Framework</th><th scope="col">Source says</th><th scope="col">Use it to</th><th scope="col">Phases</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GDPR (EU regulation)</th><td>The controller notifies the supervisory authority of a personal data breach <q>without undue delay and, where feasible, not later than 72 hours after having become aware of it</q>, <q>unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons</q>.<a class="source" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR, Article 33(1)</a></td><td>Map personal data and design for data protection and breach notification.</td><td class="phase-col">1, 3</td></tr>
+          <tr><th scope="row">NIS2 (EU directive)</th><td><q>essential and important entities take appropriate and proportionate technical, operational and organisational measures to manage the risks posed to the security of network and information systems</q><a class="source" href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng">NIS2, Article 21(1)</a></td><td>Check whether the organization is in scope under national law, then map the measures.</td><td class="phase-col">1, 3</td></tr>
+          <tr><th scope="row">DORA (EU regulation)</th><td><q>this Regulation lays down uniform requirements concerning the security of network and information systems supporting the business processes of financial entities</q><a class="source" href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng">DORA, Article 1(1)</a></td><td>For financial entities, map resilience requirements to design and testing.</td><td class="phase-col">1, 3, 5</td></tr>
+          <tr><th scope="row">ISO/IEC 27701:2025 (standard)</th><td><q>This document specifies requirements for establishing, implementing, maintaining and continually improving a privacy information management system (PIMS).</q><a class="source" href="https://webstore.iec.ch/en/publication/110123">IEC webstore</a></td><td>Run privacy management as a system.</td><td class="phase-col">1, 5</td></tr>
+          <tr><th scope="row">Sector-specific mandates</th><td></td><td>Add the rules of your sector and countries to the compliance map.</td><td class="phase-col">1</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Made with AI</strong></p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+<div class="action-pop" id="action-pop" popover tabindex="-1" role="dialog" aria-labelledby="action-pop-title">
+  <div class="action-pop-head">
+    <div>
+      <p class="action-pop-stage"></p>
+      <h4 id="action-pop-title"></h4>
+      <dl class="action-pop-meta"></dl>
+    </div>
+    <nav class="action-pop-controls" aria-label="Phase details">
+      <button class="action-pop-step" id="action-pop-prev" type="button" aria-label="Previous phase" title="Previous phase" disabled>‹</button>
+      <button class="action-pop-step" id="action-pop-next" type="button" aria-label="Next phase" title="Next phase" disabled>›</button>
+      <button class="action-pop-close" type="button" aria-label="Close">×</button>
+    </nav>
+  </div>
+  <div class="action-pop-body"></div>
+</div>
+<script>
+const stepLinks = Array.from(document.querySelectorAll('.map-outcome'));
+const panes = Array.from(document.querySelectorAll('.pane'));
+const paneGroup = document.querySelector('.panes');
+const workflowMap = document.getElementById('workflow-map');
+
+const pop = document.getElementById('action-pop');
+if (typeof pop.showPopover === 'function') {
+  const popStage = pop.querySelector('.action-pop-stage');
+  const popTitle = document.getElementById('action-pop-title');
+  const popMeta = pop.querySelector('.action-pop-meta');
+  const popBody = pop.querySelector('.action-pop-body');
+  const previousStep = document.getElementById('action-pop-prev');
+  const nextStep = document.getElementById('action-pop-next');
+  const stepCards = [...workflowMap.querySelectorAll('.map-card')];
+  let openTrigger = null;
+  let positionTrigger = null;
+  let closedTrigger = null;
+
+  const cleanCopy = (node) => {
+    const copy = node.cloneNode(true);
+    for (const element of [copy, ...copy.querySelectorAll('*')]) {
+      element.removeAttribute('id');
+    }
+    return copy;
+  };
+
+  const place = () => {
+    if (!positionTrigger) return;
+    const gap = 8;
+    pop.style.maxHeight = `calc(100vh - ${gap * 2}px)`;
+    const anchor = positionTrigger.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const height = pop.offsetHeight;
+    let top = anchor.bottom + gap;
+    if (top + height > innerHeight - gap && anchor.top - height - gap >= gap) top = anchor.top - height - gap;
+    top = Math.max(gap, Math.min(top, innerHeight - height - gap));
+    const left = Math.max(gap, Math.min(anchor.left, innerWidth - width - gap));
+    pop.style.top = `${top}px`;
+    pop.style.left = `${left}px`;
+  };
+
+  // The popover shows a copy of the step's detail pane, so the text keeps one source.
+  const open = (trigger, card, key, keepPosition = false) => {
+    const pane = document.getElementById(card.querySelector('.map-outcome').hash.slice(1));
+    if (openTrigger) {
+      openTrigger.setAttribute('aria-expanded', 'false');
+      pop.hidePopover();
+    }
+    popStage.textContent = pane.querySelector('.step-number').textContent;
+    popTitle.textContent = pane.querySelector('h3').textContent.trim();
+    popMeta.replaceChildren(...[...pane.querySelectorAll('.pane-meta dl > div')].map(cleanCopy));
+    popBody.replaceChildren(cleanCopy(pane.querySelector('.pane-content')));
+    if (key) for (const part of popBody.querySelectorAll(`[data-for~="${key}"]`)) part.classList.add('is-current');
+    pop.style.setProperty('--accent', getComputedStyle(card).getPropertyValue('--accent'));
+    pop.style.setProperty('--tint', getComputedStyle(card).getPropertyValue('--tint'));
+    const stepIndex = stepCards.indexOf(card);
+    previousStep.disabled = stepIndex <= 0;
+    nextStep.disabled = stepIndex < 0 || stepIndex >= stepCards.length - 1;
+    if (!keepPosition) {
+      positionTrigger = trigger;
+      pop.style.maxHeight = 'calc(100vh - 1rem)';
+    }
+    openTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    pop.showPopover();
+    if (keepPosition) {
+      const top = Number.parseFloat(pop.style.top);
+      if (Number.isFinite(top)) pop.style.maxHeight = `${Math.max(0, innerHeight - top - 8)}px`;
+    } else place();
+    pop.scrollTop = 0;
+    const current = popBody.querySelector('.is-current');
+    if (current && pop.scrollHeight > pop.clientHeight) {
+      pop.scrollTop = current.getBoundingClientRect().top - pop.getBoundingClientRect().top - pop.clientHeight / 3;
+    }
+    pop.focus({preventScroll:true});
+  };
+
+  const bind = (trigger, card, key) => {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (closedTrigger === trigger) { closedTrigger = null; return; }
+      open(trigger, card, key);
+    });
+  };
+
+  for (const action of workflowMap.querySelectorAll('.map-action')) {
+    const summary = action.querySelector('summary');
+    const item = document.createElement('div');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(...summary.childNodes);
+    bind(button, action.closest('.map-card'), action.dataset.detail);
+    item.className = action.className;
+    item.append(button);
+    action.replaceWith(item);
+  }
+  for (const outcome of workflowMap.querySelectorAll('.map-outcome')) {
+    bind(outcome, outcome.closest('.map-card'), null);
+  }
+  const navigateStep = (offset) => {
+    if (!openTrigger) return;
+    const currentIndex = stepCards.indexOf(openTrigger.closest('.map-card'));
+    const card = stepCards[currentIndex + offset];
+    if (card) open(card.querySelector('.map-outcome'), card, null, true);
+  };
+  previousStep.addEventListener('click', () => navigateStep(-1));
+  nextStep.addEventListener('click', () => navigateStep(1));
+
+  // Light dismiss closes on pointerdown, so remember the trigger to stop its click from reopening.
+  document.addEventListener('pointerdown', (event) => {
+    const trigger = event.target.closest('.map-action button, .map-outcome');
+    closedTrigger = openTrigger && trigger === openTrigger ? openTrigger : null;
+  }, true);
+  pop.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed' || !openTrigger) return;
+    const trigger = openTrigger;
+    openTrigger = null;
+    positionTrigger = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (!pop.contains(document.activeElement) && document.activeElement !== document.body) return;
+    trigger.focus({preventScroll:true});
+  });
+  pop.querySelector('.action-pop-close').addEventListener('click', () => pop.hidePopover());
+  pop.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) pop.hidePopover();
+  });
+  addEventListener('resize', place);
+  addEventListener('scroll', place, {passive:true});
+}
+
+function showStep(pane) {
+  paneGroup.hidden = !pane;
+  for (const item of panes) item.hidden = item !== pane;
+  for (const link of stepLinks) {
+    if (pane && link.hash === '#' + pane.id) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+function revealTarget(scroll) {
+  const target = document.getElementById(location.hash.slice(1));
+  showStep(target?.closest('.pane') ?? null);
+  if (!target) return;
+  for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
+    disclosure.open = true;
+  }
+  if (scroll) target.scrollIntoView();
+}
+
+revealTarget(Boolean(location.hash));
+window.addEventListener('hashchange', () => revealTarget(true));
+
+document.querySelector('.flow').addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-step]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+  const pane = document.getElementById(link.hash.slice(1));
+  event.preventDefault();
+  showStep(pane);
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  pane.querySelector('h3').focus({preventScroll:true});
+  pane.scrollIntoView();
+});
+</script>
+</body>
+</html>
