@@ -343,7 +343,7 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 
 ### 4. Evaluate and record evidence
 
-The security team records a result for every mandatory control and each additional control selected for assessment, including a reason for each N/A. Use these fields for the controls that apply.
+Record a result for every mandatory control and each additional control selected for assessment, including a reason for each N/A. Use these fields for the controls that apply.
 
 | Field | Example |
 |---|---|
