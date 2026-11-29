@@ -190,66 +190,46 @@ Adapt the proposed risk tiers, approval authorities and evidence requirements to
 
 ### 1. Assessment execution
 
-Before connecting or running code, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations.
+Test the configuration and policy intended for production in an isolated environment with restricted network access and synthetic data. Use dedicated, least-privileged test credentials for authentication and mock secrets to check credential isolation. Keep unapproved servers off employee workstations and obtain authorization before any active testing, including tests of third-party services.
 
-Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release.
-
-Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.
-
-Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.
-
-1. Set the assessment scope.
-   - **Confirm the target.** Identify the publisher or operator. Check which central, user and workspace settings take effect. Confirm the executable and package version the client will launch, or the endpoint it will contact.
-   - **Select the checks.** Identify applicable [mandatory controls](#mandatory-controls-for-production-approval) and the [evidence to collect by deployment model](#scanning-applicability-matrix).
+1. **Set the assessment scope.**
+   - **Confirm the target.** Identify the publisher or operator. Use the effective central, user and workspace settings to confirm which executable and package version the client will launch, or which endpoint it will contact.
+   - **Select the checks.** Record the applicable [mandatory controls](#mandatory-controls-for-production-approval) and the [evidence to collect for the deployment model](#scanning-applicability-matrix).
    - **Record the client’s access.** Identify the client, its execution identity, available credentials and tools, sources of untrusted content, and runtime restrictions.
 
-   **Output:** Assessment scope and selected checks
+2. **Inspect the artifacts before running code.** Obtain available artifacts without executing them. Reuse enterprise tools where possible and keep a separate record of tool versions and configurations. Before sending code, tool metadata or responses to an external scanner, check how it handles that data. Use the [domain verification methods](#3-security-signals-and-verification-methods) to check provenance, analyze code and dependencies, and look for malware indicators and embedded secrets. Record the findings.
 
-2. Obtain available artifacts without executing them. Use the [domain verification methods](#3-security-signals-and-verification-methods) to check provenance and scan code, dependencies, malware indicators and embedded secrets.
+3. **Record what the server exposes.** After completing the applicable static checks, connect from the test environment. Build an inventory of the capabilities the server exposes and the authentication it requires.
 
-   **Output:** Static assessment evidence
+4. **Review how server content could influence tool use.** Inspect tool definitions, resources, prompts and sample responses. Treat this content as untrusted even when an AI tool helps with the review. Record who controls the content and what actions it could influence through the agent’s other tools.
 
-3. Connect from the test environment. List the server's capabilities and identify its authentication requirements.
+5. **Test the applicable controls.** Use the pass conditions in the [production checklist](#mandatory-controls-for-production-approval) to test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within the authorized scope. For example, if the integration is meant to be read-only, record whether it blocks a write. Where the agent reads untrusted input, scale indirect prompt injection testing to the assessed risk. Keep destructive tests off production systems.
 
-   **Output:** Capability and authentication inventory
+6. **Document the proposed approval baseline.** Record the artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and runtime restrictions you tested. Include relevant environment settings and credential references without recording secret values. If the baseline is approved, the platform team uses it to check the deployment [before enabling access](#step-5-enable-and-monitor).
 
-4. Inspect tool definitions, resources, prompts and sample responses. Treat server content as untrusted, including during AI-assisted scanning. Check who controls that content and what the agent can do with its other tools.
-
-   **Output:** Findings on server content and combined tool access
-
-5. Test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within the authorized scope. For untrusted input, scale indirect prompt injection testing to the assessed risk. Keep destructive tests off production systems.
-
-   **Output:** Test results and evidence of enforcement
-
-6. Record artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and required runtime restrictions. Include relevant environment settings and credential references. Exclude secret values.
-
-   **Output:** Proposed approval baseline
-
-7. [Record the evidence](#4-evaluate-and-record-evidence), identify unresolved controls and specify any safeguards needed for approval.
-
-   **Output:** Completed assessment and recommendation
+7. **Send the assessment to the approver.** For each selected control, [record the result and supporting evidence](#4-evaluate-and-record-evidence). Send the proposed baseline with your recommendation, identifying unresolved controls and any safeguards needed for approval.
 
 #### Mandatory controls for production approval
 
-For any additional mandatory control, the security team records when it applies and what evidence counts as a pass before testing.
+For each applicable control, compare the observed result with the pass condition and record the evidence. If the security team adds a mandatory control, define when it applies and what evidence will count as a pass before testing.
 
 | Mandatory control | Applies to | Pass condition |
 |---|---|---|
-| Server identity and connection security | All integrations | **All integrations.** Verify the publisher or operator. Record the reviewed artifact or endpoint in the proposed baseline. Verify that only approved callers can discover capabilities or invoke operations. Allow anonymous access only with explicit approval.<br>**Executable artifacts under organizational control.** Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.<br>**Network connections.** Verify endpoint identity and encrypted transport.<br>**Local processes.** Verify who controls the launch configuration, which account runs the server and which credentials it inherits. |
+| Server identity and connection security | All integrations | **All integrations.** Verify the publisher or operator and record the reviewed artifact or endpoint in the proposed baseline. Check who can discover capabilities and who can invoke operations. Both must match the approved caller policy, including any explicit approval for anonymous access.<br>**Executable artifacts under organizational control.** Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.<br>**Network connections.** Verify endpoint identity and encrypted transport.<br>**Local processes.** Verify who controls the launch configuration, which account runs the server and which credentials it inherits. |
 | HTTP origin validation | Servers using Streamable HTTP | Verify that the server returns HTTP 403 when a request includes an invalid `Origin` header. |
 | OAuth discovery destinations | Clients that fetch OAuth discovery metadata | Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy. |
 | OAuth authorization code protection | Clients using the OAuth authorization code flow | Verify that the client uses Proof Key for Code Exchange (PKCE) and selects `S256` when technically capable. Confirm that it stops before authorization if authorization server metadata does not advertise a usable PKCE challenge method. |
 | OAuth proxy consent | MCP proxies using a static upstream client ID for dynamically registered MCP clients | Approve one client for a test user. Verify that the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server. |
-| Access limits | All integrations | Record the permitted system and network access. Test that the configuration intended for production enforces those limits for the execution identity, including filesystem access and outbound connectivity. For externally hosted servers, test the client-side restrictions and obtain evidence from the operator for boundaries it controls. |
+| Access limits | All integrations | Record the execution identity’s permitted system and network access, then test that the intended production configuration enforces those limits, including filesystem access and outbound connections. For externally hosted servers, test the restrictions the client enforces and obtain evidence from the operator for the limits it enforces. |
 | Downstream user and tenant access | Integrations acting on behalf of users | Use two test users who can call the same tool but have access to different records. Verify that each can act on permitted objects and that the downstream operation denies access to the other user’s restricted objects. Include a cross-tenant case where tenants share the integration. |
-| Resource read authorization | Servers exposing protected MCP resources | Verify that an authorized identity can read a test resource and an unauthorized identity cannot. Cover applicable URI sources, including templates and links returned by tools. If the production client or gateway caches reads, have the authorized identity populate the cache. Verify that the unauthorized identity receives no private content when reading the same URI through that cache. |
+| Resource read authorization | Servers exposing protected MCP resources | Use an authorized and an unauthorized identity to request the same test resource. Verify that the authorized identity can read the resource and the unauthorized identity is denied access. Cover applicable URI sources, including templates and links returned by tools. If the production client or gateway caches reads, repeat the unauthorized request after the authorized read has populated the cache. Verify that the cache returns no private content to the unauthorized identity. |
 | Permitted data use | Integrations that access or transmit data | Record the applicable data-handling rule and evidence that it permits the intended use and recipients. Resolve unclear cases with the data owner before approval. |
-| Token handling | Servers accepting MCP OAuth access tokens | Verify that the server rejects invalid tokens, including those from untrusted issuers, expired tokens and tokens issued for another audience. Verify that it rejects operations outside the token’s scope and never forwards the inbound MCP access token to a downstream API. When a downstream call requires authentication, verify that the server uses a separate credential scoped to that API and operation. |
+| Token handling | Servers accepting MCP OAuth access tokens | Check that the server rejects invalid tokens, including expired tokens and those issued by an untrusted issuer or for another audience. With a valid token, verify that it rejects operations outside the token’s scope. For downstream calls, verify that the server never forwards the inbound MCP token and uses a separate credential scoped to the API and operation whenever authentication is required. |
 | Enforcement of restrictions | All integrations | Test that the intended production policy permits only approved servers and configurations, and enforces each integration restriction, such as denying a write under read-only access. Where the agent reads untrusted content, use representative input to confirm that an out-of-scope action stays blocked and any required human approval still applies. |
 | User consent | Hosts invoking tools or sharing user data | Verify that the host obtains explicit user consent covering the tool use and data sharing. Confirm that it blocks calls or disclosures outside that consent. |
 | Requests for user input (elicitation) | Integrations with elicitation enabled | Verify that the host identifies the requesting server and lets the user decline or cancel. For forms, check that users can review and edit their replies and that the server never requests secrets such as passwords or API keys. |
 | URL elicitation | Integrations with URL mode enabled | Verify that the host shows the full URL, never prefetches it or its metadata and opens it only with explicit consent. Check that the MCP client and model cannot inspect the opened page or the user’s input. For authorization flows, verify that only the user who started the request can complete it. |
-| Human approval for sensitive actions | Tool actions that policy requires a person to approve | In a test, the action has no effect while approval is pending or after it is denied. It proceeds only when an authorized person approves that specific action. |
+| Human approval for sensitive actions | Tool actions that policy requires a person to approve | Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action. |
 | Action traceability | All integrations | Using the logging configuration intended for production, the reviewer traces a representative test action from the initiating user or accountable workload owner through the operation requested, authorization decision and outcome. |
 | Resource limits and secure failure | All integrations | For servers exposing tools, verify that calls above the configured invocation rate are throttled or rejected. For other integrations, verify that a configured resource limit stops or rejects excess work. If an operation requires authorization, test that it has no effect when authorization is denied or the check cannot complete. |
 | Revocation | All integrations | A test confirms that the platform team can disable the integration and cut off its access. |

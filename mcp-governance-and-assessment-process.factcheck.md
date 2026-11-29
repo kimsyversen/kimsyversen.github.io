@@ -18,6 +18,8 @@ On 29 November 2026, Chrome checks at 320, 390, 700, 701 and 1280 CSS pixels con
 
 On 29 November 2026, the intake example’s repository link was verified against [GitHub’s official MCP server repository](https://github.com/github/github-mcp-server). In Chrome at 320, 390 and 1280 CSS pixels, opening “Completed intake request” and navigating forward and back showed the same content as the five detail panes. All 15 map actions highlighted their related guidance, direct links opened the intended steps, and the panes and their tables fit without sideways scrolling or console errors.
 
+On 29 November 2026, all seven assessment activities and all 18 production controls matched between HTML and Markdown after the execution sequence was edited. The control names, applicability and link targets were preserved. At 320, 390, 700, 701 and 1280 CSS pixels, Chrome followed the links from the sequence to evidence selection, verification methods, mandatory controls, the evidence record and release checks. The checklist fit without horizontal scrolling or console errors.
+
 ### Earlier source checks
 
 On 29 November 2026, [OWASP's prompt injection mitigation guidance](https://genai.owasp.org/llm2026/llm012026-prompt-injection/#prevention-and-mitigation-strategies) was checked for the supply chain recommendation. OWASP calls for auditing MCP tool descriptions for hidden instructions. The page recommends scanning and manually reviewing server instructions, tool descriptions and prompts, investigating scanner findings and checking sensitive tool behavior before approval.
