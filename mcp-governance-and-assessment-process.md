@@ -256,6 +256,14 @@ Use the server’s deployment model to select the checks for assessment.
 | Change baseline and runtime enforcement verification | Required | Required |
 | Action traceability | Required | Required |
 
+<a id="mcp-client-configuration-scanning"></a>
+
+#### Verify how the client connects to the MCP server
+
+Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.
+
+Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.
+
 For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.
 
 If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.
@@ -336,14 +344,6 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 | Third-party operator change notification | Check available operator documentation and agreements for which changes are reported and how notice is delivered | Manual |
 
 **Investigate:** Unapproved changes, mutable execution dependencies, uncontrolled upgrades, unauthorized client configurations, bypassable policies, missing audit evidence and inability to revoke access. Remote capability fingerprints detect observable interface changes, not changes to hidden backend behavior.
-
-<a id="mcp-client-configuration-scanning"></a>
-
-#### Verify how the client connects to the MCP server
-
-Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.
-
-Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.
 
 ### 4. Evaluate and record evidence
 
