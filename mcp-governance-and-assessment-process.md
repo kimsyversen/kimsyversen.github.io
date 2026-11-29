@@ -192,7 +192,7 @@ Reuse enterprise tools where possible. Maintain tool versions and configurations
 
 | Order | Activity | Output |
 |---|---|---|
-| 1 | Identify the publisher, operator, package or endpoint. Identify the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [select checks for the deployment model](#2-scanning-techniques-and-applicability). Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls. | Assessment scope and selected checks |
+| 1 | Identify the publisher or operator. Check which central, user and workspace settings take effect, then confirm that the client will launch the executable and package version under review or connect to the endpoint under review. Identify the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [select checks for the deployment model](#2-scanning-techniques-and-applicability). Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls. | Assessment scope and selected checks |
 | 2 | Obtain available artifacts without executing them. Use the [domain verification methods](#3-security-signals-and-verification-methods) to check provenance and scan code, dependencies, malware indicators and embedded secrets. | Static assessment evidence |
 
 | Order | Activity | Output |
@@ -200,7 +200,7 @@ Reuse enterprise tools where possible. Maintain tool versions and configurations
 | 3 | Connect from the test environment. List the server's capabilities and identify its authentication requirements. | Capability and authentication inventory |
 | 4 | Inspect tool definitions, resources, prompts and sample responses. Treat server content as untrusted, including during AI-assisted scanning. Check who controls that content and what the agent can do with its other tools. | Findings on server content and combined tool access |
 | 5 | Test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within the authorized scope. For untrusted input, scale indirect prompt injection testing to the assessed risk. Keep destructive tests off production systems. | Test results and evidence of enforcement |
-| 6 | Record artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and required runtime restrictions. | Proposed approval baseline |
+| 6 | Record artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and required runtime restrictions. Include relevant environment settings and credential references. Exclude secret values. | Proposed approval baseline |
 | 7 | [Record the evidence](#4-evaluate-and-record-evidence), identify unresolved controls and specify any safeguards needed for approval. | Completed assessment and recommendation |
 
 #### Mandatory controls for production approval
@@ -245,24 +245,15 @@ Use the server’s deployment model to select the checks for assessment.
 | Static malware indicator scanning | Required | If available |
 | Secret scanning | Required | If available |
 | MCP-specific scanning and capability discovery | Required | Required |
-| Connection security and caller access | Required for the configured transport | Required for the configured transport |
+| Client configuration, connection security and caller access | Required for the configured transport | Required for the configured transport |
 | Ambient credential and execution identity analysis | Required | Required for client/agent; operator evidence for server |
 | Untrusted content and cross-tool exposure analysis | Required | Required |
 | Indirect prompt injection testing | Required for untrusted input, with risk-based depth | Required for untrusted input, with risk-based depth |
 | Runtime behavioral analysis | Required | Required for observable behavior |
 | Third-party operator security assessment | As applicable | Required |
 | Update mechanism analysis | Required | Operator evidence and inspection of observable changes |
-| [Verify how the client connects to the MCP server](#mcp-client-configuration-scanning) | Required | Required |
 | Change baseline and runtime enforcement verification | Required | Required |
 | Action traceability | Required | Required |
-
-<a id="mcp-client-configuration-scanning"></a>
-
-#### Verify how the client connects to the MCP server
-
-Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.
-
-Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.
 
 For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.
 
@@ -337,7 +328,7 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 | Prompt wording used for approval | When approval depends on prompt wording, record the messages returned by `prompts/get` for representative fixed inputs. Repeat with the same inputs during change monitoring and review changes to the approved wording. | Partial |
 | Changes to code, dependencies and permissions | Differential scanning and configuration comparison | Automatable |
 | Update mechanisms, floating versions/tags and runtime code downloads | Inspect startup commands, package configuration and source code; monitor controlled execution | Partial |
-| Deployed MCP client configuration and configuration drift | Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline | Automatable |
+| <a id="mcp-client-configuration-scanning"></a>Deployed MCP client configuration and configuration drift | Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline | Automatable |
 | Enforcement of approved servers, tools and access restrictions | Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway | Partial |
 | Ability to disable the integration and revoke access | Disable the test integration and verify that its managed access path no longer reaches the target system. If the integration has credentials, revoke them and verify they no longer work | Partial |
 | Audit logging and action traceability | Correlate a test request with its authorization and execution records. For unattended actions, use the workload identity to look up its accountable owner. Exclude secrets and unnecessary sensitive payloads. | Partial |
