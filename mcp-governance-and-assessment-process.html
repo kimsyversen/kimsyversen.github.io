@@ -82,8 +82,6 @@ ol,ul{padding-left:1.35rem}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1rem}
 .criteria>div{padding:.7rem;background:#f0f4ed;border-radius:.45rem}
 .criteria dd{margin-bottom:0}
-blockquote{margin:.85rem 0;padding:.6rem .8rem;border-left:3px solid #83ab7a;background:#eff5eb}
-blockquote p{margin:0}
 .table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:.45rem;margin:.6rem 0}
 .table-scroll:focus-visible{outline-color:var(--green)}
 table{border-collapse:collapse;width:100%;font-size:.91rem}
@@ -97,6 +95,18 @@ tbody tr:nth-child(even){background:#f3f6ef}
 .mandatory-controls th:first-child{min-width:10rem}
 .mandatory-controls td:nth-child(2){min-width:12rem}
 .mandatory-controls td:nth-child(3){min-width:13rem}
+@media screen and (max-width:700px){
+  .mandatory-controls thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mandatory-controls tbody,.mandatory-controls tbody tr{display:block}
+  .mandatory-controls tbody tr{padding:.85rem}
+  .mandatory-controls tbody tr+tr{border-top:1px solid var(--line)}
+  .mandatory-controls tbody tr>*{display:block;min-width:0;border:0;padding:0}
+  .mandatory-controls tbody th{font-size:1rem}
+  .mandatory-controls tbody td{margin-top:.55rem}
+  .mandatory-controls td::before{display:block;color:var(--muted);font-size:.82rem;font-weight:650}
+  .mandatory-controls td:nth-child(2)::before{content:"Applies to" / ""}
+  .mandatory-controls td:nth-child(3)::before{content:"Pass condition" / ""}
+}
 .document-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-block:1rem 0}
 .reference{padding:clamp(1rem,3.4vw,2.25rem);background:var(--white);border:1px solid var(--line);border-radius:.85rem;min-width:0}
 .reference>h2{margin-bottom:1.1rem}
@@ -111,10 +121,12 @@ details[open]>summary{background:#edf3e9;border-bottom:1px solid var(--line)}
 .details-content{padding:.7rem .85rem .85rem}
 .execution{margin:.65rem 0;padding:0;list-style:none;counter-reset:task}
 .execution[start="3"]{counter-reset:task 2}
-.execution li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line);counter-increment:task}
-.execution li::before{content:counter(task,decimal-leading-zero);grid-row:span 2;align-self:start;background:#e7f0e5;border-radius:.3rem;padding:.25rem .3rem;color:var(--green);font:700 .79rem var(--mono);text-align:center}
+.execution>li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line);counter-increment:task}
+.execution>li::before{content:counter(task,decimal-leading-zero);grid-row:span 2;align-self:start;background:#e7f0e5;border-radius:.3rem;padding:.25rem .3rem;color:var(--green);font:700 .79rem var(--mono);text-align:center}
 .execution strong{color:var(--green);font-size:.93rem}
 .reference ul{margin:.6rem 0}
+.execution>li>ul{margin:0}
+.execution ul li+li{margin-top:.35rem}
 .bulk-toggle{margin:.45rem 0 .2rem;padding:.38rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--white);color:var(--green);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
 .bulk-toggle:hover{background:#edf3e9}
 footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 2.5rem;color:var(--muted);font-size:.85rem}
@@ -219,7 +231,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 @media(max-width:640px){
   .action-pop-body .criteria{grid-template-columns:minmax(0,1fr)}
 }
-.action-pop-body :is(blockquote,p.is-current,ul.is-current,.criteria.is-current){border-left:0}
+.action-pop-body :is(p.is-current,ul.is-current,.criteria.is-current){border-left:0}
 .action-pop-body tr.is-current>th,.action-pop-body .table-scroll.is-current tbody th{box-shadow:none}
 .map-outcome{
   display:block;padding:.5rem .65rem;border-radius:.35rem;background:var(--tint);color:var(--accent);
@@ -426,8 +438,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <p>Check the evidence for each result and the justification for any control marked N/A.</p>
               </details>
               <details class="map-action" data-detail="approve-decide">
-                <summary>Decide whether to approve<small>Production enablement requires approval</small></summary>
-                <p>Every applicable mandatory control must pass for production approval, including approval with restrictions. <a href="#mandatory-controls-for-production-approval">Mandatory controls</a></p>
+                <summary>Decide whether to approve<small>Every applicable mandatory control must pass</small></summary>
+                <p>Record an approval, an approval with tested restrictions, or a rejection. <a href="#mandatory-controls-for-production-approval">Mandatory controls</a></p>
               </details>
             </div>
             <a class="map-outcome" href="#step-4-approve" data-step>Documented decision</a>
@@ -544,8 +556,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </tbody>
         </table></div>
           <p data-for="assess-record">Send the <a href="#4-evaluate-and-record-evidence">control results and evidence</a>, proposed approval baseline and recommended safeguards to the designated approver.</p>
-          <blockquote><p>About 70% of the exposed MCP servers in Wiz’s research <q>return their full tool catalog to an anonymous caller</q>. <a href="https://www.wiz.io/blog/the-risk-hiding-behind-exposed-mcp-servers#:~:text=full%20tool%20catalog%20to%20an%20anonymous%20caller">Wiz Research</a></p></blockquote>
-          <p>Verify that capability discovery and invocation each follow the approved caller policy.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 3 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-4-approve" data-step>Approve →</a></nav>
         </article>
@@ -559,18 +569,24 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="approve-controls">The designated approver checks the control results and N/A justifications.</p>
-          <p data-for="approve-decide">Record the decision, date, approver names, rationale and, for approvals, the approved baseline and any restrictions.</p>
-          <div class="table-scroll"><table>
-          <thead><tr><th scope="col">Outcome</th><th scope="col">Meaning</th></tr></thead>
+          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions.</p>
+          <div class="table-scroll" data-for="approve-decide"><table>
+          <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
-            <tr data-for="approve-controls"><th scope="row">Control: PASS</th><td>Requirement satisfied, supported by evidence</td></tr>
-            <tr data-for="approve-controls"><th scope="row">Control: FAIL</th><td>Requirement not satisfied</td></tr>
-            <tr data-for="approve-controls"><th scope="row">Control: UNKNOWN</th><td>Insufficient evidence</td></tr>
-            <tr data-for="approve-controls"><th scope="row">Control: N/A</th><td>Not applicable, with justification</td></tr>
-            <tr data-for="approve-decide"><th scope="row">Approval: Approved</th><td>Production requirements are satisfied without additional approval restrictions</td></tr>
-            <tr data-for="approve-decide"><th scope="row">Approval: Approved with restrictions</th><td>Production requirements are satisfied with additional, tested and enforceable safeguards</td></tr>
-            <tr data-for="approve-decide"><th scope="row">Approval: Rejected</th><td>Security risks are unacceptable or a mandatory control fails or lacks sufficient evidence</td></tr>
+            <tr><th scope="row">Approved</th><td>Production requirements are met without additional restrictions.</td></tr>
+            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with additional safeguards that have been tested and can be enforced.</td></tr>
+            <tr><th scope="row">Rejected</th><td>The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence.</td></tr>
+          </tbody>
+        </table></div>
+          <p data-for="approve-decide">Record the decision, date, approvers and rationale. For approvals, include the approved baseline and any restrictions.</p>
+          <p data-for="approve-controls">Review the evidence for each result and the reason for each N/A.</p>
+          <div class="table-scroll" data-for="approve-controls"><table>
+          <thead><tr><th scope="col">Control result</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PASS</th><td>Evidence shows the requirement is met.</td></tr>
+            <tr><th scope="row">FAIL</th><td>The requirement is unmet.</td></tr>
+            <tr><th scope="row">UNKNOWN</th><td>Evidence is insufficient.</td></tr>
+            <tr><th scope="row">N/A</th><td>The control does not apply. Record why.</td></tr>
           </tbody>
         </table></div>
           <h4 data-for="approve-route">Proposed approval authority</h4>
@@ -582,7 +598,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">High</th><td>Security team and relevant system or data owner, with escalation where required</td></tr>
           </tbody>
         </table></div>
-          <p data-for="approve-decide">Approve for production only when every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> has passed. This also applies to approval with restrictions.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -654,7 +669,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </section>
       <section class="reference" aria-labelledby="security-assessment-methodology">
         <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Security assessment methodology</a></h2>
-        <p>Adapt the proposed risk tiers, approval authorities and scanning matrix to the organization's governance. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
+        <p>Adapt the proposed risk tiers, approval authorities and evidence requirements to the organization's governance. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
         <section class="major methods" aria-labelledby="1-assessment-execution">
           <span id="3-assessment-execution"></span>
           <h3 id="1-assessment-execution"><a class="sec-link" href="#1-assessment-execution">1. Assessment execution</a></h3>
@@ -663,7 +678,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <p>Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.</p>
           <p>Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.</p>
           <ol class="execution" start="1">
-            <li><span>Identify the publisher or operator. Check which central, user and workspace settings take effect, then confirm that the client will launch the executable and package version under review or connect to the endpoint under review. Identify the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">select checks for the deployment model</a>. Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls.</span><strong>Output: Assessment scope and selected checks</strong></li>
+            <li><ul>
+              <li><b>Confirm the target.</b> Identify the publisher or operator. Check which central, user and workspace settings take effect. Confirm the executable and package version the client will launch, or the endpoint it will contact.</li>
+              <li><b>Select the checks.</b> Identify applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and the <a href="#scanning-applicability-matrix">evidence to collect by deployment model</a>.</li>
+              <li><b>Record the client’s access.</b> Identify the client, its execution identity, available credentials and tools, sources of untrusted content, and runtime restrictions.</li>
+            </ul><strong>Output: Assessment scope and selected checks</strong></li>
             <li><span>Obtain available artifacts without executing them. Use the <a href="#3-security-signals-and-verification-methods">domain verification methods</a> to check provenance and scan code, dependencies, malware indicators and embedded secrets.</span><strong>Output: Static assessment evidence</strong></li>
           </ol>
         <ol class="execution" start="3">
@@ -678,7 +697,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll" tabindex="0" role="region" aria-label="Mandatory control table"><table class="mandatory-controls">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">Pass condition</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Server identity and connection security</th><td>All integrations</td><td>Verify the publisher or operator and record the reviewed artifact or endpoint in the proposed baseline. For executable artifacts under organizational control, verify the identities and integrity of the artifact and resolved executable dependencies using digests or other integrity evidence. For network connections, verify endpoint identity and encrypted transport. Verify that only approved callers can discover capabilities or invoke operations. Allow anonymous access only where explicitly approved. For local process connections, verify who controls the launch configuration, which account runs the server and which credentials it inherits.</td></tr>
+          <tr><th scope="row">Server identity and connection security</th><td>All integrations</td><td>
+            <p><b>All integrations.</b> Verify the publisher or operator. Record the reviewed artifact or endpoint in the proposed baseline. Verify that only approved callers can discover capabilities or invoke operations. Allow anonymous access only with explicit approval.</p>
+            <p><b>Executable artifacts under organizational control.</b> Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.</p>
+            <p><b>Network connections.</b> Verify endpoint identity and encrypted transport.</p>
+            <p><b>Local processes.</b> Verify who controls the launch configuration, which account runs the server and which credentials it inherits.</p>
+          </td></tr>
           <tr><th scope="row">HTTP origin validation</th><td>Servers using Streamable HTTP</td><td>Verify that the server returns HTTP 403 when a request includes an invalid <code>Origin</code> header.</td></tr>
           <tr><th scope="row">OAuth discovery destinations</th><td>Clients that fetch OAuth discovery metadata</td><td>Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy.</td></tr>
           <tr><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow</td><td>Verify that the client uses Proof Key for Code Exchange (PKCE) and selects <code>S256</code> when technically capable. Confirm that it stops before authorization if authorization server metadata does not advertise a usable PKCE challenge method.</td></tr>
@@ -701,8 +725,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major methods" aria-labelledby="2-scanning-techniques-and-applicability">
           <h3 id="2-scanning-techniques-and-applicability"><a class="sec-link" href="#2-scanning-techniques-and-applicability">2. Scanning techniques and applicability</a></h3>
-          <p>Use the server’s deployment model to select the checks for assessment.</p>
-          <details id="scanning-applicability-matrix"><summary>Scanning applicability matrix</summary><div class="details-content">
+          <p>Use the table to select the evidence to collect. Use the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> to decide whether the integration passes.</p>
+          <details id="scanning-applicability-matrix"><summary>Evidence to collect by deployment model</summary><div class="details-content">
           <ul>
           <li><strong>Required</strong> means collect evidence for this area.</li>
           <li><strong>As applicable</strong> means perform the check when the feature or control is in scope.</li>

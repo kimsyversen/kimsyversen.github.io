@@ -72,15 +72,12 @@ Follow [assessment execution](#1-assessment-execution) to collect static evidenc
 
 Use [the domain verification methods](#3-security-signals-and-verification-methods) to automate checks where possible. Verify controls manually where automated evidence is insufficient.
 
-Wiz reported that about 70% of the exposed MCP servers it studied returned their full tool catalog to anonymous callers. Verify that capability discovery and invocation each follow the approved caller policy. [Wiz Research](https://www.wiz.io/blog/the-risk-hiding-behind-exposed-mcp-servers)
-
 | Assessment domain | Key question |
 |---|---|
 | **Identity and authentication** | Can we trust the server's identity and authentication mechanisms? |
 | **Permissions and tool surface** | Does the server only have the access and functionality it needs? |
 | **Provenance** | Can we trust where the server and its software originate from? |
 | **Change control** | Can we detect, control and respond to changes? |
-
 
 Send the [control results and evidence](#4-evaluate-and-record-evidence), proposed approval baseline and recommended safeguards to the designated approver.
 
@@ -90,17 +87,24 @@ Send the [control results and evidence](#4-evaluate-and-record-evidence), propos
 
 ## Step 4 - Approve
 
-The designated approver checks the control results and N/A justifications. Record the decision, date, approver names, rationale and, for approvals, the approved baseline and any restrictions.
+Every applicable [mandatory control](#mandatory-controls-for-production-approval) must pass before production approval, including approval with restrictions.
 
-| Outcome | Meaning |
+| Decision | Meaning |
 |---|---|
-| Control: PASS | Requirement satisfied, supported by evidence |
-| Control: FAIL | Requirement not satisfied |
-| Control: UNKNOWN | Insufficient evidence |
-| Control: N/A | Not applicable, with justification |
-| Approval: Approved | Production requirements are satisfied without additional approval restrictions |
-| Approval: Approved with restrictions | Production requirements are satisfied with additional, tested and enforceable safeguards |
-| Approval: Rejected | Security risks are unacceptable or a mandatory control fails or lacks sufficient evidence |
+| Approved | Production requirements are met without additional restrictions. |
+| Approved with restrictions | Production requirements are met with additional safeguards that have been tested and can be enforced. |
+| Rejected | The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence. |
+
+Record the decision, date, approvers and rationale. For approvals, include the approved baseline and any restrictions.
+
+Review the evidence for each result and the reason for each N/A.
+
+| Control result | Meaning |
+|---|---|
+| PASS | Evidence shows the requirement is met. |
+| FAIL | The requirement is unmet. |
+| UNKNOWN | Evidence is insufficient. |
+| N/A | The control does not apply. Record why. |
 
 <a id="approval-authority"></a>
 
@@ -111,8 +115,6 @@ The designated approver checks the control results and N/A justifications. Recor
 | Low | Platform team |
 | Medium | Security team |
 | High | Security team and relevant system or data owner, with escalation where required |
-
-Approve for production only when every applicable [mandatory control](#mandatory-controls-for-production-approval) has passed. This also applies to approval with restrictions.
 
 **Outcome:** A documented approval decision with any conditions.
 
@@ -176,7 +178,7 @@ Apply existing third-party software controls to MCP server packages, and review 
 
 ## Security assessment methodology
 
-Adapt the proposed risk tiers, approval authorities and scanning matrix to the organization's governance. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
+Adapt the proposed risk tiers, approval authorities and evidence requirements to the organization's governance. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
 
 <a id="3-assessment-execution"></a>
 
@@ -190,18 +192,36 @@ Complete applicable static checks before running artifacts under organizational 
 
 Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.
 
-| Order | Activity | Output |
-|---|---|---|
-| 1 | Identify the publisher or operator. Check which central, user and workspace settings take effect, then confirm that the client will launch the executable and package version under review or connect to the endpoint under review. Identify the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [select checks for the deployment model](#2-scanning-techniques-and-applicability). Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls. | Assessment scope and selected checks |
-| 2 | Obtain available artifacts without executing them. Use the [domain verification methods](#3-security-signals-and-verification-methods) to check provenance and scan code, dependencies, malware indicators and embedded secrets. | Static assessment evidence |
+1. Set the assessment scope.
+   - **Confirm the target.** Identify the publisher or operator. Check which central, user and workspace settings take effect. Confirm the executable and package version the client will launch, or the endpoint it will contact.
+   - **Select the checks.** Identify applicable [mandatory controls](#mandatory-controls-for-production-approval) and the [evidence to collect by deployment model](#scanning-applicability-matrix).
+   - **Record the client’s access.** Identify the client, its execution identity, available credentials and tools, sources of untrusted content, and runtime restrictions.
 
-| Order | Activity | Output |
-|---|---|---|
-| 3 | Connect from the test environment. List the server's capabilities and identify its authentication requirements. | Capability and authentication inventory |
-| 4 | Inspect tool definitions, resources, prompts and sample responses. Treat server content as untrusted, including during AI-assisted scanning. Check who controls that content and what the agent can do with its other tools. | Findings on server content and combined tool access |
-| 5 | Test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within the authorized scope. For untrusted input, scale indirect prompt injection testing to the assessed risk. Keep destructive tests off production systems. | Test results and evidence of enforcement |
-| 6 | Record artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and required runtime restrictions. Include relevant environment settings and credential references. Exclude secret values. | Proposed approval baseline |
-| 7 | [Record the evidence](#4-evaluate-and-record-evidence), identify unresolved controls and specify any safeguards needed for approval. | Completed assessment and recommendation |
+   **Output:** Assessment scope and selected checks
+
+2. Obtain available artifacts without executing them. Use the [domain verification methods](#3-security-signals-and-verification-methods) to check provenance and scan code, dependencies, malware indicators and embedded secrets.
+
+   **Output:** Static assessment evidence
+
+3. Connect from the test environment. List the server's capabilities and identify its authentication requirements.
+
+   **Output:** Capability and authentication inventory
+
+4. Inspect tool definitions, resources, prompts and sample responses. Treat server content as untrusted, including during AI-assisted scanning. Check who controls that content and what the agent can do with its other tools.
+
+   **Output:** Findings on server content and combined tool access
+
+5. Test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within the authorized scope. For untrusted input, scale indirect prompt injection testing to the assessed risk. Keep destructive tests off production systems.
+
+   **Output:** Test results and evidence of enforcement
+
+6. Record artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and required runtime restrictions. Include relevant environment settings and credential references. Exclude secret values.
+
+   **Output:** Proposed approval baseline
+
+7. [Record the evidence](#4-evaluate-and-record-evidence), identify unresolved controls and specify any safeguards needed for approval.
+
+   **Output:** Completed assessment and recommendation
 
 #### Mandatory controls for production approval
 
@@ -209,7 +229,7 @@ For any additional mandatory control, the security team records when it applies 
 
 | Mandatory control | Applies to | Pass condition |
 |---|---|---|
-| Server identity and connection security | All integrations | Verify the publisher or operator and record the reviewed artifact or endpoint in the proposed baseline. For executable artifacts under organizational control, verify the identities and integrity of the artifact and resolved executable dependencies using digests or other integrity evidence. For network connections, verify endpoint identity and encrypted transport. Verify that only approved callers can discover capabilities or invoke operations. Allow anonymous access only where explicitly approved. For local process connections, verify who controls the launch configuration, which account runs the server and which credentials it inherits. |
+| Server identity and connection security | All integrations | **All integrations.** Verify the publisher or operator. Record the reviewed artifact or endpoint in the proposed baseline. Verify that only approved callers can discover capabilities or invoke operations. Allow anonymous access only with explicit approval.<br>**Executable artifacts under organizational control.** Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.<br>**Network connections.** Verify endpoint identity and encrypted transport.<br>**Local processes.** Verify who controls the launch configuration, which account runs the server and which credentials it inherits. |
 | HTTP origin validation | Servers using Streamable HTTP | Verify that the server returns HTTP 403 when a request includes an invalid `Origin` header. |
 | OAuth discovery destinations | Clients that fetch OAuth discovery metadata | Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy. |
 | OAuth authorization code protection | Clients using the OAuth authorization code flow | Verify that the client uses Proof Key for Code Exchange (PKCE) and selects `S256` when technically capable. Confirm that it stops before authorization if authorization server metadata does not advertise a usable PKCE challenge method. |
@@ -230,7 +250,11 @@ For any additional mandatory control, the security team records when it applies 
 
 ### 2. Scanning techniques and applicability
 
-Use the server’s deployment model to select the checks for assessment.
+<a id="scanning-applicability-matrix"></a>
+
+#### Evidence to collect by deployment model
+
+Use the table to select the evidence to collect. Use the [mandatory controls](#mandatory-controls-for-production-approval) to decide whether the integration passes.
 
 - **Required** means collect evidence for this area.
 - **As applicable** means perform the check when the feature or control is in scope.
