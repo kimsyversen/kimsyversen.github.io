@@ -661,6 +661,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <p>Before connecting or running code, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations.</p>
           <p>Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release.</p>
           <p>Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.</p>
+          <p>Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.</p>
           <ol class="execution" start="1">
             <li><span>Identify the publisher, operator, package or endpoint. Identify the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">select checks for the deployment model</a>. Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls.</span><strong>Output: Assessment scope and selected checks</strong></li>
             <li><span>Obtain available artifacts without executing them. Use the <a href="#3-security-signals-and-verification-methods">domain verification methods</a> to check provenance and scan code, dependencies, malware indicators and embedded secrets.</span><strong>Output: Static assessment evidence</strong></li>
@@ -700,14 +701,14 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major methods" aria-labelledby="2-scanning-techniques-and-applicability">
           <h3 id="2-scanning-techniques-and-applicability"><a class="sec-link" href="#2-scanning-techniques-and-applicability">2. Scanning techniques and applicability</a></h3>
+          <p>Use the server’s deployment model to select the checks for assessment.</p>
+          <details id="scanning-applicability-matrix"><summary>Scanning applicability matrix</summary><div class="details-content">
           <ul>
           <li><strong>Required</strong> means collect evidence for this area.</li>
           <li><strong>As applicable</strong> means perform the check when the feature or control is in scope.</li>
           <li><strong>If available</strong> means use any available source, artifact or other relevant material.</li>
           <li><strong>Risk-based</strong> means choose the depth of testing based on exposure, effective privileges and potential impact. Record the rationale.</li>
         </ul>
-        <p>If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.</p>
-          <details id="scanning-applicability-matrix"><summary>Scanning applicability matrix</summary><div class="details-content">
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table>
         <thead><tr><th scope="col">Technique</th><th scope="col">Local or internally hosted</th><th scope="col">Externally hosted</th></tr></thead>
         <tbody>
@@ -724,7 +725,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Runtime behavioral analysis</th><td>Required</td><td>Required for observable behavior</td></tr>
           <tr><th scope="row">Third-party operator security assessment</th><td>As applicable</td><td>Required</td></tr>
           <tr><th scope="row">Update mechanism analysis</th><td>Required</td><td>Operator evidence and inspection of observable changes</td></tr>
-          <tr><th scope="row">Verify how the client connects to the MCP server</th><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><a href="#mcp-client-configuration-scanning">Verify how the client connects to the MCP server</a></th><td>Required</td><td>Required</td></tr>
           <tr><th scope="row">Change baseline and runtime enforcement verification</th><td>Required</td><td>Required</td></tr>
           <tr><th scope="row">Action traceability</th><td>Required</td><td>Required</td></tr>
         </tbody>
@@ -732,12 +733,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </div>
           </details>
           <p>For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.</p>
-        <p>Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.</p>
-          <details id="mcp-client-configuration-scanning"><summary>Verify how the client connects to the MCP server</summary><div class="details-content">
-          <p>Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.</p>
-        <p>Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.</p>
-            </div>
-          </details>
+          <p>If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.</p>
         </section>
         <section class="major methods" aria-labelledby="3-security-signals-and-verification-methods">
           <span id="1-security-signals-and-verification-methods"></span>
@@ -820,6 +816,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </tbody>
       </table></div>
         <p><strong>Investigate:</strong> Unapproved changes, mutable execution dependencies, uncontrolled upgrades, unauthorized client configurations, bypassable policies, missing audit evidence and inability to revoke access. Remote capability fingerprints detect observable interface changes, not changes to hidden backend behavior.</p>
+            </div>
+          </details>
+          <details id="mcp-client-configuration-scanning"><summary>Verify how the client connects to the MCP server</summary><div class="details-content">
+          <p>Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.</p>
+        <p>Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.</p>
             </div>
           </details>
         </section>

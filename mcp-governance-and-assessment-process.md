@@ -188,6 +188,8 @@ Assess the configuration and policy intended for production in the test environm
 
 Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.
 
+Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.
+
 | Order | Activity | Output |
 |---|---|---|
 | 1 | Identify the publisher, operator, package or endpoint. Identify the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [select checks for the deployment model](#2-scanning-techniques-and-applicability). Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls. | Assessment scope and selected checks |
@@ -228,12 +230,12 @@ For any additional mandatory control, the security team records when it applies 
 
 ### 2. Scanning techniques and applicability
 
+Use the server’s deployment model to select the checks for assessment.
+
 - **Required** means collect evidence for this area.
 - **As applicable** means perform the check when the feature or control is in scope.
 - **If available** means use any available source, artifact or other relevant material.
 - **Risk-based** means choose the depth of testing based on exposure, effective privileges and potential impact. Record the rationale.
-
-If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.
 
 | Technique | Local or internally hosted | Externally hosted |
 |---|---|---|
@@ -250,21 +252,13 @@ If evidence is missing for an applicable control, record UNKNOWN and assess alte
 | Runtime behavioral analysis | Required | Required for observable behavior |
 | Third-party operator security assessment | As applicable | Required |
 | Update mechanism analysis | Required | Operator evidence and inspection of observable changes |
-| Verify how the client connects to the MCP server | Required | Required |
+| [Verify how the client connects to the MCP server](#mcp-client-configuration-scanning) | Required | Required |
 | Change baseline and runtime enforcement verification | Required | Required |
 | Action traceability | Required | Required |
 
 For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.
 
-Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.
-
-<a id="mcp-client-configuration-scanning"></a>
-
-#### Verify how the client connects to the MCP server
-
-Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.
-
-Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.
+If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.
 
 <a id="1-security-signals-and-verification-methods"></a>
 
@@ -342,6 +336,14 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 | Third-party operator change notification | Check available operator documentation and agreements for which changes are reported and how notice is delivered | Manual |
 
 **Investigate:** Unapproved changes, mutable execution dependencies, uncontrolled upgrades, unauthorized client configurations, bypassable policies, missing audit evidence and inability to revoke access. Remote capability fingerprints detect observable interface changes, not changes to hidden backend behavior.
+
+<a id="mcp-client-configuration-scanning"></a>
+
+#### Verify how the client connects to the MCP server
+
+Check that the MCP client will launch or connect to the server being assessed. Review the settings that determine which executable, package version, or endpoint the client uses. Check which settings take effect when central policy, user settings, and workspace settings conflict. Record credential references and relevant environment settings without collecting secret values.
+
+Record the reviewed settings in the approval baseline. After approval, compare the deployed settings with that baseline to spot changes. Test separately that the approved restrictions work in practice.
 
 ### 4. Evaluate and record evidence
 
