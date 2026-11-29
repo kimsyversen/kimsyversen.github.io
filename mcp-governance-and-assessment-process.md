@@ -68,7 +68,7 @@ Use the highest risk level that applies to the server’s **effective privileges
 
 ## Step 3 - Assess
 
-Follow [assessment execution](#1-assessment-execution) to collect static evidence before running artifacts you control and to prepare isolated, authorized tests.
+Follow [assessment execution](#1-assessment-execution) to collect static evidence before running artifacts under organizational control and to prepare isolated, authorized tests.
 
 Use [the domain verification methods](#3-security-signals-and-verification-methods) to automate checks where possible. Verify controls manually where automated evidence is insufficient.
 
@@ -160,7 +160,7 @@ The designated approver may revoke approval at any time and records the decision
 
 ### Recommended controls
 
-Apply your existing third-party software controls to MCP server packages, and review what the model can do with the tools it can call together.
+Apply existing third-party software controls to MCP server packages, and review what the model can do with the tools it can call together.
 
 | Control | Recommendation |
 |---|---|
@@ -170,19 +170,19 @@ Apply your existing third-party software controls to MCP server packages, and re
 | Supply chain security | Verify package provenance and scan the server software and its direct and transitive dependencies for known vulnerabilities and malware. Scan server instructions, tool descriptions and prompts for signs of prompt injection. Manually review them before approval, investigate scanner findings and check that sensitive tools behave as described. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
 | Network security | Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use. |
-| Identity | Give each MCP server you operate a dedicated identity with only the permissions it needs, and prevent it from inheriting unrelated credentials. |
+| Identity | Give each MCP server a dedicated identity with only the permissions it needs, and prevent it from inheriting unrelated credentials. |
 | Tool approval and permissions | Approve servers and tools, and [review their combined permissions](#permissions-and-tool-surface). A malicious tool description can steer the model into misusing another server's tool. |
 | Change management | Compare deployed versions, configuration and tool definitions with the approved baseline, and reassess and reapprove material changes before enabling them. |
 
 ## Security assessment methodology
 
-Adapt the proposed risk tiers, approval authorities and scanning matrix to your organization's governance. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
+Adapt the proposed risk tiers, approval authorities and scanning matrix to the organization's governance. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
 
 <a id="3-assessment-execution"></a>
 
 ### 1. Assessment execution
 
-**Before connecting or running code**, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations. Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release. Complete applicable static checks before running artifacts you control. Obtain authorization for any active testing, including testing of a third-party service.
+**Before connecting or running code**, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations. Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release. Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.
 
 | Order | Activity | Output |
 |---|---|---|
@@ -217,8 +217,8 @@ For any additional mandatory control, the security team records when it applies 
 
 - **Required** means collect evidence for this area.
 - **As applicable** means perform the check when the feature or control is in scope.
-- **If available** means use the source, artifact or other material if you can obtain it.
-- **Risk-based** means choose the depth of testing based on exposure, effective privileges and potential impact. Record your rationale.
+- **If available** means use any available source, artifact or other relevant material.
+- **Risk-based** means choose the depth of testing based on exposure, effective privileges and potential impact. Record the rationale.
 
 If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.
 
@@ -241,7 +241,7 @@ If evidence is missing for an applicable control, record UNKNOWN and assess alte
 | Change baseline and runtime enforcement verification | Required | Required |
 | Action traceability | Required | Required |
 
-For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. Tests from outside the service can establish only what you observe.
+For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.
 
 Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.
 

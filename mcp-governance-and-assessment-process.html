@@ -394,7 +394,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="map-actions">
               <details class="map-action" data-detail="assess-scan">
                 <summary>Scan before running code<small>Check available artifacts and prepare isolated tests</small></summary>
-                <p>Complete applicable static checks before running artifacts you control. Obtain authorization before any active testing. <a href="#1-assessment-execution">Assessment execution</a></p>
+                <p>Complete applicable static checks before running artifacts under organizational control. Obtain authorization before any active testing. <a href="#1-assessment-execution">Assessment execution</a></p>
               </details>
               <details class="map-action" data-detail="assess-domains">
                 <summary>Verify the four domains<small>Identity, permissions, provenance and change</small></summary>
@@ -529,7 +529,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="assess-scan">Follow <a href="#1-assessment-execution">assessment execution</a> to collect static evidence before running artifacts you control and to prepare isolated, authorized tests.</p>
+          <p data-for="assess-scan">Follow <a href="#1-assessment-execution">assessment execution</a> to collect static evidence before running artifacts under organizational control and to prepare isolated, authorized tests.</p>
           <p data-for="assess-domains">Use <a href="#3-security-signals-and-verification-methods">the domain verification methods</a> to automate checks where possible. Verify controls manually where automated evidence is insufficient.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -632,7 +632,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major" aria-labelledby="recommended-controls">
           <h3 id="recommended-controls"><a class="sec-link" href="#recommended-controls">Recommended controls</a></h3>
-          <p>Apply your existing third-party software controls to MCP server packages, and review what the model can do with the tools it can call together.</p>
+          <p>Apply existing third-party software controls to MCP server packages, and review what the model can do with the tools it can call together.</p>
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Enterprise controls table"><table>
             <thead><tr><th scope="col">Control</th><th scope="col">Recommendation</th></tr></thead>
             <tbody>
@@ -642,7 +642,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <tr><th scope="row">Supply chain security</th><td>Verify package provenance and scan the server software and its direct and transitive dependencies for known vulnerabilities and malware. Scan server instructions, tool descriptions and prompts for signs of prompt injection. Manually review them before approval, investigate scanner findings and check that sensitive tools behave as described.</td></tr>
               <tr><th scope="row">Execution isolation</th><td>Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process.</td></tr>
               <tr><th scope="row">Network security</th><td>Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use.</td></tr>
-              <tr><th scope="row">Identity</th><td>Give each MCP server you operate a dedicated identity with only the permissions it needs, and prevent it from inheriting unrelated credentials.</td></tr>
+              <tr><th scope="row">Identity</th><td>Give each MCP server a dedicated identity with only the permissions it needs, and prevent it from inheriting unrelated credentials.</td></tr>
               <tr><th scope="row">Tool approval and permissions</th><td>Approve servers and tools, and <a href="#permissions-and-tool-surface">review their combined permissions</a>. A malicious tool description can steer the model into misusing another server's tool.</td></tr>
               <tr><th scope="row">Change management</th><td>Compare deployed versions, configuration and tool definitions with the approved baseline, and reassess and reapprove material changes before enabling them.</td></tr>
             </tbody>
@@ -651,11 +651,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </section>
       <section class="reference" aria-labelledby="security-assessment-methodology">
         <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Security assessment methodology</a></h2>
-        <p>Adapt the proposed risk tiers, approval authorities and scanning matrix to your organization's governance. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
+        <p>Adapt the proposed risk tiers, approval authorities and scanning matrix to the organization's governance. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
         <section class="major methods" aria-labelledby="1-assessment-execution">
           <span id="3-assessment-execution"></span>
           <h3 id="1-assessment-execution"><a class="sec-link" href="#1-assessment-execution">1. Assessment execution</a></h3>
-        <p class="gate"><strong>Before connecting or running code</strong>, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations. Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release. Complete applicable static checks before running artifacts you control. Obtain authorization for any active testing, including testing of a third-party service.</p>
+        <p class="gate"><strong>Before connecting or running code</strong>, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations. Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release. Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.</p>
           <ol class="execution" start="1">
             <li><span>Identify the publisher, operator, package or endpoint. Identify the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">select checks for the deployment model</a>. Record the intended client, execution identity, accessible credentials, other tools, untrusted content sources and runtime controls.</span><strong>Output: Assessment scope and selected checks</strong></li>
             <li><span>Obtain available artifacts without executing them. Use the <a href="#3-security-signals-and-verification-methods">domain verification methods</a> to check provenance and scan code, dependencies, malware indicators and embedded secrets.</span><strong>Output: Static assessment evidence</strong></li>
@@ -689,8 +689,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <ul>
           <li><strong>Required</strong> means collect evidence for this area.</li>
           <li><strong>As applicable</strong> means perform the check when the feature or control is in scope.</li>
-          <li><strong>If available</strong> means use the source, artifact or other material if you can obtain it.</li>
-          <li><strong>Risk-based</strong> means choose the depth of testing based on exposure, effective privileges and potential impact. Record your rationale.</li>
+          <li><strong>If available</strong> means use any available source, artifact or other relevant material.</li>
+          <li><strong>Risk-based</strong> means choose the depth of testing based on exposure, effective privileges and potential impact. Record the rationale.</li>
         </ul>
         <p>If evidence is missing for an applicable control, record UNKNOWN and assess alternative evidence or enforceable safeguards. Use N/A only when the control does not apply, and record why.</p>
           <details id="scanning-applicability-matrix"><summary>Scanning applicability matrix</summary><div class="details-content">
@@ -717,7 +717,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </table></div>
             </div>
           </details>
-          <p>For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. Tests from outside the service can establish only what you observe.</p>
+          <p>For externally hosted servers, check whether available audit reports, security test summaries or operator documentation cover the service, period and controls under review. External tests can verify only observable behavior.</p>
         <p>Reuse enterprise tools where possible. Maintain tool versions and configurations separately. Check how a scanner handles data before sending code, tool metadata or responses to an external service.</p>
           <details id="mcp-client-configuration-scanning"><summary>MCP client configuration scanning</summary><div class="details-content">
           <p>Inspect user, workspace and centrally managed configurations, including startup executables and arguments, package versions or digests, remote URLs, credential references and inherited environment settings. Verify policy precedence and whether user or repository configuration can bypass the approved configuration. Do not collect raw credential values.</p>
