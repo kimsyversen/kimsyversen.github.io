@@ -182,7 +182,11 @@ Adapt the proposed risk tiers, approval authorities and scanning matrix to the o
 
 ### 1. Assessment execution
 
-**Before connecting or running code**, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations. Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release. Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.
+Before connecting or running code, prepare an isolated test environment with restricted network access and synthetic data. Use dedicated least-privileged test credentials for authentication and mock secrets when testing credential isolation. Keep unapproved servers off employee workstations.
+
+Assess the configuration and policy intended for production in the test environment. Step 5 verifies the deployed configuration before release.
+
+Complete applicable static checks before running artifacts under organizational control. Obtain authorization for any active testing, including testing of a third-party service.
 
 | Order | Activity | Output |
 |---|---|---|
