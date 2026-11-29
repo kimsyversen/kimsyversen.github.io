@@ -2,6 +2,20 @@
 
 Source review updated 29 November 2026.
 
+### Approval checklist findings verified on 29 November 2026
+
+| Control | Verdict against MCP revision 2026-07-28 | Source |
+|---|---|---|
+| URL elicitation | Verified. Neither the MCP client nor the model may inspect the opened page or what the user enters. For out-of-band authorization, the server must match the user completing the flow to the user who started it. | [Safe URL handling](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation#safe-url-handling) and [user verification](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation#phishing) |
+| OAuth authorization and proxy consent | Verified. Clients using the authorization code flow must verify PKCE support before proceeding and use S256 when capable. A proxy using a static upstream client ID must obtain consent for each dynamically registered MCP client before redirecting upstream. | [Authorization code protection](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#authorization-code-protection) and [proxy consent](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#confused-deputy-problem) |
+| Tool invocation rate limits | Verified. Tool servers must enforce a rate limit on invocations. The checklist tests that limit when the server exposes tools. | [Tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations) |
+| Private resource caching | Verified. Private cached results can be reused only within the same authorization context. Reading the same URI through a populated cache as a second, unauthorized identity is the proposed verification method. | [MCP caching rules](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching) |
+| Changes to approved prompt wording | Verified. `prompts/list` exposes prompt metadata and `prompts/get` returns the messages for the supplied arguments. Comparing those messages for fixed inputs is a governance recommendation when wording is an approval condition. | [Prompt listing](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts#listing-prompts) and [prompt retrieval](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts#getting-a-prompt) |
+
+All 18 production controls and 11 change-control signals matched between HTML and Markdown. Chrome opened both sections by direct link at 320 and 1280 CSS pixels without page overflow or console errors. Verification covered the guidance and its presentation. No live MCP integration was tested.
+
+### Earlier source checks
+
 On 29 November 2026, [OWASP's prompt injection mitigation guidance](https://genai.owasp.org/llm2026/llm012026-prompt-injection/#prevention-and-mitigation-strategies) was checked for the supply chain recommendation. OWASP calls for auditing MCP tool descriptions for hidden instructions. The page recommends scanning and manually reviewing server instructions, tool descriptions and prompts, investigating scanner findings and checking sensitive tool behavior before approval.
 
 | Claim | Source | Verdict |
