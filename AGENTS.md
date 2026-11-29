@@ -4,7 +4,7 @@ Work and commit on `dev`. The owner publishes from `master`, where everything is
 
 ## 1. Index
 
-Keep the published list in [index.html](index.html) in sync in the same commit. Add new entries first with the next number, remove retired entries, and preserve existing entry numbers. Update the entry date for content changes and the footer date whenever the index changes. Check affected links.
+Keep the published list in [index.html](index.html) in sync in the same commit. Add new entries first with the next id number (`n18`, `n19` and so on), remove retired entries, and preserve existing entry ids. The numbers are not shown on the page. Update the entry date for content changes and the footer date whenever the index changes. Check affected links.
 
 ## 2. Drafts and notes
 
