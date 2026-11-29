@@ -18,19 +18,17 @@
 
 ## Step 1 - Request
 
-The requester provides the following information:
+Describe the work the team needs to do, the access it needs and who owns the request. The security team handles technical verification during assessment.
 
-| Information | Example |
+| Request field | Example request for GitHub issue management |
 |---|---|
 | MCP server | GitHub MCP Server |
-| Link to server or package | Official repository |
+| Link to server or package | [github/github-mcp-server](https://github.com/github/github-mcp-server) |
 | Business justification | Assist developers with issue management |
 | Intended users | Development team |
 | Systems and data accessed | Internal GitHub repositories |
 | Required permissions | Read repositories, create issues |
 | Business owner | Development team manager |
-
-The requester should not be expected to answer technical security questions.
 
 **Outcome:** A completed intake request.
 
@@ -38,9 +36,9 @@ The requester should not be expected to answer technical security questions.
 
 ## Step 2 - Classify
 
-Determine how the MCP server is deployed and the risk associated with its intended use.
-
 ### Deployment model
+
+Record where the server runs and who operates it.
 
 | Type | Description |
 |---|---|
@@ -52,15 +50,17 @@ Determine how the MCP server is deployed and the risk associated with its intend
 
 ### Proposed risk levels
 
+Check what the execution identity and tools can read or change, including access through inherited credentials and other tools. Assign the highest risk level that applies to that access.
+
 | Risk | Criteria |
 |---|---|
 | Low | Public data or no data access, with read-only access where applicable and restricted execution |
 | Medium | Non-sensitive internal data or limited write access, with restricted execution |
 | High | Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution |
 
-Check what the execution identity and tools can actually access or change, including inherited credentials and data reachable through other tools. If the available information cannot establish the tier, use the highest plausible tier to plan the assessment. Security confirms the final tier during assessment. If evidence still cannot establish the tier, keep the request pending and access disabled while security seeks evidence.
+For example, a server with restricted execution and access limited to reading and creating issues in a non-sensitive internal repository is medium risk. If it can also read sensitive data, classify it as high risk.
 
-Use the highest risk level that applies to the server’s **effective privileges**. For example, limited write access with restricted execution is medium risk. Access to sensitive data raises it to high risk.
+If access is unclear, plan the assessment at the highest plausible level. The security team confirms the level during assessment. If it still lacks enough evidence, keep the request pending and access disabled until the team resolves the uncertainty.
 
 **Outcome:** Deployment model and risk classification.
 
@@ -68,18 +68,18 @@ Use the highest risk level that applies to the server’s **effective privileges
 
 ## Step 3 - Assess
 
-Follow [assessment execution](#1-assessment-execution) to collect static evidence before running artifacts under organizational control and to prepare isolated, authorized tests.
+Prepare an isolated test environment and obtain authorization for active testing. Follow the [assessment sequence](#1-assessment-execution) to complete static checks on artifacts under organizational control before running them.
 
-Use [the domain verification methods](#3-security-signals-and-verification-methods) to automate checks where possible. Verify controls manually where automated evidence is insufficient.
+Use the [verification methods](#3-security-signals-and-verification-methods) to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.
 
 | Assessment domain | Key question |
 |---|---|
-| **Identity and authentication** | Can we trust the server's identity and authentication mechanisms? |
-| **Permissions and tool surface** | Does the server only have the access and functionality it needs? |
-| **Provenance** | Can we trust where the server and its software originate from? |
-| **Change control** | Can we detect, control and respond to changes? |
+| **Identity and authentication** | How do we verify the server’s identity, and how does it authenticate callers? |
+| **Permissions and tool surface** | Does each tool and permission serve the intended task, and can the server reach anything beyond it? |
+| **Provenance** | What evidence ties the running software or hosted service to its claimed source? |
+| **Change control** | How will the team detect changes, reassess them and suspend access if needed? |
 
-Send the [control results and evidence](#4-evaluate-and-record-evidence), proposed approval baseline and recommended safeguards to the designated approver.
+Send the designated approver the [control results and supporting evidence](#4-evaluate-and-record-evidence), the proposed approval baseline and any recommended safeguards.
 
 **Outcome:** A completed security assessment with findings and recommended safeguards.
 
@@ -87,7 +87,7 @@ Send the [control results and evidence](#4-evaluate-and-record-evidence), propos
 
 ## Step 4 - Approve
 
-Every applicable [mandatory control](#mandatory-controls-for-production-approval) must pass before production approval, including approval with restrictions.
+Every applicable [mandatory control](#mandatory-controls-for-production-approval) must pass before production approval, including approval with restrictions. Choose the decision that matches the evidence and the safeguards in place.
 
 | Decision | Meaning |
 |---|---|
@@ -95,9 +95,7 @@ Every applicable [mandatory control](#mandatory-controls-for-production-approval
 | Approved with restrictions | Production requirements are met with additional safeguards that have been tested and can be enforced. |
 | Rejected | The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence. |
 
-Record the decision, date, approvers and rationale. For approvals, include the approved baseline and any restrictions.
-
-Review the evidence for each result and the reason for each N/A.
+Review the evidence behind each control result. If a control is marked N/A, check the reason it does not apply.
 
 | Control result | Meaning |
 |---|---|
@@ -110,11 +108,15 @@ Review the evidence for each result and the reason for each N/A.
 
 ### Proposed approval authority
 
+Route the decision to the approvers for the assessed risk level.
+
 | Risk level | Approver |
 |---|---|
 | Low | Platform team |
 | Medium | Security team |
 | High | Security team and relevant system or data owner, with escalation where required |
+
+When the approvers reach a decision, record it with the date, their names and their rationale. For an approval, include the approved baseline and any restrictions.
 
 **Outcome:** A documented approval decision with any conditions.
 
@@ -122,24 +124,28 @@ Review the evidence for each result and the reason for each N/A.
 
 ## Step 5 - Enable and monitor
 
-Before enabling production access, the platform team verifies that the deployed configuration and restrictions match the documented approval. Keep access disabled if approval is missing or production checks fail. Refer deviations for reassessment and approval.
+### Release checks
 
-Before enablement, the platform team records which production events to monitor, who reviews them and when to investigate or escalate. Confirm that the reviewer receives a representative test event through the normal monitoring channel. Once the checks pass, the platform team registers or updates the integration in the approved MCP catalogue, enables access, then marks it active.
+Compare the deployed configuration and restrictions with the approval record. If approval is missing or a release check fails, keep access disabled. Send any deviation for reassessment and approval.
 
-Monitor [configuration drift](#mcp-client-configuration-scanning), publisher or operator notifications and new security risks. Reassessment is required when there is a material change to:
+Before release, record which events to monitor, who reviews them and when to investigate or escalate. Send a representative test event through the normal channel and confirm the reviewer receives it. Once all release checks pass, register or update the integration in the approved MCP catalogue, enable access and mark it active.
 
-- Software version or artifact.
-- Client configuration, server instructions, approved prompt wording, available tools, agent capabilities, permissions, accessible credentials or enforcement controls.
-- Authentication mechanisms.
-- Server operator or hosting environment.
-- Intended use, content sources or data access.
+### Monitoring and reassessment
+
+Monitor [configuration drift](#mcp-client-configuration-scanning), notices from the publisher or operator, and new security risks. Reassess material changes in any of these areas.
+
+- The software version or artifact, server operator or hosting environment.
+- Client configuration, authentication, accessible credentials, permissions or enforcement controls.
+- The intended use, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.
 - Known security risks.
 
-Reassess planned material changes before enabling them. Revisit [classification](#step-2-classify) if deployment or risk inputs changed. Repeat the affected assessment checks and obtain [a new approval decision](#step-4-approve) before enabling changed or suspended access.
+### When to reassess, suspend or disable access
 
-If an unexpected change invalidates a mandatory control or another approval condition, the platform team suspends affected access and updates the catalogue. Keep the affected access suspended until the new approval and release checks pass.
-
-The designated approver may revoke approval at any time and records the decision and rationale with the approval record. The platform team disables the integration, removes its access and updates the catalogue status.
+| Trigger | Response |
+|---|---|
+| Planned material change | Revisit [classification](#step-2-classify) if deployment or risk has changed. Repeat the affected checks and obtain [a new approval decision](#step-4-approve) before enabling the change. |
+| Unexpected change that invalidates a mandatory control or approval condition | Suspend affected access and update the catalogue. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks. |
+| Approval revoked | The designated approver may revoke approval at any time. The approver records the decision and reason. The platform team disables the integration, removes its access and updates the catalogue. |
 
 **Outcome:** A securely configured and continuously governed MCP integration.
 

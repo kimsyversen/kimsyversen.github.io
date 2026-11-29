@@ -489,11 +489,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
+          <p>Describe the work the team needs to do, the access it needs and who owns the request. The security team handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
-          <thead><tr><th scope="col">Information</th><th scope="col">Example</th></tr></thead>
+          <thead><tr><th scope="col">Request field</th><th scope="col">Example request for GitHub issue management</th></tr></thead>
           <tbody>
             <tr data-for="request-name"><th scope="row">MCP server</th><td>GitHub MCP Server</td></tr>
-            <tr data-for="request-name"><th scope="row">Link to server or package</th><td>Official repository</td></tr>
+            <tr data-for="request-name"><th scope="row">Link to server or package</th><td><a href="https://github.com/github/github-mcp-server">github/github-mcp-server</a></td></tr>
             <tr data-for="request-use"><th scope="row">Business justification</th><td>Assist developers with issue management</td></tr>
             <tr data-for="request-use"><th scope="row">Intended users</th><td>Development team</td></tr>
             <tr data-for="request-use"><th scope="row">Systems and data accessed</th><td>Internal GitHub repositories</td></tr>
@@ -501,7 +502,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr data-for="request-access"><th scope="row">Business owner</th><td>Development team manager</td></tr>
           </tbody>
         </table></div>
-          <p>Keep technical security questions for the assessment.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 1 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-2-classify" data-step>Classify →</a></nav>
         </article>
@@ -515,22 +515,22 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p>Determine how the MCP server is deployed and the risk associated with its intended use.</p>
           <h4 data-for="classify-where">Deployment model</h4>
+          <p data-for="classify-where">Record where the server runs and who operates it.</p>
           <dl class="criteria" data-for="classify-where">
             <div><dt>Local</dt><dd>Executed on the user&#x27;s device</dd></div>
             <div><dt>Internally hosted</dt><dd>Operated by the organization on shared infrastructure, including its own deployments on cloud services</dd></div>
             <div><dt>Externally hosted</dt><dd>Operated remotely by a third party</dd></div>
           </dl>
           <h4 data-for="classify-risk">Proposed risk levels</h4>
+          <p data-for="classify-access">Check what the execution identity and tools can read or change, including access through inherited credentials and other tools. Assign the highest risk level that applies to that access.</p>
           <dl class="criteria" data-for="classify-risk">
             <div><dt>Low</dt><dd>Public data or no data access, with read-only access where applicable and restricted execution</dd></div>
             <div><dt>Medium</dt><dd>Non-sensitive internal data or limited write access, with restricted execution</dd></div>
             <div><dt>High</dt><dd>Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution</dd></div>
           </dl>
-          <p data-for="classify-access">Check what the execution identity and tools can actually access or change, including inherited credentials and data reachable through other tools. If the available information cannot establish the tier, use the highest plausible tier to plan the assessment. Security confirms the final tier during assessment. If evidence still cannot establish the tier, keep the request pending and access disabled while security seeks evidence.</p>
-          <p data-for="classify-risk">Use the highest risk level that applies to the server’s <strong>effective privileges</strong>.</p>
-          <p data-for="classify-risk">For example, limited write access with restricted execution is medium risk. Access to sensitive data raises it to high risk.</p>
+          <p data-for="classify-risk">For example, a server with restricted execution and access limited to reading and creating issues in a non-sensitive internal repository is medium risk. If it can also read sensitive data, classify it as high risk.</p>
+          <p data-for="classify-access">If access is unclear, plan the assessment at the highest plausible level. The security team confirms the level during assessment. If it still lacks enough evidence, keep the request pending and access disabled until the team resolves the uncertainty.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 2 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-3-assess" data-step>Assess →</a></nav>
         </article>
@@ -544,18 +544,18 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="assess-scan">Follow <a href="#1-assessment-execution">assessment execution</a> to collect static evidence before running artifacts under organizational control and to prepare isolated, authorized tests.</p>
-          <p data-for="assess-domains">Use <a href="#3-security-signals-and-verification-methods">the domain verification methods</a> to automate checks where possible. Verify controls manually where automated evidence is insufficient.</p>
+          <p data-for="assess-scan">Prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to complete static checks on artifacts under organizational control before running them.</p>
+          <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><a href="#identity-and-authentication">Identity and authentication</a></th><td>Can we trust the server&#x27;s identity and authentication mechanisms?</td></tr>
-            <tr><th scope="row"><a href="#permissions-and-tool-surface">Permissions and tool surface</a></th><td>Does the server only have the access and functionality it needs?</td></tr>
-            <tr><th scope="row"><a href="#provenance-and-supply-chain">Provenance</a></th><td>Can we trust where the server and its software originate from?</td></tr>
-            <tr><th scope="row"><a href="#change-control">Change control</a></th><td>Can we detect, control and respond to changes?</td></tr>
+            <tr><th scope="row"><a href="#identity-and-authentication">Identity and authentication</a></th><td>How do we verify the server’s identity, and how does it authenticate callers?</td></tr>
+            <tr><th scope="row"><a href="#permissions-and-tool-surface">Permissions and tool surface</a></th><td>Does each tool and permission serve the intended task, and can the server reach anything beyond it?</td></tr>
+            <tr><th scope="row"><a href="#provenance-and-supply-chain">Provenance</a></th><td>What evidence ties the running software or hosted service to its claimed source?</td></tr>
+            <tr><th scope="row"><a href="#change-control">Change control</a></th><td>How will the team detect changes, reassess them and suspend access if needed?</td></tr>
           </tbody>
         </table></div>
-          <p data-for="assess-record">Send the <a href="#4-evaluate-and-record-evidence">control results and evidence</a>, proposed approval baseline and recommended safeguards to the designated approver.</p>
+          <p data-for="assess-record">Send the designated approver the <a href="#4-evaluate-and-record-evidence">control results and supporting evidence</a>, the proposed approval baseline and any recommended safeguards.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 3 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-4-approve" data-step>Approve →</a></nav>
         </article>
@@ -569,7 +569,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions.</p>
+          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions. Choose the decision that matches the evidence and the safeguards in place.</p>
           <div class="table-scroll" data-for="approve-decide"><table>
           <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
@@ -578,8 +578,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">Rejected</th><td>The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence.</td></tr>
           </tbody>
         </table></div>
-          <p data-for="approve-decide">Record the decision, date, approvers and rationale. For approvals, include the approved baseline and any restrictions.</p>
-          <p data-for="approve-controls">Review the evidence for each result and the reason for each N/A.</p>
+          <p data-for="approve-controls">Review the evidence behind each control result. If a control is marked N/A, check the reason it does not apply.</p>
           <div class="table-scroll" data-for="approve-controls"><table>
           <thead><tr><th scope="col">Control result</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
@@ -590,6 +589,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </tbody>
         </table></div>
           <h4 data-for="approve-route">Proposed approval authority</h4>
+          <p data-for="approve-route">Route the decision to the approvers for the assessed risk level.</p>
           <div class="table-scroll" data-for="approve-route"><table>
           <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
           <tbody>
@@ -598,6 +598,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">High</th><td>Security team and relevant system or data owner, with escalation where required</td></tr>
           </tbody>
         </table></div>
+          <p data-for="approve-decide">When the approvers reach a decision, record it with the date, their names and their rationale. For an approval, include the approved baseline and any restrictions.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -611,20 +612,26 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="enable-register">Before enabling production access, the platform team verifies that the deployed configuration and restrictions match the documented approval. Keep access disabled if approval is missing or production checks fail. Refer deviations for reassessment and approval.</p>
-          <p data-for="enable-register">Before enablement, the platform team records which production events to monitor, who reviews them and when to investigate or escalate. Confirm that the reviewer receives a representative test event through the normal monitoring channel. Once the checks pass, the platform team registers or updates the integration in the approved MCP catalogue, enables access, then marks it active.</p>
-          <p data-for="enable-changes">Monitor <a href="#mcp-client-configuration-scanning">configuration drift</a>, publisher or operator notifications and new security risks. Reassessment is required when there is a material change to:</p>
+          <h4 data-for="enable-register">Release checks</h4>
+          <p data-for="enable-register">Compare the deployed configuration and restrictions with the approval record. If approval is missing or a release check fails, keep access disabled. Send any deviation for reassessment and approval.</p>
+          <p data-for="enable-register">Before release, record which events to monitor, who reviews them and when to investigate or escalate. Send a representative test event through the normal channel and confirm the reviewer receives it. Once all release checks pass, register or update the integration in the approved MCP catalogue, enable access and mark it active.</p>
+          <h4 data-for="enable-changes">Monitoring and reassessment</h4>
+          <p data-for="enable-changes">Monitor <a href="#mcp-client-configuration-scanning">configuration drift</a>, notices from the publisher or operator, and new security risks. Reassess material changes in any of these areas.</p>
           <ul data-for="enable-changes">
-            <li>Software version or artifact.</li>
-            <li>Client configuration, server instructions, approved prompt wording, available tools, agent capabilities, permissions, accessible credentials or enforcement controls.</li>
-            <li>Authentication mechanisms.</li>
-            <li>Server operator or hosting environment.</li>
-            <li>Intended use, content sources or data access.</li>
+            <li>The software version or artifact, server operator or hosting environment.</li>
+            <li>Client configuration, authentication, accessible credentials, permissions or enforcement controls.</li>
+            <li>The intended use, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.</li>
             <li>Known security risks.</li>
           </ul>
-          <p data-for="enable-changes">Reassess planned material changes before enabling them. Revisit <a href="#step-2-classify">classification</a> if deployment or risk inputs changed. Repeat the affected assessment checks and obtain <a href="#step-4-approve">a new approval decision</a> before enabling changed or suspended access.</p>
-          <p data-for="enable-suspend">If an unexpected change invalidates a mandatory control or another approval condition, the platform team suspends affected access and updates the catalogue. Keep the affected access suspended until the new approval and release checks pass.</p>
-          <p data-for="enable-suspend">The designated approver may revoke approval at any time and records the decision and rationale with the approval record. The platform team disables the integration, removes its access and updates the catalogue status.</p>
+          <h4 data-for="enable-changes enable-suspend">When to reassess, suspend or disable access</h4>
+          <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Trigger</th><th scope="col">Response</th></tr></thead>
+          <tbody>
+            <tr data-for="enable-changes"><th scope="row">Planned material change</th><td>Revisit <a href="#step-2-classify">classification</a> if deployment or risk has changed. Repeat the affected checks and obtain <a href="#step-4-approve">a new approval decision</a> before enabling the change.</td></tr>
+            <tr data-for="enable-suspend"><th scope="row">Unexpected change that invalidates a mandatory control or approval condition</th><td>Suspend affected access and update the catalogue. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks.</td></tr>
+            <tr data-for="enable-suspend"><th scope="row">Approval revoked</th><td>The designated approver may revoke approval at any time. The approver records the decision and reason. The platform team disables the integration, removes its access and updates the catalogue.</td></tr>
+          </tbody>
+        </table></div>
           </div>
           <nav class="pane-nav" aria-label="Step 5 navigation"><a href="#workflow-map">↑ All steps</a></nav>
         </article>

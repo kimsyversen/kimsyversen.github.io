@@ -16,6 +16,8 @@ All 18 production controls and 11 change-control signals matched between HTML an
 
 On 29 November 2026, Chrome checks at 320, 390, 700, 701 and 1280 CSS pixels confirmed that the approval rule is visible when the decision dialog opens. All 18 controls matched the Markdown, and their pass conditions fit without horizontal scrolling. The evidence and approval links worked, including the decision disclosure’s checklist link with JavaScript disabled.
 
+On 29 November 2026, the intake example’s repository link was verified against [GitHub’s official MCP server repository](https://github.com/github/github-mcp-server). In Chrome at 320, 390 and 1280 CSS pixels, opening “Completed intake request” and navigating forward and back showed the same content as the five detail panes. All 15 map actions highlighted their related guidance, direct links opened the intended steps, and the panes and their tables fit without sideways scrolling or console errors.
+
 ### Earlier source checks
 
 On 29 November 2026, [OWASP's prompt injection mitigation guidance](https://genai.owasp.org/llm2026/llm012026-prompt-injection/#prevention-and-mitigation-strategies) was checked for the supply chain recommendation. OWASP calls for auditing MCP tool descriptions for hidden instructions. The page recommends scanning and manually reviewing server instructions, tool descriptions and prompts, investigating scanner findings and checking sensitive tool behavior before approval.
