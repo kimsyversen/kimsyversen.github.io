@@ -114,7 +114,6 @@ details[open]>summary{background:#edf3e9;border-bottom:1px solid var(--line)}
 .execution li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line);counter-increment:task}
 .execution li::before{content:counter(task,decimal-leading-zero);grid-row:span 2;align-self:start;background:#e7f0e5;border-radius:.3rem;padding:.25rem .3rem;color:var(--green);font:700 .79rem var(--mono);text-align:center}
 .execution strong{color:var(--green);font-size:.93rem}
-.gate{margin:.9rem 0;padding:.75rem .9rem;background:#eaf2dc;border-left:3px solid #578045;border-radius:.2rem}
 .reference ul{margin:.6rem 0}
 .bulk-toggle{margin:.45rem 0 .2rem;padding:.38rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--white);color:var(--green);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
 .bulk-toggle:hover{background:#edf3e9}
@@ -220,7 +219,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 @media(max-width:640px){
   .action-pop-body .criteria{grid-template-columns:minmax(0,1fr)}
 }
-.action-pop-body :is(blockquote,.gate,p.is-current,ul.is-current,.criteria.is-current){border-left:0}
+.action-pop-body :is(blockquote,p.is-current,ul.is-current,.criteria.is-current){border-left:0}
 .action-pop-body tr.is-current>th,.action-pop-body .table-scroll.is-current tbody th{box-shadow:none}
 .map-outcome{
   display:block;padding:.5rem .65rem;border-radius:.35rem;background:var(--tint);color:var(--accent);
@@ -583,7 +582,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">High</th><td>Security team and relevant system or data owner, with escalation where required</td></tr>
           </tbody>
         </table></div>
-          <p class="gate" data-for="approve-decide">Approve for production only when every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> has passed. This also applies to approval with restrictions.</p>
+          <p data-for="approve-decide">Approve for production only when every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> has passed. This also applies to approval with restrictions.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
