@@ -2,6 +2,8 @@
 
 Source review updated 28 November 2026.
 
+On 29 November 2026, [OWASP's prompt injection mitigation guidance](https://genai.owasp.org/llm2026/llm012026-prompt-injection/#prevention-and-mitigation-strategies) was checked for the supply chain recommendation. OWASP calls for auditing MCP tool descriptions for hidden instructions. The page recommends scanning and manually reviewing server instructions, tool descriptions and prompts, investigating scanner findings and checking sensitive tool behavior before approval.
+
 | Claim | Source | Verdict |
 |---|---|---|
 | About 70% of exposed MCP servers Wiz tested returned their full tool catalog to anonymous callers. | [Wiz Research, “The risk hiding behind exposed MCP servers”](https://www.wiz.io/blog/the-risk-hiding-behind-exposed-mcp-servers), “By the numbers” | Verified. The source describes exposed servers, not all MCP servers, and specifically says they returned the full tool catalog to anonymous callers. |

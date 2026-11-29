@@ -167,7 +167,7 @@ Apply your existing third-party software controls to MCP server packages, and re
 | Package governance | Use approved publishers and packages. When launching a local server with `npx`, reuse the third-party package review evidence for that version. |
 | Software distribution | Controlled internal artifact registry |
 | Version pinning and dependency locking | Pin MCP server packages to exact, approved versions. Install from a reviewed lockfile that fixes direct and transitive dependency versions. This reduces the risk that a compromised release is picked up automatically through a version range. For npm, install with `npm ci` and launch the installed server. |
-| Supply chain security | Verify package provenance and scan the package and its direct and transitive dependencies for vulnerabilities and malware. |
+| Supply chain security | Verify package provenance and scan the server software and its direct and transitive dependencies for known vulnerabilities and malware. Scan server instructions, tool descriptions and prompts for signs of prompt injection. Manually review them before approval, investigate scanner findings and check that sensitive tools behave as described. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
 | Network security | Restricted outbound connectivity |
 | Identity | Dedicated, least-privileged credentials per server |
