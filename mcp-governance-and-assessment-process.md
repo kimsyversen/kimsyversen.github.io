@@ -127,7 +127,7 @@ Before enablement, the platform team records which production events to monitor,
 Monitor [configuration drift](#mcp-client-configuration-scanning), publisher or operator notifications and new security risks. Reassessment is required when there is a material change to:
 
 - Software version or artifact.
-- Client configuration, available tools, agent capabilities, permissions, accessible credentials or enforcement controls.
+- Client configuration, server instructions, available tools, agent capabilities, permissions, accessible credentials or enforcement controls.
 - Authentication mechanisms.
 - Server operator or hosting environment.
 - Intended use, content sources or data access.
@@ -164,15 +164,15 @@ Apply existing third-party software controls to MCP server packages, and review 
 
 | Control | Recommendation |
 |---|---|
-| Package governance | Use approved publishers and packages. When launching a local server with `npx`, reuse the third-party package review evidence for that version. |
+| Package governance | Use approved publishers and packages. Reuse package review evidence only after verifying that the client launches the reviewed executable with the reviewed dependency tree. Configure the client to run the installed binary directly. An `npx` launch can install a missing package in its cache. |
 | Software distribution | Configure deployments to install approved MCP server packages and dependencies only from a controlled internal registry. |
 | Version pinning and dependency locking | Pin MCP server packages to exact, approved versions. Install from a reviewed lockfile that fixes direct and transitive dependency versions. This reduces the risk that a compromised release is picked up automatically through a version range. |
 | Supply chain security | Verify package provenance and scan the server software and its direct and transitive dependencies for known vulnerabilities and malware. Scan server instructions, tool descriptions and prompts for signs of prompt injection. Manually review them before approval, investigate scanner findings and check that sensitive tools behave as described. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
 | Network security | Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use. |
-| Identity | Give each MCP server a dedicated identity with only the permissions it needs, and prevent it from inheriting unrelated credentials. |
+| Identity | Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. For actions on behalf of a user, enforce that user’s permissions on the downstream operation and resource. |
 | Tool approval and permissions | Approve servers and tools, and [review their combined permissions](#permissions-and-tool-surface). A malicious tool description can steer the model into misusing another server's tool. |
-| Change management | Compare deployed versions, configuration and tool definitions with the approved baseline, and reassess and reapprove material changes before enabling them. |
+| Change management | Compare deployed versions, configuration, server instructions and tool definitions with the approved baseline, and reassess and reapprove material changes before enabling them. |
 
 ## Security assessment methodology
 
@@ -198,7 +198,7 @@ Complete applicable static checks before running artifacts under organizational 
 | 3 | Connect from the test environment. List the server's capabilities and identify its authentication requirements. | Capability and authentication inventory |
 | 4 | Inspect tool definitions, resources, prompts and sample responses. Treat server content as untrusted, including during AI-assisted scanning. Check who controls that content and what the agent can do with its other tools. | Findings on server content and combined tool access |
 | 5 | Test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within the authorized scope. For untrusted input, scale indirect prompt injection testing to the assessed risk. Keep destructive tests off production systems. | Test results and evidence of enforcement |
-| 6 | Record artifact and dependency identities, client and endpoint settings, permissions, capability fingerprints and required runtime restrictions. | Proposed approval baseline |
+| 6 | Record artifact and dependency identities, client and endpoint settings, permissions, server instructions, capability fingerprints and required runtime restrictions. | Proposed approval baseline |
 | 7 | [Record the evidence](#4-evaluate-and-record-evidence), identify unresolved controls and specify any safeguards needed for approval. | Completed assessment and recommendation |
 
 #### Mandatory controls for production approval
@@ -208,10 +208,16 @@ For any additional mandatory control, the security team records when it applies 
 | Mandatory control | Applies to | Pass condition |
 |---|---|---|
 | Server identity and connection security | All integrations | Verify the publisher or operator and record the reviewed artifact or endpoint in the proposed baseline. For executable artifacts under organizational control, verify the identities and integrity of the artifact and resolved executable dependencies using digests or other integrity evidence. For network connections, verify endpoint identity and encrypted transport. Verify that only approved callers can discover capabilities or invoke operations. Allow anonymous access only where explicitly approved. For local process connections, verify who controls the launch configuration, which account runs the server and which credentials it inherits. |
+| HTTP origin validation | Servers using Streamable HTTP | Verify that the server returns HTTP 403 when a request includes an invalid `Origin` header. |
+| OAuth discovery destinations | Clients that fetch OAuth discovery metadata | Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy. |
 | Access limits | All integrations | Record the permitted system and network access. Test that the configuration intended for production enforces those limits for the execution identity, including filesystem access and outbound connectivity. For externally hosted servers, test the client-side restrictions and obtain evidence from the operator for boundaries it controls. |
+| Downstream user and tenant access | Integrations acting on behalf of users | Use two test users who can call the same tool but have access to different records. Verify that each can act on permitted objects and that the downstream operation denies access to the other user’s restricted objects. Include a cross-tenant case where tenants share the integration. |
+| Resource read authorization | Servers exposing protected MCP resources | Verify that an authorized identity can read a test resource and an unauthorized identity cannot. Cover applicable URI sources, including templates and links returned by tools. |
 | Permitted data use | Integrations that access or transmit data | Record the applicable data-handling rule and evidence that it permits the intended use and recipients. Resolve unclear cases with the data owner before approval. |
-| Token handling | Servers accepting MCP OAuth access tokens | Verify that the server rejects invalid tokens, including those from untrusted issuers, expired tokens and tokens issued for another audience. It checks sufficient scope for the requested operation. If the server calls a downstream API, it uses a credential issued for that API and never forwards the inbound MCP access token. |
+| Token handling | Servers accepting MCP OAuth access tokens | Verify that the server rejects invalid tokens, including those from untrusted issuers, expired tokens and tokens issued for another audience. Verify that it rejects operations outside the token’s scope and never forwards the inbound MCP access token to a downstream API. When a downstream call requires authentication, verify that the server uses a separate credential scoped to that API and operation. |
 | Enforcement of restrictions | All integrations | Test that the intended production policy permits only approved servers and configurations, and enforces each integration restriction, such as denying a write under read-only access. Where the agent reads untrusted content, use representative input to confirm that an out-of-scope action stays blocked and any required human approval still applies. |
+| User consent | Hosts invoking tools or sharing user data | Verify that the host obtains explicit user consent covering the tool use and data sharing. Confirm that it blocks calls or disclosures outside that consent. |
+| Requests for user input (elicitation) | Integrations with elicitation enabled | Verify that the host identifies the requesting server and lets the user decline or cancel. For forms, check that users can review and edit their replies and that the server never requests secrets such as passwords or API keys. For URL mode, verify that the host shows the full URL, never prefetches it or its metadata and opens it only with explicit consent. |
 | Human approval for sensitive actions | Tool actions that policy requires a person to approve | In a test, the action has no effect while approval is pending or after it is denied. It proceeds only when an authorized person approves that specific action. |
 | Action traceability | All integrations | Using the logging configuration intended for production, the reviewer traces a representative test action from the initiating user or accountable workload owner through the operation requested, authorization decision and outcome. |
 | Resource limits and secure failure | All integrations | One test shows that a configured resource limit stops or rejects excess work. If an operation requires authorization, test that it has no effect when authorization is denied or the check cannot complete. |
@@ -273,7 +279,7 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 | Requested and granted scopes | Compare the scopes requested and granted during authorization with the permissions the use case requires | Partial |
 | Credential handling and inherited environment variables | Source-code and configuration scanning; sandbox inspection | Partial |
 | Effective execution identity and ambient credentials (SSH keys, Git, cloud and package registry credentials) | Inspect process identity, inherited privileges and accessible credential stores; test isolation using synthetic credentials | Partial |
-| Token passthrough and downstream credentials | Trace credential use and verify that downstream API calls use credentials intended for that API | Partial |
+| Token passthrough and downstream credentials | Trace outbound credential use on authenticated and anonymous API calls, as applicable | Partial |
 | Shared or long-lived credentials | Configuration and documentation review | Partial |
 
 **Investigate:** Invalid credentials being accepted, insecure token handling, token passthrough, unnecessarily privileged credentials and access to unrelated credentials.
@@ -282,7 +288,7 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 
 | Signal to collect | Verification method | Automation |
 |---|---|---|
-| Available tools, resources and prompts | List capabilities for each relevant identity and follow pagination until the inventory is complete | Automatable |
+| Advertised tools, resources, resource templates and prompts | For each relevant identity and scope set, collect every page of each supported list, including `resources/templates/list`. Record the lists, identities and scopes covered. Tools can return resource links absent from `resources/list`. | Automatable |
 | Tool names, descriptions, schemas and annotations | MCP-specific scanning and baseline comparison | Automatable |
 | Read, write, delete and administrative capabilities | Semantic classification, source analysis and controlled testing | Partial |
 | Prompt injection and tool poisoning indicators | Signature-based and AI-assisted analysis of metadata and representative responses | Partial |
@@ -320,7 +326,7 @@ Automation: **Automatable** means machine-checkable; **Partial** means automated
 |---|---|---|
 | Approved artifact and resolved dependency identities | Digest and dependency integrity verification | Automatable |
 | Approved endpoint, transport and authentication configuration | Configuration and protocol inspection | Partial |
-| Tool, resource and prompt definitions | Canonicalized metadata fingerprints and baseline comparison | Automatable |
+| Server instructions and definitions of tools, resources, resource templates and prompts | Compare canonicalized definitions and the full server instructions with the approved baseline. Flag additions, removals and edits. | Automatable |
 | Changes to code, dependencies and permissions | Differential scanning and configuration comparison | Automatable |
 | Update mechanisms, floating versions/tags and runtime code downloads | Inspect startup commands, package configuration and source code; monitor controlled execution | Partial |
 | Deployed MCP client configuration and configuration drift | Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline | Automatable |
