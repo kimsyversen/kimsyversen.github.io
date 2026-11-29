@@ -169,7 +169,7 @@ Apply your existing third-party software controls to MCP server packages, and re
 | Version pinning and dependency locking | Pin MCP server packages to exact, approved versions. Install from a reviewed lockfile that fixes direct and transitive dependency versions. This reduces the risk that a compromised release is picked up automatically through a version range. For npm, install with `npm ci` and launch the installed server. |
 | Supply chain security | Verify package provenance and scan the server software and its direct and transitive dependencies for known vulnerabilities and malware. Scan server instructions, tool descriptions and prompts for signs of prompt injection. Manually review them before approval, investigate scanner findings and check that sensitive tools behave as described. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
-| Network security | Restricted outbound connectivity |
+| Network security | Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use. |
 | Identity | Dedicated, least-privileged credentials per server |
 | Tool approval and permissions | Approve servers and tools, and [review their combined permissions](#permissions-and-tool-surface). A malicious tool description can steer the model into misusing another server's tool. |
 | Change management | Review package and tool definition changes |
