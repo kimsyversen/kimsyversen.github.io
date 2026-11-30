@@ -38,15 +38,15 @@ Describe the work the team needs to do, the access it needs and who owns the req
 
 ### Deployment model
 
-Record where the server runs and name the person, team or provider responsible for operating it.
+Record where the server runs, who operates it and how the client reaches it. Two servers on the same workstation can need different connection checks.
 
-| Type | Description |
+| Deployment | How the client connects |
 |---|---|
-| Local | Executed on the user's device |
-| Internally hosted | Operated by the organization on shared infrastructure, including its own deployments on cloud services |
-| Externally hosted | Operated remotely by a third party |
+| Local on the user’s device | **stdio.** The client starts the server as a child process and exchanges messages over standard input and output. Record the launch command and the account the process runs under.<br>**Streamable HTTP.** The client connects to a local service through a URL on the loopback interface. Record the endpoint and check who can connect to it. |
+| Internally hosted | For example, the client connects over Streamable HTTP to a service the platform team operates on company infrastructure or in its cloud account. Record the endpoint and the team responsible. |
+| Externally hosted | For example, the client connects over Streamable HTTP to a provider-operated endpoint. Record the endpoint and provider so the assessor knows who must supply evidence for server-side controls. |
 
-Record the connection type separately, such as a child process using standard input/output (stdio) or a Streamable HTTP endpoint. Apply HTTP checks wherever the listener runs, including on a workstation or private network.
+Apply the [production connection checks](#mandatory-controls-for-production-approval) for the recorded transport, including HTTP listeners on a workstation or private network.
 
 <a id="risk-level"></a>
 

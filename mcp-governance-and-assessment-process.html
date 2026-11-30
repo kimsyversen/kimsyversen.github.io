@@ -392,7 +392,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="map-actions">
               <details class="map-action" data-detail="classify-where">
                 <summary>Identify the deployment<small>Location, operator and transport</small></summary>
-                <p>Record where the server runs, who operates it and how the client connects. A company-hosted HTTP endpoint needs the HTTP checks even on a private network.</p>
+                <p>A client can launch a workstation server using stdio or connect to a local Streamable HTTP endpoint. Record the operator and transport for hosted endpoints too.</p>
               </details>
               <details class="map-action" data-detail="classify-access">
                 <summary>Check effective access<small>What the integration can actually reach or change</small></summary>
@@ -521,13 +521,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div>
           <div class="pane-content">
           <h4 data-for="classify-where">Deployment model</h4>
-          <p data-for="classify-where">Record where the server runs and name the person, team or provider responsible for operating it.</p>
-          <dl class="criteria" data-for="classify-where">
-            <div><dt>Local</dt><dd>Executed on the user&#x27;s device</dd></div>
-            <div><dt>Internally hosted</dt><dd>Operated by the organization on shared infrastructure, including its own deployments on cloud services</dd></div>
-            <div><dt>Externally hosted</dt><dd>Operated remotely by a third party</dd></div>
-          </dl>
-          <p data-for="classify-where">Record the connection type separately, such as a child process using standard input/output (stdio) or a Streamable HTTP endpoint. Apply HTTP checks wherever the listener runs, including on a workstation or private network.</p>
+          <p data-for="classify-where">Record where the server runs, who operates it and how the client reaches it. Two servers on the same workstation can need different connection checks.</p>
+          <div class="table-scroll" data-for="classify-where"><table>
+          <thead><tr><th scope="col">Deployment</th><th scope="col">How the client connects</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Local on the user’s device</th><td><p><b>stdio.</b> The client starts the server as a child process and exchanges messages over standard input and output. Record the launch command and the account the process runs under.</p><p><b>Streamable HTTP.</b> The client connects to a local service through a URL on the loopback interface. Record the endpoint and check who can connect to it.</p></td></tr>
+            <tr><th scope="row">Internally hosted</th><td><p>For example, the client connects over Streamable HTTP to a service the platform team operates on company infrastructure or in its cloud account. Record the endpoint and the team responsible.</p></td></tr>
+            <tr><th scope="row">Externally hosted</th><td><p>For example, the client connects over Streamable HTTP to a provider-operated endpoint. Record the endpoint and provider so the assessor knows who must supply evidence for server-side controls.</p></td></tr>
+          </tbody>
+          </table></div>
+          <p data-for="classify-where">Apply the <a href="#mandatory-controls-for-production-approval">production connection checks</a> for the recorded transport, including HTTP listeners on a workstation or private network.</p>
           <h4 data-for="classify-risk">Proposed risk levels</h4>
           <p data-for="classify-access">Check what the execution identity and tools can read or change, including access through inherited credentials and other tools. Assign the highest risk level that applies to that access.</p>
           <dl class="criteria" data-for="classify-risk">
