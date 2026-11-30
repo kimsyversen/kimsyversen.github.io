@@ -9,7 +9,7 @@
 | Step | Activity | Responsible | Outcome |
 |---|---|---|---|
 | 1 | Request | Requester | Completed intake request |
-| 2 | Classify | Platform team | Deployment model and risk level |
+| 2 | Classify | Platform team | Deployment model, operator, transport and risk level |
 | 3 | Assess | Security team | Completed security assessment |
 | 4 | Approve | Designated approver | Documented approval decision |
 | 5 | Enable and monitor | Platform team | Securely configured and monitored integration |
@@ -38,13 +38,15 @@ Describe the work the team needs to do, the access it needs and who owns the req
 
 ### Deployment model
 
-Record where the server runs and who operates it.
+Record where the server runs and name the person, team or provider responsible for operating it.
 
 | Type | Description |
 |---|---|
 | Local | Executed on the user's device |
 | Internally hosted | Operated by the organization on shared infrastructure, including its own deployments on cloud services |
 | Externally hosted | Operated remotely by a third party |
+
+Record the connection type separately, such as a child process using standard input/output (stdio) or a Streamable HTTP endpoint. Apply HTTP checks wherever the listener runs, including on a workstation or private network.
 
 <a id="risk-level"></a>
 
@@ -62,7 +64,7 @@ For example, a server with restricted execution and access limited to reading an
 
 If access is unclear, plan the assessment at the highest plausible level. The security team confirms the level during assessment. If it still lacks enough evidence, keep the request pending and access disabled until the team resolves the uncertainty.
 
-**Outcome:** Deployment model and risk classification.
+**Outcome:** Deployment model, operator, transport and risk level.
 
 <a id="step-3-assess"></a>
 
@@ -215,12 +217,16 @@ For each applicable control, compare the observed result with the pass condition
 
 | Mandatory control | Applies to | Pass condition |
 |---|---|---|
-| Server identity and connection security | All integrations | **All integrations.** Verify the publisher or operator and record the reviewed artifact or endpoint in the proposed baseline. Check who can discover capabilities and who can invoke operations. Both must match the approved caller policy, including any explicit approval for anonymous access.<br>**Executable artifacts under organizational control.** Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.<br>**Network connections.** Verify endpoint identity and encrypted transport.<br>**Local processes.** Verify who controls the launch configuration, which account runs the server and which credentials it inherits. |
+| Server identity and connection security | All integrations | **All integrations.** Verify the publisher or operator and record the reviewed artifact or endpoint in the proposed baseline. Check who can discover capabilities and who can invoke operations. Both must match the approved caller policy, including any explicit approval for anonymous access.<br>**Executable artifacts under organizational control.** Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.<br>**Network connections.** Verify endpoint identity and encrypted transport.<br>**Local processes.** Verify who controls the launch configuration, which account runs the server and which credentials it inherits. If the client accepts workspace configuration, verify that opening a project cannot launch an unapproved server. [Local hardening guide](https://nhimg.org/local-mcp-server-security-guide) |
+| Workstation HTTP listener | HTTP services intended only for use on the same device | Verify that the listener binds only to loopback and requires callers to authenticate. [MCP transport guidance](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint) |
 | HTTP origin validation | Servers using Streamable HTTP | Verify that the server returns HTTP 403 when a request includes an invalid `Origin` header. |
+| HTTP header consistency | Streamable HTTP using MCP revision 2026-07-28 | Verify that the server rejects a mismatch between a required request header and its corresponding body value with HTTP 400 and the JSON-RPC error `HeaderMismatch`. [MCP server validation](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation) |
 | OAuth discovery destinations | Clients that fetch OAuth discovery metadata | Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy. |
 | OAuth authorization code protection | Clients using the OAuth authorization code flow | Verify that the client uses Proof Key for Code Exchange (PKCE) and selects `S256` when technically capable. Confirm that it stops before authorization if authorization server metadata does not advertise a usable PKCE challenge method. |
 | OAuth proxy consent | MCP proxies using a static upstream client ID for dynamically registered MCP clients | Approve one client for a test user. Verify that the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server. |
 | Access limits | All integrations | Record the execution identity’s permitted system and network access, then test that the intended production configuration enforces those limits, including filesystem access and outbound connections. For externally hosted servers, test the restrictions the client enforces and obtain evidence from the operator for the limits it enforces. |
+| Production administration | Internally or externally hosted services | Identify who can deploy or administer the service. Verify that production privileges are restricted and that logs identify who used them. Review internal access records for a service you operate, or obtain evidence from the provider. [Remote hardening guide](https://nhimg.org/remote-mcp-server-hardening-guide) |
+| Provider custody of credentials and tenant data | Third-party services that hold downstream credentials or host multiple tenants | For credentials the provider holds, obtain evidence of how it protects and revokes them. For a shared service, obtain evidence of how the provider keeps each tenant’s data and state separate. [Remote hardening guide](https://nhimg.org/remote-mcp-server-hardening-guide) |
 | Downstream user and tenant access | Integrations acting on behalf of users | Use two test users who can call the same tool but have access to different records. Verify that each can act on permitted objects and that the downstream operation denies access to the other user’s restricted objects. Include a cross-tenant case where tenants share the integration. |
 | Resource read authorization | Servers exposing protected MCP resources | Use an authorized and an unauthorized identity to request the same test resource. Verify that the authorized identity can read the resource and the unauthorized identity is denied access. Cover applicable URI sources, including templates and links returned by tools. If the production client or gateway caches reads, repeat the unauthorized request after the authorized read has populated the cache. Verify that the cache returns no private content to the unauthorized identity. |
 | Permitted data use | Integrations that access or transmit data | Record the applicable data-handling rule and evidence that it permits the intended use and recipients. Resolve unclear cases with the data owner before approval. |
@@ -240,7 +246,7 @@ For each applicable control, compare the observed result with the pass condition
 
 #### Evidence to collect by deployment model
 
-Select checks for the way the server is deployed, then compare the evidence with the [mandatory pass conditions](#mandatory-controls-for-production-approval).
+Select evidence by deployment model and connection checks by transport. Use the [mandatory pass conditions](#mandatory-controls-for-production-approval) to evaluate the results.
 
 - **Required.** Collect evidence for every integration in this column.
 - **As applicable.** Run the check when the integration uses the feature or the control applies.
