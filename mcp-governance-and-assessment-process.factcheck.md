@@ -1,6 +1,15 @@
 # Fact check: MCP Governance and Assessment Process
 
-Source review updated 29 November 2026.
+Source review updated 30 November 2026.
+
+### Deployment and transport checks, 30 November 2026
+
+- Verified the two workstation examples against the MCP transport specifications. With [stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio), the client launches a subprocess and exchanges messages over its standard streams. With [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint), a local service can listen on loopback. The internal and provider-hosted endpoints in Classify are examples.
+- The [NHI trust guide](https://nhimg.org/mcp-server-trust-assessment-guide) treats transport and operator as distinct assessment inputs. The [local guide](https://nhimg.org/local-mcp-server-security-guide) recommends reviewing workspace launch definitions before execution and authenticating local HTTP callers.
+- The [MCP transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint) recommends loopback binding for a local HTTP service and authentication for connections. The checklist adopts both as approval criteria for a workstation-only listener. For revision 2026-07-28, [server validation](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation) requires a body-processing server to reject header mismatches with HTTP 400 and JSON-RPC error `HeaderMismatch`. The checklist scopes this requirement to that revision.
+- The [remote guide](https://nhimg.org/remote-mcp-server-hardening-guide) covers privileged operator access, downstream credential storage and revocation, and isolation of tenant state. Obtaining provider evidence for those controls is a governance recommendation.
+
+All 22 control rows matched between HTML and Markdown. Chrome checks at 320, 390 and 1280 CSS pixels covered the Classify dialog and checklist layout without horizontal overflow or console errors. These checks covered the page and its sources. No live MCP deployment was assessed.
 
 ### Approval checklist findings verified on 29 November 2026
 
