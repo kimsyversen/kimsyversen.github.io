@@ -2,6 +2,12 @@
 
 Source review updated 30 November 2026.
 
+### Production approval and incident response, 30 November 2026
+
+The [MCP transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint) recommends loopback binding for local servers and caller authentication, and requires origin validation. Requiring HTTPS on loopback makes the guide’s existing encrypted-transport policy explicit. The two-tenant test, provider evidence, deployment-specific baselines and incident response roles are governance recommendations.
+
+All 27 production control rows matched between HTML and Markdown. Chrome checks at 320, 390 and 1280 CSS pixels covered the checklist, both baseline examples and the suspension dialog. Internal links resolved, and the checks found no horizontal page overflow or console errors.
+
 ### Deployment and transport checks, 30 November 2026
 
 - Verified the two workstation examples against the MCP transport specifications. With [stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio), the client launches a subprocess and exchanges messages over its standard streams. With [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint), a local service can listen on loopback. The internal and provider-hosted endpoints in Classify are examples.
