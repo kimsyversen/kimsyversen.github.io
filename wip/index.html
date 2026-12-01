@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Work in progress · Kim Syversen</title>
+<meta name="description" content="Drafts and earlier versions that are not on the main index.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191B1E" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
+<style>
+/* Same paper and ink as the main index, without figures. */
+:root{
+  color-scheme:light;
+  --paper:#F6F3EC; --ink:#252A2D; --muted:#656A6B; --line:#D4D4CC;
+  --blue:#263FC4; --wash:#EFEEE6;
+  --serif:"EB Garamond",Garamond,"Times New Roman",Times,serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#191B1E; --ink:#F0EDE5; --muted:#AAAEAD; --line:#3D4143;
+    --blue:#A0B1FF; --wash:#22262A;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:var(--paper)}
+.page{max-width:1240px;margin:0 auto;padding:36px max(24px,env(safe-area-inset-right,0px)) 36px max(24px,env(safe-area-inset-left,0px))}
+h1,h2,h3,p{margin:0;font-size:inherit;font-weight:inherit}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:0.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+.skip{position:absolute;z-index:3;top:12px;left:24px;transform:translateY(-200%);padding:10px 16px;background:var(--paper);border:1px solid var(--blue)}
+.skip:focus{transform:none}
+.eyebrow{font:500 0.68rem/1.5 var(--sans);letter-spacing:0.12em;text-transform:uppercase}
+
+.mast-line{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--ink);padding-top:16px}
+.jump{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:0.78rem;text-decoration:none;white-space:nowrap}
+.jump:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;padding:42px 0 64px}
+h1{font:400 clamp(4.5rem,9vw,7.5rem)/0.9 var(--serif);letter-spacing:-0.045em;margin-left:-0.03em}
+h1 span{color:var(--blue)}
+.lead{font:400 clamp(1.45rem,2.4vw,1.9rem)/1.25 var(--serif);text-wrap:pretty}
+
+.section-head{padding:15px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.section-head h2{scroll-margin-top:24px}
+.list{list-style:none;margin:0;padding:0}
+.note{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"copy meta";gap:26px;align-items:start;padding:32px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.note-copy{grid-area:copy;min-width:0}
+.note h3{font:400 clamp(1.7rem,2.5vw,2.1rem)/1.1 var(--serif);letter-spacing:-0.015em;text-wrap:pretty}
+.note h3 a{color:var(--ink);text-decoration:none}
+.note h3 a::after{content:"";position:absolute;inset:0}
+.note h3 a:focus-visible{outline:none}
+.note:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:6px}
+.note:hover h3 a,.note:target h3 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.12em}
+.note:target{background:var(--wash)}
+.description{margin-top:12px;font-size:0.9rem;line-height:1.6}
+.kind{grid-area:meta;display:grid;gap:10px;padding-top:6px;font-size:0.86rem;line-height:1.45}
+.category{font-weight:500}
+.updated{color:var(--muted)}
+.updated time{display:block;font-variant-numeric:tabular-nums}
+
+footer{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:52px;color:var(--muted);font-size:0.72rem;line-height:1.7}
+.footer-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.back{display:inline-flex;gap:16px;align-items:center;min-height:44px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.ai-note{max-width:30rem;justify-self:end}
+.ai-note b{display:block;margin-bottom:5px;font-weight:500;color:var(--ink)}
+
+@media (max-width:960px){
+  .intro{gap:40px;grid-template-columns:1fr}
+  .note{grid-template-columns:minmax(0,1fr) 140px;gap:20px}
+  .kind{font-size:0.8rem}
+}
+@media (max-width:700px){
+  .page{padding-top:20px}
+  .mast-line > .eyebrow{font-size:0.62rem}
+  .intro{gap:24px;padding:30px 0 38px}
+  h1{font-size:4.2rem}
+  .note{grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "copy";gap:12px;padding:24px 0 28px}
+  .kind{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:1px}
+  .updated time{display:inline}
+  .note h3{font-size:1.85rem}
+  .description{font-size:0.88rem}
+  footer{grid-template-columns:1fr;gap:24px;margin-top:32px}
+  .footer-meta{gap:0}
+  .ai-note{justify-self:start;max-width:28rem}
+}
+@media (forced-colors:active){
+  .note:target{outline:2px solid Highlight;outline-offset:6px}
+  .note h3 a:focus-visible{outline:2px solid LinkText;outline-offset:5px}
+}
+@media print{
+  :root{--paper:#fff;--ink:#000;--muted:#444;--line:#bbb;--blue:#000}
+  .page{padding:0}
+  .skip,.jump,.back{display:none}
+  .note{break-inside:avoid}
+  footer{margin-top:24px}
+}
+/* section links */
+h2 a.sec-link,h3 a.sec-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
+h2 a.sec-link::after,h3 a.sec-link::after{content:"#";margin-left:.45em;font-weight:400;opacity:0;transition:opacity .12s}
+h2:hover a.sec-link::after,h3:hover a.sec-link::after,a.sec-link:focus-visible::after{opacity:.5}
+a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+@media (hover:none){h2 a.sec-link::after,h3 a.sec-link::after{opacity:.35}}
+@media print{h2 a.sec-link::after,h3 a.sec-link::after{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#pages">Skip to pages</a>
+<div class="page" id="top">
+
+  <header>
+    <div class="mast-line">
+      <p class="eyebrow">Work in progress</p>
+      <a class="jump" href="../index.html"><span aria-hidden="true">←</span> Main index</a>
+    </div>
+    <div class="intro">
+      <h1>Drafts<span>.</span></h1>
+      <p class="lead">Drafts and earlier versions that are not on the main index. They may be unfinished, out of date or replaced by a published page.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="notes" aria-labelledby="pages">
+      <div class="section-head">
+        <h2 id="pages" class="eyebrow" tabindex="-1"><a class="sec-link" href="#pages">Newest added first</a></h2>
+      </div>
+      <ul class="list" role="list">
+
+        <li class="note" id="n7">
+          <div class="note-copy">
+            <h3><a href="mcp-intake.html">MCP server intake</a></h3>
+            <p class="description">Four steps to screen, assess, approve and monitor an MCP server, with risk tiers, an approval record, detailed checks and reassessment triggers.</p>
+          </div>
+          <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-11-27">27 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n6">
+          <div class="note-copy">
+            <h3><a href="mcp-security.html">MCP security</a></h3>
+            <p class="description">Why a local MCP server is software you run, how local, remote and bridged servers differ, and 13 principles with the enterprise controls that apply them.</p>
+          </div>
+          <p class="kind"><span class="category">Explainer</span><span class="updated">Updated <time datetime="2026-11-27">27 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n5">
+          <div class="note-copy">
+            <h3><a href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/wip/vscode-ai-governance.md">VS Code and AI governance on Windows and Azure</a></h3>
+            <p class="description">Setup steps, VS Code and GitHub policy settings, what Sentinel can see, hunting queries and a rollout checklist. Markdown on GitHub.</p>
+          </div>
+          <p class="kind"><span class="category">Notes</span><span class="updated">Updated <time datetime="2026-11-24">24 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n4">
+          <div class="note-copy">
+            <h3><a href="Developer-WS2.html">Intune and MCP</a></h3>
+            <p class="description">How Intune can help govern MCP servers for GitHub Copilot in VS Code on managed laptops, in seven layers, with drift handling, open gaps and a rollout.</p>
+          </div>
+          <p class="kind"><span class="category">Reference design</span><span class="updated">Updated <time datetime="2026-11-26">26 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n3">
+          <div class="note-copy">
+            <h3><a href="enterprise-ai-agent-governance-summary.html">Governing MCP servers: summary</a></h3>
+            <p class="description">How the approved MCP server list is governed, what each route can and cannot do, and the target state, with known gaps and open questions.</p>
+          </div>
+          <p class="kind"><span class="category">Summary</span><span class="updated">Updated <time datetime="2026-11-26">26 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n2">
+          <div class="note-copy">
+            <h3><a href="enterprise-ai-agent-security-recommendation.html">Enterprise AI agent security</a></h3>
+            <p class="description">A proposed security baseline for Microsoft AI agents and MCP servers, with route coverage, a read-only pilot and steps for deployment and operations.</p>
+          </div>
+          <p class="kind"><span class="category">Recommendation</span><span class="updated">Updated <time datetime="2026-11-26">26 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n1">
+          <div class="note-copy">
+            <h3><a href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/wip/ai-agent-security-recommendation.md">Enterprise AI and agent security recommendation</a></h3>
+            <p class="description">An early draft: one AI policy and one inventory across Microsoft 365 Copilot, Copilot Studio, Foundry, GitHub Copilot and VS Code, with controls kept in each product. Markdown on GitHub.</p>
+          </div>
+          <p class="kind"><span class="category">Notes</span><span class="updated">Updated <time datetime="2026-11-08">8 Nov 2026</time></span></p>
+        </li>
+
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-meta">
+      <p>Last updated <time datetime="2026-12-01">1 Dec 2026</time></p>
+      <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <p class="ai-note"><b>Made with AI</b><span>This page was written with the help of AI. Its content has not necessarily been fully quality checked by a human.</span></p>
+  </footer>
+
+</div>
+</body>
+</html>
