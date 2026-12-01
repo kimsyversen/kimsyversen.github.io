@@ -1,0 +1,30 @@
+Dependency lifecycle
+
+Review the need and risk before approving a version. Build and release
+the approved copy. During monitoring, send changes back through review,
+contain a suspected compromise, and retire dependencies after last use.
+
+Assess need and risk <----------+
+  |                             |
+  v                             |
+Approve? -- no --> Stop         |
+  | yes                         |
+  v                             |
+Build, test and release         |
+  |                             |
+  v                             |
+Monitor --- update or change ---+
+  |
+  +-- suspect compromise --> Contain
+  |
+  +-- last use ends -------> Retire
+
+Receipt service example
+
+In this example, the team chooses a PDF reader that brings in an image
+decoder. The packaging tool is a separate dependency used at build time.
+
+Receipt service
+|-- PDF reader
+|   `-- Image decoder
+`-- Packaging tool
