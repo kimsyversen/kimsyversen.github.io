@@ -51,7 +51,7 @@ to Stage 4 rapid response (block/revoke, SBOM lookup, CI fail, CI & workstation 
     +-------------------------------------------------------------------+
     |  Automated PR & Build Checks                                      |
     |  - Pin lockfiles, container @sha256, Action SHAs; ignore-scripts  |
-    |  - Workflow safety: least-priv permissions, OIDC, Zizmor, egress  |
+    |  - Workflow guardrails: least-priv perms, OIDC, Zizmor, egress    |
     |  - Provenance & health badge (repo ownership, SLSA, Cosign)       |
     |  - Secret scanning (repo, deps, layers) + generate & store SBOM   |
     +-----------------------------------+-------------------------------+
@@ -65,6 +65,7 @@ to Stage 4 rapid response (block/revoke, SBOM lookup, CI fail, CI & workstation 
     +-------------------------------------------------------------------+
     |  Continuous Scanning & Telemetry                                  |
     |  - SBOM, lockfiles & container registries scanned daily           |
+    |  - CI runner runtime telemetry & anomaly alerts (Harden-Runner)   |
     |  - Secret scanning on cached packages & built artifacts           |
     |  - IDE extension inventory on dev endpoints (Marketplace/OpenVSX) |
     |  - Automated update PRs (Renovate/Dependabot) w/ cooldown/digests |

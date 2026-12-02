@@ -765,7 +765,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <div class="node-title">Automated PR &amp; Build Checks</div>
               <ul class="node-list">
                 <li>Exact pinning: lockfiles, container <code>@sha256</code> digests, full Action SHAs; disable postinstall</li>
-                <li>Workflow &amp; runtime safety: least-privilege permissions, OIDC, Zizmor, CI egress monitoring</li>
+                <li>Workflow &amp; runtime guardrails: least-privilege permissions, OIDC, Zizmor, CI egress policy</li>
                 <li>Provenance &amp; health badge (repo ownership, SLSA/Sigstore, Cosign, activity)</li>
                 <li>Secret scanning (repo, vendored deps, container layers) + generate &amp; store SBOM</li>
               </ul>
@@ -793,10 +793,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </div>
 
             <button type="button" class="node" data-node="monitor" aria-pressed="false">
-              <div class="node-kicker"><span>Always-on detection</span><span>SBOM + endpoints</span></div>
+              <div class="node-kicker"><span>Always-on detection</span><span>SBOM + CI + endpoints</span></div>
               <div class="node-title">Continuous Scanning &amp; Telemetry</div>
               <ul class="node-list">
                 <li data-item-track="code">SBOM, lockfiles &amp; container registries scanned daily for CVEs, KEV, &amp; malware</li>
+                <li data-item-track="code">CI runner runtime telemetry &amp; anomaly alerts (egress, processes, file integrity)</li>
                 <li data-item-track="code">Secret scanning on cached packages &amp; built artifacts</li>
                 <li data-item-track="ext">IDE extension inventory on dev endpoints (Marketplace &amp; Open VSX)</li>
                 <li data-item-track="code">Automated update PRs (Renovate/Dependabot) w/ cooldown &amp; digest bumps</li>
@@ -1086,7 +1087,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       summary: 'Before code merges or ships, CI enforces immutable pinning, hardens workflow execution, surfaces provenance and maintenance health, scans for embedded secrets, and records an SBOM.',
       points: [
         'Enforces lockfiles, container @sha256 digest pinning, exact IaC versions, full GitHub Action commit SHAs, and disabled lifecycle scripts (ignore-scripts).',
-        'Hardens CI/CD workflows with explicit least-privilege permissions, OIDC (no long-lived cloud keys), CODEOWNERS on .github/workflows/, Zizmor linting, no untrusted input to AI pipeline tools, and CI runner egress monitoring.',
+        'Hardens CI/CD workflows with explicit least-privilege permissions, OIDC (no long-lived cloud keys), CODEOWNERS on .github/workflows/, Zizmor linting, no untrusted input to AI pipeline tools, and CI egress allowlist enforcement (Harden-Runner block mode).',
         'Posts a non-blocking provenance and health badge (verified source-repo ownership to catch starjacking, SLSA/Sigstore, Cosign image signatures, release cadence).',
         'Runs secret scanning across repo code, vendored deps, and container layers; generates and stores a CycloneDX/SPDX SBOM on every build.'
       ],
@@ -1099,16 +1100,17 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       tone: '',
       friction: 'Friction: Zero until action needed',
       title: 'Continuous Scanning & Telemetry',
-      summary: 'Supply chain risk changes after deployment. Continuous scanning watches stored SBOMs, container registries, cached packages, and dev endpoints even when no one is pushing code.',
+      summary: 'Supply chain risk changes after deployment and during builds. Continuous monitoring watches stored SBOMs, container registries, CI runner runtime behavior, cached packages, and dev endpoints.',
       points: [
         'Scans SBOMs, lockfiles, and container registries daily against OSV, GHSA, CISA KEV, and newly reported malware advisories.',
+        'Collects CI runner runtime telemetry and anomaly alerts (Harden-Runner / eBPF: unexpected outbound domains, processes, or source-file tampering) and routes anomalies to Stage 4.',
         'Scans newly cached packages and built artifacts for leaked tokens or hardcoded credentials.',
         'Tracks installed IDE extensions across developer endpoints (Marketplace and Open VSX) so newly compromised extensions are spotted immediately.',
         'Opens automated update PRs (Renovate / Dependabot) respecting the version cooldown and updating container digests and Action SHAs.'
       ],
-      code: 'SBOM-driven SCA + continuous registry scanning + artifact secret scanning + automated dependency/digest/SHA update PRs.',
+      code: 'SBOM-driven SCA + continuous registry scanning + CI runner anomaly telemetry (Harden-Runner) + artifact secret scanning + automated update PRs.',
       ext: 'Endpoint inventory + EDR telemetry watching for malicious extension updates or unexpected child processes.',
-      tools: ['OSV / GHSA / KEV', 'SBOM & Registry Scan', 'Renovate / Dependabot', 'Endpoint Extension Inventory']
+      tools: ['OSV / GHSA / KEV', 'Harden-Runner (eBPF)', 'SBOM & Registry Scan', 'Renovate / Dependabot', 'Endpoint Extension Inventory']
     },
     routine: {
       badge: 'Stage 03 · Routine Path',
