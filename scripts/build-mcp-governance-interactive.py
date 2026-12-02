@@ -162,7 +162,7 @@ CONTROLS.append(dict(
         f"Check downstream connections separately when a toolbox runs the tool.",
     doc=(f"Hosted-agent network egress controls are generally available {ev('fy-egress-ga')}. "
          f"The Copilot harness for prompt agents, Transform rules, secret-backed header values and Azure Policy governance "
-         f"for hosted-agent egress remain in preview {PRE} {ev('fy-egress-ga', 'fy-egress-harness', 'fy-egress-exceptions')}. "
+         f"for hosted-agent egress remain in preview {ev('fy-egress-ga', 'fy-egress-harness', 'fy-egress-exceptions')}. "
          f"Other prompt agents are outside the Network control's scope {ev('gr-fy-net')}.")))
 
 # Page-only control. The first page has no Purview row; this one adds what Purview records about agent tool calls.
@@ -176,6 +176,31 @@ CONTROLS.append(dict(
          f"Agent 365 DLP lists only agent-to-human and human-to-agent traffic {ev('purview-dlp-scope')}. "
          f"DSPM lists agents active in the last 30 days {ev('purview-dspm-inventory')}. "
          f"For Foundry, Purview audits prompts and responses {ev('purview-foundry-audit')}; its page does not mention tool calls.")))
+
+# API Management content safety is the released content check on the company gateway path.
+CONTROLS.append(dict(
+    id="apim-content-safety", title="API Management content safety", meta="Guardrail",
+    applies="Company gateway (API Management)", layers=[3, 6], objs=[], preview=False, guardrail=True,
+    layer_text="3 and 6",
+    req="Test a denied argument and a denied result, including a large payload. Do not treat a blocked result as undoing the call.",
+    doc=(f"Content safety for MCP is generally available in API Management {ev('cs-apim-ga', 'cs-apim-scope')}. "
+         f"The llm-content-safety policy checks MCP tools {ev('cs-apim-mcp')}: inbound for requests and outbound for responses {ev('cs-apim-config')}. "
+         f"It needs an Azure AI Content Safety resource {ev('cs-apim-resource')} and applies to API Management, including Standard v2 and Premium v2 {ev('cs-apim-tiers')}. "
+         f"It blocks on harm categories {ev('cs-apim-category')} and blocklists {ev('cs-apim-blocklist')}. The user attack check runs only if enabled {ev('cs-apim-attack')}. "
+         f"The policy page documents no indirect prompt injection check for tool results. "
+         f"Content over the Content Safety character limit gets a 403 {ev('cs-apim-limit')}. "
+         f"On a streamed response, a violation stops further events and returns no 403 {ev('cs-apim-stream')}.")))
+
+CONTROLS.append(dict(
+    id="foundry-tool-controls", title="Foundry tool controls", meta="Objective B",
+    applies="Foundry agents", layers=[1], objs=["B"], preview=True, guardrail=False,
+    req="Pilot a deny-by-default tool list in one project. Keep the egress check.",
+    doc=(f"Project tool controls restrict tool use at run time and can deny unlisted tools {evp('fy-tc-scope', 'fy-tc-runtime')}. "
+         f"An MCP entry names a server URL or a connector ID {evp('fy-tc-entry')}. "
+         f"Azure Policy covers saved toolboxes and prompt agents without the Copilot harness {evp('fy-tc-scope')}; "
+         f"Deny blocks a noncompliant save and Audit only reports it {evp('fy-tc-deny')}. "
+         f"These controls are not a network firewall {evp('fy-tc-firewall')}.")))
+PV_LAYER_EST.add("foundry-tool-controls")
 
 CTRL = {c["id"]: c for c in CONTROLS}
 byo_defender = CTRL["g-defender-on-the-agent-365-path"]
@@ -198,7 +223,7 @@ CTRL["g-defender-rules-and-scope"]["doc"] += (
     f"{evp('def-disable', 'def-recreate')}. Afterwards, agents without an enabled blocking rule only audit {evp('def-after')}.")
 CTRL["g-defender-rules-and-scope"]["status_tag"] = ""
 CTRL["g-defender-rules-and-scope"]["doc"] += (
-    f" Protection is preview {PRE} for Foundry and Copilot Studio agents and generally available for Agent 365 tool servers "
+    f" Protection is in preview for Foundry and Copilot Studio agents and generally available for Agent 365 tool servers "
     f"{evp('pv-gr-def-fy', 'pv-gr-def-cs', 'def-a365-ga')}.")
 CTRL["g-defender-real-time-protection"]["doc"] += (
     f" Copilot Studio support covers only agents built with the standard agent harness {evp('def-harness')}.")
@@ -263,7 +288,7 @@ NODES = [
          parts=["Microsoft Foundry"], ctl=["foundry"]),
     dict(id="fy", kind="Client", role="call", place=(4, 5, 6, 7), title=["Foundry agents"], sub="",
          parts=[], ctl=["g-approval", "g-untrusted-results", "foundry-network", "foundry-routing",
-                        "g-tool-call-and-tool-response-guardrails", "foundry-egress"]),
+                        "g-tool-call-and-tool-response-guardrails", "foundry-egress", "foundry-tool-controls"]),
     dict(id="defender", kind="Guardrail product, preview pilot", role="pv", place=(6, 7, 6, 8), title=["Microsoft", "Defender"], sub="Checks tool calls",
          parts=[], ctl=["g-defender-real-time-protection", "g-defender-on-the-agent-365-path", "g-defender-rules-and-scope"],
          preview=True, applies=True),
@@ -275,7 +300,7 @@ NODES = [
          parts=[], ctl=["logging", "purview-audit"], applies=True),
     dict(id="gw", kind="Control point", role="gw", place=(4, 7, 9, 11), title=["Gateway"], sub="",
          parts=["Azure API Management", "AI Gateway integrated with Foundry", "Azure AI Gateway"],
-         ctl=["gateway", "identity", "a365", "a365-consent", "ai-resource", "ai-limits", "ai-publish", "ttp-users", "ttp-modes"],
+         ctl=["gateway", "identity", "a365", "a365-consent", "apim-content-safety", "ai-resource", "ai-limits", "ai-publish", "ttp-users", "ttp-modes"],
          applies=True),
     dict(id="byo", kind="Separate preview route", role="pv", place=(2, 3, 10, 11), title=["Agent 365 BYO route"], sub="Alternative; excluded",
          parts=[], ctl=["byo"], preview=True),
@@ -497,7 +522,7 @@ def panel(n):
     if n["id"] == "cs":
         parts.append('<div class="part" id="part-copilot-studio-harness"><h4>Copilot Studio harness</h4>'
                      + dl([("Released path", f"MCP tool integration is generally available with the standard harness {ev('studio-mcp-ga', 'studio-standard')}."),
-                           ("Microsoft Copilot harness", f"{PRE} Adding an MCP server as a tool uses the preview experience {evp('studio-copilot-preview')}.")]) + "</div>")
+                           ("Microsoft Copilot harness", f"Adding an MCP server as a tool uses the preview experience {evp('studio-copilot-preview')}.")]) + "</div>")
     if n["id"] == "gw":
         parts.insert(0, '<div class="part" id="part-ways-to-build-the-gateway"><h4>Ways to build the gateway</h4>'
                      '<p>API Management fronts the company MCP server. Foundry can also use the gateway for models.</p></div>')
@@ -980,8 +1005,8 @@ SCRIPT = """<script>
       fn.textContent = on ? ('(' + on + ' on)') : '';
     }
     var s = document.getElementById('dgSum');
-    var gaps = {'3': 'Layer 3: this review established no released content guardrail for Foundry or Copilot Studio agents on the company gateway path.',
-                '6': 'Layer 6: on the company gateway path, the reviewed Foundry content guardrails are preview; MCP coverage is not established.'};
+    var gaps = {'3': 'Layer 3: on the company gateway path, API Management content safety is the released check. The reviewed Foundry and Copilot Studio content guardrails at this layer are preview.',
+                '6': 'Layer 6: on the company gateway path, API Management content safety is the released check on response text. Its page documents no indirect prompt injection check for tool results. The reviewed Foundry content guardrails at this layer are preview; MCP coverage is not established.'};
     var gapTxt = Object.keys(gaps).filter(function(k){ return laySel[k]; }).map(function(k){ return ' ' + gaps[k]; }).join('');
     if(s){ s.textContent = active ? (shown + ' of ' + total + ' controls match.' + gapTxt) : (total + ' controls in ' + nb + ' boxes.'); }
   }
@@ -1096,8 +1121,8 @@ DESIGN = f"""
   <section class="sec" id="design" aria-labelledby="h-design">
     <header class="sh"><h2 id="h-design">The design</h2>
     <p class="goal"><b>In short</b>Keep the company MCP server behind the gateway and limit managed clients to approved servers. Map the approved inventory into each policy target, because visibility alone does not enforce access.</p><p class="goal"><b>Coverage</b><a href="#gaps">Gaps</a> limit Objective B; a gateway does not govern every client or external MCP server by itself.</p>
-    <p class="goal view-safe"><b>Scope</b>Use Azure API Management Standard v2 or Premium v2 with outbound VNet integration to reach the private company backend {ev('apim-private', 'apim-private-tiers')}. The dedicated Azure AI Gateway is generally available {ev('gateway-ga')}. Its connection to a private backend remains in preview {PRE} {evp('gateway-network')}.</p>
-    <p class="goal view-preview"><b>Scope</b>The sandbox tests Azure AI Gateway with preview private networking and optional tool threat protection {PRE} {evp('gateway-network', 'gateway-threat')}. Keep the API Management route until the replacement meets the same access requirements.</p>
+    <p class="goal view-safe"><b>Scope</b>Use Azure API Management Standard v2 or Premium v2 with outbound VNet integration to reach the private company backend {ev('apim-private', 'apim-private-tiers')}. The dedicated Azure AI Gateway is generally available {ev('gateway-ga')}. Its connection to a private backend remains in preview {evp('gateway-network')}.</p>
+    <p class="goal view-preview"><b>Scope</b>The sandbox tests Azure AI Gateway with preview private networking and optional preview tool threat protection {evp('gateway-network', 'gateway-threat')}. Keep the API Management route until the replacement meets the same access requirements.</p>
     <p class="goal"><b>Objectives</b>A means company backend access through the gateway only. B means restricting managed clients to approved MCP servers.</p></header>
     <div class="dg-tools">
       <div class="chipset" role="group" aria-label="Follow a path"><span class="cl">Follow a path</span>{path_buttons()}</div>
@@ -1127,8 +1152,8 @@ def cut_block(start, end):
     return strip_anchors(PREVIEW_HTML[i:j])
 
 
-pv_header = f"""<header class="sh"><h2 id="h-preview">With preview&nbsp;{PRE}</h2>
-    <p class="goal"><b>Sandbox scope</b>Test private connectivity and Agent 365 blocking separately. Tool threat protection needs the Agent 365 integration.
+pv_header = f"""<header class="sh"><h2 id="h-preview">With preview</h2>
+    <p class="goal"><b>Sandbox scope</b>Test private connectivity, Agent 365 blocking and tool threat protection separately.
     Verify direct access to the company backend is denied with each gateway configuration.</p></header>"""
 
 WF_STEPS = [
@@ -1174,7 +1199,7 @@ PREVIEW = f"""
         <li>Choose a low-risk server with two read-only tools and one controlled write. Record its owner, data class and expected callers.</li>
         <li>Create the AI Gateway resource in a supported region {ev('gateway-regions')}. Test private backend connectivity and direct-call denial {evp('gateway-network')}.</li>
         <li>Have a Global Administrator review and grant the tenant consent. Verify server discovery and block/unblock on the selected gateway {evp('review-gateway-admin', 'pv-a365-role', 'pv-a365-rw', 'pv-a365-matrix')}.</li>
-        <li>On Azure AI Gateway, test per-tool blocking with a static tool list. Test preview threat protection with delegated user tokens, including evaluator failure in Audit and Block modes {evp('pv-a365-static', 'pv-ttp-token', 'pv-ttp-app', 'gateway-threat')}.</li>
+        <li>On Azure AI Gateway, test per-tool blocking with a static tool list. Test preview threat protection with delegated user tokens, including evaluator failure in Audit and Block modes {evp('aigw-static', 'aigw-block', 'pv-ttp-token', 'pv-ttp-app', 'gateway-threat')}.</li>
         <li>Keep production on the released path until required features have confirmed support and the team has tested rollback.</li>
       </ol></div>
   </section>
@@ -1187,7 +1212,7 @@ FOOTER = f"""
       <dl>
         <dt><span class="tg i">inference</span></dt><dd>Interpretation by AI that is not stated in a source.</dd>
         <dt><span class="tg u">unverified</span></dt><dd>Not confirmed in a quoted source.</dd>
-        <dt><span class="tg pv">preview</span></dt><dd>A feature in preview; use it for a sandbox pilot only.</dd>
+        <dt><span class="tg pv">preview</span></dt><dd>A feature in preview.</dd>
       </dl>
     </section>
   </footer>
@@ -1231,6 +1256,8 @@ _extra_tests = [
     ("Check custom and HTTP connector restrictions while ACP is enabled", "Mixed mode retains the required classic policy blocks", "B"),
     ("Send one tool call and inspect gateway, backend and Purview records", "Caller and request correlate where supported; secrets are redacted and access is restricted", "A and B"),
     ("Ask a Foundry agent to call a tool that is not on the connection's allowed tool list", "The tool is not called", "B"),
+    ("Send a tool call with a denied argument through API Management", "Blocked before the server runs it", "Content check"),
+    ("Return a denied tool result through API Management, including a large one", "The result is blocked or the stream stops; verify what the completed call changed", "Content check"),
 ]
 _test_rows = "".join("<tr>" + "".join(f"<td>{v}</td>" for v in row) + "</tr>" for row in _extra_tests)
 assert ROLLOUT_HTML.count("</tbody>") == 1
@@ -1314,7 +1341,7 @@ for key, skey, q in QUOTES:
     rows.append(f'| <a id="ev-{IDS[key]}"></a>{IDS[key]} | {md_cell(q)} | [{md_cell(title)}]({md_url(url + frag(q))}) | {date or "not captured in review"} | {where} |')
 table = (f"{QUOTES_BEGIN}\nGenerated by `scripts/build-mcp-governance-interactive.py` from the shared quote list. Do not edit by hand. "
          f"{len(QUOTES)} quotes, checked {CHECKED}: {SAFE_COUNT} support released capabilities, {PREVIEW_COUNT} cover pilot features and {len(historical)} preserve earlier documentation" + (f"; {len(_unavailable)} unverified because the source was unavailable" if _unavailable else "") + ". "
-         "Links request the quoted passage with browser text fragments. Page date is the date the source page shows.\n\n"
+         "Links request the quoted passage with browser text fragments. Page date is the date the source page showed when it was captured.\n\n"
          "| Id | Quote | Source | Page date | Design |\n|---|---|---|---|---|\n" + "\n".join(rows) + f"\n{QUOTES_END}")
 notes = NOTES.read_text(encoding="utf-8")
 if QUOTES_BEGIN not in notes or QUOTES_END not in notes:

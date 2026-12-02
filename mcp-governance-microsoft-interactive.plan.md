@@ -115,3 +115,9 @@ This workspace again denied a local branch switch because `.git/index.lock` cann
 
 - [x] Review rounds by five personas until two rounds in a row had no findings (rounds 13 and 14); fix verified findings in the builders; rebuild; record in the fact check.
 - Open, outside this review: the first page may share the Defender status, GitHub switch, hook wording, device network link, private backend and figure description issues. Its connector and API Management resources statements were not checked. The threat model page's statements were not compared with these changes.
+
+## 1 Dec 2026, statement review
+
+- [x] Round 1: check every statement, verify findings with other personas, fix in the builders.
+- [ ] Repeat rounds until two in a row have no findings; move the documentation date after the source recheck.
+- Open, outside this review: the first page shares the web fetch approval wording, the Copilot Studio confirmation scope and Kusto sentence, and the cloud agent managed-policy sentence.

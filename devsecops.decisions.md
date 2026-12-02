@@ -121,3 +121,17 @@ Two confirmed fixes in the agentic intro: the DevSecOps view is now described co
 
 - The `recommendation` tags and their tag key row are removed. Reason (owner): a recommendation is implicit, while exceptions such as `unverified`, `inference` and `preview` stay tagged. Advice is worded as advice.
 - Superseded: the `recommendation` tag on the human gates. The gates now read "Have a person ...".
+
+## 2 Dec 2026, readability and unified risk table layout
+
+- Glossed `DPIA`, `SBOM`, `provenance`, `CI` and `digest` in plain English on first use in the main views.
+- Converted `#agentic-risk-audit` from ten separate three-column tables into the same single ten-row `.risk-table` (`Phase | Governance risks | Secure development risks`) with `<details>` disclosures used on the DevSecOps tab. Each `<summary>` leads with a bold plain-English short title (matching `#agent-risks` where indexed), all existing `agent-risk-*` and `agentic-audit-agentic-*` IDs are preserved, targeted `<details>` auto-open on hash navigation, and each Agentic phase panel links to its risk row with counts.
+- Removed duplicate case summaries in the DevSecOps `.risk-evidence` blocks while keeping all verbatim quotes, caveats and unique primary-source links.
+- Stacked `.risk-table` into single-column cards below `560px` and removed the unused `.risk-audit-table` styles.
+- Removed `max-width` from paragraph selectors (`.hero p`, `.ai-note`, `.present-scenario`, `.present-question`, `.present-answer`) to follow `AGENTS.md` full-width text rules.
+
+## 2 Dec 2026, risk register review (54 DevSecOps, 23 Agentic)
+
+- Removed 8 weak, duplicate or overly theoretical risks: `risk-m-g5` (ClickUp duplicate-report closure with no reported abuse), `agent-risk-ab-g1` (AWS-2025-015, non-agent build token already in `risk-b-t2`), `agent-risk-ab-t1` and `agent-risk-ar-t1` (unverified agent provenance/release analogues already covered in DevSecOps), `agent-risk-at-t2` and `agent-risk-am-t2` (frontier-eval agent collusion/log falsification run with reduced safeguards), `agent-risk-ao-t1` (non-technical recovery-advice hallucination with no realized harm), and `agent-risk-ax-g1` (inferred shutdown duplicate of `agent-risk-am-g1`). Blank cells stay blank, matching the 15 November 2026 decision.
+- Moved 3 risks to match Governance vs. Secure development character: `risk-p-t2` (Plan data scoping → Governance), `risk-o-g1` (key rotation → Secure development), and `agent-risk-ad-g1` (API lacking delayed deletion → Secure development).
+- Tightened 24 risk summaries across both views so every risk connects its failure to a concrete business consequence supported by its cited source.

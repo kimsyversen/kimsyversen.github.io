@@ -158,3 +158,11 @@ A tag is removed only when a quoted source states the claim, or the claim was na
 - The documentation date stays 2026-11-19: quotes were fetched again, but statements about missing source coverage, uncited statements and new announcements were not checked.
 - Defender on Agent 365 tool servers is shown as released, because Microsoft labels it GA. The box stays in the preview view, since the pilot reaches it through preview BYO registration.
 - Where two Microsoft pages differ on MCP resources in API Management, the page states both instead of choosing one.
+
+## 1 Dec 2026, statement review
+
+- Changes stay in the interactive page's builder modules. The shared first-page builder is unchanged.
+- New quotes take explicit ids from V336 so earlier ids and links stay put.
+- API Management content safety is a gateway control at layers 3 and 6, because Microsoft's release notes list MCP support as generally available. The page states that its policy page documents no indirect prompt injection check for tool results.
+- Foundry tool controls are added as a preview control. The released design does not depend on them.
+- Where Microsoft or GitHub pages differ (per-tool blocking gateway, threat protection prerequisites, evaluator failure, cloud agent settings), the page states each position.

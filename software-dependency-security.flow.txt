@@ -1,23 +1,22 @@
 Dependency lifecycle
 
-Review the need and risk before approving a version. Build and release
-the approved copy. During monitoring, send changes back through review,
-contain a suspected compromise, and retire dependencies after last use.
+A developer can try a package locally. The shared checks decide whether
+its proposed use can go through the normal release, needs a review or
+must stop. Monitor released versions and act when their risk changes.
 
-Assess need and risk <----------+
-  |                             |
-  v                             |
-Approve? -- no --> Stop         |
-  | yes                         |
-  v                             |
-Build, test and release         |
-  |                             |
-  v                             |
-Monitor --- update or change ---+
-  |
-  +-- suspect compromise --> Contain
-  |
-  +-- last use ends -------> Retire
+Try a dependency
+       |
+       v
+Submit the change
+       |
+       v
+Required checks --> Review or block
+       | allow
+       v
+Release the tested copy
+       |
+       v
+Monitor --> Update, contain, retire
 
 Receipt service example
 
@@ -26,5 +25,5 @@ decoder. The packaging tool is a separate dependency used at build time.
 
 Receipt service
 |-- PDF reader
-|   `-- Image decoder
-`-- Packaging tool
+|   `-- Image decoder   (indirect)
+`-- Packaging tool      (build only)
