@@ -96,22 +96,49 @@ tbody tr:nth-child(even){background:#f3f6ef}
 .mandatory-controls td:nth-child(2){min-width:12rem}
 .mandatory-controls td:nth-child(3){min-width:13rem}
 .mandatory-controls{--second-column:"Applies to";--third-column:"Pass condition"}
+.deployment-matrix{--second-column:"Local (stdio)";--third-column:"Local (Streamable HTTP)";--fourth-column:"Internally hosted";--fifth-column:"Externally hosted"}
+.deployment-matrix th:first-child{min-width:14rem}
+.deployment-matrix td{min-width:8.25rem;overflow-wrap:normal}
+.deployment-matrix th small,.deployment-matrix td small{display:block;margin-top:.2rem;color:var(--muted);font-weight:400;font-size:.82rem;line-height:1.38}
+.deployment-matrix tr.matrix-total>*{background:#e7f0e5;font-weight:650}
+.status-badge{display:inline-block;padding:.12rem .45rem;border-radius:.3rem;font:700 .73rem/1.35 var(--mono);letter-spacing:.03em;white-space:nowrap;vertical-align:baseline}
+.status-badge.is-req{background:#e3f1e9;color:#145b49}
+.status-badge.is-cond{background:#f5eddb;color:#765525}
+.status-badge.is-na{background:transparent;padding-inline:0;color:var(--muted);font-weight:500}
+.status-badge.is-op{background:#eaf0fa;color:#2d538d}
+.row-status{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.32rem}
+.mandatory-controls tbody tr.is-first-visible>*{border-top:0}
+.control-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:.85rem 0 .45rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.4rem}
+.filter-pill{padding:.4rem .72rem;border:1px solid var(--line);border-radius:.4rem;background:var(--white);color:var(--ink);font:inherit;font-size:.84rem;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.filter-pill:hover{border-color:var(--green);background:#edf3e9;color:var(--green)}
+.filter-pill[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:var(--white)}
+.filter-pill:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.toolbar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem}
+.toolbar-actions .bulk-toggle{margin:0}
+.required-only{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:600;color:var(--ink);cursor:pointer}
+.required-only input{accent-color:var(--green);width:1rem;height:1rem;margin:0}
+.filter-summary{margin:.2rem 0 .55rem;color:var(--muted);font-size:.88rem}
+.filter-summary strong{color:var(--ink)}
 [aria-labelledby="recommended-controls"]{--second-column:"Recommendation"}
-#scanning-applicability-matrix{--second-column:"Local or internally hosted";--third-column:"Externally hosted"}
+#scanning-applicability-matrix{--second-column:"Local (stdio or Streamable HTTP) or internally hosted";--third-column:"Externally hosted"}
 .assessment-domain{--second-column:"Verification method";--third-column:"Automation"}
 [aria-labelledby="supporting-documentation"]{--second-column:"Purpose";--third-column:"Audience"}
 @media screen and (max-width:700px){
-  .table-scroll.roomy .stack-table{min-width:0}
+  .table-scroll.roomy .stack-table,.stack-table{display:block;min-width:0}
   .stack-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .stack-table tbody,.stack-table tbody tr{display:block}
   .stack-table tbody tr{padding:.85rem}
   .stack-table tbody tr+tr{border-top:1px solid var(--line)}
-  .stack-table tbody tr>*{display:block;min-width:0;border:0;padding:0}
+  .stack-table tbody tr>*,.mandatory-controls tbody tr>*,.deployment-matrix tbody tr>*{display:block;min-width:0;border:0;padding:0;overflow-wrap:anywhere}
+  .mandatory-controls th:first-child,.mandatory-controls td:nth-child(2),.mandatory-controls td:nth-child(3),.deployment-matrix th:first-child,.deployment-matrix td{min-width:0}
   .stack-table tbody th{font-size:1rem}
   .stack-table tbody td{margin-top:.55rem}
   .stack-table td::before{display:block;color:var(--muted);font-size:.82rem;font-weight:650}
   .stack-table td:nth-child(2)::before{content:var(--second-column) / ""}
   .stack-table td:nth-child(3)::before{content:var(--third-column) / ""}
+  .stack-table td:nth-child(4)::before{content:var(--fourth-column) / ""}
+  .stack-table td:nth-child(5)::before{content:var(--fifth-column) / ""}
 }
 .document-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-block:1rem 0}
 .reference{padding:clamp(1rem,3.4vw,2.25rem);background:var(--white);border:1px solid var(--line);border-radius:.85rem;min-width:0}
@@ -311,7 +338,10 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .pane-meta{border:0;padding:0}
   .pane dl{display:flex;gap:1.4rem}
   .map-view .panes[hidden]{display:block!important}
-  .mast,.steps,.pane-nav,.workflow-map,.action-pop,footer a{display:none!important}
+  .mast,.steps,.pane-nav,.workflow-map,.action-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
+  .mandatory-group[hidden]{display:block!important}
+  .mandatory-controls tr[hidden]{display:table-row!important}
+  .row-status{display:none!important}
   .hero{padding:0}
   .reference{margin-top:.5rem}
   details::details-content{content-visibility:visible;display:block}
@@ -531,7 +561,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">Externally hosted</th><td><p>For example, the client connects over Streamable HTTP to a provider-operated endpoint. Record the endpoint and provider so the assessor knows who must supply evidence for server-side controls.</p></td></tr>
           </tbody>
           </table></div>
-          <p data-for="classify-where">Apply the <a href="#mandatory-controls-for-production-approval">production connection checks</a> for the recorded transport, including HTTP listeners on a workstation or private network.</p>
+          <p data-for="classify-where">Apply the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> for the recorded deployment and transport: <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-stdio">Local (stdio)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-http">Local (Streamable HTTP)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="internal">Internally hosted</a> or <a href="#mandatory-controls-for-production-approval" data-filter-deploy="external">Externally hosted</a>.</p>
           <h4 data-for="classify-risk">Proposed risk levels</h4>
           <p data-for="classify-access">Check what the execution identity (the account running the server) and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.</p>
           <dl class="criteria" data-for="classify-risk">
@@ -723,23 +753,140 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <li><div><b>Send the assessment to the approver.</b> For each selected control, <a href="#4-evaluate-and-record-evidence">record the result and supporting evidence</a>. Send the proposed baseline with your recommendation, identifying unresolved controls and any safeguards needed for approval.</div></li>
           </ol>
           <h4 id="mandatory-controls-for-production-approval"><a class="sec-link" href="#mandatory-controls-for-production-approval">Mandatory controls for production approval</a></h4>
-          <p>For each applicable control, compare the observed result with the pass condition and record the evidence. Controls are grouped by the four assessment domains. If the security team adds a mandatory control, define when it applies and what evidence will count as a pass before testing.</p>
-          <button class="bulk-toggle" id="expand-mandatory-controls" type="button" aria-controls="mandatory-identity-and-authentication mandatory-permissions-and-tool-surface mandatory-provenance-and-supply-chain mandatory-change-control" aria-expanded="false" hidden>Expand all control groups</button>
+          <p>For each applicable control, compare the observed result with the pass condition and record the evidence. If the security team adds a mandatory control, define when it applies and what evidence will count as a pass before testing.</p>
+          <div class="table-scroll roomy" id="mandatory-controls-by-deployment" tabindex="0" role="region" aria-label="Mandatory controls by deployment model"><table class="stack-table deployment-matrix">
+          <thead>
+            <tr>
+              <th scope="col">Control or group</th>
+              <th scope="col">Local (stdio)</th>
+              <th scope="col">Local (Streamable HTTP)</th>
+              <th scope="col">Internally hosted</th>
+              <th scope="col">Externally hosted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Core controls (7)<small>Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation</small></th>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span><small>Operator evidence for Access limits</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">Local process launch</a></th>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">Workstation HTTP listener</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">Network transport</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-req">Required</span><small>HTTPS on loopback</small></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">HTTP origin validation</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-cond">If used</span><small>Streamable HTTP</small></td>
+              <td><span class="status-badge is-cond">If used</span><small>Streamable HTTP</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">HTTP header consistency</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-cond">If used</span><small>MCP 2026-07-28</small></td>
+              <td><span class="status-badge is-cond">If used</span><small>Streamable HTTP, MCP 2026-07-28</small></td>
+              <td><span class="status-badge is-cond">If used</span><small>Streamable HTTP, MCP 2026-07-28</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">OAuth and token controls (4)</a><small>Discovery destinations, PKCE, proxy consent, token handling</small></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-cond">If used</span><small>MCP OAuth or proxy</small></td>
+              <td><span class="status-badge is-cond">If used</span><small>MCP OAuth or proxy</small></td>
+              <td><span class="status-badge is-cond">If used</span><small>MCP OAuth or proxy</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-provenance-and-supply-chain">Artifact integrity</a></th>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-change-control">Production administration</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span><small>Operator evidence</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-identity-and-authentication">Provider custody of credentials</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-cond">If used</span><small>Provider holds downstream credentials</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-permissions-and-tool-surface">Tenant isolation</a></th>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-na">—</span></td>
+              <td><span class="status-badge is-cond">If used</span><small>Multi-tenant</small></td>
+              <td><span class="status-badge is-cond">If used</span><small>Multi-tenant; provider evidence</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#mandatory-permissions-and-tool-surface">User, data and host controls (7)</a><small>Downstream user access, Resource read authorization, Permitted data use, User consent, Elicitation, URL elicitation, Human approval</small></th>
+              <td><span class="status-badge is-cond">If used</span></td>
+              <td><span class="status-badge is-cond">If used</span></td>
+              <td><span class="status-badge is-cond">If used</span></td>
+              <td><span class="status-badge is-cond">If used</span></td>
+            </tr>
+            <tr class="matrix-total">
+              <th scope="row">Total applicable (of 27)</th>
+              <td>9 required<small>7 if used · 11 N/A</small></td>
+              <td>11 required<small>12 if used · 4 N/A</small></td>
+              <td>10 required<small>14 if used · 3 N/A</small></td>
+              <td>9 required<small>15 if used · 3 N/A</small></td>
+            </tr>
+          </tbody>
+          </table></div>
+          <div class="control-toolbar" id="mandatory-control-toolbar" hidden>
+            <div class="filter-group" role="group" aria-label="Deployment model">
+              <button type="button" class="filter-pill" data-deploy="all" aria-pressed="true">All deployments (27)</button>
+              <button type="button" class="filter-pill" data-deploy="local-stdio" aria-pressed="false">Local (stdio)</button>
+              <button type="button" class="filter-pill" data-deploy="local-http" aria-pressed="false">Local (Streamable HTTP)</button>
+              <button type="button" class="filter-pill" data-deploy="internal" aria-pressed="false">Internally hosted</button>
+              <button type="button" class="filter-pill" data-deploy="external" aria-pressed="false">Externally hosted</button>
+            </div>
+            <div class="toolbar-actions">
+              <label class="required-only" id="mandatory-required-only-wrap" hidden><input type="checkbox" id="mandatory-required-only"> Required only</label>
+              <button class="bulk-toggle" id="expand-mandatory-controls" type="button" aria-controls="mandatory-identity-and-authentication mandatory-permissions-and-tool-surface mandatory-provenance-and-supply-chain mandatory-change-control" aria-expanded="false" hidden>Expand all control groups</button>
+            </div>
+          </div>
+          <p class="filter-summary" id="mandatory-filter-summary" aria-live="polite" hidden></p>
           <details class="mandatory-group" id="mandatory-identity-and-authentication"><summary>Identity and authentication (11 controls)</summary><div class="details-content">
         <div class="table-scroll" tabindex="0" role="region" aria-label="Identity and authentication mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">Pass condition</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Caller access</th><td>All integrations</td><td>Verify who can discover capabilities and who can invoke operations. Both must match the approved caller policy, including any explicitly permitted anonymous access.</td></tr>
-          <tr><th scope="row">Network transport</th><td>Network connections to an MCP server</td><td>Verify the endpoint’s identity and confirm that the connection is encrypted. For HTTP endpoints, verify that the client uses HTTPS and validates the server certificate, including on loopback.</td></tr>
-          <tr><th scope="row">Local process launch</th><td>Clients that launch a server process</td><td>Verify who controls the launch configuration, which account runs the server and which credentials it inherits. If the client accepts workspace configuration, verify that opening a project cannot launch an unapproved server. <a href="https://nhimg.org/local-mcp-server-security-guide">Local hardening guide</a></td></tr>
-          <tr><th scope="row">Workstation HTTP listener</th><td>HTTP services intended only for use on the same device</td><td>Verify that the local service accepts only HTTPS, binds only to loopback and authenticates callers. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint">MCP transport guidance</a></td></tr>
-          <tr><th scope="row">HTTP origin validation</th><td>Servers using Streamable HTTP</td><td>Verify that the server returns HTTP 403 when a request includes an invalid <code>Origin</code> header.</td></tr>
-          <tr><th scope="row">HTTP header consistency</th><td>Streamable HTTP using MCP revision 2026-07-28</td><td>Verify that the server rejects a mismatch between a required request header and its corresponding body value with HTTP 400 and the JSON-RPC error <code>HeaderMismatch</code>. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation">MCP server validation</a></td></tr>
-          <tr><th scope="row">OAuth discovery destinations</th><td>Clients that fetch OAuth discovery metadata</td><td>Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy.</td></tr>
-          <tr><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow</td><td>Verify that the client uses Proof Key for Code Exchange (PKCE) and selects <code>S256</code> when technically capable. Confirm that it stops before authorization if authorization server metadata does not advertise a usable PKCE challenge method.</td></tr>
-          <tr><th scope="row">OAuth proxy consent</th><td>MCP proxies using a static upstream client ID for dynamically registered MCP clients</td><td>Approve one client for a test user. Verify that the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server.</td></tr>
-          <tr><th scope="row">Token handling</th><td>Servers accepting MCP OAuth access tokens</td><td>Check that the server rejects invalid tokens, including expired tokens and those issued by an untrusted issuer or for another audience. With a valid token, verify that it rejects operations outside the token’s scope. For downstream calls, verify that the server never forwards the inbound MCP token and uses a separate credential scoped to the API and operation whenever authentication is required.</td></tr>
-          <tr><th scope="row">Provider custody of credentials</th><td>Third-party services that hold downstream credentials</td><td>Obtain evidence of how the provider protects and revokes the credentials it holds. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Caller access</th><td>All integrations</td><td>Verify who can discover capabilities and who can invoke operations. Both must match the approved caller policy, including any explicitly permitted anonymous access.</td></tr>
+          <tr data-local-stdio="no" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Network transport</th><td>Local (Streamable HTTP), internally hosted and externally hosted (all network connections)</td><td>Verify the endpoint’s identity and confirm that the connection is encrypted. For HTTP endpoints, verify that the client uses HTTPS and validates the server certificate, including on loopback.</td></tr>
+          <tr data-local-stdio="req" data-local-http="no" data-internal="no" data-external="no"><th scope="row">Local process launch</th><td>Local (stdio) and any client that launches a server process</td><td>Verify who controls the launch configuration, which account runs the server and which credentials it inherits. If the client accepts workspace configuration, verify that opening a project cannot launch an unapproved server. <a href="https://nhimg.org/local-mcp-server-security-guide">Local hardening guide</a></td></tr>
+          <tr data-local-stdio="no" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Workstation HTTP listener</th><td>Local (Streamable HTTP) — HTTP services intended only for use on the same device</td><td>Verify that the local service accepts only HTTPS, binds only to loopback and authenticates callers. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint">MCP transport guidance</a></td></tr>
+          <tr data-local-stdio="no" data-local-http="req" data-internal="cond" data-external="cond"><th scope="row">HTTP origin validation</th><td>Local (Streamable HTTP), and internally or externally hosted servers using Streamable HTTP</td><td>Verify that the server returns HTTP 403 when a request includes an invalid <code>Origin</code> header.</td></tr>
+          <tr data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">HTTP header consistency</th><td>Local (Streamable HTTP), internally hosted or externally hosted servers using Streamable HTTP with MCP revision 2026-07-28</td><td>Verify that the server rejects a mismatch between a required request header and its corresponding body value with HTTP 400 and the JSON-RPC error <code>HeaderMismatch</code>. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation">MCP server validation</a></td></tr>
+          <tr data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth discovery destinations</th><td>Clients that fetch OAuth discovery metadata (HTTP transports)</td><td>Verify that the client restricts metadata and endpoint requests to approved destinations. Check resolved addresses and each redirect against the same network policy.</td></tr>
+          <tr data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow (HTTP transports)</td><td>Verify that the client uses Proof Key for Code Exchange (PKCE) and selects <code>S256</code> when technically capable. Confirm that it stops before authorization if authorization server metadata does not advertise a usable PKCE challenge method.</td></tr>
+          <tr data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth proxy consent</th><td>MCP proxies using a static upstream client ID for dynamically registered MCP clients (HTTP transports)</td><td>Approve one client for a test user. Verify that the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server.</td></tr>
+          <tr data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Token handling</th><td>Servers accepting MCP OAuth access tokens (HTTP transports)</td><td>Check that the server rejects invalid tokens, including expired tokens and those issued by an untrusted issuer or for another audience. With a valid token, verify that it rejects operations outside the token’s scope. For downstream calls, verify that the server never forwards the inbound MCP token and uses a separate credential scoped to the API and operation whenever authentication is required.</td></tr>
+          <tr data-local-stdio="no" data-local-http="no" data-internal="no" data-external="cond" data-external-op="1"><th scope="row">Provider custody of credentials</th><td>Externally hosted services that hold downstream credentials</td><td>Obtain evidence of how the provider protects and revokes the credentials it holds. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#identity-and-authentication">Identity and authentication signals</a>.</p>
@@ -748,16 +895,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll" tabindex="0" role="region" aria-label="Permissions and tool surface mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">Pass condition</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Access limits</th><td>All integrations</td><td>Record the execution identity’s permitted system and network access, then test that the intended production configuration enforces those limits, including filesystem access and outbound connections. For externally hosted servers, test the restrictions the client enforces and obtain evidence from the operator for the limits it enforces.</td></tr>
-          <tr><th scope="row">Downstream user access</th><td>Integrations acting on behalf of users</td><td>Use two test users who can call the same tool but have access to different records. Verify that each can act on permitted objects and that the downstream operation denies access to the other user’s restricted objects.</td></tr>
-          <tr><th scope="row">Tenant isolation</th><td>Any integration shared by multiple tenants</td><td>Select a test identity from each of two tenants. For unattended integrations, use workload identities. Verify that each can access its own records and that cross-tenant reads and writes are denied for the operations it supports. For provider-managed isolation, also obtain evidence that the provider separates tenant data and state. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></td></tr>
-          <tr><th scope="row">Resource read authorization</th><td>Servers exposing protected MCP resources</td><td>Use an authorized and an unauthorized identity to request the same test resource. Verify that the authorized identity can read the resource and the unauthorized identity is denied access. Cover applicable URI sources, including templates and links returned by tools. If the production client or gateway caches reads, repeat the unauthorized request after the authorized read has populated the cache. Verify that the cache returns no private content to the unauthorized identity.</td></tr>
-          <tr><th scope="row">Permitted data use</th><td>Integrations that access or transmit data</td><td>Record the applicable data-handling rule and evidence that it permits the intended use and recipients. Resolve unclear cases with the data owner before approval.</td></tr>
-          <tr><th scope="row">User consent</th><td>Hosts invoking tools or sharing user data</td><td>Verify that the host obtains explicit user consent covering the tool use and data sharing. Confirm that it blocks calls or disclosures outside that consent.</td></tr>
-          <tr><th scope="row">Requests for user input (elicitation)</th><td>Integrations with elicitation enabled</td><td>Verify that the host identifies the requesting server and lets the user decline or cancel. For forms, check that users can review and edit their replies and that the server never requests secrets such as passwords or API keys.</td></tr>
-          <tr><th scope="row">URL elicitation</th><td>Integrations with URL mode enabled</td><td>Verify that the host shows the full URL, never prefetches it or its metadata and opens it only with explicit consent. Check that the MCP client and model cannot inspect the opened page or the user’s input. For authorization flows, verify that only the user who started the request can complete it.</td></tr>
-          <tr><th scope="row">Human approval for sensitive actions</th><td>Tool actions that policy requires a person to approve</td><td>Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action.</td></tr>
-          <tr><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td>For servers exposing tools, verify that calls above the configured invocation rate are throttled or rejected. For other integrations, verify that a configured resource limit stops or rejects excess work. If an operation requires authorization, test that it has no effect when authorization is denied or the check cannot complete.</td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Access limits</th><td>All integrations</td><td>Record the execution identity’s permitted system and network access, then test that the intended production configuration enforces those limits, including filesystem access and outbound connections. For externally hosted servers, test the restrictions the client enforces and obtain evidence from the operator for the limits it enforces.</td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Downstream user access</th><td>Integrations acting on behalf of users</td><td>Use two test users who can call the same tool but have access to different records. Verify that each can act on permitted objects and that the downstream operation denies access to the other user’s restricted objects.</td></tr>
+          <tr data-local-stdio="no" data-local-http="no" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Tenant isolation</th><td>Internally or externally hosted integrations shared by multiple tenants</td><td>Select a test identity from each of two tenants. For unattended integrations, use workload identities. Verify that each can access its own records and that cross-tenant reads and writes are denied for the operations it supports. For provider-managed isolation, also obtain evidence that the provider separates tenant data and state. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Resource read authorization</th><td>Servers exposing protected MCP resources</td><td>Use an authorized and an unauthorized identity to request the same test resource. Verify that the authorized identity can read the resource and the unauthorized identity is denied access. Cover applicable URI sources, including templates and links returned by tools. If the production client or gateway caches reads, repeat the unauthorized request after the authorized read has populated the cache. Verify that the cache returns no private content to the unauthorized identity.</td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Permitted data use</th><td>Integrations that access or transmit data</td><td>Record the applicable data-handling rule and evidence that it permits the intended use and recipients. Resolve unclear cases with the data owner before approval.</td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">User consent</th><td>Hosts invoking tools or sharing user data</td><td>Verify that the host obtains explicit user consent covering the tool use and data sharing. Confirm that it blocks calls or disclosures outside that consent.</td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Requests for user input (elicitation)</th><td>Integrations with elicitation enabled</td><td>Verify that the host identifies the requesting server and lets the user decline or cancel. For forms, check that users can review and edit their replies and that the server never requests secrets such as passwords or API keys.</td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">URL elicitation</th><td>Integrations with URL mode enabled</td><td>Verify that the host shows the full URL, never prefetches it or its metadata and opens it only with explicit consent. Check that the MCP client and model cannot inspect the opened page or the user’s input. For authorization flows, verify that only the user who started the request can complete it.</td></tr>
+          <tr data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Human approval for sensitive actions</th><td>Tool actions that policy requires a person to approve</td><td>Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action.</td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td>For servers exposing tools, verify that calls above the configured invocation rate are throttled or rejected. For other integrations, verify that a configured resource limit stops or rejects excess work. If an operation requires authorization, test that it has no effect when authorization is denied or the check cannot complete.</td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#permissions-and-tool-surface">Permissions and tool surface signals</a>.</p>
@@ -766,8 +913,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll" tabindex="0" role="region" aria-label="Provenance and supply chain mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">Pass condition</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Publisher or operator identity</th><td>All integrations</td><td>Verify who published the artifact or operates the service. Record the reviewed artifact or endpoint in the proposed baseline.</td></tr>
-          <tr><th scope="row">Artifact integrity</th><td>Executable artifacts under organizational control</td><td>Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.</td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Publisher or operator identity</th><td>All integrations</td><td>Verify who published the artifact or operates the service. Record the reviewed artifact or endpoint in the proposed baseline.</td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="no"><th scope="row">Artifact integrity</th><td>Local (stdio), local (Streamable HTTP) and internally hosted (executable artifacts under organizational control)</td><td>Verify the identity and integrity of the artifact and its resolved executable dependencies using digests or other integrity evidence.</td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#provenance-and-supply-chain">Provenance and supply chain signals</a>.</p>
@@ -776,10 +923,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll" tabindex="0" role="region" aria-label="Change control mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">Pass condition</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Production administration</th><td>Internally or externally hosted services</td><td>Identify who can deploy or administer the service. Verify that production privileges are restricted and that logs identify who used them. Review internal access records for a service you operate, or obtain evidence from the provider. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></td></tr>
-          <tr><th scope="row">Enforcement of restrictions</th><td>All integrations</td><td>Test that the intended production policy permits only approved servers and configurations, and enforces each integration restriction, such as denying a write under read-only access. Where the agent reads untrusted content, use representative input to confirm that an out-of-scope action stays blocked and any required human approval still applies.</td></tr>
-          <tr><th scope="row">Action traceability</th><td>All integrations</td><td>Using the logging configuration intended for production, the reviewer traces a representative test action from the initiating user or accountable workload owner through the operation requested, authorization decision and outcome.</td></tr>
-          <tr><th scope="row">Revocation</th><td>All integrations</td><td>A test confirms that the platform team can disable the integration and cut off its access.</td></tr>
+          <tr data-local-stdio="no" data-local-http="no" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Production administration</th><td>Internally or externally hosted services</td><td>Identify who can deploy or administer the service. Verify that production privileges are restricted and that logs identify who used them. Review internal access records for a service you operate, or obtain evidence from the provider. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Enforcement of restrictions</th><td>All integrations</td><td>Test that the intended production policy permits only approved servers and configurations, and enforces each integration restriction, such as denying a write under read-only access. Where the agent reads untrusted content, use representative input to confirm that an out-of-scope action stays blocked and any required human approval still applies.</td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Action traceability</th><td>All integrations</td><td>Using the logging configuration intended for production, the reviewer traces a representative test action from the initiating user or accountable workload owner through the operation requested, authorization decision and outcome.</td></tr>
+          <tr data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Revocation</th><td>All integrations</td><td>A test confirms that the platform team can disable the integration and cut off its access.</td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#change-control">Change control signals</a>.</p>
@@ -796,7 +943,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <li><strong>Risk-based.</strong> Choose the depth of testing from the exposure, effective privileges and potential impact. Record your reasoning.</li>
         </ul>
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table class="stack-table">
-        <thead><tr><th scope="col">Technique</th><th scope="col">Local or internally hosted</th><th scope="col">Externally hosted</th></tr></thead>
+        <thead><tr><th scope="col">Technique</th><th scope="col">Local (stdio or Streamable HTTP) or internally hosted</th><th scope="col">Externally hosted</th></tr></thead>
         <tbody>
           <tr><th scope="row">Provenance and identity verification</th><td>Required</td><td>Required</td></tr>
           <tr><th scope="row">Dependency inventory and vulnerability scanning</th><td>Required</td><td>If available</td></tr>
@@ -968,23 +1115,146 @@ const mapView = new URLSearchParams(location.search).get('view') !== 'detail';
 const bindBulkToggle = (buttonId, selector, expandLabel, collapseLabel) => {
   const button = document.getElementById(buttonId);
   const items = [...document.querySelectorAll(selector)];
-  if (!button || !items.length) return;
+  if (!button || !items.length) return () => {};
+  const visibleItems = () => items.filter((item) => !item.hidden);
   const update = () => {
-    const allOpen = items.every((item) => item.open);
+    const visible = visibleItems();
+    const allOpen = visible.length > 0 && visible.every((item) => item.open);
     button.textContent = allOpen ? collapseLabel : expandLabel;
     button.setAttribute('aria-expanded', String(allOpen));
   };
   button.hidden = false;
   button.addEventListener('click', () => {
-    const open = !items.every((item) => item.open);
-    for (const item of items) item.open = open;
+    const visible = visibleItems();
+    const open = !visible.every((item) => item.open);
+    for (const item of visible) item.open = open;
     update();
   });
   for (const item of items) item.addEventListener('toggle', update);
   update();
+  return update;
 };
-bindBulkToggle('expand-mandatory-controls', '.mandatory-group', 'Expand all control groups', 'Collapse all control groups');
+const updateMandatoryBulk = bindBulkToggle('expand-mandatory-controls', '.mandatory-group', 'Expand all control groups', 'Collapse all control groups');
 bindBulkToggle('expand-assessment-domains', '.assessment-domain', 'Expand all domains', 'Collapse all domains');
+
+const DEPLOY_PROFILES = {
+  'local-stdio': { attr: 'localStdio', label: 'Local (stdio)' },
+  'local-http': { attr: 'localHttp', label: 'Local (Streamable HTTP)' },
+  'internal': { attr: 'internal', label: 'Internally hosted' },
+  'external': { attr: 'external', label: 'Externally hosted' },
+};
+const mandatoryToolbar = document.getElementById('mandatory-control-toolbar');
+const mandatorySummary = document.getElementById('mandatory-filter-summary');
+const requiredOnlyWrap = document.getElementById('mandatory-required-only-wrap');
+const requiredOnlyInput = document.getElementById('mandatory-required-only');
+const mandatoryGroups = [...document.querySelectorAll('.mandatory-group')];
+const deployButtons = [...document.querySelectorAll('.filter-pill[data-deploy]')];
+let activeDeploy = 'all';
+let preFilterOpen = null;
+
+const makeBadge = (text, cls) => {
+  const span = document.createElement('span');
+  span.className = `status-badge ${cls}`;
+  span.textContent = text;
+  return span;
+};
+
+const applyMandatoryFilter = (deploy, { autoOpen = true } = {}) => {
+  const profile = DEPLOY_PROFILES[deploy];
+  const wasAll = activeDeploy === 'all';
+  activeDeploy = profile ? deploy : 'all';
+
+  for (const btn of deployButtons) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.deploy === activeDeploy));
+  }
+
+  if (!profile) {
+    requiredOnlyInput.checked = false;
+    requiredOnlyWrap.hidden = true;
+    mandatorySummary.hidden = true;
+    for (const group of mandatoryGroups) {
+      group.hidden = false;
+      const summary = group.querySelector('summary');
+      if (summary.dataset.defaultLabel) summary.textContent = summary.dataset.defaultLabel;
+      for (const row of group.querySelectorAll('tbody tr')) {
+        row.hidden = false;
+        row.classList.remove('is-first-visible');
+        row.querySelector('.row-status')?.remove();
+      }
+      if (preFilterOpen && group.id in preFilterOpen) group.open = preFilterOpen[group.id];
+    }
+    preFilterOpen = null;
+    updateMandatoryBulk();
+    return;
+  }
+
+  if (wasAll) {
+    preFilterOpen = Object.fromEntries(mandatoryGroups.map((group) => [group.id, group.open]));
+  }
+  requiredOnlyWrap.hidden = false;
+  const reqOnly = requiredOnlyInput.checked;
+  let totalReq = 0;
+  let totalCond = 0;
+  let totalNa = 0;
+
+  for (const group of mandatoryGroups) {
+    const summary = group.querySelector('summary');
+    if (!summary.dataset.defaultLabel) summary.dataset.defaultLabel = summary.textContent;
+    const baseName = summary.dataset.defaultLabel.replace(/\s*\([^)]*\)$/, '');
+    let groupReq = 0;
+    let groupCond = 0;
+    let firstVisible = true;
+
+    for (const row of group.querySelectorAll('tbody tr')) {
+      const status = row.dataset[profile.attr] || 'no';
+      if (status === 'req') totalReq += 1;
+      else if (status === 'cond') totalCond += 1;
+      else totalNa += 1;
+
+      const visible = status === 'req' || (status === 'cond' && !reqOnly);
+      row.hidden = !visible;
+      row.classList.toggle('is-first-visible', visible && firstVisible);
+      const headingCell = row.querySelector('th');
+      headingCell.querySelector('.row-status')?.remove();
+      if (visible) {
+        firstVisible = false;
+        if (status === 'req') groupReq += 1;
+        else groupCond += 1;
+        const wrap = document.createElement('span');
+        wrap.className = 'row-status';
+        wrap.append(makeBadge(status === 'req' ? 'Required' : 'If used', status === 'req' ? 'is-req' : 'is-cond'));
+        if (activeDeploy === 'external' && row.dataset.externalOp === '1') {
+          wrap.append(makeBadge('Operator evidence', 'is-op'));
+        }
+        headingCell.append(wrap);
+      }
+    }
+
+    const parts = [];
+    if (groupReq) parts.push(`${groupReq} required`);
+    if (groupCond) parts.push(`${groupCond} if used`);
+    group.hidden = parts.length === 0;
+    summary.textContent = parts.length ? `${baseName} (${parts.join(', ')})` : `${baseName} (none)`;
+    if (!group.hidden && autoOpen) group.open = true;
+  }
+
+  mandatorySummary.hidden = false;
+  const strong = document.createElement('strong');
+  strong.textContent = `${profile.label}: `;
+  const detail = reqOnly
+    ? `${totalReq} always required (${totalCond} if-used and ${totalNa} not applicable hidden).`
+    : `${totalReq} required, ${totalCond} if used (${totalNa} not applicable hidden).`;
+  mandatorySummary.replaceChildren(strong, document.createTextNode(detail));
+  updateMandatoryBulk();
+};
+
+if (mandatoryToolbar && deployButtons.length) {
+  mandatoryToolbar.hidden = false;
+  for (const btn of deployButtons) {
+    btn.addEventListener('click', () => applyMandatoryFilter(btn.dataset.deploy));
+  }
+  requiredOnlyInput.addEventListener('change', () => applyMandatoryFilter(activeDeploy, { autoOpen: false }));
+}
 const stepLinks = Array.from(document.querySelectorAll(mapView ? '.map-outcome' : '.steps a'));
 const panes = Array.from(document.querySelectorAll('.pane'));
 const paneGroup = document.querySelector('.panes');
@@ -1138,6 +1408,9 @@ function revealTarget(scroll) {
   else if (!hash) showStep(panes[0]);
 
   if (!target) return;
+  if (activeDeploy !== 'all' && target.closest('.mandatory-group')?.hidden) {
+    applyMandatoryFilter('all', { autoOpen: false });
+  }
   for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
     disclosure.open = true;
   }
@@ -1147,6 +1420,32 @@ function revealTarget(scroll) {
 if (!mapView) showStep(panes[0]);
 revealTarget(Boolean(location.hash));
 window.addEventListener('hashchange', () => revealTarget(true));
+
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+  const filterLink = event.target.closest('a[data-filter-deploy]');
+  if (filterLink) {
+    const deploy = filterLink.dataset.filterDeploy;
+    applyMandatoryFilter(deploy, { autoOpen: true });
+    const scrollTarget = mandatoryToolbar && !mandatoryToolbar.hidden ? mandatoryToolbar : document.getElementById(filterLink.hash.slice(1));
+    if (scrollTarget) {
+      event.preventDefault();
+      if (location.hash !== filterLink.hash) history.pushState(null, '', filterLink.hash);
+      scrollTarget.scrollIntoView();
+      mandatoryToolbar?.querySelector(`.filter-pill[data-deploy="${deploy}"]`)?.focus({ preventScroll: true });
+    }
+    return;
+  }
+  const hashLink = event.target.closest('a[href^="#"]');
+  if (hashLink && !hashLink.hasAttribute('data-step')) {
+    const target = document.getElementById(hashLink.hash.slice(1));
+    if (target) {
+      for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
+        disclosure.open = true;
+      }
+    }
+  }
+});
 
 document.querySelector('.flow').addEventListener('click', (event) => {
   const link = event.target.closest('a[data-step]');
