@@ -1,0 +1,81 @@
+Dependency management process — proactive and reactive supply chain flow
+
+Summary of flow:
+Two tracks (code dependencies and developer extensions) pass through one four-stage
+guardrail model. Stage 1 evaluates installs at a managed gateway or curated marketplace
+and routes them into Green (auto-allow), Yellow (allow with warning), or Red (hard block
+with a rare security exception path). Stage 2 runs automated PR and build checks
+(lockfiles, provenance badge, secret scanning, SBOM generation) before merge and deploy.
+Stage 3 continuously monitors SBOMs, lockfiles, cached packages, and endpoint extension
+inventories, routing routine CVEs to automated update PRs (looping back to Stage 2) and
+active exploits or compromises to Stage 4 rapid response (block/revoke, SBOM lookup,
+CI fail, secret rotation).
+
+                    +-------------------------------------------------------+
+                    |   TWO TRACKS, ONE GUARDRAIL MODEL                     |
+                    |   A. Code dependencies (npm, PyPI, Maven, containers) |
+                    |   B. Dev extensions (VS Code / JetBrains / CLIs)      |
+                    +---------------------------+---------------------------+
+                                                |
+                                                v
+  =======================================================================================
+  1. PROACTIVE: DISCOVER & INSTALL (At the edge — before code runs on a dev machine)
+  =======================================================================================
+    [Dev adds package or extension]
+                |
+                v
+    +-------------------------------------------------------------------+
+    |  Managed Gateway / Curated Marketplace                            |
+    |  - Code deps: Private proxy (blocks dependency confusion)         |
+    |  - Cooldown / quarantine (3–7 days for new versions; bypass CVE)  |
+    |  - Extensions: Verified publishers / org allowlist                |
+    |  - Automated checks: malware, typosquatting, install-script risk  |
+    +-------------------+-----------------------+-----------------------+
+                        |                       |                       |
+                 [GREEN: Clean]          [YELLOW: Soft risk]     [RED: High-conf bad]
+                        |                       |                       |
+                        v                       v                       v
+                  Auto-allowed           Allowed w/ warning       Blocked automatically
+                                         (dev sees health info)         |
+                                                                  Need exception?
+                                                                  -> Security review
+                                                                     (rare path)
+
+  =======================================================================================
+  2. PROACTIVE: COMMIT & CI/CD (Before merge / release)
+  =======================================================================================
+    [Pull Request / Build]
+                |
+                v
+    +-------------------------------------------------------------------+
+    |  Automated PR & Build Checks                                      |
+    |  - Lockfile & hash pinning enforced; disable postinstall scripts  |
+    |  - Provenance & health badge (publisher, SLSA/Sigstore, activity) |
+    |  - Secret scanning on repo, vendored deps & container layers      |
+    |  - Generate & store SBOM on every build                           |
+    +-----------------------------------+-------------------------------+
+                                        |
+                                        v
+                               [Merge & Deploy]
+
+  =======================================================================================
+  3. REACTIVE: CONTINUOUS MONITORING (Always on — even when nobody is pushing code)
+  =======================================================================================
+    +-------------------------------------------------------------------+
+    |  Continuous Scanning & Telemetry                                  |
+    |  - SBOM + lockfiles scanned daily for new CVEs, KEV, & malware    |
+    |  - Secret scanning on cached packages & built artifacts           |
+    |  - IDE extension inventory on dev endpoints                       |
+    |  - Automated update PRs (Renovate/Dependabot) w/ cooldown         |
+    +-----------------------------------+-------------------------------+
+                                        |
+                    +-------------------+-------------------+
+                    |                                       |
+         [Routine CVE / Stale dep]               [Compromised dep / extension
+                    |                             or active exploit (KEV)]
+                    v                                       |
+         Auto-PR to dev team                                v
+         (prioritized by reachability)       4. REACTIVE: RAPID RESPONSE
+         [loops back to Stage 2]             - Block version in proxy / revoke extension
+                                             - Query SBOMs to find all affected apps/devs
+                                             - Fail CI on revoked version + rotate secrets
