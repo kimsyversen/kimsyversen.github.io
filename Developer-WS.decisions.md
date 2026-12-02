@@ -174,3 +174,13 @@ The notes above use different names for the same passes. In Developer-WS.factche
 - Use the existing risk and disclosure anchors for links between controls. A link to a disclosure opens it, and keyboard activation moves focus to its summary below the sticky tabs.
 - Preserve the browser storage keys. Returning one risk to Not assessed removes that risk’s saved status. Reset still clears all ten statuses and returns focus to the Reset button.
 - Describe the interactive diagram’s flows in its caption. Keep detailed product evidence with the applicable checks, including the Remote Tunnels route in D13.
+
+
+## 2 December 2026, scope, residual risk and completeness fixes
+
+- Added `What you get and what remains` on the Risk map tab (`#scope-and-residual-risk`) with three subsections: `Scope and exclusions`, `What these controls give you`, and `Residual risk`. This puts the workstation scope, non-admin prerequisite, out-of-scope tools, 10-item vs D11–D17 split, and residual risk in one place rather than scattered across checklist bullets.
+- Kept `D10` visible under `All` in the attack-path filter and kept the 10-item `dev-status` tally and reset behaviour per the 27 November follow-up decisions; stated the D11–D17 boundary explicitly in both `Scope and exclusions` and `What a status means`.
+- Tightened `[inference]` subtitle lines on `Risk by zone`, `Risks and mitigations`, and `Workstation checklist` so the tag stands alone without repeating "are interpretations" or "are estimated", and noted unmapped OWASP categories (`ASI06` in D14; `ASI07`, `ASI08` and remaining MCP categories outside the 10-item checklist).
+- Strengthened non-preview guidance in D07 (and `Residual risk`): without `[preview]` managed sandbox enforcement, and on Windows, enforce isolation and egress outside VS Code using OS accounts, containers or VMs, and network controls.
+- Added concrete checks for non-npm install/build hooks (D01), workspace symlinks during dummy-secret tests (D04), and unauthenticated localhost services or sockets such as Docker (D07).
+- Kept `Sources checked 27 November 2026` on the page because this was a focused clarity and completeness pass built on already-verified sources, not a full recheck of all 38 sources. Updated the `index.html` entry `n2` date to 2 December 2026.

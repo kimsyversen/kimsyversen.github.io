@@ -2767,3 +2767,11 @@ Every sentence this check changed, pass by pass. `-` is the old sentence, `+` th
 - `-` {"t": "Researchers uncover 30+ flaws in AI coding tools (IDEsaster)", "u": "https://thehackernews.com/2025/12/researchers-uncover-30-flaws-in-ai.html", "n": "The Hacker News (December 2025)."}
 - `+` {"t": "Researcher uncovers 30+ flaws in AI coding tools (IDEsaster)", "u": "https://thehackernews.com/2025/12/researchers-uncover-30-flaws-in-ai.html", "n": "The Hacker News (December 2025)."}
 
+
+
+## 2 December 2026, scope and residual risk additions
+
+Focused clarity and completeness pass on `Developer-WS.html`. `Sources checked 27 November 2026` was kept unchanged because no full 38-source recheck was run.
+
+- `What you get and what remains` (`#scope-and-residual-risk`): synthesises claims already verified in the 10 November and 27 November checks (including VS Code agent sandboxing not being a VM boundary, `[preview]` status of managed sandbox enforcement and Windows sandbox, content exclusion not being filesystem isolation, `ChatToolsAutoApprove` VS Code 1.148.0 source reading `[inference]`, Defender process event gaps, and OpenTelemetry identity-capture disagreement) plus explicit scope boundaries and non-preview architecture advice. Verdict: OK (no new unverified vendor claims added).
+- `D01` (non-npm install/build hooks), `D04` (symlink dummy-secret test), `D07` (non-preview OS/container/VM/network fallback and unauthenticated localhost/Docker socket test), `#the-ten-risks` (unmapped OWASP categories), and `#statusdef` (D01–D10 vs D11–D17 tally boundary): advice and scope clarifications aligned with `AGENTS.md` §2, §3, and §6. Verdict: OK.
