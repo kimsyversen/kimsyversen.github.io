@@ -3,518 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dependency Management Process · Kim Syversen</title>
+<title>Dependency management process</title>
 <meta name="description" content="Interactive four-stage process for managing code dependencies and developer extensions with automated Green/Yellow/Red guardrails, continuous scanning, and rapid response.">
-<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17191C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500..700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
+/* Printed worksheet look shared with the other guides: paper, ink, hairline rules.
+   Semantic colour is restrained to the three gate outcomes and active paths. */
 :root{
   color-scheme:light;
-  --paper:#F6F3EC;
-  --surface:#FFFFFF;
-  --surface-alt:#EFECE3;
-  --ink:#1E2226;
-  --muted:#5B6066;
-  --line:#D5D1C7;
-  --rule:#1E2226;
+  --bg:#F3F0E8;
+  --surface:#FAF8F3;
+  --ink:#17150F;
+  --muted:#5F5A4F;
+  --line:#D2CCBE;
+  --rule:#17150F;
+  --hover:rgba(23,21,15,.045);
 
-  --blue:#263FC4;
-  --blue-bg:#EDF1FC;
-  --blue-border:#B7C4F4;
-
-  --teal:#0F6B7A;
-  --teal-bg:#E8F4F6;
-  --teal-border:#A6D5DD;
-
-  --green:#196B3E;
-  --green-bg:#EAF6EF;
-  --green-border:#A5D9BC;
-
-  --yellow:#9B5900;
-  --yellow-bg:#FDF4E3;
-  --yellow-border:#E8C684;
-
+  --green:#1D5C3A;
+  --green-wash:rgba(29,92,58,.08);
+  --yellow:#8A5600;
+  --yellow-wash:rgba(138,86,0,.09);
   --red:#B5321C;
-  --red-bg:#FCECE9;
-  --red-border:#E8B0A6;
+  --red-wash:rgba(181,50,28,.08);
+  --blue:#263FC4;
+  --blue-wash:rgba(38,63,196,.07);
 
-  --shadow:0 1px 2px rgba(30,34,38,.05),0 6px 20px rgba(30,34,38,.04);
-  --shadow-active:0 0 0 2px var(--blue),0 10px 26px rgba(38,63,196,.12);
-
-  --serif:"EB Garamond",Garamond,"Times New Roman",serif;
-  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --paper:#17191C;
-    --surface:#1F2328;
-    --surface-alt:#262B31;
-    --ink:#EFECE5;
-    --muted:#A3A9AF;
-    --line:#343A42;
-    --rule:#EFECE5;
+    --bg:#15140F;
+    --surface:#1C1B15;
+    --ink:#ECE7DB;
+    --muted:#A49E90;
+    --line:#37342C;
+    --rule:#ECE7DB;
+    --hover:rgba(236,231,219,.06);
 
-    --blue:#8EA4FF;
-    --blue-bg:#1D2542;
-    --blue-border:#3F539A;
-
-    --teal:#5ECAD9;
-    --teal-bg:#162D33;
-    --teal-border:#2B636E;
-
-    --green:#5CD692;
-    --green-bg:#152C20;
-    --green-border:#286444;
-
-    --yellow:#F2B84B;
-    --yellow-bg:#332612;
-    --yellow-border:#74541B;
-
-    --red:#F0806A;
-    --red-bg:#381D18;
-    --red-border:#7E3B2F;
-
-    --shadow:0 1px 2px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.22);
-    --shadow-active:0 0 0 2px var(--blue),0 10px 28px rgba(0,0,0,.42);
+    --green:#68C994;
+    --green-wash:rgba(104,201,148,.11);
+    --yellow:#E5B24C;
+    --yellow-wash:rgba(229,178,76,.11);
+    --red:#F07A60;
+    --red-wash:rgba(240,122,96,.12);
+    --blue:#96AAFF;
+    --blue-wash:rgba(150,170,255,.11);
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#17191C;
-  --surface:#1F2328;
-  --surface-alt:#262B31;
-  --ink:#EFECE5;
-  --muted:#A3A9AF;
-  --line:#343A42;
-  --rule:#EFECE5;
+  --bg:#15140F;
+  --surface:#1C1B15;
+  --ink:#ECE7DB;
+  --muted:#A49E90;
+  --line:#37342C;
+  --rule:#ECE7DB;
+  --hover:rgba(236,231,219,.06);
 
-  --blue:#8EA4FF;
-  --blue-bg:#1D2542;
-  --blue-border:#3F539A;
-
-  --teal:#5ECAD9;
-  --teal-bg:#162D33;
-  --teal-border:#2B636E;
-
-  --green:#5CD692;
-  --green-bg:#152C20;
-  --green-border:#286444;
-
-  --yellow:#F2B84B;
-  --yellow-bg:#332612;
-  --yellow-border:#74541B;
-
-  --red:#F0806A;
-  --red-bg:#381D18;
-  --red-border:#7E3B2F;
-
-  --shadow:0 1px 2px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.22);
-  --shadow-active:0 0 0 2px var(--blue),0 10px 28px rgba(0,0,0,.42);
+  --green:#68C994;
+  --green-wash:rgba(104,201,148,.11);
+  --yellow:#E5B24C;
+  --yellow-wash:rgba(229,178,76,.11);
+  --red:#F07A60;
+  --red-wash:rgba(240,122,96,.12);
+  --blue:#96AAFF;
+  --blue-wash:rgba(150,170,255,.11);
 }
 
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{
   margin:0;
-  background:var(--paper);
+  background:var(--bg);
   color:var(--ink);
-  font:400 1rem/1.55 var(--sans);
+  font:1rem/1.55 var(--body);
   -webkit-font-smoothing:antialiased;
 }
 .page{
-  max-width:1320px;
+  max-width:1220px;
   margin:0 auto;
-  padding:0 max(20px,env(safe-area-inset-right,0px)) 72px max(20px,env(safe-area-inset-left,0px));
+  padding:0 max(18px,env(safe-area-inset-right,0px)) 72px max(18px,env(safe-area-inset-left,0px));
 }
-a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:0.2em}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+a{
+  color:inherit;
+  text-decoration-color:var(--red);
+  text-decoration-thickness:1.5px;
+  text-underline-offset:3px;
+}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 h1,h2,h3,h4,p{margin:0}
-h1,h2{text-wrap:balance}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+h1{
+  font-size:clamp(2.3rem,5.8vw,4.3rem);
+  font-weight:800;font-stretch:92%;
+  line-height:.98;letter-spacing:-0.025em;
+}
+h2{
+  font-size:clamp(1.35rem,2.4vw,1.75rem);
+  font-weight:750;line-height:1.1;letter-spacing:-0.012em;
+}
+h3{font-size:1.05rem;font-weight:700;line-height:1.25}
+code,.mono{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+.lbl{
+  font:600 .72rem/1.3 var(--mono);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
 
 .skip{
-  position:absolute;z-index:20;top:12px;left:20px;
+  position:absolute;z-index:20;top:10px;left:18px;
   transform:translateY(-220%);
-  padding:10px 16px;background:var(--surface);border:1px solid var(--blue);
-  border-radius:6px;text-decoration:none;font-weight:600;
+  padding:8px 14px;background:var(--bg);border:1px solid var(--rule);
+  text-decoration:none;font-size:.86rem;
 }
 .skip:focus{transform:none}
 
 /* Top bar */
 .topbar{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   padding:16px 0;border-bottom:1px solid var(--line);
-  font-size:.84rem;color:var(--muted);
+  font-size:.85rem;color:var(--muted);
 }
 .topbar-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.back-index{
-  color:var(--ink);text-decoration:none;font-weight:500;
-  display:inline-flex;align-items:center;gap:6px;
-}
-.back-index:hover{color:var(--blue)}
+.topbar-left a{text-decoration:none;color:var(--muted)}
+.topbar-left a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule)}
 .theme-btn{
-  appearance:none;background:var(--surface);color:var(--ink);
-  border:1px solid var(--line);border-radius:999px;
-  padding:6px 13px;font:500 .78rem/1 var(--sans);cursor:pointer;
-  display:inline-flex;align-items:center;gap:7px;
-  transition:border-color .15s,background .15s;
+  appearance:none;background:none;color:var(--ink);
+  border:1px solid var(--line);padding:5px 10px;
+  font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;
 }
-.theme-btn:hover{border-color:var(--ink)}
+.theme-btn:hover{border-color:var(--rule);background:var(--hover)}
 
-/* Header */
+/* Hero */
 .hero{
-  padding:clamp(28px,4.5vw,48px) 0 clamp(24px,3.5vw,36px);
-  border-bottom:2px solid var(--rule);
+  padding:clamp(28px,5vw,56px) 0 0;
+  border-bottom:3px solid var(--rule);
 }
-.eyebrow{
-  font:600 .72rem/1.3 var(--mono);
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-}
-.hero h1{
-  margin-top:10px;
-  font:600 clamp(2.1rem,4.6vw,3.4rem)/1.06 var(--serif);
-  letter-spacing:-0.02em;
-}
+.hero .lbl{margin-bottom:10px}
 .hero .lede{
-  margin-top:14px;
-  font-size:clamp(1.02rem,1.4vw,1.16rem);
+  margin-top:16px;
+  font-size:clamp(1.02rem,1.55vw,1.22rem);
   color:var(--muted);
 }
 
-/* Tier summary strip */
+/* Three-tier legend strip: hairline-ruled editorial columns */
 .tier-strip{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin-top:22px;
+  margin-top:28px;
+  border-top:1px solid var(--rule);
 }
-.tier-pill{
-  padding:12px 14px;border-radius:10px;border:1px solid var(--line);
-  background:var(--surface);display:flex;flex-direction:column;gap:4px;
+.tier-item{
+  padding:14px 18px 18px;
+  border-left:1px solid var(--line);
+  display:grid;gap:5px;align-content:start;
 }
-.tier-pill.green{border-color:var(--green-border);background:var(--green-bg)}
-.tier-pill.yellow{border-color:var(--yellow-border);background:var(--yellow-bg)}
-.tier-pill.red{border-color:var(--red-border);background:var(--red-bg)}
+.tier-item:first-child{padding-left:0;border-left:0}
 .tier-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font:600 .76rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font:600 .74rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;
 }
-.tier-pill.green .tier-head{color:var(--green)}
-.tier-pill.yellow .tier-head{color:var(--yellow)}
-.tier-pill.red .tier-head{color:var(--red)}
-.tier-pill p{font-size:.86rem;color:var(--ink);line-height:1.45}
+.tier-item.green .tier-head{color:var(--green)}
+.tier-item.yellow .tier-head{color:var(--yellow)}
+.tier-item.red .tier-head{color:var(--red)}
+.tier-item p{font-size:.88rem;color:var(--muted);line-height:1.48}
 
 /* Sections */
-section{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line)}
-.sec-head{
-  display:flex;justify-content:space-between;align-items:baseline;
-  gap:16px;flex-wrap:wrap;margin-bottom:20px;
-}
-.sec-head h2{
-  font:600 clamp(1.5rem,2.4vw,2rem)/1.15 var(--serif);
-  letter-spacing:-0.015em;
-}
+section{padding:clamp(28px,4.5vw,48px) 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:20px}
+.sec-head .lbl{margin-bottom:6px}
 
-/* Controls bar */
+/* Filter & scenario controls — flat editorial underline tabs */
 .controls{
-  display:flex;flex-direction:column;gap:14px;
-  padding:16px 18px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  box-shadow:var(--shadow);
-  margin-bottom:22px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
 }
 .ctrl-row{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  gap:8px 16px;
+  align-items:baseline;
+  padding:11px 0;
 }
+.ctrl-row + .ctrl-row{border-top:1px solid var(--line)}
 .ctrl-label{
-  font:600 .7rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
-  color:var(--muted);min-width:84px;
+  font:600 .7rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);
 }
-.pill-group{display:flex;flex-wrap:wrap;gap:8px}
-.pill{
-  appearance:none;background:var(--surface-alt);color:var(--ink);
-  border:1px solid transparent;border-radius:999px;
-  padding:7px 13px;font:500 .82rem/1.2 var(--sans);cursor:pointer;
-  display:inline-flex;align-items:center;gap:7px;
-  transition:background .15s,border-color .15s,color .15s,transform .12s;
+.opt-group{display:flex;flex-wrap:wrap;gap:6px 18px}
+.opt{
+  appearance:none;background:none;border:0;border-bottom:2.5px solid transparent;
+  padding:3px 0;cursor:pointer;
+  font:500 .86rem/1.3 var(--body);color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;
 }
-.pill:hover{border-color:var(--line);background:var(--surface)}
-.pill[aria-pressed="true"]{
-  background:var(--ink);color:var(--paper);border-color:var(--ink);
+.opt:hover{color:var(--ink)}
+.opt[aria-pressed="true"]{
+  color:var(--ink);font-weight:600;border-bottom-color:var(--ink);
 }
-.pill .dot{width:8px;height:8px;border-radius:50%;flex:none}
-.pill .dot.green{background:var(--green)}
-.pill .dot.yellow{background:var(--yellow)}
-.pill .dot.red{background:var(--red)}
-.pill .dot.teal{background:var(--teal)}
-.pill .dot.blue{background:var(--blue)}
-.pill[aria-pressed="true"] .dot{box-shadow:0 0 0 1.5px var(--paper)}
+.opt .swatch{
+  width:7px;height:7px;display:inline-block;flex:none;
+}
+.swatch.green{background:var(--green)}
+.swatch.yellow{background:var(--yellow)}
+.swatch.red{background:var(--red)}
+.swatch.blue{background:var(--ink)}
 
 .scenario-banner{
   display:none;
-  padding:11px 14px;border-radius:8px;
-  background:var(--blue-bg);border:1px solid var(--blue-border);
-  font-size:.88rem;line-height:1.45;
-  align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;
+  border-top:1px solid var(--line);
+  border-left:3px solid var(--rule);
+  background:var(--surface);
+  font-size:.88rem;line-height:1.48;
+  align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
 .scenario-banner.visible{display:flex}
-.scenario-banner.tone-green{background:var(--green-bg);border-color:var(--green-border)}
-.scenario-banner.tone-yellow{background:var(--yellow-bg);border-color:var(--yellow-border)}
-.scenario-banner.tone-red{background:var(--red-bg);border-color:var(--red-border)}
-.scenario-banner.tone-teal{background:var(--teal-bg);border-color:var(--teal-border)}
-.scenario-banner strong{font-weight:600}
+.scenario-banner.tone-green{border-left-color:var(--green);background:var(--green-wash)}
+.scenario-banner.tone-yellow{border-left-color:var(--yellow);background:var(--yellow-wash)}
+.scenario-banner.tone-red{border-left-color:var(--red);background:var(--red-wash)}
+.scenario-banner.tone-blue{border-left-color:var(--blue);background:var(--blue-wash)}
 .clear-btn{
-  appearance:none;background:var(--surface);color:var(--ink);
-  border:1px solid var(--line);border-radius:6px;
-  padding:5px 10px;font:500 .78rem/1 var(--sans);cursor:pointer;
+  appearance:none;background:none;color:var(--ink);
+  border:1px solid var(--ink);padding:4px 9px;
+  font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;flex:none;
 }
-.clear-btn:hover{border-color:var(--ink)}
+.clear-btn:hover{background:var(--hover)}
 
-/* Main workspace: diagram + sticky inspector */
+/* Workspace: diagram + sticky editorial inspector */
 .workspace{
   display:grid;
   grid-template-columns:minmax(0,1.55fr) minmax(300px,.95fr);
-  gap:24px;
+  gap:clamp(22px,3vw,36px);
   align-items:start;
 }
 
-/* Flow canvas */
-.flow{
-  display:flex;flex-direction:column;gap:0;
-}
+/* Flow diagram */
+.flow{display:flex;flex-direction:column}
 
 /* Connectors */
 .conn{
   display:flex;justify-content:center;align-items:center;
-  height:30px;position:relative;color:var(--muted);
+  height:26px;color:var(--muted);
   transition:opacity .2s,color .2s;
 }
-.conn svg{width:24px;height:30px;overflow:visible}
+.conn svg{width:18px;height:26px;overflow:visible}
 .conn path{
-  stroke:currentColor;stroke-width:1.8;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;
+  stroke:currentColor;stroke-width:1.4;fill:none;
+  stroke-linecap:square;stroke-linejoin:miter;
 }
-.conn.active{color:var(--blue)}
+.conn.active{color:var(--ink)}
+.conn.active path{stroke-width:2}
 .conn.active.tone-green{color:var(--green)}
 .conn.active.tone-yellow{color:var(--yellow)}
 .conn.active.tone-red{color:var(--red)}
-.conn.active.tone-teal{color:var(--teal)}
 .conn.dim{opacity:.22}
 
-/* Interactive Node Buttons */
+/* Interactive architectural nodes — flat, sharp, hairline borders */
 .node{
   appearance:none;text-align:left;width:100%;
   background:var(--surface);color:var(--ink);
-  border:1.5px solid var(--line);border-radius:12px;
-  padding:16px 18px;cursor:pointer;
-  box-shadow:var(--shadow);
-  transition:border-color .16s,box-shadow .16s,opacity .2s,transform .14s,background .16s;
+  border:1px solid var(--line);
+  padding:14px 16px;cursor:pointer;
   font:inherit;
+  transition:border-color .14s,background .14s,opacity .2s;
 }
-.node:hover{border-color:var(--blue);transform:translateY(-1px)}
-.node.selected{box-shadow:var(--shadow-active);border-color:var(--blue)}
-.node.on-path{border-color:var(--blue);border-width:2px}
-.node.dim{opacity:.32}
+.node:hover{border-color:var(--rule);background:var(--hover)}
+.node.selected{
+  border-color:var(--rule);
+  outline:2px solid var(--rule);
+  outline-offset:-2px;
+}
+.node.on-path{border-color:var(--rule)}
+.node.dim{opacity:.3}
 .node.dim:hover{opacity:.78}
 
 .node-kicker{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font:600 .69rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:6px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font:600 .68rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px;
 }
 .node-title{
-  font:700 1.02rem/1.25 var(--sans);color:var(--ink);
+  font:700 1rem/1.22 var(--display);color:var(--ink);
 }
 .node-sub{
-  margin-top:4px;font-size:.86rem;color:var(--muted);line-height:1.45;
+  margin-top:4px;font-size:.85rem;color:var(--muted);line-height:1.44;
 }
 .node-list{
   margin:10px 0 0;padding:0;list-style:none;
-  display:grid;gap:5px;font-size:.85rem;line-height:1.42;
+  display:grid;gap:4px;font-size:.84rem;line-height:1.42;
 }
 .node-list li{
-  padding-left:14px;position:relative;color:var(--ink);
+  padding-left:13px;position:relative;color:var(--ink);
 }
 .node-list li::before{
-  content:"";position:absolute;left:0;top:.55em;
-  width:5px;height:5px;border-radius:50%;background:var(--muted);
+  content:"—";position:absolute;left:0;color:var(--muted);
 }
 
-/* Track badges */
+/* Tracks inside top node */
 .tracks-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-top:10px;border-top:1px solid var(--line);
 }
 .track-chip{
-  padding:10px 12px;border-radius:8px;
-  background:var(--surface-alt);border:1px solid var(--line);
-  font-size:.84rem;transition:opacity .2s,border-color .2s,background .2s;
+  padding:9px 12px 2px 0;font-size:.84rem;
+  transition:opacity .2s;
 }
-.track-chip strong{display:block;font-size:.85rem;margin-bottom:2px}
+.track-chip + .track-chip{
+  padding-left:14px;padding-right:0;
+  border-left:1px solid var(--line);
+}
+.track-chip strong{display:block;font-size:.84rem;margin-bottom:2px}
 .track-chip span{color:var(--muted);font-size:.8rem}
-.track-chip.highlight{border-color:var(--blue);background:var(--blue-bg)}
-.track-chip.muted{opacity:.38}
+.track-chip.highlight strong{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.track-chip.muted{opacity:.32}
 
-/* Stage containers */
+/* Stage sections — ruled architectural bands, no thick colored top borders */
 .stage{
-  border:1.5px solid var(--line);
-  border-radius:16px;
-  background:color-mix(in srgb,var(--surface) 60%,var(--paper));
-  padding:16px 18px 18px;
-  position:relative;
-  transition:border-color .2s,opacity .2s;
+  border-top:1px solid var(--rule);
+  padding:14px 0 6px;
 }
-.stage.proactive{border-top:4px solid var(--blue)}
-.stage.reactive{border-top:4px solid var(--teal)}
-.stage.stage-dim{opacity:.55}
 .stage-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;flex-wrap:wrap;margin-bottom:14px;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:8px 16px;flex-wrap:wrap;margin-bottom:12px;
 }
-.stage-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.stage-badge{
-  font:600 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  padding:5px 9px;border-radius:999px;
+.stage-title-wrap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage-num{
+  font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);
 }
-.stage.proactive .stage-badge{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
-.stage.reactive .stage-badge{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-border)}
 .stage-name{
-  font:700 .96rem/1.2 var(--sans);letter-spacing:-0.01em;
+  font:750 1.05rem/1.15 var(--display);letter-spacing:-0.01em;
 }
 .stage-when{
-  font:500 .76rem/1.3 var(--mono);color:var(--muted);
+  font:400 .76rem/1.3 var(--mono);color:var(--muted);
 }
 
-/* Trigger chip inside stage */
+/* Trigger label */
 .trigger-node{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:9px 14px;border-radius:999px;
-  background:var(--surface-alt);border:1px dashed var(--line);
-  font:600 .8rem/1.2 var(--mono);color:var(--ink);
-  width:fit-content;margin:0 auto;
-  transition:border-color .2s,background .2s,opacity .2s;
+  display:block;width:fit-content;margin:0 auto;
+  padding:5px 12px;
+  border:1px dashed var(--line);
+  font:500 .76rem/1.2 var(--mono);color:var(--muted);
+  transition:border-color .2s,color .2s,opacity .2s;
 }
 .trigger-node.on-path{
-  border-style:solid;border-color:var(--blue);background:var(--blue-bg);color:var(--blue);
+  border-style:solid;border-color:var(--rule);color:var(--ink);
 }
-.trigger-node.dim{opacity:.35}
+.trigger-node.dim{opacity:.3}
 
-/* Three-way branch connector */
+/* Branching SVG connectors */
 .branch-svg{
-  display:block;width:100%;height:34px;color:var(--line);overflow:visible;
+  display:block;width:100%;height:32px;color:var(--line);overflow:visible;
 }
 .branch-svg path{
-  fill:none;stroke:currentColor;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round;
+  fill:none;stroke:currentColor;stroke-width:1.4;
+  stroke-linecap:square;stroke-linejoin:miter;
   transition:stroke .2s,opacity .2s;
 }
-.branch-svg path.active-green{stroke:var(--green);stroke-width:2.4}
-.branch-svg path.active-yellow{stroke:var(--yellow);stroke-width:2.4}
-.branch-svg path.active-red{stroke:var(--red);stroke-width:2.4}
-.branch-svg path.active-blue{stroke:var(--blue);stroke-width:2.4}
-.branch-svg path.active-teal{stroke:var(--teal);stroke-width:2.4}
-.branch-svg path.dim{opacity:.25}
+.branch-svg path.active-green{stroke:var(--green);stroke-width:2}
+.branch-svg path.active-yellow{stroke:var(--yellow);stroke-width:2}
+.branch-svg path.active-red{stroke:var(--red);stroke-width:2}
+.branch-svg path.active-blue{stroke:var(--ink);stroke-width:2}
+.branch-svg path.dim{opacity:.22}
 
-/* Gate 3-col grid */
+/* Gate 3-column grid */
 .gate-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
+  gap:10px;
   align-items:start;
 }
-.gate-col{display:flex;flex-direction:column;gap:0}
+.gate-col{display:flex;flex-direction:column}
 
-.node.gate-green{border-color:var(--green-border);background:var(--green-bg)}
+.node.gate-green{border-left:3px solid var(--green)}
 .node.gate-green .node-kicker{color:var(--green)}
-.node.gate-green.selected,.node.gate-green.on-path{border-color:var(--green);box-shadow:0 0 0 2px var(--green),var(--shadow)}
+.node.gate-green.selected,.node.gate-green.on-path{
+  background:var(--green-wash);border-color:var(--green);outline-color:var(--green);
+}
 
-.node.gate-yellow{border-color:var(--yellow-border);background:var(--yellow-bg)}
+.node.gate-yellow{border-left:3px solid var(--yellow)}
 .node.gate-yellow .node-kicker{color:var(--yellow)}
-.node.gate-yellow.selected,.node.gate-yellow.on-path{border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow),var(--shadow)}
+.node.gate-yellow.selected,.node.gate-yellow.on-path{
+  background:var(--yellow-wash);border-color:var(--yellow);outline-color:var(--yellow);
+}
 
-.node.gate-red{border-color:var(--red-border);background:var(--red-bg)}
+.node.gate-red{border-left:3px solid var(--red)}
 .node.gate-red .node-kicker{color:var(--red)}
-.node.gate-red.selected,.node.gate-red.on-path{border-color:var(--red);box-shadow:0 0 0 2px var(--red),var(--shadow)}
+.node.gate-red.selected,.node.gate-red.on-path{
+  background:var(--red-wash);border-color:var(--red);outline-color:var(--red);
+}
 
 .node.exception-node{
-  border-style:dashed;border-color:var(--red-border);
-  background:var(--surface);padding:12px 14px;
+  border-style:dashed;border-color:var(--red);
+  padding:12px 14px;
 }
 .node.exception-node .node-kicker{color:var(--red)}
 .node.exception-node.selected,.node.exception-node.on-path{
-  border-style:solid;border-color:var(--red);box-shadow:0 0 0 2px var(--red),var(--shadow);
+  border-style:solid;background:var(--red-wash);outline-color:var(--red);
 }
 
-/* Stage 3 -> split grid */
+/* Stage 3 split */
 .split-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
-  gap:14px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  gap:12px;
   align-items:start;
 }
-.node.routine-node{border-color:var(--blue-border);background:var(--blue-bg)}
-.node.routine-node .node-kicker{color:var(--blue)}
-.node.routine-node.selected,.node.routine-node.on-path{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),var(--shadow)}
-
-.stage4-box{
-  border:1.5px solid var(--red-border);
-  border-top:4px solid var(--red);
-  border-radius:14px;
-  background:var(--red-bg);
-  padding:14px 16px;
+.node.routine-node{border-left:3px solid var(--rule)}
+.node.routine-node.selected,.node.routine-node.on-path{
+  background:var(--hover);border-color:var(--rule);outline-color:var(--rule);
 }
-.stage4-box .stage-badge{
-  background:var(--surface);color:var(--red);border:1px solid var(--red-border);
-}
-.stage4-box .node{
-  background:var(--surface);border-color:var(--red-border);
-}
-.stage4-box .node.selected,.stage4-box .node.on-path{
-  border-color:var(--red);box-shadow:0 0 0 2px var(--red),var(--shadow);
-}
-
 .loop-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  margin-top:10px;padding:4px 9px;border-radius:6px;
-  background:var(--surface);border:1px solid var(--blue-border);
-  font:500 .74rem/1.2 var(--mono);color:var(--blue);
+  display:inline-block;margin-top:9px;
+  font:500 .73rem/1.3 var(--mono);color:var(--muted);
 }
 
-/* Sticky Inspector */
+.stage4-wrap{
+  border-top:1px solid var(--red);
+  padding-top:10px;
+}
+.stage4-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin-bottom:8px;
+}
+.stage4-head .stage-num{color:var(--red)}
+.stage4-wrap .node{border-left:3px solid var(--red)}
+.stage4-wrap .node .node-kicker{color:var(--red)}
+.stage4-wrap .node.selected,.stage4-wrap .node.on-path{
+  background:var(--red-wash);border-color:var(--red);outline-color:var(--red);
+}
+
+/* Sticky Inspector — editorial specification sheet */
 .inspector{
   position:sticky;top:20px;
-  background:var(--surface);
-  border:1.5px solid var(--line);
-  border-radius:14px;
-  padding:20px 22px;
-  box-shadow:var(--shadow);
+  border-top:3px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:16px 0 18px;
 }
 .ins-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);
 }
 .ins-badge{
-  font:600 .69rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  padding:5px 9px;border-radius:999px;
-  background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);
+  font:600 .7rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);
 }
-.ins-badge.tone-green{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
-.ins-badge.tone-yellow{background:var(--yellow-bg);color:var(--yellow);border-color:var(--yellow-border)}
-.ins-badge.tone-red{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
-.ins-badge.tone-teal{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-border)}
-
+.ins-badge.tone-green{color:var(--green)}
+.ins-badge.tone-yellow{color:var(--yellow)}
+.ins-badge.tone-red{color:var(--red)}
 .ins-friction{
-  font:600 .72rem/1.2 var(--mono);color:var(--muted);
+  font:500 .72rem/1.2 var(--mono);color:var(--muted);
 }
 .ins-title{
   margin-top:14px;
-  font:600 1.45rem/1.15 var(--serif);letter-spacing:-0.01em;
+  font:800 1.45rem/1.12 var(--display);letter-spacing:-0.015em;
 }
 .ins-summary{
   margin-top:8px;font-size:.92rem;color:var(--muted);line-height:1.55;
@@ -523,100 +476,95 @@ section{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line)}
   margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
 }
 .ins-block h4{
-  font:600 .7rem/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  font:600 .7rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);margin-bottom:8px;
 }
 .ins-list{
-  margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:.88rem;line-height:1.45;
+  margin:0;padding:0;list-style:none;display:grid;gap:7px;
+  font-size:.88rem;line-height:1.48;
 }
 .ins-list li{padding-left:14px;position:relative}
-.ins-list li::before{
-  content:"";position:absolute;left:0;top:.55em;
-  width:5px;height:5px;border-radius:50%;background:var(--blue);
-}
+.ins-list li::before{content:"—";position:absolute;left:0;color:var(--muted)}
 .ins-tracks{display:grid;gap:10px}
-.ins-track-card{
-  padding:10px 12px;border-radius:8px;background:var(--surface-alt);
-  border:1px solid var(--line);font-size:.86rem;line-height:1.45;
-}
-.ins-track-card strong{
-  display:block;font:600 .73rem/1.2 var(--mono);text-transform:uppercase;
-  letter-spacing:.06em;color:var(--muted);margin-bottom:4px;
+.ins-track-row{font-size:.86rem;line-height:1.48}
+.ins-track-row strong{
+  display:block;font:600 .72rem/1.3 var(--mono);text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted);margin-bottom:2px;
 }
 .ins-tools{display:flex;flex-wrap:wrap;gap:6px}
 .tool-tag{
-  font:500 .75rem/1.2 var(--mono);
-  padding:4px 8px;border-radius:6px;
-  background:var(--surface-alt);border:1px solid var(--line);color:var(--ink);
+  font:500 .74rem/1.3 var(--mono);
+  padding:2px 7px;border:1px solid var(--line);color:var(--ink);
 }
+.scope-note{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:.88rem;color:var(--muted);line-height:1.55;
+}
+.scope-note strong{color:var(--ink);font-weight:600}
 
-/* Matrix table */
-.tbl-wrap{
-  overflow-x:auto;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--surface);
-  box-shadow:var(--shadow);
-}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
+/* Matrix table — clean hairline table matching vscode-guardrails */
+.tbl-wrap{overflow-x:auto;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{
   text-align:left;vertical-align:top;
-  padding:13px 16px;border-bottom:1px solid var(--line);
+  padding:12px 18px 12px 0;border-bottom:1px solid var(--line);
 }
-tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{padding-right:0}
 th{
   font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);background:var(--surface-alt);
+  color:var(--muted);border-bottom-color:var(--rule);
 }
-.friction-chip{
-  display:inline-block;padding:3px 8px;border-radius:999px;
-  font:600 .72rem/1.2 var(--mono);white-space:nowrap;
-  background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);
+.friction-val{
+  font:600 .76rem/1.3 var(--mono);color:var(--green);white-space:nowrap;
 }
 
-/* Rollout grid */
+/* Three-phase rollout — ruled editorial columns, numbered 01/02/03 */
 .rollout{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--rule);
 }
 .phase-card{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);
+  padding:16px 20px 6px;
+  border-left:1px solid var(--line);
+  display:grid;gap:6px;align-content:start;
 }
+.phase-card:first-child{padding-left:0;border-left:0}
 .phase-num{
-  font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--blue);margin-bottom:8px;
+  font:600 .74rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);
 }
-.phase-card h3{
-  font:600 1.25rem/1.2 var(--serif);margin-bottom:8px;
-}
+.phase-card h3{font-size:1.12rem;font-weight:750}
 .phase-card p{font-size:.9rem;color:var(--muted);line-height:1.55}
 
 /* Footer */
 footer{
-  display:grid;grid-template-columns:1fr 1fr;gap:28px;
-  padding-top:28px;color:var(--muted);font-size:.82rem;line-height:1.65;
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  padding-top:26px;color:var(--muted);font-size:.85rem;line-height:1.6;
 }
 .footer-meta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.ai-note b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+.ai-note b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
 
 /* Responsive */
-@media (max-width:1020px){
+@media (max-width:980px){
   .workspace{grid-template-columns:1fr}
   .inspector{position:static}
 }
-@media (max-width:760px){
+@media (max-width:740px){
   .tier-strip,.gate-grid,.split-grid,.rollout,.tracks-grid,footer{
     grid-template-columns:1fr;
   }
+  .tier-item,.phase-card,.track-chip + .track-chip{
+    border-left:0;padding-left:0;border-top:1px solid var(--line);
+  }
+  .tier-item:first-child,.phase-card:first-child{border-top:0}
+  .track-chip + .track-chip{padding-top:9px;margin-top:8px}
+  .ctrl-row{grid-template-columns:1fr;gap:4px}
   .branch-svg{display:none}
-  .gate-grid{margin-top:12px}
-  .split-grid{margin-top:12px}
-  .ctrl-label{min-width:100%}
+  .gate-grid,.split-grid{margin-top:10px}
 }
 @media print{
   .controls,.theme-btn,.skip{display:none}
   .workspace{grid-template-columns:1fr}
-  .node,.stage,.inspector{box-shadow:none}
 }
 /* section links */
 h2 a.sec-link,h3 a.sec-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
@@ -634,31 +582,28 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
   <nav class="topbar" aria-label="Page navigation">
     <div class="topbar-left">
-      <a class="back-index" href="index.html"><span aria-hidden="true">←</span> Index</a>
+      <a href="index.html">← Index</a>
       <span>·</span>
       <a href="dependency-management-process.flow.txt">Plain-text flow (.txt)</a>
     </div>
-    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle colour theme">
-      <span id="themeIcon" aria-hidden="true">◐</span>
-      <span id="themeLabel">Theme</span>
-    </button>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle colour theme">Theme</button>
   </nav>
 
   <header class="hero">
-    <p class="eyebrow">Supply Chain Guardrails · Proactive &amp; Reactive</p>
-    <h1>Dependency Management Process</h1>
+    <p class="lbl">Supply chain guardrails · Proactive &amp; reactive</p>
+    <h1>Dependency management process</h1>
     <p class="lede">Automated guardrails for code dependencies and developer extensions: high developer freedom by default, with security involved only on rare hard-block exceptions or active incidents.</p>
 
     <div class="tier-strip" aria-label="Three-tier gate model">
-      <div class="tier-pill green">
+      <div class="tier-item green">
         <div class="tier-head"><span>Green · Auto-allow</span><span>~90–95%</span></div>
         <p>Clean packages and verified extensions pass immediately with zero friction.</p>
       </div>
-      <div class="tier-pill yellow">
+      <div class="tier-item yellow">
         <div class="tier-head"><span>Yellow · Warn &amp; proceed</span><span>Dev owns call</span></div>
         <p>Soft risk signals (low maintenance, single maintainer, missing provenance) surface in the PR or proxy without blocking.</p>
       </div>
-      <div class="tier-pill red">
+      <div class="tier-item red">
         <div class="tier-head"><span>Red · Hard block</span><span>Rare exception</span></div>
         <p>Known malware, typosquatting, leaked secrets, or unverified extensions stop automatically; only overrides go to security.</p>
       </div>
@@ -668,29 +613,30 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <main>
     <section id="process-flow" aria-labelledby="process-flow-heading">
       <div class="sec-head">
+        <p class="lbl">01 / Interactive diagram</p>
         <h2 id="process-flow-heading"><a class="sec-link" href="#process-flow-heading">Process flow</a></h2>
       </div>
 
       <div class="controls">
         <div class="ctrl-row">
           <span class="ctrl-label">Track</span>
-          <div class="pill-group" role="group" aria-label="Filter by track">
-            <button type="button" class="pill" data-track="all" aria-pressed="true">Both tracks</button>
-            <button type="button" class="pill" data-track="code" aria-pressed="false">A · Code dependencies</button>
-            <button type="button" class="pill" data-track="ext" aria-pressed="false">B · Dev extensions</button>
+          <div class="opt-group" role="group" aria-label="Filter by track">
+            <button type="button" class="opt" data-track="all" aria-pressed="true">Both tracks</button>
+            <button type="button" class="opt" data-track="code" aria-pressed="false">A · Code dependencies</button>
+            <button type="button" class="opt" data-track="ext" aria-pressed="false">B · Dev extensions</button>
           </div>
         </div>
 
         <div class="ctrl-row">
           <span class="ctrl-label">Scenario</span>
-          <div class="pill-group" role="group" aria-label="Trace a scenario">
-            <button type="button" class="pill" data-scenario="overview" aria-pressed="true"><span class="dot blue"></span>Full process</button>
-            <button type="button" class="pill" data-scenario="clean" aria-pressed="false"><span class="dot green"></span>Clean package install</button>
-            <button type="button" class="pill" data-scenario="low-maint" aria-pressed="false"><span class="dot yellow"></span>Low-maintenance library</button>
-            <button type="button" class="pill" data-scenario="typosquat" aria-pressed="false"><span class="dot red"></span>Typosquatted package</button>
-            <button type="button" class="pill" data-scenario="unverified-ext" aria-pressed="false"><span class="dot red"></span>Unverified IDE extension</button>
-            <button type="button" class="pill" data-scenario="secret" aria-pressed="false"><span class="dot red"></span>Secret in dependency</button>
-            <button type="button" class="pill" data-scenario="compromised" aria-pressed="false"><span class="dot teal"></span>Compromised ext / KEV</button>
+          <div class="opt-group" role="group" aria-label="Trace a scenario">
+            <button type="button" class="opt" data-scenario="overview" aria-pressed="true"><span class="swatch blue"></span>Full process</button>
+            <button type="button" class="opt" data-scenario="clean" aria-pressed="false"><span class="swatch green"></span>Clean package install</button>
+            <button type="button" class="opt" data-scenario="low-maint" aria-pressed="false"><span class="swatch yellow"></span>Low-maintenance library</button>
+            <button type="button" class="opt" data-scenario="typosquat" aria-pressed="false"><span class="swatch red"></span>Typosquatted package</button>
+            <button type="button" class="opt" data-scenario="unverified-ext" aria-pressed="false"><span class="swatch red"></span>Unverified IDE extension</button>
+            <button type="button" class="opt" data-scenario="secret" aria-pressed="false"><span class="swatch red"></span>Secret in dependency</button>
+            <button type="button" class="opt" data-scenario="compromised" aria-pressed="false"><span class="swatch red"></span>Compromised ext / KEV</button>
           </div>
         </div>
 
@@ -710,25 +656,25 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="node-title">Two Tracks, One Guardrail Model</div>
             <div class="tracks-grid">
               <div class="track-chip" data-track-chip="code">
-                <strong>A. Code dependencies</strong>
-                <span>npm, PyPI, Maven, Go, containers, Actions</span>
+                <strong>A. Code &amp; build dependencies</strong>
+                <span>Packages, containers, CI Actions, IaC &amp; ML models</span>
               </div>
               <div class="track-chip" data-track-chip="ext">
                 <strong>B. Dev extensions</strong>
-                <span>VS Code, JetBrains, browser &amp; CLI tools</span>
+                <span>VS Code / forks (Open VSX), JetBrains &amp; CLI tools</span>
               </div>
             </div>
           </button>
 
           <div class="conn" data-conn="tracks-s1" aria-hidden="true">
-            <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+            <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
           </div>
 
           <!-- STAGE 1 -->
-          <div class="stage proactive" data-stage="s1">
+          <div class="stage" data-stage="s1">
             <div class="stage-bar">
               <div class="stage-title-wrap">
-                <span class="stage-badge">1 · Proactive</span>
+                <span class="stage-num">01 · Proactive</span>
                 <span class="stage-name">Discover &amp; Install</span>
               </div>
               <span class="stage-when">At the edge — before code runs on a dev machine</span>
@@ -737,24 +683,24 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="trigger-node" data-trigger="t1">Dev adds package or extension</div>
 
             <div class="conn" data-conn="t1-gw" aria-hidden="true">
-              <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+              <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
             </div>
 
             <button type="button" class="node" data-node="gateway" aria-pressed="false">
-              <div class="node-kicker"><span>Automated Edge Gate</span><span>Proxy + Marketplace</span></div>
+              <div class="node-kicker"><span>Automated edge gate</span><span>Proxy + Marketplace</span></div>
               <div class="node-title">Managed Gateway / Curated Marketplace</div>
               <ul class="node-list">
-                <li data-item-track="code">Code deps: Private proxy (blocks dependency confusion)</li>
+                <li data-item-track="code">Code &amp; build deps: Private proxy, verified base images, Action &amp; IaC allowlists</li>
                 <li data-item-track="code">Cooldown / quarantine (3–7 days for new versions; bypass for CVE patches)</li>
-                <li data-item-track="ext">Extensions: Verified publishers &amp; org allowlist</li>
-                <li>Automated checks: malware, typosquatting, install-script risk</li>
+                <li data-item-track="ext">Extensions: Verified publishers &amp; org allowlist (incl. Open VSX forks)</li>
+                <li>Automated checks: malware, typosquatting, starjacking, untrusted pickle, install scripts</li>
               </ul>
             </button>
 
-            <svg class="branch-svg" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true">
-              <path data-branch="gw-green" d="M300 0V14H100V32M95 26L100 32L105 26"/>
-              <path data-branch="gw-yellow" d="M300 0V32M295 26L300 32L305 26"/>
-              <path data-branch="gw-red" d="M300 0V14H500V32M495 26L500 32L505 26"/>
+            <svg class="branch-svg" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+              <path data-branch="gw-green" d="M300 0V14H100V30M95 24L100 30L105 24"/>
+              <path data-branch="gw-yellow" d="M300 0V30M295 24L300 30L305 24"/>
+              <path data-branch="gw-red" d="M300 0V14H500V30M495 24L500 30L505 24"/>
             </svg>
 
             <div class="gate-grid">
@@ -782,7 +728,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 </button>
 
                 <div class="conn" data-conn="red-exc" aria-hidden="true">
-                  <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+                  <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
                 </div>
 
                 <button type="button" class="node exception-node" data-node="exception" aria-pressed="false">
@@ -795,14 +741,14 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div>
 
           <div class="conn" data-conn="s1-s2" aria-hidden="true">
-            <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+            <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
           </div>
 
           <!-- STAGE 2 -->
-          <div class="stage proactive" data-stage="s2">
+          <div class="stage" data-stage="s2">
             <div class="stage-bar">
               <div class="stage-title-wrap">
-                <span class="stage-badge">2 · Proactive</span>
+                <span class="stage-num">02 · Proactive</span>
                 <span class="stage-name">Commit &amp; CI/CD</span>
               </div>
               <span class="stage-when">Before merge / release</span>
@@ -811,73 +757,71 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="trigger-node" data-trigger="t2">Pull Request / Build</div>
 
             <div class="conn" data-conn="t2-ci" aria-hidden="true">
-              <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+              <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
             </div>
 
             <button type="button" class="node" data-node="ci" aria-pressed="false">
-              <div class="node-kicker"><span>Pipeline Guardrails</span><span>Every PR &amp; Build</span></div>
+              <div class="node-kicker"><span>Pipeline guardrails</span><span>Every PR &amp; build</span></div>
               <div class="node-title">Automated PR &amp; Build Checks</div>
               <ul class="node-list">
-                <li>Lockfile &amp; hash pinning enforced; disable postinstall scripts</li>
-                <li>Provenance &amp; health badge (publisher, SLSA/Sigstore, activity)</li>
-                <li>Secret scanning on repo, vendored deps &amp; container layers</li>
-                <li>Generate &amp; store SBOM on every build</li>
+                <li>Exact pinning: lockfiles, container <code>@sha256</code> digests, full Action SHAs; disable postinstall</li>
+                <li>Workflow &amp; runtime safety: least-privilege permissions, OIDC, Zizmor, CI egress monitoring</li>
+                <li>Provenance &amp; health badge (repo ownership, SLSA/Sigstore, Cosign, activity)</li>
+                <li>Secret scanning (repo, vendored deps, container layers) + generate &amp; store SBOM</li>
               </ul>
             </button>
 
             <div class="conn" data-conn="ci-deploy" aria-hidden="true">
-              <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+              <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
             </div>
 
             <div class="trigger-node" data-trigger="t-deploy">Merge &amp; Deploy</div>
           </div>
 
           <div class="conn" data-conn="s2-s3" aria-hidden="true">
-            <svg viewBox="0 0 24 30"><path d="M12 0V26M7 21L12 27L17 21"/></svg>
+            <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
           </div>
 
           <!-- STAGE 3 & 4 -->
-          <div class="stage reactive" data-stage="s3">
+          <div class="stage" data-stage="s3">
             <div class="stage-bar">
               <div class="stage-title-wrap">
-                <span class="stage-badge">3 · Reactive</span>
+                <span class="stage-num">03 · Reactive</span>
                 <span class="stage-name">Continuous Monitoring</span>
               </div>
               <span class="stage-when">Always on — even when nobody is pushing code</span>
             </div>
 
             <button type="button" class="node" data-node="monitor" aria-pressed="false">
-              <div class="node-kicker"><span>Always-On Detection</span><span>SBOM + Endpoints</span></div>
+              <div class="node-kicker"><span>Always-on detection</span><span>SBOM + endpoints</span></div>
               <div class="node-title">Continuous Scanning &amp; Telemetry</div>
               <ul class="node-list">
-                <li data-item-track="code">SBOM + lockfiles scanned daily for new CVEs, KEV, &amp; malware</li>
+                <li data-item-track="code">SBOM, lockfiles &amp; container registries scanned daily for CVEs, KEV, &amp; malware</li>
                 <li data-item-track="code">Secret scanning on cached packages &amp; built artifacts</li>
-                <li data-item-track="ext">IDE extension inventory on dev endpoints</li>
-                <li data-item-track="code">Automated update PRs (Renovate/Dependabot) w/ cooldown</li>
+                <li data-item-track="ext">IDE extension inventory on dev endpoints (Marketplace &amp; Open VSX)</li>
+                <li data-item-track="code">Automated update PRs (Renovate/Dependabot) w/ cooldown &amp; digest bumps</li>
               </ul>
             </button>
 
-            <svg class="branch-svg" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true">
-              <path data-branch="mon-routine" d="M300 0V14H140V32M135 26L140 32L145 26"/>
-              <path data-branch="mon-incident" d="M300 0V14H445V32M440 26L445 32L450 26"/>
+            <svg class="branch-svg" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+              <path data-branch="mon-routine" d="M300 0V14H140V30M135 24L140 30L145 24"/>
+              <path data-branch="mon-incident" d="M300 0V14H445V30M440 24L445 30L450 24"/>
             </svg>
 
             <div class="split-grid">
               <div>
                 <button type="button" class="node routine-node" data-node="routine" aria-pressed="false">
-                  <div class="node-kicker"><span>Routine CVE / Stale dep</span><span>Self-service</span></div>
+                  <div class="node-kicker"><span>Routine CVE / stale dep</span><span>Self-service</span></div>
                   <div class="node-title">Auto-PR to dev team</div>
                   <div class="node-sub">Prioritized by reachability &amp; exploitability (KEV / EPSS) instead of raw CVE volume.</div>
                   <span class="loop-tag">↺ Feeds back into Stage 2 (PR / Build)</span>
                 </button>
               </div>
 
-              <div class="stage4-box" data-stage="s4">
-                <div class="stage-bar" style="margin-bottom:10px">
-                  <div class="stage-title-wrap">
-                    <span class="stage-badge">4 · Reactive</span>
-                    <span class="stage-name">Rapid Response</span>
-                  </div>
+              <div class="stage4-wrap" data-stage="s4">
+                <div class="stage4-head">
+                  <span class="stage-num">04 · Reactive</span>
+                  <span class="stage-name">Rapid Response</span>
                 </div>
                 <button type="button" class="node" data-node="response" aria-pressed="false">
                   <div class="node-kicker"><span>Compromised dep / ext or KEV</span><span>Incident path</span></div>
@@ -885,7 +829,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <ul class="node-list">
                     <li>Block version in proxy / revoke extension</li>
                     <li>Query SBOMs to find all affected apps &amp; devs</li>
-                    <li>Fail CI on revoked version + rotate secrets</li>
+                    <li>Fail CI on revoked version + rotate CI &amp; workstation secrets</li>
                   </ul>
                 </button>
               </div>
@@ -894,11 +838,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
         </div>
 
-        <!-- Sticky Inspector Panel -->
+        <!-- Sticky Inspector -->
         <aside class="inspector" id="inspector" aria-live="polite" aria-label="Selected step details">
           <div class="ins-top">
             <span class="ins-badge" id="insBadge">Scope</span>
-            <span class="ins-friction" id="insFriction">Friction: None</span>
+            <span class="ins-friction" id="insFriction">Model: Self-service default</span>
           </div>
           <div class="ins-title" id="insTitle">Two Tracks, One Guardrail Model</div>
           <p class="ins-summary" id="insSummary"></p>
@@ -919,10 +863,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div>
         </aside>
       </div>
+
+      <p class="scope-note"><strong>Scope boundary (MCP servers):</strong> Local MCP server packages and extensions follow Tracks A and B (avoiding unpinned <code>npx</code>/<code>uvx</code> <code>@latest</code> execution). Remote MCP endpoints, OAuth scopes, tool-poisoning controls, and runtime agent guardrails are covered in the <a href="mcp-governance-and-assessment-process.html">MCP governance and assessment process</a> and <a href="MCP-Risk-Map.html">MCP risk map</a>.</p>
     </section>
 
     <section id="risk-coverage" aria-labelledby="risk-coverage-heading">
       <div class="sec-head">
+        <p class="lbl">02 / Controls by risk</p>
         <h2 id="risk-coverage-heading"><a class="sec-link" href="#risk-coverage-heading">Risk coverage matrix</a></h2>
       </div>
       <div class="tbl-wrap">
@@ -938,33 +885,45 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tbody>
             <tr>
               <td><strong>Malicious, compromised, or typosquatted extensions</strong></td>
-              <td>Enforce verified publishers and a curated extension policy (for example VS Code <code>extensions.allowed</code> or JetBrains Enterprise); disable silent auto-updates where supported.</td>
-              <td>Maintain an endpoint inventory of installed extensions plus EDR telemetry; revoke or remove a newly compromised extension centrally.</td>
-              <td><span class="friction-chip">Low</span></td>
+              <td>Enforce verified publishers and a curated extension policy across VS Code Marketplace and Open VSX forks (<code>extensions.allowed</code>, JetBrains Enterprise); ship standardized VS Code Profiles and prefer short-lived workstation credentials or Dev Containers.</td>
+              <td>Maintain an endpoint inventory of installed extensions plus EDR telemetry; revoke or remove a newly compromised extension centrally and rotate workstation secrets.</td>
+              <td><span class="friction-val">Low</span></td>
             </tr>
             <tr>
               <td><strong>Malware, typosquatting, hijacked packages</strong></td>
               <td>Route installs through a private proxy (blocks dependency confusion), enforce a 3–7 day version cooldown (with a CVE fast-track), run behavioral malware checks, and disable install scripts by default.</td>
-              <td>Block the version in the proxy, fail CI on revoked versions, and query stored SBOMs to locate every affected application immediately.</td>
-              <td><span class="friction-chip">Very low</span></td>
+              <td>Block the version in the proxy, monitor build-time egress, fail CI on revoked versions, and query stored SBOMs to locate every affected application immediately.</td>
+              <td><span class="friction-val">Very low</span></td>
+            </tr>
+            <tr>
+              <td><strong>CI/CD Actions &amp; build pipelines</strong></td>
+              <td>Pin all Actions to full commit SHAs, enable an org Action allowlist, set explicit least-privilege <code>permissions:</code>, use OIDC instead of long-lived cloud secrets, require <code>CODEOWNERS</code> on <code>.github/workflows/</code>, lint with Zizmor, and block untrusted issue/PR input to privileged AI pipeline tools.</td>
+              <td>Monitor CI runner network egress and filesystem activity (for example StepSecurity Harden-Runner / eBPF sensors) to detect secret exfiltration from compromised or transitive Actions.</td>
+              <td><span class="friction-val">Low</span></td>
+            </tr>
+            <tr>
+              <td><strong>Container images, IaC modules &amp; ML models</strong></td>
+              <td>Pin base images by <code>@sha256:</code> digest and use verified minimal non-root bases signed with Cosign; pin Terraform modules/providers to exact versions from verified/private registries and restrict <code>local-exec</code> to audited CI runners; hard-block untrusted <code>pickle</code> models and require SafeTensors/ONNX from verified orgs + ModelScan.</td>
+              <td>Scan container registries continuously (not just at build time), enforce admission control (Kyverno) against unsigned or revoked images, and reconcile IaC drift.</td>
+              <td><span class="friction-val">Low</span></td>
             </tr>
             <tr>
               <td><strong>Provenance &amp; maintenance health</strong></td>
-              <td>Surface publisher identity, build provenance (npm provenance, Sigstore/SLSA), and maintenance signals (OpenSSF Scorecard, deps.dev) as a non-blocking Yellow PR summary.</td>
+              <td>Surface publisher identity, verified source-repo ownership (catches starjacking), build provenance (npm provenance, Sigstore/SLSA), and maintenance signals (OpenSSF Scorecard, deps.dev) as a non-blocking Yellow PR summary.</td>
               <td>Generate periodic hygiene reports for archived or abandoned dependencies so teams can schedule replacements.</td>
-              <td><span class="friction-chip">None</span></td>
+              <td><span class="friction-val">None</span></td>
             </tr>
             <tr>
               <td><strong>Continuous dependency scanning</strong></td>
-              <td>Enforce lockfiles and hash pinning, and generate a CycloneDX or SPDX SBOM on every build.</td>
-              <td>Scan SBOMs and lockfiles continuously against OSV, GHSA, and CISA KEV; open automated update PRs prioritized by reachability and exploitability.</td>
-              <td><span class="friction-chip">Low</span></td>
+              <td>Enforce lockfiles, hash/digest pinning, and generate a CycloneDX or SPDX SBOM on every build.</td>
+              <td>Scan SBOMs, lockfiles, and container registries continuously against OSV, GHSA, and CISA KEV; open automated update PRs (including digest/SHA bumps) prioritized by reachability and exploitability.</td>
+              <td><span class="friction-val">Low</span></td>
             </tr>
             <tr>
               <td><strong>Sensitive info in dependencies</strong></td>
               <td>Run secret scanning in CI across first-party code, vendored dependencies, and container layers; inspect cached packages for embedded credentials.</td>
               <td>Quarantine any package containing secrets, rotate leaked internal credentials immediately, and notify upstream if third-party secrets were exposed.</td>
-              <td><span class="friction-chip">None</span></td>
+              <td><span class="friction-val">None</span></td>
             </tr>
           </tbody>
         </table>
@@ -973,21 +932,22 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
     <section id="rollout" aria-labelledby="rollout-heading">
       <div class="sec-head">
+        <p class="lbl">03 / Adoption</p>
         <h2 id="rollout-heading"><a class="sec-link" href="#rollout-heading">Suggested three-phase rollout</a></h2>
       </div>
       <div class="rollout">
         <article class="phase-card" id="phase-1-visibility">
-          <div class="phase-num">Phase 01 · Zero blocking</div>
+          <div class="phase-num">01 · Zero blocking</div>
           <h3 id="visibility-first"><a class="sec-link" href="#visibility-first">Visibility first</a></h3>
           <p>Turn on SBOM generation, continuous SCA and secret scanning, and IDE extension inventory. Start posting non-blocking Yellow provenance and health summaries on pull requests.</p>
         </article>
         <article class="phase-card" id="phase-2-guardrails">
-          <div class="phase-num">Phase 02 · High-ROI blocks</div>
+          <div class="phase-num">02 · High-ROI blocks</div>
           <h3 id="high-roi-guardrails"><a class="sec-link" href="#high-roi-guardrails">High-ROI guardrails</a></h3>
           <p>Route packages through a private proxy with a 3–7 day version cooldown and automated malware/typosquatting blocking. Restrict IDE extensions to verified publishers and an org allowlist.</p>
         </article>
         <article class="phase-card" id="phase-3-close-loop">
-          <div class="phase-num">Phase 03 · Fast response</div>
+          <div class="phase-num">03 · Fast response</div>
           <h3 id="close-the-loop"><a class="sec-link" href="#close-the-loop">Close the loop</a></h3>
           <p>Enable automated update PRs filtered by reachability and KEV, and run one tabletop drill to verify how fast a newly compromised package or extension can be found and removed.</p>
         </article>
@@ -998,7 +958,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <footer>
     <div class="footer-meta">
       <p>Updated <time datetime="2026-12-02">2 Dec 2026</time></p>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#top">Back to top ↑</a>
     </div>
     <p class="ai-note"><b>Made with AI</b>This page was written with the help of AI. Its content has not necessarily been fully quality checked by a human.</p>
   </footer>
@@ -1009,20 +969,18 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   const STORAGE_KEY = 'dep-process-theme';
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
-  const themeLabel = document.getElementById('themeLabel');
 
   function applyTheme(theme){
     if(theme === 'light' || theme === 'dark'){
       root.setAttribute('data-theme', theme);
-      themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+      themeBtn.textContent = theme === 'dark' ? 'Dark' : 'Light';
     } else {
       root.removeAttribute('data-theme');
-      themeLabel.textContent = 'Auto';
+      themeBtn.textContent = 'Theme';
     }
   }
   const savedTheme = localStorage.getItem(STORAGE_KEY);
   if(savedTheme) applyTheme(savedTheme);
-  else themeLabel.textContent = 'Theme';
 
   themeBtn.addEventListener('click', () => {
     const isDark = root.getAttribute('data-theme') === 'dark' ||
@@ -1035,7 +993,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   const NODES = {
     tracks: {
       badge: 'Scope · Tracks A & B',
-      tone: 'blue',
+      tone: '',
       friction: 'Model: Self-service default',
       title: 'Two Tracks, One Guardrail Model',
       summary: 'Code libraries and developer IDE extensions share the same supply chain attack patterns — typosquatting, hijacked maintainer accounts, and malicious updates — so both run through the same automated Green / Yellow / Red decision model.',
@@ -1044,24 +1002,24 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         'Security sets automated policy guardrails instead of reviewing individual requests.',
         'Consistent risk vocabulary across code registries, CI pipelines, and developer workstations.'
       ],
-      code: 'Covers npm, PyPI, Maven, NuGet, Go modules, container base images, and GitHub Actions.',
-      ext: 'Covers VS Code Marketplace, JetBrains Marketplace, browser dev tools, and local CLI binaries.',
-      tools: ['Private Proxy', 'Curated Marketplace', 'Green / Yellow / Red Policy']
+      code: 'Covers npm, PyPI, Maven, NuGet, Go modules, container base images, GitHub Actions, Terraform/IaC modules, and open-source ML models (if used).',
+      ext: 'Covers VS Code Marketplace, Open VSX (Cursor / VSCodium forks), JetBrains Marketplace, browser dev tools, and local CLI binaries.',
+      tools: ['Private Proxy', 'Curated Marketplace', 'Action & IaC Allowlists', 'Green / Yellow / Red Policy']
     },
     gateway: {
-      badge: 'Stage 1 · Proactive Edge Gate',
-      tone: 'blue',
+      badge: 'Stage 01 · Proactive Edge Gate',
+      tone: '',
       friction: 'Friction: Transparent',
       title: 'Managed Gateway / Curated Marketplace',
-      summary: 'Evaluates every package or extension before it reaches a developer machine. Stops high-confidence supply chain attacks automatically while letting clean releases pass untouched.',
+      summary: 'Evaluates every package, base image, Action, IaC module, ML model, or extension before it runs. Stops high-confidence supply chain attacks automatically while letting clean releases pass untouched.',
       points: [
-        'Private package proxy prevents dependency confusion by never leaking internal package names to public registries.',
+        'Private package proxy prevents dependency confusion; org allowlists restrict GitHub Actions, verified container base images, and Terraform/IaC registries.',
         '3–7 day release cooldown quarantines brand-new versions (with an automated bypass for urgent CVE patches), catching most hijacked releases before anyone installs them.',
-        'Behavioral checks inspect install scripts, obfuscated code, unexpected network calls, and typosquatted names.'
+        'Behavioral and integrity checks catch malware, typosquatting, starjacking (fake GitHub repo links), malicious install scripts, and untrusted pickle ML files.'
       ],
-      code: 'Developer runs npm/pip/mvn as usual; registry config points to the org proxy (Artifactory, Nexus, Cloudsmith, or Socket Firewall).',
-      ext: 'IDE enforces verified publishers and an org allowlist (VS Code extensions.allowed / JetBrains Enterprise) and restricts silent auto-updates.',
-      tools: ['Private Registry Proxy', '3–7d Cooldown', 'Socket / GuardDog', 'VS Code extensions.allowed']
+      code: 'Registry config points to the org proxy (Artifactory, Nexus, Cloudsmith, Socket Firewall); container, Action, IaC, and Hugging Face org allowlists apply at the same edge.',
+      ext: 'IDE enforces verified publishers and an org allowlist (VS Code extensions.allowed, Open VSX policy for forks, JetBrains Enterprise) plus standardized VS Code Profiles.',
+      tools: ['Private Proxy', '3–7d Cooldown', 'Socket / GuardDog / ModelScan', 'VS Code extensions.allowed', 'Open VSX Policy']
     },
     green: {
       badge: 'Gate · Green (Auto-allow)',
@@ -1107,7 +1065,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       tools: ['Malware Feeds', 'Typosquatting Detector', 'Org Denylist']
     },
     exception: {
-      badge: 'Stage 1 · Rare Escalation',
+      badge: 'Stage 01 · Rare Escalation',
       tone: 'red',
       friction: 'Friction: Rare (~1–2%)',
       title: 'Security Review (Exception Only)',
@@ -1121,40 +1079,40 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       tools: ['Time-boxed Allowlist', 'Version Pinning', 'Lightweight Review']
     },
     ci: {
-      badge: 'Stage 2 · Proactive CI/CD',
-      tone: 'blue',
+      badge: 'Stage 02 · Proactive CI/CD',
+      tone: '',
       friction: 'Friction: Automated in PR',
       title: 'Automated PR & Build Checks',
-      summary: 'Before code merges or ships, CI verifies integrity, surfaces provenance and maintenance health, scans for embedded secrets, and records an SBOM.',
+      summary: 'Before code merges or ships, CI enforces immutable pinning, hardens workflow execution, surfaces provenance and maintenance health, scans for embedded secrets, and records an SBOM.',
       points: [
-        'Enforces lockfiles and integrity hash pinning (npm ci, --require-hashes, pinned Action SHAs) and disables lifecycle scripts by default.',
-        'Posts a non-blocking provenance and maintenance health badge (publisher, SLSA/Sigstore attestation, release cadence).',
-        'Runs secret scanning across repo code, vendored dependencies, and built container layers.',
-        'Generates and stores a CycloneDX or SPDX SBOM on every build.'
+        'Enforces lockfiles, container @sha256 digest pinning, exact IaC versions, full GitHub Action commit SHAs, and disabled lifecycle scripts (ignore-scripts).',
+        'Hardens CI/CD workflows with explicit least-privilege permissions, OIDC (no long-lived cloud keys), CODEOWNERS on .github/workflows/, Zizmor linting, no untrusted input to AI pipeline tools, and CI runner egress monitoring.',
+        'Posts a non-blocking provenance and health badge (verified source-repo ownership to catch starjacking, SLSA/Sigstore, Cosign image signatures, release cadence).',
+        'Runs secret scanning across repo code, vendored deps, and container layers; generates and stores a CycloneDX/SPDX SBOM on every build.'
       ],
-      code: 'Runs automatically on every pull request and release build; fails only on Red conditions (leaked secret, tampered hash, revoked version).',
-      ext: 'Repo-recommended extensions (.vscode/extensions.json) are checked against the org allowlist in CI.',
-      tools: ['Lockfiles & Hashes', 'ignore-scripts', 'Sigstore / SLSA', 'TruffleHog / Gitleaks', 'CycloneDX SBOM']
+      code: 'Runs automatically on every PR and build; fails only on Red conditions (leaked secret, tampered hash/digest, untrusted pickle model, revoked version, or unsafe workflow trigger).',
+      ext: 'Repo-recommended extensions (.vscode/extensions.json) and VS Code Profiles are checked against the org allowlist in CI.',
+      tools: ['Lockfiles & @sha256 Digests', 'Zizmor & OIDC', 'Harden-Runner (eBPF)', 'Sigstore / Cosign', 'TruffleHog / Gitleaks', 'CycloneDX SBOM']
     },
     monitor: {
-      badge: 'Stage 3 · Reactive Monitoring',
-      tone: 'teal',
+      badge: 'Stage 03 · Reactive Monitoring',
+      tone: '',
       friction: 'Friction: Zero until action needed',
       title: 'Continuous Scanning & Telemetry',
-      summary: 'Supply chain risk changes after deployment. Continuous scanning watches stored SBOMs, cached packages, and dev endpoints even when no one is pushing code.',
+      summary: 'Supply chain risk changes after deployment. Continuous scanning watches stored SBOMs, container registries, cached packages, and dev endpoints even when no one is pushing code.',
       points: [
-        'Scans SBOMs and lockfiles daily against OSV, GHSA, CISA KEV, and newly reported malware advisories.',
+        'Scans SBOMs, lockfiles, and container registries daily against OSV, GHSA, CISA KEV, and newly reported malware advisories.',
         'Scans newly cached packages and built artifacts for leaked tokens or hardcoded credentials.',
-        'Tracks installed IDE extensions across developer endpoints so newly compromised extensions are spotted immediately.',
-        'Opens automated update PRs (Renovate / Dependabot) respecting the version cooldown.'
+        'Tracks installed IDE extensions across developer endpoints (Marketplace and Open VSX) so newly compromised extensions are spotted immediately.',
+        'Opens automated update PRs (Renovate / Dependabot) respecting the version cooldown and updating container digests and Action SHAs.'
       ],
-      code: 'SBOM-driven SCA + artifact secret scanning + automated dependency update PRs.',
+      code: 'SBOM-driven SCA + continuous registry scanning + artifact secret scanning + automated dependency/digest/SHA update PRs.',
       ext: 'Endpoint inventory + EDR telemetry watching for malicious extension updates or unexpected child processes.',
-      tools: ['OSV / GHSA / KEV', 'SBOM Store', 'Renovate / Dependabot', 'Endpoint Extension Inventory']
+      tools: ['OSV / GHSA / KEV', 'SBOM & Registry Scan', 'Renovate / Dependabot', 'Endpoint Extension Inventory']
     },
     routine: {
-      badge: 'Stage 3 · Routine Path',
-      tone: 'blue',
+      badge: 'Stage 03 · Routine Path',
+      tone: '',
       friction: 'Friction: Low (automated PR)',
       title: 'Auto-PR to Dev Team',
       summary: 'Routine vulnerabilities and stale dependencies flow directly to the owning team as automated pull requests, filtered to cut alert fatigue.',
@@ -1168,7 +1126,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       tools: ['Reachability Analysis', 'EPSS / KEV', 'Auto-merge Rules']
     },
     response: {
-      badge: 'Stage 4 · Reactive Incident',
+      badge: 'Stage 04 · Reactive Incident',
       tone: 'red',
       friction: 'Friction: Emergency only',
       title: 'Rapid Response (Contain & Eradicate)',
@@ -1237,7 +1195,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       track: 'code'
     },
     compromised: {
-      tone: 'teal',
+      tone: 'red',
       text: '<strong>Compromised extension / active KEV:</strong> A previously clean package or extension is hijacked after install. Stage 3 telemetry and SBOM scanning catch it and trigger <strong>Stage 4 Rapid Response</strong>: revoke in proxy/MDM, query SBOMs, fail CI, and rotate secrets.',
       nodes: ['tracks','monitor','response'],
       triggers: [],
@@ -1260,6 +1218,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   const scenarioBtns = Array.from(document.querySelectorAll('[data-scenario]'));
   const banner = document.getElementById('scenarioBanner');
   const bannerText = document.getElementById('scenarioText');
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
 
   function renderInspector(id){
     const d = NODES[id];
@@ -1293,13 +1255,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     const showExt = currentTrack === 'all' || currentTrack === 'ext';
     if(showCode){
       const c = document.createElement('div');
-      c.className = 'ins-track-card';
+      c.className = 'ins-track-row';
       c.innerHTML = '<strong>Track A · Code dependencies</strong>' + escapeHtml(d.code);
       tr.appendChild(c);
     }
     if(showExt){
       const e = document.createElement('div');
-      e.className = 'ins-track-card';
+      e.className = 'ins-track-row';
       e.innerHTML = '<strong>Track B · Dev extensions</strong>' + escapeHtml(d.ext);
       tr.appendChild(e);
     }
@@ -1314,10 +1276,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     });
   }
 
-  function escapeHtml(s){
-    return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  }
-
   function applyTrack(track){
     currentTrack = track;
     trackBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.track === track)));
@@ -1330,7 +1288,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
     document.querySelectorAll('[data-item-track]').forEach(li => {
       const t = li.dataset.itemTrack;
-      li.style.opacity = (track === 'all' || t === track) ? '1' : '0.32';
+      li.style.opacity = (track === 'all' || t === track) ? '1' : '0.3';
     });
 
     renderInspector(selectedNode);
@@ -1345,7 +1303,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       banner.className = 'scenario-banner';
       nodeEls.forEach(el => el.classList.remove('on-path','dim'));
       triggerEls.forEach(el => el.classList.remove('on-path','dim'));
-      connEls.forEach(el => el.classList.remove('active','dim','tone-green','tone-yellow','tone-red','tone-teal'));
+      connEls.forEach(el => el.classList.remove('active','dim','tone-green','tone-yellow','tone-red'));
       branchEls.forEach(el => el.setAttribute('class',''));
       return;
     }
@@ -1367,7 +1325,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
     connEls.forEach(el => {
       const hit = sc.conns.includes(el.dataset.conn);
-      el.classList.remove('tone-green','tone-yellow','tone-red','tone-teal');
+      el.classList.remove('tone-green','tone-yellow','tone-red');
       el.classList.toggle('active', hit);
       el.classList.toggle('dim', !hit);
       if(hit && sc.tone) el.classList.add('tone-' + sc.tone);
