@@ -2,6 +2,12 @@
 
 Source review updated 30 November 2026.
 
+### Deployment applicability view, 2 December 2026
+
+Added a deployment applicability matrix, interactive deployment filter (`All deployments`, `Local (stdio)`, `Local (Streamable HTTP)`, `Internally hosted`, `Externally hosted`, plus `Required only`), Step 2 jump links, and aligned `Applies to` labels using Step 2’s four deployment categories without changing the underlying 27 mandatory pass conditions. Mapping the four MCP OAuth controls to HTTP transports follows the MCP authorization specification’s HTTP-transport scope checked on 29 November 2026; external sources were not re-fetched in this pass.
+
+All 27 mandatory control rows matched between HTML and Markdown (`local-stdio`: 9 required / 7 if used / 11 N/A; `local-http`: 11 / 12 / 4; `internal`: 10 / 14 / 3; `external`: 9 / 15 / 3), with zero duplicate IDs, zero broken internal anchors, and `section_anchors.py --check` passing. Chrome checks at 320, 390 and 1280 CSS pixels covered the deployment matrix, all five filter pills, the `Required only` toggle, `Operator evidence` badges on externally hosted controls, the Step 2 popover jump link and `?view=detail`, with zero console errors and zero page-level or stacked-table horizontal overflow. No live MCP deployment was assessed.
+
 ### Production approval and incident response, 30 November 2026
 
 The [MCP transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint) recommends loopback binding for local servers and caller authentication, and requires origin validation. Requiring HTTPS on loopback makes the guide’s existing encrypted-transport policy explicit. The two-tenant test, provider evidence, deployment-specific baselines and incident response roles are governance recommendations.
