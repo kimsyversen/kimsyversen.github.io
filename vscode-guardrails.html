@@ -109,8 +109,8 @@ ol.gates::before{content:"";position:absolute;left:35px;top:0;bottom:0;border-le
 /* lists */
 .rows{border-top:1px solid var(--rule)}
 .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
-.row blockquote{margin:0;font-size:.9rem;color:var(--muted)}
-.row blockquote{overflow-wrap:anywhere}
+.row blockquote{margin:0;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.row blockquote + blockquote{margin-top:8px}
 @media (max-width:700px){.row{grid-template-columns:1fr}}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
@@ -144,6 +144,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <header class="hero">
     <h1>Which VS Code safeguards stop an AI agent?</h1>
     <p class="lede">In VS Code editor chat with the Copilot harness, Workspace Trust controls whether agents are enabled in the workspace. Approval rules determine when you are asked to let a tool run. The agent sandbox limits access to files and network destinations for the operations it covers.</p>
+    <p class="src" style="margin-top:12px">Out of scope: the Local, Claude and Codex harnesses, Autopilot, organization-managed policies, saved approvals, and domain allowlists or local-network sandbox rules.</p>
   </header>
 
   <section id="two-questions">
@@ -165,7 +166,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
   <section id="course">
     <div class="ph"><h2 id="h-course"><a class="sec-link" href="#h-course">Try it: pick an action and settings, see what happens</a></h2></div>
-    <p class="scope">This simulator runs no commands or tools. It assumes built-in tools on supported local macOS or Linux with Bash, the project as the working directory, default approval, sandbox path and network rules except where modeled, and no saved approvals or managed policy. For blocked commands, it models a one-time request to run outside the sandbox. VS Code can also <a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_choose-the-scope-of-a-path-approval">offer access to a specific path</a> so a command can retry inside the sandbox.</p>
+    <p class="scope">This simulator runs no commands or tools. It assumes built-in tools on supported local macOS or Linux with Bash, the project as the working directory, and default approval, sandbox path and network rules except where modeled. For blocked commands, it models a one-time request to run outside the sandbox. VS Code can also <a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_choose-the-scope-of-a-path-approval">offer access to a specific path</a> so a command can retry inside the sandbox.</p>
     <p class="scope">In a trusted workspace, the MCP example assumes Copilot starts a local stdio server from the project’s <code>.mcp.json</code> under the selected sandbox setting, with <code>chat.agent.sandbox.mcpServers</code> at its default. Startup is separate from tool approval. Server connectivity and <a href="https://code.visualstudio.com/docs/agents/run/manage-mcp-servers#_sandbox-mcp-servers">per-server sandboxing</a> are outside this example.</p>
     <div class="sim">
       <form id="ctl" autocomplete="off">
@@ -217,6 +218,18 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     <div class="rows" id="plat" style="margin-top:22px;border-top:0"></div>
   </section>
 
+  <section id="recommended-starting-settings">
+    <div class="ph"><h2 id="h-recommended-starting-settings"><a class="sec-link" href="#h-recommended-starting-settings">Recommended starting settings</a></h2></div>
+    <ol class="base">
+      <li><span>Keep <code>Manual</code> permissions (<code>chat.defaultConfiguration</code>) as the default. Avoid <code>Allow all</code> on repositories you have not reviewed, and avoid saving broad or session-wide approvals.</span></li>
+      <li><span>On macOS 15+ and supported Linux or WSL2, turn on the sandbox (<code>chat.agent.sandbox.enabled</code>), block outbound network access (<code>chat.agent.sandbox.network.allowNetwork: false</code>), and disallow outside-sandbox requests (<code>chat.agent.sandbox.allowUnsandboxedCommands: false</code>) unless a task needs them. Do not turn on the sandbox while leaving outbound network open, because sandboxed terminal commands are auto-approved.</span></li>
+      <li><span>Keep default sensitive-file rules (<code>chat.tools.edits.autoApprove</code>) enabled, and do not rely on them to block reads or terminal writes.</span></li>
+      <li><span>Limit credentials available to the session. Turn off default HTTPS Git and GitHub CLI credential access in the sandbox when the task does not need them, and keep secrets and registry tokens out of the workspace and toolchain caches where possible.</span></li>
+      <li><span>On Windows (where the sandbox is experimental), unsupported Linux distributions, or untrusted repositories, run the session inside a VM, Dev Container or throwaway remote machine instead of relying on the agent sandbox.</span></li>
+      <li><span>Review diffs before running builds, tests or merging, because pending edits are already saved to disk.</span></li>
+    </ol>
+  </section>
+
   <section id="baseline">
     <div class="ph"><h2 id="h-baseline"><a class="sec-link" href="#h-baseline">Six steps the VS Code docs recommend</a></h2></div>
     <ol class="base">
@@ -259,8 +272,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 (function(){
 "use strict";
 var D="https://code.visualstudio.com/docs/";
-var S={ts:"agents/concepts/trust-and-safety",ap:"agents/run/approvals",sb:"agents/run/agent-sandboxing",se:"agents/run/security",rv:"agents/run/review-code-edits",mcp:"agents/run/manage-mcp-servers",wt:"editing/workspaces/workspace-trust",pol:"enterprise/policies"};
-var N={ts:"Trust and safety",ap:"Approvals",sb:"Agent sandboxing",se:"AI security",rv:"Review code edits",mcp:"Manage MCP servers",wt:"Workspace Trust",pol:"Enterprise policies",src:"VS Code source code",sdk:"GitHub Copilot SDK source code"};
+var S={ts:"agents/concepts/trust-and-safety",ap:"agents/run/approvals",sb:"agents/run/agent-sandboxing",se:"agents/run/security",rv:"agents/run/review-code-edits",mcp:"agents/run/manage-mcp-servers",wt:"editing/workspaces/workspace-trust"};
+var N={ts:"Trust and safety",ap:"Approvals",sb:"Agent sandboxing",se:"AI security",rv:"Review code edits",mcp:"Manage MCP servers",wt:"Workspace Trust",src:"VS Code source code",sdk:"GitHub Copilot SDK source code"};
 /* Every quote is checked word for word against the source. See vscode-guardrails.factcheck.md. */
 var Q={
 restricted:["wt","Opening a workspace in restricted mode disables agents in that workspace."],
@@ -530,9 +543,12 @@ window.addEventListener("resize",positionBot);
 // static lists
 var HOLES=[
  ["The sandbox is not a virtual machine.","notvm"],
+ ["Turning on the sandbox auto-approves sandboxed terminal commands in the working directory, including destructive commands. Unless you also block outbound network access, a command like <code>curl</code> runs without asking.",["runtime","netopen"]],
  ["Developer-tool access in the sandbox can expose registry tokens in tool configuration and caches.","devtool"],
  ["A terminal command that matches an approval rule is not proof that it is safe.","besteffort"],
  ["Assisted permissions lets an AI reviewer decide, and it can be wrong.","assistedrisk"],
+ ["Approving a web fetch permits the request, not the content the site returns.","fetchcontent"],
+ ["Extensions, plugins, MCP servers, skills and hooks can include code that runs in your environment.","mcpbroad"],
  ["Restricted Mode does not hold back an extension that chooses to ignore it.","ext"],
  ["A Git worktree keeps code changes apart. It does not limit what a command can reach.","worktree"],
  ["In a trusted workspace, servers from <code>.vscode/mcp.json</code> or <code>.mcp.json</code> can start without a separate MCP trust prompt. Tool approval applies to the call.","mcp"],
@@ -541,7 +557,10 @@ var HOLES=[
  ["The sensitive-file rules do not stop file reads, and do not catch every write a terminal command makes.","sensrules"],
  ["Repeated prompts can make risky requests easier to overlook.","fatigue"]
 ];
-document.getElementById("holes").innerHTML=HOLES.map(function(h){return '<div class="row"><p>'+h[0]+'</p>'+quote(h[1])+'</div>'}).join("");
+document.getElementById("holes").innerHTML=HOLES.map(function(h){
+  var qs=Array.isArray(h[1])?"<div>"+h[1].map(quote).join("")+"</div>":quote(h[1]);
+  return '<div class="row"><p>'+h[0]+'</p>'+qs+'</div>';
+}).join("");
 document.getElementById("plat").innerHTML='<div class="row"><p>For remote sessions, check the <a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability">prerequisites on the machine running the commands</a>.</p>'+quote("platwhere")+'</div>'+
  '<div class="row"><p>If the system lacks what the sandbox needs, commands do not silently run without it.</p>'+quote("nosilent")+'</div>';
 sync();render(false);

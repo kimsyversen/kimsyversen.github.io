@@ -36,7 +36,7 @@ EDITS = [
     ('tool in the API Management integration</td><td data-label="Expected result">Denied,',
      'tool in the Agent 365 integration</td><td data-label="Expected result">Denied,'),
     ('only on a supported gateway with a static tool list',
-     'with a static tool list. Microsoft documents this only for the <a href="#ctrl-a365">AI Gateway tier in API Management</a>, which it has deprecated, so verify it on the deployed resource'),
+     'with a static tool list. Microsoft pages <a href="#ctrl-a365">differ on which gateway</a> supports it, so verify it on the deployed resource'),
     ('checks the tool call before it runs. <span class=\\"tg i\\">inference<\\/span> Interpretation by AI: the sources do not say where Defender runs.", "preview": false}, "cs":',
      'checks the tool call before it runs. <span class=\\"tg i\\">inference<\\/span> The sources do not say where Defender runs.", "preview": false}, "cs":'),
     ('checks the tool call before it runs. <span class=\\"tg i\\">inference<\\/span> Interpretation by AI: the sources do not say where Defender runs.", "preview": false}, "direct":',

@@ -2,6 +2,10 @@
 
 Original check on 15 November 2026. Sources are the VS Code docs, each marked `DateApproved: 11/11/2026`. The raw markdown was read from the `microsoft/vscode-docs` repository on GitHub, which the public pages under `https://code.visualstudio.com/docs/` are built from.
 
+## Updated on 2 December 2026
+
+No primary sources were re-fetched, so the page's "Current as of" date stays 28 Nov 2026. The three new rows in `#not-a-fence` reuse quotes already verified on 24 and 28 Nov 2026 (`runtime`, `netopen`, `fetchcontent`, `mcpbroad`). The new `#recommended-starting-settings` section is worded as advice rather than documented behaviour and relies only on non-experimental features (advising a VM or container on Windows where the sandbox is experimental).
+
 ## Rechecked on 28 November 2026
 
 The platform, security and technical editing reviews covered the opening definitions, all seven simulator actions and their branches, the safeguards and platform sections, and the security baseline. Findings were cross-checked by reviewers with different specialties. Iterations 5 and 6 found no issues on the same HTML revision. Published docs and the page’s pinned commits were checked separately from the simulated outcomes.

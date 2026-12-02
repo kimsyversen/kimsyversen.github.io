@@ -233,3 +233,95 @@ PREVIEW_ONLY.update({"def-migrate", "def-recreate", "def-after", "def-harness", 
 
 QUOTES.extend(RELEASE_QUOTES)
 IDS.update(RELEASE_IDS)
+
+# 2026-12-01 statement review. Explicit ids start above the shared release block, so earlier V ids stay put.
+_MS = "https://learn.microsoft.com/en-us/"
+SOURCES.update({
+    "apim-changelog": ("Azure API Management service changelog",
+                       "https://github.com/Azure/API-Management/blob/main/changelogs/api-management-service.md", None),
+    "apim-safety": ("Microsoft Learn, llm-content-safety policy reference", _MS + "azure/api-management/llm-content-safety-policy", "2026-08-19"),
+    "apim-mcp-products": ("Microsoft Learn, govern MCP servers with API Management products", _MS + "azure/api-management/govern-mcp-server-products", None),
+    "apim-mcp-monitor": ("Microsoft Learn, monitor MCP servers in API Management", _MS + "azure/api-management/monitor-mcp-servers", None),
+    "fy-tool-controls": ("Microsoft Learn, govern tools in Microsoft Foundry (preview)", _MS + "azure/foundry/control-plane/govern-tools", None),
+    "mde-discovery": ("Microsoft Learn, local AI agent discovery overview", _MS + "defender-endpoint/local-agent-discovery-overview", None),
+    "mde-discover": ("Microsoft Learn, discover local AI agents", _MS + "defender-endpoint/discover-local-ai-agents", None),
+    "mde-new": ("Microsoft Learn, what's new in Microsoft Defender for Endpoint", _MS + "defender-endpoint/whats-new-in-microsoft-defender-endpoint", None),
+    "gh-teams": ("GitHub Docs, override managed settings for enterprise teams",
+                 "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/override-settings-for-teams", None),
+    "a365-aigw": ("Microsoft Learn, govern tools with Microsoft Agent 365 in Azure AI Gateway", _MS + "azure/ai-gateway/agent-365", "2026-11-18"),
+})
+# These two pages moved; the old addresses redirect.
+SOURCES["aig-ttp"] = ("Microsoft Learn, protect tool calls with tool threat protection in AI Gateway",
+                      _MS + "azure/ai-gateway/policy-tool-threat", "2026-11-18")
+SOURCES["def-rt"] = (SOURCES["def-rt"][0], _MS + "defender-xdr/security-for-ai/ai-agent-real-time-protection", "2026-11-23")
+for _key, _date in {
+    "apim-a365": "2026-10-06", "review-apim-auth": "2025-09-30", "aig-ov": "2026-11-18", "aig-con": "2026-11-18",
+    "a365-tools": "2026-11-19", "mde-rt": "2026-11-20", "pp-acp-api": "2026-11-21", "fy-hosted": "2026-11-21",
+    "a365-admin-tools": "2026-11-25", "a365-ov": "2026-11-26", "m365-fed": "2026-11-30", "a365-gw": "2026-11-16",
+    "cs-tools": "2026-11-27",
+}.items():
+    SOURCES[_key] = (SOURCES[_key][0], SOURCES[_key][1], _date)
+
+_DECEMBER = [
+    ("cs-apim-ga", "apim-changelog", "Content safety for MCP and A2A (GA)"),
+    ("cs-apim-scope", "apim-changelog", "policy now supports MCP and A2A traffic in addition to LLM traffic, including MCP tool-call arguments, MCP response text, A2A message text parts, and streaming MCP/A2A SSE responses."),
+    ("log-payload-off", "apim-changelog", "Payload logging remains off by default."),
+    ("cs-apim-mcp", "apim-safety", "The policy can also enforce content safety checks on requests or responses for MCP tools or A2A Agent APIs managed in API Management."),
+    ("cs-apim-config", "apim-safety", "Configure the policy in the inbound section to check requests and in the outbound section to check responses."),
+    ("cs-apim-resource", "apim-safety", "An Azure AI Content Safety resource."),
+    ("cs-apim-attack", "apim-safety", "check content for user attacks. Otherwise, skip this check."),
+    ("cs-apim-category", "apim-safety", "A list of category elements that specify settings for blocking requests when the category is detected."),
+    ("cs-apim-blocklist", "apim-safety", "A list of blocklist id elements from the Azure AI Content Safety instance for which detection causes the request to be blocked."),
+    ("cs-apim-stream", "apim-safety", "For streaming responses, the stream handler buffers events in a sliding window and, if a content safety violation is detected, stops forwarding further events to the client. A 403 error isn't returned in this case."),
+    ("cs-apim-limit", "apim-safety", "If the request or response exceeds the character limit of Azure AI Content Safety, the policy returns a 403 error."),
+    ("cs-apim-tiers", "apim-safety", "APPLIES TO: Developer | Basic | Basic v2 | Standard | Standard v2 | Premium | Premium v2"),
+    ("a365-read", "apim-a365", "Read Azure API Management resources."),
+    ("a365-discover", "apim-a365", "Discover supported resources in existing and future tenant subscriptions."),
+    ("a365-app-only", "apim-a365", "After you grant consent, governance operations run under Microsoft Agent 365's app-only identity. Individual Microsoft Agent 365 administrators don't need separate Azure permissions to perform actions over AI assets in the gateway."),
+    ("fy-tc-scope", "fy-tool-controls", "Use Azure Policy in Microsoft Foundry to govern saved toolbox configurations and prompt agents without the Microsoft Copilot harness. Use project tool controls to restrict runtime tool use."),
+    ("fy-tc-deny", "fy-tool-controls", "The Deny effect blocks noncompliant create or update operations. Audit reports noncompliance without blocking those operations."),
+    ("fy-tc-runtime", "fy-tool-controls", "Project tool controls are stored in the project's properties.toolControls property and restrict runtime tool use. Set defaultAction to Deny and list the permitted tools in allowedTools"),
+    ("fy-tc-entry", "fy-tool-controls", "Each MCP entry must specify exactly one of serverUrl or connectorId"),
+    ("fy-tc-firewall", "fy-tool-controls", "Treat these controls as restrictions on tools processed by Foundry, not as a network firewall."),
+    ("mde-mcp", "mde-discovery", "Microsoft Defender can also discover local and remote MCP server configurations associated with these agents."),
+    ("mde-incomplete", "mde-discovery", "Local AI agent discovery isn't a complete inventory of installed software."),
+    ("mde-av", "mde-discover", "MCP server configuration discovery still requires antivirus active mode and real-time protection."),
+    ("mde-plan", "mde-discover", "Microsoft Defender for Endpoint Plan 2 is the minimum license for local AI agent discovery."),
+    ("mde-mac-preview", "mde-discover", "The macOS extension entries remain in preview."),
+    ("mde-onboarded", "mde-new", "Discover supported local AI agents and their configured MCP servers on onboarded Windows and macOS devices, and investigate them in the AI agent inventory and advanced hunting."),
+    ("mde-wsl-preview", "mde-new", "Discovery in WSL remains in preview."),
+    ("vs-url-trust", "vs-appr", "Approving the request doesn't mean you trust the content the site returns."),
+    ("vs-harness", "vs-appr", "The available controls depend on the agent harness selected for your session, not the model."),
+    ("vs-claude-modes", "vs-appr", "These modes are specific to the Claude harness, rather than the Copilot permission levels described above."),
+    ("ttp-prereq", "aig-ttp", "An AI Gateway instance. An MCP server configured in the gateway. Microsoft Defender or Microsoft Purview license. Permission to manage policies on the gateway."),
+    ("ttp-eval-fail", "aig-ttp", "A denial, timeout, token-exchange failure, malformed verdict, or unavailable evaluator fails closed."),
+    ("ttp-admin-tier", "a365-gw", "This protection requires the AI Gateway tier in Azure API Management and a delegated Microsoft Entra ID user token."),
+    ("log-global", "apim-mcp-existing", "If you enable diagnostic logging through Application Insights or Azure Monitor at the global scope (all APIs) for your API Management instance, set the Number of payload bytes to log setting for Frontend Response to 0."),
+    ("log-body", "apim-mcp-existing", "Don't access the response body by using the context.Response.Body variable within MCP server policies."),
+    ("log-body-product", "apim-mcp-products", "Don't access context.Response.Body from policies attached to product with bound MCP servers."),
+    ("log-appi", "apim-mcp-monitor", "An Application Insights resource linked to your API Management instance."),
+    ("log-requests", "apim-mcp-monitor", "For every MCP request, API Management writes an Application Insights requests row with MCP-specific dimensions and sets the standard duration field."),
+    ("log-trace", "apim-mcp-monitor", "To capture data that's not in the built-in schema"),
+    ("aig-key-wide", "aig-con", "Runtime API keys grant gateway-wide access."),
+    ("def-auto-onboard", "def-rt", "Automatic tenant-level onboarding begins rolling out in public preview on November 22, 2026, for supported Copilot Studio agents in tenants with Security for AI agents enabled."),
+    ("def-exempt", "def-rt", "To exempt specific agents from the rule, choose the agents to exclude."),
+    ("m365-eu", "m365-net", "When configuring the firewall allow list for an EU-region MCP server, use the EU static egress IP address list (JSON)"),
+    ("gh-cli-nocache", "gh-deploy", "In Copilot CLI, if a request for server-managed settings fails and no cached response is available, the server-managed policy is unavailable for that session."),
+    ("gh-actions-only", "gh-ref", "However, currently, some interfaces can only run on GitHub Actions (such as assigning an issue to Copilot or mentioning @Copilot in a pull request)."),
+    ("gh-all-clients", "gh-deploy", "Applies to all clients, including Copilot cloud agent."),
+    ("gh-overridable", "gh-teams", "To let enterprise teams replace an enterprise default, mark the key as overridable in managed-settings.json"),
+    ("vs-harness-off", "vs-ai-set", "By default, the Claude and Codex harness integrations in VS Code are disabled while Copilot enterprise-managed settings apply."),
+    ("vs-harness-nomcp", "vs-ai-set", "Claude and Codex sessions run without Copilot's managed permission, sandbox, MCP, and plugin controls."),
+    ("cs-tools-standard", "cs-tools", "This article describes features used in agents or agent flows powered by the standard harness"),
+    ("aigw-static", "a365-aigw", "To enable tool-level controls from Microsoft Agent 365, ensure each MCP server has a static list of allowed tools configured"),
+    ("aigw-block", "a365-aigw", "Tool-level control lets an organization block selected tools without disabling the entire server."),
+    ("aigw-applies", "a365-aigw", "This document applies to AI Gateway."),
+]
+for _number, (_key, _source, _quote) in enumerate(_DECEMBER, 336):
+    if _key in IDS or f"V{_number}" in IDS.values():
+        raise ValueError(f"duplicate quote key or id: {_key}")
+    QUOTES.append((_key, _source, _quote))
+    IDS[_key] = f"V{_number}"
+PREVIEW_ONLY.update({"fy-tc-scope", "fy-tc-deny", "fy-tc-runtime", "fy-tc-entry", "fy-tc-firewall",
+                     "mde-mac-preview", "mde-wsl-preview", "def-auto-onboard", "ttp-admin-tier", "ttp-prereq",
+                     "ttp-eval-fail", "aigw-static", "aigw-block", "aigw-applies"})

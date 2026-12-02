@@ -213,3 +213,12 @@ Working notes.
 - Tags stay on grouping, boundaries, definitions, AI estimates and conclusions no source states.
 - General view text lists its quotes in `data-q`. The page shows them below the text, and the check script counts them and fails on unknown ids.
 - "Typical findings" became "Look for": the sources describe these as risks, not how often they occur.
+
+## 2 December 2026: assessment fixes
+
+- **Microsoft diagram deduplication.** Removed the duplicate `M09/agent` entry and its duplicate `vsreq` quote (identical to `vs7`). Narrowed `NEWR` from `M09..M12` to `M10..M12` so Microsoft `M09` no longer repeats General `M09` markers. Merged the two `M03/local` entries and two `M03/policy` entries into one entry per `(risk, component)` pair, and updated `openRisk()` to show all matching entries if a pair ever repeats.
+- **Unassessed Microsoft fallback notice.** For `M10` to `M12` in Microsoft view, the zone table and diagram popup now state "General view; Microsoft ecosystem not assessed."
+- **Residual risk clarity.** Added a "What remains" line (tagged `[inference]`) to each risk card (`M01` to `M14`) and clarified under "What a status means" that `OK` records control presence rather than risk elimination.
+- **Check additions.** Added check questions for lockfiles/hashes/install scripts (`M02`), server sampling/elicitation (`M04`), non-Claude client config integrity (`M05`), and cross-server tool shadowing (`M13`).
+- **AGENTS.md cleanups.** Removed repeated "interpretation by AI" phrasing next to standalone `[inference]` tags, rendered `[inference]` and `[unverified]` in JS-generated text as `.tag` badges, removed two control-explaining sentences, and added `"cl": "Also check"` to `MSCARD.M06` and `MSCARD.M09`.
+- **Preserved decisions.** Kept `#t-risks` hidden per the 9 November owner request, and kept "Current as of 14 November 2026" unchanged because primary sources were not refetched.
