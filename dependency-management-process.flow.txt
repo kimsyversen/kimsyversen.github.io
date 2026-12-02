@@ -1,23 +1,24 @@
 Dependency management process — proactive and reactive supply chain flow
 
 Summary of flow:
-Two tracks (code dependencies and developer extensions) pass through one four-stage
+Two tracks (code/build dependencies and developer extensions) pass through one four-stage
 guardrail model. Stage 1 evaluates installs at a managed gateway or curated marketplace
 and routes them into Green (auto-allow), Yellow (allow with warning), or Red (hard block
 with a rare security exception path). Stage 2 runs automated PR and build checks
-(lockfiles, provenance badge, secret scanning, SBOM generation) before merge and deploy.
-Stage 3 continuously monitors SBOMs, lockfiles, cached packages, and endpoint extension
-inventories, routing routine CVEs to automated update PRs (looping back to Stage 2) and
-active exploits or compromises to Stage 4 rapid response (block/revoke, SBOM lookup,
-CI fail, secret rotation).
+(exact pinning of lockfiles, container digests, and Action SHAs; least-privilege workflows,
+OIDC, and CI egress monitoring; provenance badge; secret scanning; SBOM generation) before
+merge and deploy. Stage 3 continuously monitors SBOMs, lockfiles, container registries,
+cached packages, and endpoint extension inventories (including Open VSX), routing routine
+CVEs to automated update PRs (looping back to Stage 2) and active exploits or compromises
+to Stage 4 rapid response (block/revoke, SBOM lookup, CI fail, CI & workstation secret rotation).
 
-                    +-------------------------------------------------------+
-                    |   TWO TRACKS, ONE GUARDRAIL MODEL                     |
-                    |   A. Code dependencies (npm, PyPI, Maven, containers) |
-                    |   B. Dev extensions (VS Code / JetBrains / CLIs)      |
-                    +---------------------------+---------------------------+
-                                                |
-                                                v
+                    +-------------------------------------------------------------+
+                    |   TWO TRACKS, ONE GUARDRAIL MODEL                           |
+                    |   A. Code & build deps (pkgs, containers, Actions, IaC, ML) |
+                    |   B. Dev extensions (VS Code/Open VSX, JetBrains, CLIs)     |
+                    +-----------------------------+-------------------------------+
+                                                  |
+                                                  v
   =======================================================================================
   1. PROACTIVE: DISCOVER & INSTALL (At the edge — before code runs on a dev machine)
   =======================================================================================
@@ -26,10 +27,10 @@ CI fail, secret rotation).
                 v
     +-------------------------------------------------------------------+
     |  Managed Gateway / Curated Marketplace                            |
-    |  - Code deps: Private proxy (blocks dependency confusion)         |
+    |  - Code & build: Private proxy, verified bases, Action/IaC lists  |
     |  - Cooldown / quarantine (3–7 days for new versions; bypass CVE)  |
-    |  - Extensions: Verified publishers / org allowlist                |
-    |  - Automated checks: malware, typosquatting, install-script risk  |
+    |  - Extensions: Verified publishers & allowlist (incl. Open VSX)   |
+    |  - Checks: malware, typosquatting, starjacking, pickle, scripts   |
     +-------------------+-----------------------+-----------------------+
                         |                       |                       |
                  [GREEN: Clean]          [YELLOW: Soft risk]     [RED: High-conf bad]
@@ -49,10 +50,10 @@ CI fail, secret rotation).
                 v
     +-------------------------------------------------------------------+
     |  Automated PR & Build Checks                                      |
-    |  - Lockfile & hash pinning enforced; disable postinstall scripts  |
-    |  - Provenance & health badge (publisher, SLSA/Sigstore, activity) |
-    |  - Secret scanning on repo, vendored deps & container layers      |
-    |  - Generate & store SBOM on every build                           |
+    |  - Pin lockfiles, container @sha256, Action SHAs; ignore-scripts  |
+    |  - Workflow guardrails: least-priv perms, OIDC, Zizmor, egress    |
+    |  - Provenance & health badge (repo ownership, SLSA, Cosign)       |
+    |  - Secret scanning (repo, deps, layers) + generate & store SBOM   |
     +-----------------------------------+-------------------------------+
                                         |
                                         v
@@ -63,10 +64,11 @@ CI fail, secret rotation).
   =======================================================================================
     +-------------------------------------------------------------------+
     |  Continuous Scanning & Telemetry                                  |
-    |  - SBOM + lockfiles scanned daily for new CVEs, KEV, & malware    |
+    |  - SBOM, lockfiles & container registries scanned daily           |
+    |  - CI runner runtime telemetry & anomaly alerts (Harden-Runner)   |
     |  - Secret scanning on cached packages & built artifacts           |
-    |  - IDE extension inventory on dev endpoints                       |
-    |  - Automated update PRs (Renovate/Dependabot) w/ cooldown         |
+    |  - IDE extension inventory on dev endpoints (Marketplace/OpenVSX) |
+    |  - Automated update PRs (Renovate/Dependabot) w/ cooldown/digests |
     +-----------------------------------+-------------------------------+
                                         |
                     +-------------------+-------------------+
