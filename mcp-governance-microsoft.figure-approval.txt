@@ -1,39 +1,35 @@
-COMPANY GOVERNANCE                                   AGENT 365, PREVIEW
-+--------------------------------+                  +--------------------------------+
-| Requester adds server, owner,   |                  | Developer registers server     |
-| auth, tools, and risk to Git    |                  | after the internal PR merges   |
-+---------------+----------------+                  +---------------+----------------+
-                |                                                   |
-                v                                                   v
-+--------------------------------+                  +--------------------------------+
-| SECURITY REVIEW                |                  | M365 ADMIN CENTER              |
-| Review server and each tool    |                  | Agents > Tools > Requests      |
-+---------------+----------------+                  | (preview)                      |
-                |                                   +---------------+----------------+
-         +------+-------+                                           |
-         |              |                                           v
-         v              v                                +-------------------------+
-      APPROVE         DENY                               | Review requester, URL,   |
-         |              |                                | auth, tools, permissions |
-         v              v                                +-----------+-------------+
-  Merge approved   Record denied                                     |
-  inventory       reason in Git                          +-----------+-----------+
-         |              |                                 |                       |
-         |              +--> STOP                         v                       v
-         |                                             APPROVE                  REJECT
-         |                                                 |                       |
-         |                                                 v                       v
-         |                                      Registry: AVAILABLE       Keep unavailable;
-         |                                                 |              record reason in Git
-         |                                                 v
-         |                                       Grant Entra consent
-         |                                      Agent builders can use it
-         |                                      Apply target policies
-         |                                      and backend authorization
-         |                                                 |
-         +-------------------------------------------------+
-                                                           |
-                                                           v
-                                            LATER DENY: BLOCK SERVER NOW,
-                                            MARK DENIED IN GIT, SYNC TARGETS,
-                                            TEST THAT CALLS FAIL
+COMPANY GOVERNANCE
+
+  [Request in Git: server, owner, identity, tools and risk]
+                              |
+                              v
+                   [Company security review] --> Deny: record and stop
+                              |
+                           Approve
+                              v
+                   [Merge approved inventory]
+                              |
+                              v
+AGENT 365 BYO ROUTE, PREVIEW
+
+                     [Developer registers server]
+                              |
+                              v
+           [Admin reviews in Agents > Tools > Requests] --> Reject: stop
+                              |
+                           Approve
+                              v
+                   [Registry status: Available]
+                              |
+                              v
+           [Apply company policy and backend authorization]
+                              |
+                              v
+             [Complete required Entra consent for this server]
+                              |
+                              v
+                  [Verify access before allowing use]
+                              |
+                        If later revoked
+                              v
+     [Block in registry; mark denied in Git; update targets; test denial]

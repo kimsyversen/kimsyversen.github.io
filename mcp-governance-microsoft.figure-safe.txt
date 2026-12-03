@@ -1,9 +1,10 @@
-SOURCE OF TRUTH              APPLY ON MERGE
-+------------------------+   +------------------------+
-| [b]GIT REPOSITORY[/b]         |-->| [b]PIPELINE[/b]               |
-| Change by pull request |   | Runs after merge       |
-|                        |   |                        |
-+------------------------+   +------------+-----------+
+                             SOURCE OF TRUTH
+                             +------------------------+
+                             | [b]GIT REPOSITORY[/b]         |
+                             | Reviewed inventory     |
+                             +------------+-----------+
+                                          |
+             Apply the merged inventory by hand or through a validated adapter
                                           |
              +----------------------------+----------------------------+----------------------------+
              |                            |                            |                            |
@@ -26,10 +27,10 @@ MCP CLIENTS  v                            v                            v        
              |                                                                                      |
              v                                                                                      |
 +------------------------+   +------------------------+   +------------------------+                |
-| [b]CLIENT CONTROLS[/b]        |   | [b]API MANAGEMENT[/b]         |   | [b]COMPANY MCP SERVER[/b]     |                |
-| URL allowlist: VS Code |   | Standard or Premium v2 |   | Accepts calls from     |                |
-| and GitHub Copilot     |   |                        |   | Gateway only           |                |
-| Windows egress (Intune)|-->| Check identity         |-->|                        |                |
+| [b]CLIENT PATH CHECKS[/b]        |   | [b]API MANAGEMENT[/b]         |   | [b]COMPANY MCP SERVER[/b]     |                |
+| VS Code: URL allowlist |   | Standard v2/Premium v2 |   | Accepts calls from     |                |
+| Cloud: service policy  |   |                        |   | Gateway only           |                |
+| Intune: Windows only |-->| Check identity         |-->|                        |                |
 | Client signed in       |   | Authorize requests     |   |                        |                |
 |                        |   | Log every call         |   |                        |                |
 |                        |   | Limit request rate     |   |                        |                |
@@ -38,4 +39,4 @@ MCP CLIENTS  v                            v                            v        
                                           +---------------------------------------------------------+
                                             Microsoft cloud, fixed outbound addresses
 
-Design target: approved servers only for managed clients
+Design target: approved servers only in each verified managed runtime

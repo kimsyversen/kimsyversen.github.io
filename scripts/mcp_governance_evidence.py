@@ -407,9 +407,17 @@ RELEASE_QUOTES = [
     ("rel-vs-hook-deny", "ga-vs-hooks", "Tool calls denied by a hook show the reason and are identified as blocked by hooks rather than ordinary failures."),
     ("rel-vs-intune", "vs-pol", "You can deploy policies through Active Directory Group Policy or a device management solution such as Microsoft Intune."),
     ("rel-apim-portal", "apim-portal", "This quickstart describes the steps for creating a new API Management instance by using the Azure portal."),
+    ("rel-apim-public-ingress", "ga-apim-network", "the gateway and developer portal endpoints remain publicly accessible"),
+    ("rel-m365-individual-policy", "m365-fed", "then turn on specific connectors from Your connections"),
+    ("rel-m365-publisher-policy", "m365-fed", "Turn off connectors in bulk by publisher type"),
+    ("rel-cli-policy-unavailable", "gh-deploy", "if a request for server-managed settings fails and no cached response is available, the server-managed policy is unavailable for that session."),
+    ("rel-standalone-a365-static", "aig-a365", "Tool-level governance for MCP servers with dynamic allowed tools isn't available."),
+    ("rel-standalone-a365-error", "aig-a365", "200 response but agents receive a JSON-RPC response with isError=True"),
+    ("rel-fw-tls", "gsa-fw", "TLS inspection is required"),
 
 ]
-RELEASE_PREVIEW = {"rel-network", "rel-tool-threat", "rel-agent-admin", "rel-fy-model-preview", "rel-update-pe", "rel-vs-hooks", "rel-vs-hook-deny"}
+SOURCES["aig-a365"] = ("Microsoft Learn, govern tools with Agent 365 and AI Gateway", "https://learn.microsoft.com/en-us/azure/ai-gateway/agent-365", "2026-11-18")
+RELEASE_PREVIEW = {"rel-network", "rel-tool-threat", "rel-agent-admin", "rel-fy-model-preview", "rel-update-pe", "rel-vs-hooks", "rel-vs-hook-deny", "rel-standalone-a365-static", "rel-standalone-a365-error", "rel-fw-tls"}
 RELEASE_IDS = {key: f"V{i}" for i, (key, _, _) in enumerate(RELEASE_QUOTES, 300)}
 QUOTES.extend(RELEASE_QUOTES)
 IDS.update(RELEASE_IDS)

@@ -1,9 +1,10 @@
-SOURCE OF TRUTH              APPLY ON MERGE
-+------------------------+   +------------------------+
-| [b]GIT REPOSITORY[/b]         |-->| [b]PIPELINE[/b]               |
-| Change by pull request |   | Runs after merge       |
-|                        |   |                        |
-+------------------------+   +------------+-----------+
+                             SOURCE OF TRUTH
+                             +------------------------+
+                             | [b]GIT REPOSITORY[/b]         |
+                             | Reviewed inventory     |
+                             +------------+-----------+
+                                          |
+             Apply the merged inventory by hand or through a validated adapter
                                           |
              +----------------------------+----------------------------+----------------------------+
              |                            |                            |                            |
@@ -26,15 +27,15 @@ MCP CLIENTS  v                            v                            v        
              |                                                                                      |
              v                                                                                      |
 +------------------------+   +------------------------+   +------------------------+                |
-| [b]CLIENT CONTROLS[/b]        |   | [b]AI GATEWAY[/b]             |   | [b]COMPANY MCP SERVER[/b]     |                |
-| URL allowlist: VS Code |   | Standalone GA         |   | Accepts calls from     |                |
-| and GitHub Copilot     |   | [new]Private VNet (preview)[/new] |   | Gateway only           |                |
-| Windows egress (Intune)|-->| Check identity         |-->|                        |                |
+| [b]CLIENT PATH CHECKS[/b]        |   | [b]AI GATEWAY[/b]             |   | [b]COMPANY MCP SERVER[/b]     |                |
+| VS Code: URL allowlist |   | Standalone GA         |   | Accepts calls from     |                |
+| Cloud: service policy  |   | [new]Private VNet (preview)[/new] |   | Gateway only           |                |
+| Intune: Windows only |-->| Check identity         |-->|                        |                |
 | Client signed in       |   | Authorize requests     |   |                        |                |
 | [new]Global Secure Access[/new]   |   | Log usage              |   |                        |                |
 | [new]MCP firewall[/new]           |   | Limit request rate     |   |                        |                |
-|                        |   | [new]Agent 365 tool block[/new]   |   |                        |                |
-|                        |   | [new]Tool threat protection[/new] |   |                        |                |
+|                        |   | [new]Verify A365 tool block[/new]  |   |                        |                |
+|                        |   | [new]Verify threat protection[/new]|   |                        |                |
 +------------------------+   +------------------------+   +------------------------+                |
                                    ^            ^                                                   |
                                    |            +---------------------------------------------------+
@@ -48,6 +49,6 @@ MCP CLIENTS  v                            v                            v        
                              | [new]Gateway link (preview)[/new]   |      +----------------------------+
                              +--------------------------+
 
-Design target: approved servers only for managed clients
+Design target: approved servers only in each verified managed runtime
 
 [new]Shaded[/new] = optional pilot controls.

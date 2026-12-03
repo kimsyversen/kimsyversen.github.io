@@ -3,7 +3,7 @@ GUARDRAILS ALONG ONE MCP TOOL CALL (request goes down, response comes back)
 [b]FOUNDRY AGENT[/b]                    [b]COPILOT STUDIO[/b]                   [b]VS CODE, GITHUB COPILOT[/b]       
 
 +----------------------------+   +----------------------------+   +----------------------------+
-| [b]1 WHICH SERVER[/b]             |   | [b]1 WHICH SERVER[/b]             |   | [b]1 WHICH SERVER[/b]             |
+| [b]1 TOOLS ON THIS SERVER[/b]      |   | [b]1 WHICH SERVER[/b]             |   | [b]1 WHICH SERVER[/b]             |
 | allowed_tools list         |   | Data policy: whole server  |   | Allow and deny lists       |
 | (empty = all tools)        |   |                            |   | (policy, managed settings) |
 |                            |   |                            |   | Server trust prompt        |

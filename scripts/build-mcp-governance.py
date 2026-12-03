@@ -241,7 +241,7 @@ MAST = f"""
     <div class="meta"><span>Design · Microsoft stack · MCP</span><span>Gateway documentation checked 19 Nov 2026</span></div>
     <h1>MCP Governance in a Microsoft ecosystem</h1>
     <div class="intro">
-      <p class="lead">A proposed design to make a gateway the only way to reach a company MCP server and to limit managed clients to approved servers, across GitHub Copilot, VS Code, Foundry, Copilot Studio and Microsoft 365 Copilot.</p>
+      <p class="lead">A proposed design to make a gateway the only way to reach a company MCP server and to limit each verified managed client and runtime to approved servers, across GitHub Copilot, VS Code, Foundry, Copilot Studio and Microsoft 365 Copilot.</p>
     </div>
   </header>
 
@@ -325,8 +325,8 @@ DESIGN = f"""
 DESC_SAFE = ("Design target: a Git repository holds the approved and denied MCP servers. A reviewed pull request changes it. "
              "After merge, the proposed pipeline applies the list to "
              "GitHub Enterprise managed settings and Foundry. Power Platform and Microsoft 365 admin settings are manual. Each target names where it is administered and points to the clients it governs: "
-             "Copilot Studio, VS Code with GitHub Copilot, Foundry agents and Microsoft 365 Copilot. The released-only design uses the Azure API Management service and its existing AI gateway capabilities; MCP server management is listed for supported classic and v2 tiers, with capability availability varying by tier. "
-             "Azure AI Gateway is a released alternative. This diagram uses API Management for the private backend. Managed Windows clients can use Intune-administered outbound firewall rules. Every client calls the gateway, which checks identity and authorization. The backend accepts calls only from the gateway. "
+             "Copilot Studio, VS Code with GitHub Copilot, Foundry agents and Microsoft 365 Copilot. The released-only design uses the Azure API Management service and its existing AI gateway capabilities; MCP server management is listed for supported classic and v2 tiers, with capability availability varying by tier. Outbound VNet integration reaches the private backend. Plan inbound access to the gateway and developer portal separately. "
+             "Azure AI Gateway is a released alternative. This diagram uses API Management for the private backend. Managed Windows clients can use Intune-administered outbound firewall rules. Cloud runtimes use their own product controls. Every client calls the gateway, which checks identity and authorization. The backend accepts calls only from the gateway. "
              "The remote MCP URL allowlist applies to managed VS Code and GitHub Copilot clients; it is separate from device egress rules. "
              "Microsoft 365 Copilot calls API Management from documented Microsoft cloud outbound addresses. A direct call from a client to the server is blocked. "
              "The baseline works without Agent 365 gateway onboarding.")
@@ -334,10 +334,10 @@ DESC_PREVIEW = ("Design target: the pilot uses the released Azure AI Gateway wit
                 "After a reviewed merge, the proposed pipeline updates "
                 "GitHub Enterprise managed settings and Foundry. Power Platform and Microsoft 365 admin settings are manual. Each target names where it is administered and points to the clients it governs: "
                 "Copilot Studio, VS Code with GitHub Copilot, Foundry agents and Microsoft 365 Copilot. "
-                "Managed Windows clients can use Intune-administered outbound rules. Every client reaches the backend through AI Gateway. The pilot tests tool threat protection for delegated user calls. With the Agent 365 integration, server inventory and blocking are listed for API Management v2 and AI Gateway; tool blocking, activity observability and threat protection are listed only for AI Gateway. "
+                "Managed Windows clients can use Intune-administered outbound rules. Cloud runtimes use their own product controls. Every client reaches the backend through AI Gateway. The pilot tests tool threat protection for delegated user calls. With the Agent 365 integration, server inventory and blocking are listed for API Management v2 and AI Gateway; tool blocking, activity observability and threat protection are listed only for AI Gateway. "
                 "The remote MCP URL allowlist applies to managed VS Code and GitHub Copilot clients; it is separate from device egress rules. "
                 "Microsoft 365 Copilot calls the gateway from documented Microsoft cloud outbound addresses. "
-                "A direct call from a client to the server is blocked. Below the gateway, the Microsoft 365 admin view shows the all-agents registry, MCP server status, and the preview requests queue. Shaded in the client controls box: the Global Secure Access MCP firewall. Shaded in the gateway box: preview private networking, Agent 365 tool blocking and tool threat protection. A separate shaded BYO server route box shows the Agent 365 Tooling Gateway, which is not for Foundry agents. Foundry gateway routing and the Defender checks are in the tables below.")
+                "A direct call from a client to the server is blocked. Below the gateway, the Microsoft 365 admin view shows the all-agents registry, MCP server status, and the preview requests queue. Shaded in the client controls box: the Global Secure Access MCP firewall. Shaded in the gateway box: preview private networking and checks for Agent 365 tool blocking and threat protection. A separate shaded BYO server route box shows the Agent 365 Tooling Gateway, which is not for Foundry agents. Foundry gateway routing and the Defender checks are in the tables below.")
 
 FIGURE = f"""
   <section class="sec" id="design" aria-labelledby="h-design">
@@ -349,7 +349,7 @@ FIGURE = f"""
       <div class="fig-scroll" tabindex="0" role="region" aria-label="MCP gateway design diagram, horizontally scrollable">
 <pre class="ascii" role="img" aria-label="{DESC_SAFE}">{ascii_fig("safe")}</pre>
       </div>
-      <figcaption class="q-note">Microsoft limits <a href="https://learn.microsoft.com/en-us/azure/api-management/integrate-vnet-outbound#availability">outbound VNet integration</a> to &ldquo;Standard v2 and Premium v2 tiers&rdquo; {ev('rel-apim-network')}.</figcaption>
+      <figcaption class="q-note">Microsoft limits <a href="https://learn.microsoft.com/en-us/azure/api-management/integrate-vnet-outbound#availability">outbound VNet integration</a> to &ldquo;Standard v2 and Premium v2 tiers&rdquo; {ev('rel-apim-network')}. This reaches the private backend. With outbound integration alone, the gateway and developer portal remain publicly accessible {ev('rel-apim-public-ingress')}. Configure their ingress separately.</figcaption>
     </figure>
     <figure class="view-preview">
       <div class="fig-scroll" tabindex="0" role="region" aria-label="With-preview MCP gateway design diagram, horizontally scrollable">
@@ -369,7 +369,7 @@ GR_PREV_RAW = [
     ("opt-preview", ["Threat detection", "Copilot Studio", "3", f"An external service allows or blocks a tool call. The page is prerelease {evp('pv-gr-cs-pre', 'pv-gr-cs-det')}. By default the call goes ahead if the service is silent for one second. This can be changed to block {evp('pv-gr-cs-1s', 'pv-gr-cs-errblock')}. It runs only with generative orchestration {evp('pv-gr-cs-gen')}. The agent shares data with the provider {evp('pv-gr-cs-share')}."]),
     ("opt-preview", ["Defender real-time protection", "Foundry, Copilot Studio", "Foundry 3 and 6, plus user input and final answer. Copilot Studio 3",
      f"Checks agent activity and can block a risky action before it runs {evp('pv-gr-def-how')}. Foundry (Preview): user requests, agent responses, tool calls and tool responses {evp('pv-gr-def-fy', 'pv-gr-def-fy2')}. Copilot Studio (Preview): tool calls {evp('pv-gr-def-cs', 'pv-gr-def-cs2')}."]),
-    ("opt-preview", ["Defender on the Agent 365 path", "Agent 365", "3",
+    ("opt-preview", ["Defender on the Agent 365 path", "Agent 365", "3 and 6",
      f"Defender evaluates tool calls and responses through Work IQ MCP, including customer tools onboarded to Agent 365 {evp('pv-gr-def-a365', 'pv-gr-def-unsup')}. The pilot's BYO registration is a preview feature {evp('pv-byo-surf')}."]),
     ("opt-preview", ["Defender rules and scope", "Foundry, Copilot Studio, Agent 365", "Same as the two rows above",
      f"The default rule only audits {evp('pv-gr-def-audit')}. A custom rule blocks {evp('pv-gr-def-block')}. Blocking covers malicious content, secret exfiltration, evasion techniques and email to an unsafe domain {evp('pv-gr-def-mal', 'pv-gr-def-secret', 'pv-gr-def-evasion', 'pv-gr-def-mail')}. The email scenario is checked only at the tool request {evp('pv-gr-def-mailonly')}. Rules can cover all agents or selected agents {ev('rel-def-scope')}. Only agents with a Microsoft Entra agent ID appear in the selection list {evp('pv-gr-def-entra')}."]),
@@ -378,7 +378,7 @@ GR_PREV_RAW = [
 GR_PREV += [r[1] for r in GR_PREV_RAW]
 
 DESC_GR_SAFE = ("Guardrails by layer for one MCP tool call, in three columns: Foundry agent, Copilot Studio, and VS Code with GitHub Copilot. "
-                "Layer 1 which server: Foundry allowed_tools, Copilot Studio data policy, VS Code and GitHub allow and deny lists plus a server trust prompt in VS Code. "
+                "Layer 1: Foundry allowed_tools limits tools on the configured server. Copilot Studio data policy and VS Code and GitHub allow and deny lists check server scope. VS Code also uses a server trust prompt. "
                 "Layer 2 person approves: Foundry require_approval, default always, which can be set to never. Copilot Studio can ask before running a tool. Microsoft documents the setting for the Kusto Query MCP Server. "
                 "VS Code asks the person to approve some actions by default, the Allow all level skips ordinary confirmations, and a company policy can lock it. "
                 "Layer 3 call content: preview only for Foundry and Copilot Studio. VS Code has preview hooks. "
@@ -407,7 +407,7 @@ LAYER_ROWS = [
      f"Gateway policies can log every request {ev('gw-policy')}. Microsoft 365 Copilot connector activity can be audited in Purview {ev('m365-audit')}."],
 
     [gname("Defender for Endpoint runtime protection"), "VS Code, GitHub Copilot on Windows", NONE_ADDED,
-     f"Microsoft announced GA for supported local Windows agents {ev('rel-endpoint-ga')}. Set up endpoint runtime protection separately {evp('pv-gr-def-local')}. The support matrix still labels Windows preview and lists the VS Code GitHub Copilot extension {evp('pv-gr-mde-win', 'pv-gr-mde-vs')}. Verify inspection and blocking on the target extension."],
+     f"Microsoft announced GA for supported local Windows agents {ev('rel-endpoint-ga')}. Set up endpoint runtime protection separately {evp('pv-gr-def-local')}. The support matrix still labels Windows {PRE} and lists the VS Code GitHub Copilot extension {evp('pv-gr-mde-win', 'pv-gr-mde-vs')}. Verify inspection and blocking on the target extension."],
     ("grp", ["Layer 1, which server"]),
     [control_label("power-platform", "Policy sync, Power Platform", "Objective B"),
      "Copilot Studio",
@@ -415,15 +415,15 @@ LAYER_ROWS = [
      f"ACP supports deployment-pipeline automation {ev('pp-pipe')}, MCP server-level blocking but not per-tool blocks {ev('pp-block')}, and connector blocking also blocks dependent MCP tools {ev('studio')}. Microsoft ties ACP general availability to each workload's design-time rollout {ev('rel-acp-rollout')}. Mixed mode preserves classic policies, which still apply to Copilot Studio virtual connectors without a dedicated agent setting {ev('rel-acp-mixed', 'rel-acp-virtual', 'pp-custom')}. The API tutorial lacks an MCP-specific example; verify this path in the target tenant {ev('pp-api')}."],
     [control_label("foundry", "Policy sync, Foundry", "Objective B"),
      "Foundry",
-     f"Configure each approved MCP connection with a nonempty allowed tool list. Remove or disable the connection when no tools should be allowed. Validate the pipeline separately.",
+     f"Configure each approved MCP connection with a nonempty allowed tool list. Remove the connection when no tools should be allowed. Limit who can create or change connections. Verify the policy and effective server URL for each deployed runtime.",
      f"An MCP tool restricts access with a nonempty allowed tool list. An empty list allows every tool {ev('fy-allowed')}."],
     [control_label("m365", "Policy sync, Microsoft 365 Copilot", "Objective B"),
      "Microsoft 365 Copilot",
-     f"<span id=\"gap-m365-by-hand\"></span>Add each approved company MCP server by hand as a custom federated connector that points at the gateway address. Clear the external publisher type unless a server is on the list. Stage each connector to named groups. Record every manual change in the repository.",
-     f"Federated connectors use MCP {ev('m365-mcp')}. A custom one starts with an MCP server {ev('m365-server')} and needs an admin role {ev('m365-roles')}. Admins control availability {ev('m365-admin', 'm365-org')}; every setting must allow the user {ev('m365-all')}. Tools can be blocked {ev('m365-toolblock')}. Agent and plugin access has no PowerShell or API option {ev('m365-noapi')}."],
+     f"<span id=\"gap-m365-by-hand\"></span>Add each approved company MCP server by hand as a custom federated connector that points at the gateway address. Turn off broad publisher defaults and enable approved connectors individually. Stage each approved connector to named groups. Record the operator, intended policy and effective state for each manual change.",
+     f"Federated connectors use MCP {ev('m365-mcp')}. A custom one starts with an MCP server {ev('m365-server')} and needs an admin role {ev('m365-roles')}. Admins control availability {ev('m365-admin', 'm365-org')}; they can turn off categories and then enable individual connectors {ev('rel-m365-publisher-policy', 'rel-m365-individual-policy')}. Check user access, staging and licensing {ev('m365-all')}. Tools can be blocked {ev('m365-toolblock')}."],
     [control_label("client", "Client allowlist", "Objective B"),
      "VS Code, GitHub Copilot",
-     f"Allow managed clients to use only the MCP addresses on the approved list, which the pipeline writes to GitHub managed settings. Do not let users add their own.",
+     f"Allow managed clients to use only the MCP addresses on the approved list, which the pipeline writes to GitHub managed settings. Do not let users add their own. For restrictions needed without a server response, use supported device-managed or file-based delivery. Verify effective policy in Copilot CLI when no server-managed settings are cached {ev('rel-cli-policy-unavailable')}.",
      f"VS Code policies set an allowlist, a denylist and a managed-only mode {ev('vs-allow', 'vs-deny', 'vs-managed')}. GitHub settings match a remote server by URL wildcards {ev('gh-url')}, block unmatched servers {ev('gh-block')}, and a deny entry wins {ev('gh-deny')}. Not covered: servers in custom agent profiles and the built-in GitHub server {ev('gh-profiles', 'gh-builtin')}. Coverage varies by environment {ev('gh-vary')}."],
     [gname("Server trust prompt"), "VS Code", NONE_ADDED,
      f"Servers that do not come from the workspace MCP files can need a separate trust decision by the person. VS Code can prompt again after a configuration change. {ev('gr-vs-trust')}"],
@@ -440,18 +440,18 @@ LAYER_ROWS = [
     [gname("Confirmation dialog"), "VS Code", NONE_ADDED,
      f"Manual permissions, the default, asks about actions that the runtime, a rule or a saved approval has not cleared {ev('gr-vs-manual')}. A prompt asks for a review of inputs and target {ev('gr-vs-appr')}. Allow all skips ordinary confirmations {ev('gr-vs-allowall')}. Assisted permissions lets a model pick what needs review {ev('gr-vs-assist')}. VS Code only."],
     [gname("Approval lock"), "VS Code", NONE_ADDED,
-     f"A company can limit the levels above. A policy that turns off global auto-approval leaves only one-time approval and ignores saved approvals {ev('gr-vs-pol-auto')}. A managed setting can disable Allow all {ev('gr-vs-pol-bypass')}."],
+     f"The policy guide says turning off global auto-approval limits prompts to one-time approval and ignores saved approvals {ev('gr-vs-pol-auto')}. A managed setting can disable Allow all {ev('gr-vs-pol-bypass')}. Test prompts, permission levels and saved grants in the deployed harness. For rules requiring fresh approval, configure managed ask or deny rules and verify they take effect."],
     [gname("Write approval"), "Microsoft 365 Copilot", NONE_ADDED,
      f"Federated connector write tools initially require user approval {ev('m365-write')}. Users can save approval for a conversation or choose Always allow for an individual tool {ev('rel-write-approval')}. Researcher is read-only through federated connectors {ev('rel-researcher')}."],
 
     ("grp", [f"Layer 3, call content. Foundry and Copilot Studio have no released control here. Theirs are in <a href=\"#guardrails-preview\">With preview</a>."]),
     ("view-preview", [gname("Tool call hook"), "VS Code, GitHub Copilot", NONE_ADDED,
-     f"VS Code labels agent hooks preview {evp('rel-vs-hooks')}. A hook can deny a call {evp('rel-vs-hook-deny')}. A preToolUse command hook error denies it, but a timeout falls back to normal permissions, even for policy hooks {ev('gr-vs-hook')}. VS Code says hooks are not a substitute for enforced permissions or enterprise controls {ev('gr-vs-hook-not')}. {UNV} MCP call coverage is unverified."]),
+     f"VS Code agent hooks {PRE} are optional {evp('rel-vs-hooks')}. A hook can deny a call {evp('rel-vs-hook-deny')}. A preToolUse command hook error denies it, but a timeout falls back to normal permissions, even for policy hooks {ev('gr-vs-hook')}. VS Code says hooks are not a substitute for enforced permissions or enterprise controls {ev('gr-vs-hook-not')}. {UNV} MCP call coverage is unverified."]),
 
     ("grp", ["Layer 4, network and gateway"]),
     [control_label("gateway", "Gateway", "Objective A"),
      "All clients",
-     f"Publish each approved remote MCP endpoint through API Management. Check identity, authorize, rate-limit and log. Scope access by app or workload identity. Confirm the release status of each feature before relying on it.",
+     f"Publish each approved company MCP endpoint covered by objective A through API Management. Check identity, authorize, rate-limit and log. Scope access by app or workload identity. Confirm the release status of each feature before relying on it.",
      f"For a remote Azure MCP Server, Microsoft suggests API Management as a gateway {ev('gw-consider')}: a single choke point {ev('gw-choke')}. Policies limit rates, restrict tool paths and log requests {ev('gw-policy')}. Clients go through it so the backend is not silently redirected {ev('gw-redirect')}. It can expose REST APIs as MCP servers or pass MCP servers through {ev('pv-apim-mcp')}."],
     [control_label("ai-publish", "Publishing tools on Azure AI Gateway", "Objective A"),
      "All clients",
@@ -471,7 +471,7 @@ LAYER_ROWS = [
      f"API Management can check an Entra ID token {ev('in-entra')} or a subscription key {ev('in-key')} before the request goes on {ev('gw-token')}. It can sign in to the backend with its managed identity {ev('out-mi')}. Checking the token again at the backend is a design choice."],
     [control_label("m365-network", "Microsoft 365 Copilot network path", "Objective A"),
      "Microsoft 365 Copilot",
-     f"Let the gateway accept the Microsoft 365 Copilot outbound addresses, and still require sign-in. Review the address list on a schedule. Do not count on device controls for this client. {INF} Interpretation by AI: calls leave from the Microsoft cloud, so device URL policy and Windows firewall rules do not see them.",
+     f"Let the gateway accept the Microsoft 365 Copilot outbound addresses, and still require sign-in. Review the address list on a schedule. Do not count on device controls for this client. {INF} calls leave from the Microsoft cloud, so device URL policy and Windows firewall rules do not see them.",
      f"MCP calls from declarative agents and federated connectors use a fixed set of outbound addresses {ev('m365-ip')}. A server that filters by source address must allow them {ev('m365-ip-allow')}. Allow listing does not replace sign-in or authorization {ev('m365-ip-auth')}. The list can change with seven days' notice {ev('m365-ip-change')}."],
     [control_label("windows", "Windows outbound limits", "Objective B"),
      "Managed Windows devices",
@@ -492,7 +492,7 @@ LAYER_ROWS = [
     [gname("Untrusted results"), "Foundry", NONE_ADDED,
      f"Microsoft says to treat tool descriptions, annotations and results from remote MCP servers as untrusted input. This is advice, not a control. {ev('gr-fy-untrust')}"],
     [gname("Prompt attack block"), "Copilot Studio", NONE_ADDED,
-     f"Built-in protection against user prompt injection (UPIA) and cross-domain prompt injection (XPIA). At runtime the agent blocks attacks of these types. {ev('gr-cs-upia', 'gr-cs-block')} {INF} Interpretation by AI: the source does not say at which layer. It is listed here because cross-domain attacks can arrive in tool results."],
+     f"Built-in protection against user prompt injection (UPIA) and cross-domain prompt injection (XPIA). At runtime the agent blocks attacks of these types. {ev('gr-cs-upia', 'gr-cs-block')} {INF} the source does not say at which layer. It is listed here because cross-domain attacks can arrive in tool results."],
     [gname("Result review"), "VS Code", NONE_ADDED,
      f"For web fetch and similar, approving the request does not approve the response {ev('gr-vs-after')}. In the client tool picker, skipping result review sends results to chat unreviewed {ev('gr-vs-post')}. VS Code warns of prompt injection in tool results {ev('rel-vs-injection')}. {UNV} Not checked which tools ask for a result review by default."],
 ]
@@ -529,26 +529,28 @@ ROLLOUT = f"""
     <div class="sub3" id="order">
       <h3 id="h-order">Order of work</h3>
     <ol class="steps">
-      <li><strong>First.</strong> Inventory MCP use, put the approved list in a repository and build the pipeline that applies it.</li>
-      <li><strong>Next.</strong> Isolate the company MCP backends and require access through API Management.</li>
+      <li><strong>First.</strong> Inventory MCP use and put the approved list in Git. Assign owners for each target. Build adapters for validated automated targets and document steps for manual targets.</li>
+      <li><strong>Next.</strong> Isolate the company MCP backends and require access through API Management. Enable gateway and backend logging before testing acceptance.</li>
       <li><strong>Then.</strong> Add endpoint application control, local server limits and outbound policy.</li>
-      <li><strong>Finally.</strong> Add monitoring, review exceptions and run the bypass tests on a schedule.</li>
+      <li><strong>Finally.</strong> Verify ongoing monitoring, review exceptions and repeat the acceptance tests on a schedule.</li>
     </ol>
     </div>
     <div class="sub3" id="tests">
       <h3 id="h-tests">Acceptance tests</h3>
-    <p class="q-note">No test has been run.</p>
+    <p class="q-note">Run tests in an approved test environment. Record the target, runtime, operator, effective policy and time, and retain the result. Count a runtime toward objective B only after testing each applicable alternate server or local execution path. Record which paths do not apply.</p>
     {table(["Test", "Expected result", "Objective"], [
-        ["Call an approved MCP server through API Management", "Allowed", "A"],
+        ["Call an approved company MCP server through API Management", "Allowed", "A"],
         ["Call from each configured Foundry tool through its effective gateway endpoint", "Allowed and confirmed in the gateway telemetry", "A"],
+        ["For each deployed Foundry runtime, have an authorized connection editor and an ordinary user attempt to attach a benign unapproved endpoint", "Record who can make the change. Verify that the runtime cannot call the unapproved endpoint before counting it toward objective B.", "B"],
         ["Call the protected backend directly", "Blocked", "A"],
         ["Call API Management without valid authorization", "Rejected", "A"],
         ["Add an unapproved remote MCP server in a managed client", "Blocked within verified client-policy scope", "B"],
         ["Change the MCP URL in VS Code to a different server", "Blocked", "B"],
-        ["Start an unauthorized local MCP server", "Blocked or contained by endpoint controls", "B"],
-        ["Merge a pull request that denies a server", "Denied after automated policy propagation and manual policy updates", "B"],
-        ["Edit a target by hand, then run the pipeline", "The edit is overwritten or flagged", "B"],
-        ["Call an approved connector from Microsoft 365 Copilot", "Allowed, through API Management", "A"],
+        ["Start or connect to a benign unapproved local MCP server in each runtime that supports it", "Endpoint or client controls prevent start or deny tool use. Containment alone leaves objective B open.", "B"],
+        ["Check Copilot CLI startup with no cached server policy when policy delivery is unavailable", "Verify effective device-managed or file-based restrictions. Exclude the runtime from verified scope if the required policy is missing.", "B"],
+        ["Merge a pull request that denies a server", "Confirm the effective deny at every target after propagation or manual application. Repeat a test call on each runtime.", "B"],
+        ["Change a tracked setting on an automated target and a manual target", "The adapter flags or corrects the automated change. The manual owner records and resolves the discrepancy.", "B"],
+        ["For one approved test user, try an approved and an unapproved Microsoft 365 connector", "Approved calls go through API Management. Unapproved connectors remain unavailable.", "A and B"],
         ["Add a custom connector for an unapproved server without an admin role", "Blocked", "B"],
         ["Block a connector in the Microsoft 365 admin center", "Unavailable to users after the change takes effect", "B"],
         ["Repeat the direct call by IP address, from an unmanaged client, by another network path and from a cloud-hosted agent", "Blocked", "A"],
@@ -559,8 +561,8 @@ ROLLOUT = f"""
 
 # ---- gaps ---------------------------------------------
 GAPS_LIST = [
-    f"<strong id=\"gap-github-builtin\">Built-in GitHub MCP server.</strong> Allow and deny lists exempt it {ev('gh-builtin-order', 'gh-builtin')}. In Copilot CLI, disabling MCP in the account policy stops it {ev('rel-gh-cli-policy', 'rel-gh-cli-off')}. Two switches are untested: the MCP servers in Copilot policy, which turns off every MCP server {ev('gh-policy-off')}, and Registry only {ev('gh-reg-only')}, a public preview with weaker enforcement {ev('gh-reg-preview', 'gh-reg-bypass')}. No design control covers it. Pilot both, or limit it through GitHub account permissions.",
-    f"<strong id=\"gap-m365-manual\">Microsoft 365 Copilot is set by hand.</strong> Agent and plugin access has no PowerShell or API option {ev('m365-noapi')}, so the pipeline cannot keep this target in step. {UNV} No page read says whether a custom connector can be created by API. Declarative agents that carry their own MCP server were not checked.",
+    f"<strong id=\"gap-github-builtin\">Built-in GitHub MCP server.</strong> Allow and deny lists exempt it {ev('gh-builtin-order', 'gh-builtin')}. In Copilot CLI, disabling MCP in the account policy stops it {ev('rel-gh-cli-policy', 'rel-gh-cli-off')}. Two switches are untested: the MCP servers in Copilot policy, which turns off every MCP server {ev('gh-policy-off')}, and Registry only {PRE} {ev('gh-reg-only')}, with weaker enforcement {ev('gh-reg-preview', 'gh-reg-bypass')}. No design control covers it. Pilot both, or limit it through GitHub account permissions.",
+    f"<strong id=\"gap-m365-manual\">Microsoft 365 Copilot is set by hand.</strong> Agent and plugin access is set by hand. Microsoft documents no PowerShell or API option for that setting {ev('m365-noapi')}. {UNV} No page read says whether a custom connector can be created by API. Declarative agents that carry their own MCP server were not checked.",
     f"<strong id=\"gap-one-gateway\">One gateway for Foundry and the other clients.</strong> Foundry accepts a gateway-routed MCP URL on either gateway {ev('rel-fy-endpoint', 'rel-fy-tiers')}. Verify that each Foundry tool and project connection uses the company route and that other clients still reach it.",
     f"<strong id=\"gap-m365-status\">Microsoft 365 Copilot connector status.</strong> Microsoft lists federated connectors as generally available {ev('rel-fed')}. Confirm the connector in the target tenant and Copilot experience.",
     f"<strong id=\"gap-github-cloud-agent\">GitHub Copilot cloud agent.</strong> The cloud sandbox firewall covers the built-in Playwright MCP server. Other MCP servers are outside its direct process coverage. Verify managed-policy support for the actual runtime. {ev('gh-fw')}",
@@ -590,9 +592,9 @@ PREVIEW = f"""
       {table(["Control", "Design requirement", "What Microsoft documents"], [
         [control_label("a365", "Agent 365 gateway integration", "Visibility, not the boundary"),
          "Pilot discovery and blocking separately from backend isolation. Verify the supported gateway, tenant and enforcement before relying on them.",
-         f"Azure announced the integration as GA {evp('rel-agent-az')}. Agent 365 and its admin guide label Azure AI Gateway onboarding preview {evp('rel-agent-admin', 'a365-gw-pre')}. The tier matrix lists discovery and server blocking on API Management v2 and AI Gateway, with per-tool blocking on AI Gateway for static tool lists {evp('pv-a365-matrix', 'pv-a365-static')}."],
+         f"Azure announced GA {evp('rel-agent-az')}. Agent 365 lists Azure AI Gateway onboarding {PRE} {evp('rel-agent-admin', 'a365-gw-pre')}. The API Management matrix lists discovery and server blocking on v2 and its AI Gateway tier {evp('pv-a365-matrix')}. Standalone Azure AI Gateway documents per-tool blocking with a static tool list {evp('rel-standalone-a365-static')}."],
         [control_label("a365-consent", "Agent 365 consent", "Tenant level"),
-         "Before anyone grants it, name who approves the consent, who reviews the policy changes it allows, and how it is withdrawn.",
+         "Have the Global Administrator connect the selected Azure gateway. Record who approves the tenant consent, who reviews its use and how it is withdrawn. Handle consent for individual BYO server use separately.",
          f"An administrator grants the A365 MCP Gateway Policy Operator role at tenant level with a one-time consent {evp('pv-a365-role')}. It lets the service read and write API-scoped policies {evp('pv-a365-rw')}."],
         [control_label("ai-limits", "Private networking on Azure AI Gateway", "Objective A"),
          "Test outbound connectivity to the private backend. Keep the API Management route available for rollback.",
@@ -608,7 +610,7 @@ PREVIEW = f"""
          f"BYO servers route through the Agent 365 Tooling Gateway {evp('pv-byo-route')}. Preview clients: Copilot Studio, VS Code, Claude Code and GitHub Copilot CLI; not Foundry or declarative agents {evp('pv-byo-surf')}. An IT admin approves or rejects requests in the Microsoft 365 admin center {evp('pv-byo-approval')}. Servers need a publicly accessible endpoint {evp('pv-byo-endpoint')}. BYO tool-level blocking is planned {evp('pv-byo-tool-plan', 'pv-byo-roll')}."],
         [control_label("outbound-filter", "Outbound filter, optional", "Objective B"),
          "Add it only if the preview label is acceptable. Do not rely on it for local servers.",
-         f"The Global Secure Access MCP firewall filters by URL pattern {evp('fw-urls')}. It carries the preview label {evp('fw-preview')} and inspects remote servers only {evp('fw-remote')}."],
+         f"The Global Secure Access MCP firewall {PRE} filters remote servers by URL pattern {evp('fw-urls', 'fw-preview', 'fw-remote')}. Forward the relevant traffic through Global Secure Access and enable TLS inspection {evp('rel-fw-tls')}."],
       ])}
     </div>
     {anchors("preview-env", "where-the-preview-controls-apply")}
@@ -618,9 +620,9 @@ PREVIEW = f"""
       <figure>
         <p class="fig-hint">Approval and denial path for a company MCP server.</p>
         <div class="fig-scroll" tabindex="0" role="region" aria-label="MCP server approval workflow, horizontally scrollable">
-<pre class="ascii" role="img" aria-label="A developer proposes a server in the reviewed Git inventory. A security reviewer approves or rejects the pull request. Rejection stops the request and is recorded as denied. After approval and merge, the developer registers the server through the Agent 365 preview flow. An administrator reviews the request in Microsoft 365 admin center Requests preview and approves or rejects it. Rejection leaves the server unavailable and the reason is recorded. Approval makes the server Available in the tools registry. Agent-building surfaces can use it only after Microsoft Entra tenant consent. The admin records the approved server and consent in the inventory, applies target-specific access controls, and monitors calls. A later deny blocks the server in the tools registry and updates the inventory and other policy targets.">{ascii_fig("approval")}</pre>
+<pre class="ascii" role="img" aria-label="Request and review the server in Git. Denial stops the request. After merge, the developer registers the server and an administrator handles the separate preview BYO request. If approved, apply company policy and backend authorization, then complete required server consent and verify access. If approval is later revoked, block the registry entry, mark it denied in Git, update policy targets and verify denial.">{ascii_fig("approval")}</pre>
         </div>
-        <figcaption class="q-note">The Git pull request is the internal source-of-truth decision. The Microsoft 365 admin-center request is a separate product approval for the preview BYO route. Rejecting either stops rollout. Admin approval makes the registry status Available; agent-building surfaces can use the server only after Microsoft Entra consent. {ev('a365-tools-approve', 'a365-tools-consent')} {evp('pv-byo-approval')}</figcaption>
+        <figcaption class="q-note">The Git pull request is the internal source-of-truth decision. The Microsoft 365 admin-center request is a separate product approval for the preview BYO route. Rejecting either stops rollout. Admin approval changes the registry status to Available. Apply company and backend controls before allowing use. Agent-building surfaces require the server’s Microsoft Entra consent. {ev('a365-tools-approve', 'a365-tools-consent')} {evp('pv-byo-approval')}</figcaption>
       </figure>
       <ul>
         <li><strong>Who approves.</strong> An AI Administrator or Global Administrator, under Agents &gt; Tools &gt; Requests (preview). {ev('a365-tools-role-ai', 'a365-tools-role-global')} {evp('pv-byo-approval')}</li>
@@ -639,13 +641,14 @@ PREVIEW = f"""
       <h3>Tests added with preview</h3>
       <p class="q-note">No test has been run.</p>
       {table(["Test", "Expected result", "What establishes the guarantee"], [
-        ["Approved client calls the approved gateway MCP endpoint", "Allowed", "Gateway sign-in and the published tool policy"],
-        ["Admin blocks a whole MCP server in the API Management integration", "Denied at the gateway", "A verified integration and a runtime block"],
-        ["Admin blocks a single tool in the API Management integration", "Denied, only on a supported gateway with a static tool list", "An explicit tool-level policy test"],
+        ["Approved client calls the approved company MCP endpoint", "Allowed through the gateway", "Gateway sign-in and the published tool policy"],
+        ["If using the MCP firewall, try an approved and an unapproved remote test endpoint", "Approved call allowed and unapproved call blocked", "Verify traffic forwarding, TLS inspection and the firewall decision"],
+        ["Admin blocks a whole MCP server on the selected supported gateway", "Denied at runtime on the connected path", "Recorded gateway type, tier and integration, plus a verified runtime block"],
+        ["Test Agent 365 per-tool blocking on standalone Azure AI Gateway with a static tool list", f"Verify a JSON-RPC isError result even if HTTP succeeds {evp('rel-standalone-a365-error')}. Confirm the backend did not run the tool.", "Explicit tool-level policy test separate from native gateway tool policy"],
         ["Pre-invocation evaluation denies a tool argument", "Tool not run", "Block mode before the call"],
         ["Post-invocation evaluation denies a tool result", "Result withheld; the tool may already have run", "Block mode after the call"],
         ["Microsoft admin rejects a registered MCP server request", "Server remains unavailable", "Requests preview decision"],
-        ["Microsoft admin approves without granting Entra consent", "Server remains unavailable to agent-building surfaces", "Approval plus required tenant consent"],
+        ["Admin approves a BYO server while its required Microsoft Entra consent is pending", "Server remains unavailable to agent-building surfaces", "Record the separate consent status for the approved BYO server"],
         ["Admin blocks an Available MCP server", "Tool calls are denied at runtime", "Registry block and the connected Agent 365 enforcement path"],
         ["Review the Agent registry, Tools registry and Requests queue", "Agent inventory, Available or Blocked server states, and pending preview requests are visible in their respective views", "Microsoft 365 admin center"],
         ["An app-only caller reaches a tool with the delegated-token protection", "Unsupported, or the protected call fails", "An explicit sign-in compatibility test"],
@@ -659,8 +662,8 @@ PREVIEW = f"""
         <li><strong>Scope.</strong> Pick a low-risk server with two read-only tools and one controlled write tool. Record owner, data class, sign-in and expected clients.</li>
         <li><strong>Resource type.</strong> Create Azure AI Gateway in a supported region {ev('rel-resource', 'rel-regions')}. Confirm eligibility for the preview features being tested.</li>
         <li><strong>Lock the backend.</strong> Test the preview outbound VNet connection and require the backend to reject direct requests {evp('rel-network')}.</li>
-        <li><strong>Connect Agent 365.</strong> For the API Management integration, after named tenant-admin consent, connect the gateway and check that the server shows up. Review the permissions granted {evp('pv-a365-rw')}.</li>
-        <li><strong>Test blocking.</strong> Test Agent 365 server block and unblock on the selected gateway. On Azure AI Gateway, test per-tool blocking with a static list {evp('pv-a365-matrix', 'pv-a365-static')}. Test threat protection separately with a delegated user token in Audit and Block modes {evp('pv-ttp-token', 'pv-ttp-audit', 'pv-ttp-block')}.</li>
+        <li><strong>Connect Agent 365.</strong> With named tenant consent, have the Global Administrator connect the selected supported gateway and verify discovery. Review the permissions granted {evp('pv-a365-rw')}.</li>
+        <li><strong>Test blocking.</strong> Test Agent 365 server block and unblock on the selected gateway. For standalone Azure AI Gateway, test per-tool blocking with a static list {evp('rel-standalone-a365-static')}. Test threat protection separately with a delegated user token in Audit and Block modes {evp('pv-ttp-token', 'pv-ttp-audit', 'pv-ttp-block')}.</li>
         <li><strong>Gate promotion.</strong> Require accepted support terms, released features, incident playbooks and a rollback plan before leaving the sandbox {evp('pv-notprod')}.</li>
       </ol>
     </div>
