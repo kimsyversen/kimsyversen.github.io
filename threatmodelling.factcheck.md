@@ -241,3 +241,23 @@ All confirmed, each by three agents: 3 to 10, 12, 13 and 17 by S, A and E; 1, 2,
 - Likelihood and impact numbers are made up to show the method.
 - The page has not been tested with a screen reader, in browsers other than Chromium, or in forced colours mode.
 - The red focus ring has 2.99:1 contrast against the dark marker fill in light mode and 2.22:1 in dark mode (calculated). It has 5.36:1 and 6.72:1 against the page.
+
+## Focused statement review, 3 Dec 2026
+
+Editorial, application security and assurance reviewers cross-checked the
+worksheet, presentation and plain-text figure.
+
+| Item | Evidence and verdict |
+| --- | --- |
+| Data-flow direction and scope | The SVG arrows and text figure now agree on browser-to-provider password flow, provider-to-portal identity flow, and two-way HTTPS and file exchange. The example threats describe submission and viewing within the stated scope. |
+| ASVS 4.0.3 references | [Session management](https://raw.githubusercontent.com/OWASP/ASVS/v4.0.3/4.0/en/0x12-V3-Session-management.md) confirms 3.3.1 covers logout and expiry. 3.3.2 refers to periodic reauthentication. [Files and resources](https://raw.githubusercontent.com/OWASP/ASVS/v4.0.3/4.0/en/0x20-V12-Files-Resources.md) confirms 12.4.1 governs location and limited permissions. A portal-only writer is an example decision. |
+| Logging and alert evidence | [Error handling and logging](https://raw.githubusercontent.com/OWASP/ASVS/v4.0.3/4.0/en/0x15-V7-Error-Logging.md) confirms 7.2.2 distinguishes logging capability for all access decisions from required logging of denied ones. The alert threshold and window are local rules. |
+| Treatment and review | [NIST treatment options](https://pages.nist.gov/nccoe-genomic-data-threat-modeling/Vol_C/PTM/Question3.html) permits combined interventions, documents agreed responsibilities and calls for acceptance rationale and periodic review. The example separates release controls from deferred work and reassesses residual risk using test evidence. |
+
+The portal, scores and tests are fictional. No live application was assessed.
+
+Two consecutive statement reviews found no remaining issues. All six register
+scores matched the matrix and all four flows matched the plain-text figure.
+Chrome at 1360 px and 390 px passed the diagram controls, five slide reveals
+and a presentation deep link. No page overflow or first-party console errors
+appeared.

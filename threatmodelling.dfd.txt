@@ -2,10 +2,10 @@ Threat modeling: Fig. 1, data flow diagram of the fictional claims portal
 
   INTERNET                         :  OUR CLOUD (inside the trust boundary)
                                    :
-  [Sign-in, external provider] <---:--- identity ---> (Portal)
+  [Sign-in, external provider] ----:--- identity ---> (Portal)
         ^                          :                   ^    ^
         | password                 :                   |    |
-        v                          :                   |    +--- files ---> =Document store=
+        |                          :                   |    +<-- files ---> =Document store=
   [Customer, web browser] <--------:------ HTTPS ------+
                                    :
 
