@@ -1,14 +1,17 @@
 TITLE: How a request gets into AKS
 
 Flow description:
-Two kinds of request reach a cluster. A change to the cluster goes to the
-Kubernetes API server. It must reach the server over the network, prove who it
-is, be allowed to do what it asks, and pass the admission rules. Then it is
-stored in etcd, and the scheduler and kubelet start the pod on a node. The
-audit log is written along the way. A user's request to an app goes over the
-network: Azure load balancer, ingress controller or Gateway, Service, the
-NetworkPolicy for the pod, and then the pod. Traffic out of the pod passes the
-outbound rules. Calls to Azure services use workload identity.
+A change to a Deployment must reach the Kubernetes API server, authenticate,
+be authorized and pass admission. The Deployment is stored in etcd. The
+ReplicaSet controller submits separate Pod requests that also go through admission.
+The scheduler and kubelet handle accepted Pods. Configure diagnostic settings
+to collect the required audit logs.
+
+This app example uses an Azure load balancer, an ingress controller or Gateway
+in the cluster, a Service, and the destination pod's NetworkPolicy. Replies
+to allowed inbound connections are allowed. The app may also start a separate
+connection, which is subject to outbound rules. Check the permissions for any
+identity it uses to access Azure services.
 
 [stop] marks a step where the request can be stopped.
 Owners in brackets are typical. [inference]
@@ -53,14 +56,14 @@ A change to the cluster                    A user's request to an app
 |   [stop] [PLATFORM]                  |                     v
 |   Pod Security Admission             |   +--------------------------------------+
 |   Azure Policy (Gatekeeper)          |   | 6 Pod: the app answers    [APP TEAM] |
-|   deployment safeguards              |   |   settings checked at admission,     |
-|   first adjust, then accept or reject|   |   step 5 of the other flow           |
+|   deployment safeguards              |   |   review which admission policies    |
+|   first adjust, then accept or reject|   |   applied when the Pod was created   |
 |   reads skip this step               |   |   K01                                |
 |   K01 K04                            |   +--------------------------------------+
 +--------------------------------------+                     |
                   |                                          v
                   v                        +--------------------------------------+
-+--------------------------------------+   | 7 Traffic out of the pod             |
++--------------------------------------+   | 7 Optional outbound connection       |
 | 6 etcd: the change is stored         |   |   [stop] [PLATFORM]                  |
 |   [MICROSOFT]                        |   |   NetworkPolicy for outbound traffic |
 |   secrets too, KMS is optional       |   |   and the cluster's outbound type    |
@@ -69,16 +72,20 @@ A change to the cluster                    A user's request to an app
                   |                                          |
                   v                                          v
 +--------------------------------------+   +--------------------------------------+
-| 7 Scheduler and kubelet: the pod     |   | 8 Azure service, such as Key Vault   |
-|   starts on a node          [SHARED] |   |   or a database                      |
-|   K07                                |   |   [stop] [SHARED]                    |
-+--------------------------------------+   |   workload identity                  |
-                                           |   K08 K03                            |
-Along the way:                             +--------------------------------------+
+| 7 ReplicaSet controller requests Pods|   | 8 Azure service, such as Key Vault   |
+|   via admission          [MICROSOFT] |   |   or a database                      |
++--------------------------------------+   |   [stop] [SHARED]                    |
+                  |                        |   Workload ID, if configured         |
+                  v                        |   K08 K03                            |
++--------------------------------------+   +--------------------------------------+
+| 8 Scheduler and kubelet start the    |
+|   admitted Pod              [SHARED] |
+|   K07                                |
++--------------------------------------+
+
+Along the way:
 +--------------------------------------+
 | Audit log                 [PLATFORM] |
 |   needs a diagnostic setting         |
 |   K10                                |
 +--------------------------------------+
-
-On narrow screens the two flows stack in one column.

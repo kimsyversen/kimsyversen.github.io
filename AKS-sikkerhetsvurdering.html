@@ -319,7 +319,7 @@ figcaption{display:grid;gap:8px}
     <div class="meta">
       <span><b>Framework</b> OWASP Kubernetes Top 10 (2025)</span>
       <span><b>AKS sources</b> Microsoft Learn, the AKS blog</span>
-      <span><b>Facts checked</b> 24 Nov 2026</span>
+      <span><b>Last full fact check</b> 24 Nov 2026</span>
     </div>
   </header>
 
@@ -390,11 +390,11 @@ figcaption{display:grid;gap:8px}
       <h2 id="six-steps-2"><a class="sec-link" href="#six-steps-2">Six steps</a></h2>
       <ol class="steps">
         <li><div><h3 id="define-the-scope-and-understand-the-model"><a class="sec-link" href="#define-the-scope-and-understand-the-model">Define the scope and understand the model</a></h3><p>How many clusters and environments? AKS Automatic or Standard? Automatic comes with more controls already set up. Check the real setup in both modes. Make a simple overview of what the platform team owns and what the app teams own.</p><p class="out"><b>Result:</b> scope and split of responsibility.</p></div></li>
-        <li><div><h3 id="get-read-access"><a class="sec-link" href="#get-read-access">Get read access</a></h3><p>Agree on Azure Reader, access to security findings and logs, and the read access you need in Kubernetes. With Entra ID, the Cluster User role or an equal permission lets you fetch the kubeconfig, the file kubectl uses to connect. Without Entra integration, Cluster User gives the same access as Cluster Admin. See <a href="https://learn.microsoft.com/en-us/azure/aks/control-kubeconfig-access" target="_blank" rel="noopener">Microsoft's role overview</a>.</p><p class="note">“Azure Kubernetes Service RBAC Reader” does not give read access to roles, bindings or Secrets. Ask the platform team to help with the RBAC check.</p><p class="out"><b>Result:</b> clear read access and documented access limits.</p></div></li>
+        <li><div><h3 id="get-read-access"><a class="sec-link" href="#get-read-access">Get read access</a></h3><p>Agree on Azure Reader, access to security findings and logs, and the read access you need in Kubernetes. With Entra ID, the Cluster User role or an equal permission lets you fetch the kubeconfig, the file kubectl uses to connect. Assign read-only permissions for the Kubernetes API separately. Without Entra integration, Cluster User gives the same access as Cluster Admin. If scoped credentials are unavailable, ask the platform team to collect the evidence and record the access limit. See <a href="https://learn.microsoft.com/en-us/azure/aks/control-kubeconfig-access" target="_blank" rel="noopener">Microsoft's role overview</a>.</p><p class="note">“Azure Kubernetes Service RBAC Reader” does not give read access to roles, bindings or Secrets. Ask the platform team to help with the RBAC check.</p><p class="out"><b>Result:</b> clear read access and documented access limits.</p></div></li>
         <li><div><h3 id="interview-the-platform-team"><a class="sec-link" href="#interview-the-platform-team">Interview the platform team</a></h3><p>Use the questions below. Ask for an architecture sketch and the infrastructure code (Terraform or Bicep). It shows how things are meant to be. Compare the sketch with the risk map under the Architecture tab.</p><p class="out"><b>Result:</b> the intended design, and where to look for differences.</p></div></li>
-        <li><div><h3 id="check-the-configuration"><a class="sec-link" href="#check-the-configuration">Check the configuration</a></h3><p>Go through the top 10: the Azure layer (portal or az), the Kubernetes layer (kubectl), and pipeline and registry. Take at least one app team's namespace in detail.</p><p class="out"><b>Result:</b> findings with evidence.</p></div></li>
-        <li><div><h3 id="let-the-tools-work"><a class="sec-link" href="#let-the-tools-work">Let the tools work</a></h3><p>Defender for Cloud recommendations, Azure Policy compliance, and preferably <a href="https://kubescape.io" target="_blank" rel="noopener">Kubescape</a>, an open source scanner that Microsoft Learn does not cover. <a href="https://github.com/kubescape/kubescape#readme" target="_blank" rel="noopener">Kubescape reports workload misconfigurations and access control risks</a>. Add your own review of the model and the routines.</p><p class="out"><b>Result:</b> broad coverage and a check of your own findings.</p></div></li>
-        <li><div><h3 id="assess-and-prioritise"><a class="sec-link" href="#assess-and-prioritise">Assess and prioritise</a></h3><p>Go through the three attack paths under Top 10. Rank findings by how much damage they can do and how easy they are to exploit. Give each finding an owner (platform or app team) and a concrete action.</p><p class="out"><b>Result:</b> prioritised report.</p></div></li>
+        <li><div><h3 id="check-the-configuration"><a class="sec-link" href="#check-the-configuration">Check the configuration</a></h3><p>Use the Top 10 to check Azure, Kubernetes, the pipeline and the registry. Include at least one app team’s namespace in detail. Record the cluster, namespaces sampled, date, evidence links and any checks you could not complete.</p><p class="out"><b>Result:</b> findings with evidence.</p></div></li>
+        <li><div><h3 id="let-the-tools-work"><a class="sec-link" href="#let-the-tools-work">Let the tools work</a></h3><p>Review Defender for Cloud recommendations and Azure Policy compliance. Use a scanner such as Kubescape to supplement the configuration review. <a href="https://github.com/kubescape/kubescape#readme" target="_blank" rel="noopener">Kubescape reports workload misconfigurations and access control risks</a>. Add your own review of the model and the routines.</p><p class="out"><b>Result:</b> tool findings and documented coverage gaps.</p></div></li>
+        <li><div><h3 id="assess-and-prioritise"><a class="sec-link" href="#assess-and-prioritise">Assess and prioritise</a></h3><p>Go through the three attack paths under Top 10. Rank findings by how much damage they can do and how easy they are to exploit. Give each finding an owner, an action and a due date.</p><p class="out"><b>Result:</b> prioritised report.</p></div></li>
       </ol>
     </section>
 
@@ -455,7 +455,7 @@ kubectl get clusterroles,roles -A -o yaml</code></pre><button type="button" clas
       <h3 id="current-as-of-1-november-2026"><a class="sec-link" href="#current-as-of-1-november-2026">Current as of 24 November 2026</a></h3>
       <ul>
         <li><b>Versions:</b> Check the <a href="https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions" target="_blank" rel="noopener">support deadline</a> and whether LTS is enabled on the cluster. Limited “platform support” after regular support does not give security fixes for Kubernetes. It lasts 60 days. From 1 June 2027, AKS itself upgrades a cluster that is still on an unsupported version after that, without waiting for your maintenance window. It also ignores deprecated API use and can override a Pod Disruption Budget, so workloads may be disrupted.</li>
-        <li><b>Ingress NGINX:</b> The project's maintenance ended in March 2026. Microsoft supports critical security fixes for NGINX in the application routing add-on until the end of November 2026. Migrate before then, for example to Application Gateway for Containers or the application routing Gateway API implementation. If you need a service mesh, Microsoft also documents <a href="https://learn.microsoft.com/en-us/azure/aks/istio-gateway-api" target="_blank" rel="noopener">Gateway API ingress with the Istio add-on</a>. One Microsoft page still has a Note saying the Istio add-on does not support Gateway API for ingress. <span class="tag">[unverified]</span></li>
+        <li><b>Ingress NGINX:</b> The project's maintenance ended in March 2026. Microsoft committed to support critical security fixes for NGINX in the application routing add-on through November 2026. If you still use it, migrate to Application Gateway for Containers or the application routing Gateway API implementation. If you need a service mesh, Microsoft also documents <a href="https://learn.microsoft.com/en-us/azure/aks/istio-gateway-api" target="_blank" rel="noopener">Gateway API ingress with the Istio add-on</a>. Support for that configuration is unresolved <span class="tag">[unverified]</span>. The <a href="https://learn.microsoft.com/en-us/azure/aks/concepts-network-ingress#:~:text=currently%20doesn%27t%20support%20Gateway%20API" target="_blank" rel="noopener">AKS ingress overview says it is unsupported</a>. Confirm support for your add-on revision before choosing Istio for Gateway API ingress.</li>
         <li><b>Azure Linux 2.0:</b> Security support ended on 30 November 2025. <a href="https://learn.microsoft.com/en-us/azure/aks/upgrade-os-version" target="_blank" rel="noopener">Microsoft's docs say node images are removed from 31 October 2026</a>, so affected node pools cannot scale. The docs give no status per region.</li>
         <li><b>Pod-managed identity:</b> The deprecation was announced in 2022. Support for the AKS add-on ran out in September 2025. Migrate to Workload ID.</li>
       </ul>
@@ -466,7 +466,8 @@ kubectl get clusterroles,roles -A -o yaml</code></pre><button type="button" clas
         <span><i class="dot" style="background:var(--ok)"></i>OK <b id="n-ok">0</b></span>
         <span><i class="dot" style="background:var(--part)"></i>Partial <b id="n-part">0</b></span>
         <span><i class="dot" style="background:var(--miss)"></i>Missing <b id="n-miss">0</b></span>
-        <span><i class="dot" style="background:var(--unk)"></i>Unknown / not assessed <b id="n-none">11</b></span>
+        <span><i class="dot" style="background:var(--unk)"></i>Unknown <b id="n-unk">0</b></span>
+        <span><i class="dot" style="background:var(--unk-soft);border:1px solid var(--muted)"></i>Not assessed <b id="n-none">11</b></span>
       </div>
       <div class="bar" aria-hidden="true"><span id="b-ok" style="background:var(--ok);width:0"></span><span id="b-part" style="background:var(--part);width:0"></span><span id="b-miss" style="background:var(--miss);width:0"></span><span id="b-unk" style="background:var(--unk);width:0"></span></div>
       <div class="tools">
@@ -496,13 +497,11 @@ kubectl get clusterroles,roles -A -o yaml</code></pre><button type="button" clas
         <p>Containers that run as root or privileged, or that get access to the node's file system (hostPath) or network (hostNetwork). Such settings can make the damage bigger if a container is taken over. <a href="https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/" target="_blank" rel="noopener">Without a user namespace, a container running as root has root privileges on the node if it breaks out</a>. <a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/" target="_blank" rel="noopener">Privileged pods disable most security mechanisms</a>, and <a href="https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/" target="_blank" rel="noopener">root in a privileged container might be able to use powerful capabilities such as CAP_SYS_ADMIN on the node</a>.</p>
         <div><span class="lbl">Check in AKS</span></div>
         <ul class="checks">
-          <li>Which level is enforced? The command shows explicit namespace labels for Pod Security Admission. Baseline allows root on Linux.
-            <div class="cmd"><pre><code>kubectl get ns -L pod-security.kubernetes.io/enforce</code></pre><button type="button" class="copy">Copy</button></div></li>
-          <li>Also check Azure Policy assignments, enforcement and exceptions.</li>
+          <li>For the namespaces in scope, inspect the running pods for the settings above. See <a href="#risk-k04">K04</a> for the policies that enforce them.</li>
           <li>What does Defender for Cloud say about privileged containers and root?</li>
           <li>Do workloads set a seccomp profile and drop extra capabilities? Microsoft recommends AppArmor and seccomp to limit what containers can do.</li>
         </ul>
-        <p class="finding"><span class="lbl">Possible findings</span>Rules that are not enforced, rules that only log, broad exceptions. A missing namespace label alone does not prove that protection is missing.</p>
+        <p class="finding"><span class="lbl">Possible findings</span>A workload runs privileged or accesses host files without an operational need.</p>
         <div class="paths"><span>Compromised workload</span><span>Supply chain</span></div>
         <div class="seg" data-id="K01"></div>
       </article>
@@ -546,8 +545,8 @@ kubectl get clusterroles,roles -A -o yaml</code></pre><button type="button" clas
         <ul class="checks">
           <li>Are the necessary rules enforced, for example with Azure Policy Deny or Pod Security Admission enforce?</li>
           <li>Are only images from approved registries allowed, for example your own Azure Container Registry?</li>
-          <li>Are deployment safeguards in <a href="https://learn.microsoft.com/en-us/azure/aks/deployment-safeguards" target="_blank" rel="noopener">Enforce mode</a>, is a Pod Security Standards level set, and which namespaces are exempt? Standard defaults to Privileged, which blocks nothing. Automatic defaults to Baseline.</li>
-          <li>Gatekeeper fails open, so a skipped check does not block a deployment. A Deny policy also does not stop workloads that already run: they keep running until they are rescheduled. The add-on skips kube-system and gatekeeper-system. Read the compliance dashboard too.</li>
+          <li>Are deployment safeguards in <a href="https://learn.microsoft.com/en-us/azure/aks/deployment-safeguards" target="_blank" rel="noopener">Enforce mode</a>, is a Pod Security Standards level set, and which namespaces are exempt? Standard defaults to Privileged, which blocks nothing. Automatic defaults to Baseline, which allows root on Linux. The namespace command under <a href="#commands-with-read-access">Method</a> shows explicit labels. Confirm the effective policy where a label is missing.</li>
+          <li>The Azure Policy webhook used by deployment safeguards fails open if the webhook is unavailable. A Deny policy leaves running pods in place but can block their replacements. The add-on skips kube-system and gatekeeper-system. Read the compliance dashboard too.</li>
           <li>Who can grant exceptions, and are the exceptions documented and time-limited?</li>
         </ul>
         <p class="finding"><span class="lbl">Possible findings</span>Everything in Audit mode, whole namespaces exempt.</p>
@@ -562,7 +561,7 @@ kubectl get clusterroles,roles -A -o yaml</code></pre><button type="button" clas
         <ul class="checks">
           <li>Is there a default-deny policy, one that blocks everything not explicitly allowed, for both ingress and egress on all relevant pods? Also check the allow rules in other policies.
             <div class="cmd"><pre><code>kubectl get networkpolicies -A</code></pre><button type="button" class="copy">Copy</button></div></li>
-          <li>Check that the network plugin enforces the policies, and test real traffic. With Cilium: also look at the Cilium policies. A default-deny egress policy also blocks DNS, so workloads need a separate policy that allows it. Traffic to and from a pod's own node is always allowed, and NetworkPolicy behaviour for hostNetwork pods is undefined. Microsoft says policies might not process traffic to or from a LoadBalancer service correctly and recommends <code>spec.loadBalancerSourceRanges</code>. Azure Network Policy Manager is retired on Windows nodes since 30 September 2026 and on Linux nodes on 30 September 2028.</li>
+          <li>Check that the network plugin enforces the policies, and test real traffic. With Cilium: also look at the Cilium policies. A default-deny egress policy also blocks DNS, so workloads need a separate policy that allows it. Traffic to and from a pod's own node is always allowed, and NetworkPolicy behaviour for hostNetwork pods is undefined. IP rewrites can affect how NetworkPolicy handles traffic to or from a load-balanced service. To restrict inbound traffic by source IP address, use <a href="https://learn.microsoft.com/en-us/azure/aks/use-network-policies#load-balancer-services-and-network-policies" target="_blank" rel="noopener"><code>spec.loadBalancerSourceRanges</code></a>. Azure Network Policy Manager support ended on Windows on 30 September 2026 and ends on Linux on 30 September 2028.</li>
           <li>Is outbound traffic limited to the destinations the apps need? NAT Gateway gives outbound addresses and scale. Microsoft pairs it with Azure Firewall for traffic inspection.</li>
           <li>Are internal services reachable only from the intended networks and workloads?</li>
         </ul>
@@ -597,7 +596,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
             <div class="cmd"><pre><code>az aks get-upgrades --resource-group &lt;rg&gt; --name &lt;cluster&gt;</code></pre><button type="button" class="copy">Copy</button></div></li>
           <li>Which cluster and node OS upgrade channel is selected, and who makes sure updates happen on time?</li>
           <li>Which OS do the node pools run? Azure Linux 2.0 no longer gets security updates.</li>
-          <li>Is SSH to the nodes needed, and who can reach it? SSH is on by default and only reachable on the internal IP. Disabling it is in preview.</li>
+          <li>Check the <a href="https://learn.microsoft.com/en-us/azure/aks/manage-ssh-node-access" target="_blank" rel="noopener">SSH mode</a> for each node pool and which networks can reach it. Nodes can have <a href="https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups" target="_blank" rel="noopener">public IPs with inbound access allowed by network rules</a>. Disabling SSH is available <span class="tag">[preview]</span>.</li>
           <li>Is there a list of add-ons and third-party components, with an owner and an update routine?</li>
         </ul>
         <p class="finding"><span class="lbl">Possible findings</span>Auto-upgrade off with no manual routine, ingress-nginx installed with Helm and forgotten.</p>
@@ -612,7 +611,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
         <ul class="checks">
           <li>Is Microsoft Entra Workload ID in use? Support for pod-managed identity has ended.</li>
           <li>What can the kubelet identity and each workload identity access, including through inherited permissions?</li>
-          <li>Test whether pods can reach IMDS (169.254.169.254), the Azure service on each node that can hand out identity tokens. <a href="https://learn.microsoft.com/en-us/azure/aks/imds-restriction" target="_blank" rel="noopener">AKS IMDS restriction</a> (preview) only covers pods without hostNetwork. On an existing cluster it applies only after the nodes are reimaged, and SSH or node-shell access can change the iptables rules, so Microsoft recommends disabling SSH or blocking privileged pods with a policy. Azure Policy, Container Insights, application routing, Application Gateway ingress controller, virtual nodes and several cluster extensions (for example Flux, Dapr and Azure Backup) cannot be used with it. Microsoft lists more. Windows node pools are not supported. Azure Policy is on the unsupported list and deployment safeguards use the Azure Policy add-on, so the two probably cannot be combined. [inference] The Cilium policies in Azure CNI do not cover hostNetwork pods either.</li>
+          <li>Test whether pods can reach IMDS (169.254.169.254), the Azure service on each node that can hand out identity tokens. <a href="https://learn.microsoft.com/en-us/azure/aks/imds-restriction" target="_blank" rel="noopener">AKS IMDS restriction</a> <span class="tag">[preview]</span> only covers pods without hostNetwork. On an existing cluster it applies only after the nodes are reimaged, and SSH or node-shell access can change the iptables rules, so Microsoft recommends disabling SSH or blocking privileged pods with a policy. Azure Policy, Container Insights, application routing, Application Gateway ingress controller, virtual nodes and several cluster extensions (for example Flux, Dapr and Azure Backup) cannot be used with it. Microsoft lists more. Windows node pools are not supported. Azure Policy is on the unsupported list and deployment safeguards use the Azure Policy add-on, so the two probably cannot be combined. [inference] The Cilium policies in Azure CNI do not cover hostNetwork pods either.</li>
           <li>Are there long-lived service principal secrets stored in the cluster?</li>
         </ul>
         <p class="finding"><span class="lbl">Possible findings</span>A workload identity with Contributor on the whole subscription.</p>
@@ -656,7 +655,8 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
         <div><span class="lbl">Check in AKS</span></div>
         <ul class="checks">
           <li>Are images scanned in CI? Check which images <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/agentless-vulnerability-assessment-azure" target="_blank" rel="noopener">Defender rescans</a> in the registry. Images not pushed or pulled in 30 days and not running in a monitored cluster are left out of the daily rescan and get no new findings.</li>
-          <li>Are only images from approved registries allowed?</li>
+          <li>Who can change the deployment workflow, and which review rules protect those changes?</li>
+          <li>See <a href="#risk-k04">K04</a> for enforcement of approved registries.</li>
           <li>Are images signed and verified?</li>
           <li>On supported Linux nodes: does Image Cleaner remove unused, vulnerable images? Windows node pools and AKS virtual nodes are not supported.</li>
         </ul>
@@ -678,11 +678,12 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
 
     <figure class="fig-wide wide" id="dgFig">
       <div class="dg-scroll" id="dgScroll">
-        <svg class="dg" id="dg" viewBox="0 52 1240 700" role="group" aria-labelledby="dgCap"></svg>
+        <svg class="dg" id="dg" viewBox="0 52 1240 700" role="group" aria-label="AKS architecture risk map" aria-describedby="dgFlow"></svg>
         <div class="pop" id="dgPop" role="dialog" aria-labelledby="dgPopTitle" tabindex="-1" hidden></div>
       </div>
       <figcaption id="dgCap">
-        <span class="cap">The client sends the Entra token to the API server. On writes, the API server can call webhooks before it stores the object in etcd. Azure Policy uses Gatekeeper pods, among other things. Monitoring covers all layers.</span>
+        <span class="cap" id="dgFlow">In this example, Git triggers the build pipeline. The pipeline pushes images to the registry and deploys through the Kubernetes API. Nodes pull images from the registry. User requests reach workloads through ingress. Workloads connect to external services through outbound controls. The map also marks checks for secrets, data access and monitoring.</span>
+        <span class="cap">See <a href="#a-change-to-the-cluster">API request and admission checks</a> for a Deployment.</span>
         <span class="legend">
           <span><i class="lg-mk">K01</i>Not assessed</span>
           <span><i class="lg-mk st-ok">K01</i>OK</span>
@@ -695,11 +696,9 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
         </span>
       </figcaption>
     </figure>
-    <p class="note hint">The diagram is wide. Drag it sideways, or use the table below.</p>
 
     <section id="risk-per-part-of-the-value-chain" class="wide">
       <h2 id="risk-per-step-from-code-to-monitoring"><a class="sec-link" href="#risk-per-step-from-code-to-monitoring">Risk per step, from code to monitoring</a></h2>
-      <p class="sub">Same placement as in the diagram.</p>
       <div class="mx-wrap">
         <table class="mx">
           <thead><tr><th scope="col">Risk</th><th scope="col">1 · Code and build</th><th scope="col">2 · Access and control</th><th scope="col">3 · Runtime</th><th scope="col">4 · Azure and internet</th><th scope="col">5 · Monitoring</th></tr></thead>
@@ -724,7 +723,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
         <div class="flows">
           <div class="lane">
             <h3 id="a-change-to-the-cluster"><a class="sec-link" href="#a-change-to-the-cluster">A change to the cluster</a></h3>
-            <p class="lane-eg">Example: <code>kubectl apply</code> or a pipeline that deploys a new version.</p>
+            <p class="lane-eg">Example: <code>kubectl apply</code> or a pipeline updates a Deployment.</p>
             <ol class="flow">
               <li>
                 <div class="fl-h"><strong>Person or pipeline</strong><span class="own delt">SHARED</span></div>
@@ -767,6 +766,12 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
                 <p class="fl-q"><q>An optional layer that encrypts Kubernetes secrets before they're written to etcd using keys stored in Azure Key Vault.</q> <a href="https://learn.microsoft.com/en-us/azure/aks/kms-data-encryption-concepts#:~:text=An%20optional%20layer%20that%20encrypts%20Kubernetes%20secrets" target="_blank" rel="noopener">Microsoft Learn</a></p>
               </li>
               <li>
+                <div class="fl-h"><strong>Controllers create the Deployment’s Pods</strong><span class="own ms">MICROSOFT</span></div>
+                <p>The Deployment controller manages a ReplicaSet. The ReplicaSet controller submits separate Pod creation requests, which go through admission. Pod Security Admission can reject a Pod even when the Deployment was accepted.</p>
+                <p class="fl-q"><q>The ReplicaSet creates Pods in the background.</q> <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#:~:text=The%20ReplicaSet%20creates%20Pods%20in%20the%20background" target="_blank" rel="noopener">Kubernetes docs</a></p>
+                <p class="fl-q"><q>enforce mode is not applied to workload resources, only to the resulting pod objects.</q> <a href="https://kubernetes.io/docs/concepts/security/pod-security-admission/#:~:text=only%20to%20the%20resulting%20pod%20objects" target="_blank" rel="noopener">Kubernetes docs</a></p>
+              </li>
+              <li>
                 <div class="fl-h"><strong>Scheduler and kubelet: the pod starts on a node</strong><span class="own delt">SHARED</span></div>
                 <p>The scheduler picks a node. The kubelet on that node starts the containers.</p>
                 <p class="fl-r"><button type="button" class="idtag" data-risk="K07" data-st-r="K07">K07</button></p>
@@ -784,7 +789,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
 
           <div class="lane">
             <h3 id="a-users-request-to-an-app"><a class="sec-link" href="#a-users-request-to-an-app">A user's request to an app</a></h3>
-            <p class="lane-eg">Example: a browser opens a web app that runs in the cluster.</p>
+            <p class="lane-eg">Example: a browser reaches a web app through an Azure load balancer and an ingress controller in the cluster.</p>
             <ol class="flow">
               <li>
                 <div class="fl-h"><strong>User</strong></div>
@@ -813,22 +818,24 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
                 <p><span class="lbl">Policies</span>Which pods and addresses may connect to this pod?</p>
                 <p class="fl-r"><button type="button" class="idtag" data-risk="K05" data-st-r="K05">K05</button></p>
                 <p class="fl-q"><q>By default, a pod is non-isolated for ingress; all inbound connections are allowed.</q> <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#:~:text=By%20default%2C%20a%20pod%20is%20non-isolated%20for%20ingress" target="_blank" rel="noopener">Kubernetes docs</a></p>
+                <p>NetworkPolicy allows replies to allowed inbound connections.</p>
+                <p class="fl-q"><q>Reply traffic for those allowed connections will also be implicitly allowed.</q> <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#the-two-sorts-of-pod-isolation" target="_blank" rel="noopener">Kubernetes docs</a></p>
               </li>
               <li>
                 <div class="fl-h"><strong>Pod: the app answers</strong><span class="own app">APP TEAM</span></div>
-                <p>The pod's own settings were checked at the admission step of the other flow, before it started.</p>
+                <p>Check which admission policies applied when the Pod was created.</p>
                 <p class="fl-r"><button type="button" class="idtag" data-risk="K01" data-st-r="K01">K01</button></p>
               </li>
               <li class="gate">
-                <div class="fl-h"><strong>Traffic out of the pod</strong><span class="own plat">PLATFORM</span></div>
-                <p><span class="lbl">Policies</span>NetworkPolicy for outbound traffic, and the cluster's outbound type.</p>
+                <div class="fl-h"><strong>New outbound connection, if needed</strong><span class="own plat">PLATFORM</span></div>
+                <p><span class="lbl">Policies</span>Check NetworkPolicy and the cluster’s outbound type for connections the app initiates.</p>
                 <p class="fl-r"><button type="button" class="idtag" data-risk="K05" data-st-r="K05">K05</button></p>
                 <p class="fl-q"><q>By default, a pod is non-isolated for egress; all outbound connections are allowed.</q> <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#:~:text=By%20default%2C%20a%20pod%20is%20non-isolated%20for%20egress" target="_blank" rel="noopener">Kubernetes docs</a></p>
                 <p class="fl-q"><q>The outbound type affects only the egress traffic of your cluster.</q> <a href="https://learn.microsoft.com/en-us/azure/aks/egress-outboundtype#:~:text=The%20outbound%20type%20affects%20only%20the%20egress%20traffic" target="_blank" rel="noopener">Microsoft Learn</a></p>
               </li>
               <li class="gate">
                 <div class="fl-h"><strong>Azure service, such as Key Vault or a database</strong><span class="own delt">SHARED</span></div>
-                <p><span class="lbl">Check</span>The pod signs in with workload identity. What may that identity do in Azure?</p>
+                <p><span class="lbl">Check</span>Which identity does the app use, and what is it allowed to do in Azure? Check the permissions assigned to Workload ID if configured.</p>
                 <p class="fl-r"><button type="button" class="idtag" data-risk="K08" data-st-r="K08">K08</button><button type="button" class="idtag" data-risk="K03" data-st-r="K03">K03</button></p>
                 <p class="fl-q"><q>A Kubernetes token is issued and OpenID Connect (OIDC) federation enables Kubernetes applications to access Azure resources securely with Microsoft Entra ID, based on annotated service accounts.</q> <a href="https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview#:~:text=A%20Kubernetes%20token%20is%20issued" target="_blank" rel="noopener">Microsoft Learn</a></p>
               </li>
@@ -873,7 +880,8 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
             <li><b>CIS checks of control plane node files:</b> <a href="https://learn.microsoft.com/en-us/azure/aks/cis-kubernetes" target="_blank" rel="noopener">not applicable, because AKS is a managed service</a>.</li>
             <li><b>Physical security and hypervisor:</b> <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener">Microsoft</a>.</li>
             <li><b>FIPS node pools:</b> consider when the requirements call for FIPS 140-3 cryptographic modules. FIPS node pools on Ubuntu use Ubuntu 22.04, because Ubuntu 24.04 does not support FIPS yet. AKS stops supporting Ubuntu 22.04 on 30 June 2027. Azure Linux 3.0 and later and Azure Container Linux (AKS 1.34 or later) also support FIPS. FIPS cannot be enabled on a node pool that uses Pod Sandboxing.</li>
-            <li><b>Pod Sandboxing:</b> each pod gets its own guest kernel in a lightweight VM. Azure Linux only, so not Ubuntu, Windows or Azure Container Linux. Not with FIPS, Trusted Launch or Arm64. Defender for Containers does not assess these pods. For <a href="https://learn.microsoft.com/en-us/azure/aks/confidential-containers-overview#limitations" target="_blank" rel="noopener">Confidential Containers (preview)</a> Microsoft lists only Azure Linux 2.0, which is retired in AKS. The same page also says "Azure Linux only". Confidential Containers is not supported on AKS Automatic. The limits above apply to the GA runtime (kata-vm-isolation) and to the v2 runtime (kata-vm-isolation-v2, preview). Only v2 is in preview and it also lacks node auto-provisioning support.</li>
+            <li><b>Pod Sandboxing:</b> each pod gets its own guest kernel in a lightweight VM. Azure Linux only, so not Ubuntu, Windows or Azure Container Linux. Not with FIPS, Trusted Launch or Arm64. Defender for Containers does not assess these pods. These limits apply to the GA runtime (kata-vm-isolation) and to the v2 runtime (kata-vm-isolation-v2) <span class="tag">[preview]</span>. V2 also lacks node auto-provisioning support.</li>
+            <li><a href="https://learn.microsoft.com/en-us/azure/aks/confidential-containers-overview#limitations" target="_blank" rel="noopener">Confidential Containers</a> <span class="tag">[preview]</span> requires Azure Linux 2.0, which is retired in AKS. AKS Automatic does not support this feature.</li>
             <li><b>Service mesh and mTLS:</b> consider if this is used as a security control.</li>
             <li><b>Windows node pools:</b> only if they exist.</li>
           </ul>
@@ -897,7 +905,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
         <li><div><h3 id="map-a-baseline-per-workload"><a class="sec-link" href="#map-a-baseline-per-workload">Map a baseline per workload</a></h3><p>Map normal processes, outbound destinations and file paths. Use this to judge alerts. Start with the most exposed apps.</p><p class="out"><b>Result:</b> normal behaviour per workload.</p></div></li>
         <li><div><h3 id="choose-data-sources"><a class="sec-link" href="#choose-data-sources">Choose data sources</a></h3><p>Combine relevant node sensors and Kubernetes audit logs. Check which scenarios the tool supports, and test the coverage.</p><p class="out"><b>Result:</b> coverage map: which scenario is caught by which source.</p></div></li>
         <li><div><h3 id="run-in-monitor-mode-first"><a class="sec-link" href="#run-in-monitor-mode-first">Run in monitor mode first</a></h3><p>Start with alerting and tune the rules. Consider blocking only if the tool supports it and the consequences are tested.</p><p class="out"><b>Result:</b> rule set tuned to your own workloads.</p></div></li>
-        <li><div><h3 id="simulate-attacks-in-a-test-environment"><a class="sec-link" href="#simulate-attacks-in-a-test-environment">Simulate attacks in a test environment</a></h3><p>Use the tool's documented simulations, for example <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-containers#kubernetes-alerts-simulation-tool" target="_blank" rel="noopener">Defender's test simulations</a>. Measure the expected alert and the delay. A shell or a file change does not always trigger an alert, because the alerts you get depend on the installed components and the activity being monitored.</p><p class="out"><b>Result:</b> test result per scenario, with time to alert.</p></div></li>
+        <li><div><h3 id="simulate-attacks-in-a-test-environment"><a class="sec-link" href="#simulate-attacks-in-a-test-environment">Simulate attacks in a test environment</a></h3><p>Use the tool's documented simulations, for example <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-containers#kubernetes-alerts-simulation-tool" target="_blank" rel="noopener">Defender's test simulations</a>. Set an observation window. Record whether the expected alert arrived and, if it did, how long it took. A shell or a file change does not always trigger an alert, because the alerts you get depend on the installed components and the activity being monitored.</p><p class="out"><b>Result:</b> alert observed or no alert per scenario, with delay if observed.</p></div></li>
         <li><div><h3 id="define-the-operating-model-before-rollout"><a class="sec-link" href="#define-the-operating-model-before-rollout">Define the operating model before rollout</a></h3><p>Who sorts and judges the alerts, in which SIEM, how long logs are kept, and what the response is: isolate the pod, take an image of the node, notify the app team. Measure false positives per week and time from event to alert.</p><p class="out"><b>Result:</b> owner, response routine and key figures.</p></div></li>
       </ol>
     </section>
@@ -922,7 +930,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
           <ul>
             <li><b>A shell during legitimate troubleshooting</b> (kubectl debug, operations work). <span class="tag">[inference]</span></li>
             <li><b>Startup scripts, cron jobs, health checks</b> and package managers in normal operation. <span class="tag">[inference]</span></li>
-            <li><b>Calls to IMDS</b> from apps that use managed identity, which <a href="https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-use-vm-token" target="_blank" rel="noopener">can request their tokens from IMDS</a>.</li>
+            <li><b>Calls to IMDS</b> from apps configured to use a node-attached managed identity, which <a href="https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-use-vm-token" target="_blank" rel="noopener">can request their tokens from IMDS</a>.</li>
             <li><b>Sidecars, init containers and DaemonSets</b> that look like unexpected processes or network activity on the node. <span class="tag">[inference]</span></li>
             <li><b>Load tests and service discovery</b> that resemble a port scan. <span class="tag">[inference]</span></li>
             <li><b>High CPU or crypto use</b> in legitimate apps. <span class="tag">[inference]</span></li>
@@ -934,7 +942,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
 
     <section id="check-the-static-part-first">
       <h2 id="check-the-static-part-first-2"><a class="sec-link" href="#check-the-static-part-first-2">Check the static part first</a></h2>
-      <p class="sub">The command checks existing pod specifications. It needs <code>jq</code> and permission to list pods in all namespaces. <span class="tag">[unverified]</span></p>
+      <p class="sub">The command checks existing pod specifications. It needs <code>jq</code> and permission to list pods in all namespaces.</p>
       <div class="cmd"><pre><code><span class="c"># Pods with hostNetwork, hostPID, hostIPC, a privileged container or hostPath</span>
 kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true or .spec.hostPID==true or .spec.hostIPC==true or any((.spec.containers[]?, .spec.initContainers[]?, .spec.ephemeralContainers[]?); .securityContext.privileged==true) or any(.spec.volumes[]?; .hostPath!=null)) | "\(.metadata.namespace)/\(.metadata.name)"'</code></pre><button type="button" class="copy">Copy</button></div>
       <p class="note">For Defender, see <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction" target="_blank" rel="noopener">Introduction to Microsoft Defender for Containers</a> before you choose a tool.</p>
@@ -945,7 +953,7 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
   <div class="panel" role="tabpanel" id="p-sources" aria-labelledby="t-sources" hidden>
     <section id="sources-2">
       <h2 id="sources-3"><a class="sec-link" href="#sources-3">Sources</a></h2>
-      <p class="sub">Checked against primary sources on 24 November 2026. Statements that were tagged as inference, and now carry a source link, were checked on 26 November 2026. Recommendations and examples are not findings from an examined cluster.</p>
+      <p class="sub">Checked against primary sources on 24 November 2026. Selected claims were rechecked on 26 November and 2 December 2026. Recommendations and examples are not findings from an examined cluster.</p>
       <ol class="sources">
         <li><a href="https://kubernetes-top10.owasp.org/" target="_blank" rel="noopener">OWASP Kubernetes Top Ten</a><span>The 2025 and 2022 lists, with descriptions of K01-K10.</span></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/secure-aks" target="_blank" rel="noopener">Secure your Azure Kubernetes Service (AKS) deployment</a><span>Microsoft's security recommendations for AKS.</span></li>
@@ -988,7 +996,7 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/concepts-network-services" target="_blank" rel="noopener">Kubernetes Services in AKS</a><span>Microsoft Learn. Public and internal load balancers.</span></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/egress-outboundtype" target="_blank" rel="noopener">Customize cluster egress with outbound types</a><span>Microsoft Learn. Outbound type.</span></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/deployment-safeguards" target="_blank" rel="noopener">Deployment safeguards</a><span>Microsoft Learn. Enforcement through Azure Policy.</span></li>
-              <li><a href="https://learn.microsoft.com/en-us/azure/aks/imds-restriction" target="_blank" rel="noopener">Restrict pod access to IMDS (preview)</a><span>Scope, reimage and iptables.</span></li>
+              <li><a href="https://learn.microsoft.com/en-us/azure/aks/imds-restriction" target="_blank" rel="noopener">Restrict pod access to IMDS</a> <span class="tag">[preview]</span><span>Scope, reimage and iptables.</span></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/access-private-cluster" target="_blank" rel="noopener">Access a private AKS cluster</a><span>Run Command, its RBAC actions and disabling it.</span></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/control-kubeconfig-access" target="_blank" rel="noopener">Control access to the kubeconfig</a><span>Cluster User and Cluster Admin roles.</span></li>
         <li><a href="https://learn.microsoft.com/en-us/azure/aks/upgrade-os-version" target="_blank" rel="noopener">Upgrade the node OS version</a><span>Azure Linux 2.0 retirement dates.</span></li>
@@ -1020,6 +1028,7 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
     <dl>
       <dt><span class="tag">[inference]</span></dt><dd>Interpretation by AI that is not stated in a source.</dd>
       <dt><span class="tag">[unverified]</span></dt><dd>Not confirmed in a quoted source.</dd>
+      <dt><span class="tag">[preview]</span></dt><dd>A feature in preview.</dd>
     </dl>
   </section>
   </footer>
@@ -1179,7 +1188,8 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
     $('#n-ok').textContent = c.ok;
     $('#n-part').textContent = c.part;
     $('#n-miss').textContent = c.miss;
-    $('#n-none').textContent = none + c.unk;
+    $('#n-unk').textContent = c.unk;
+    $('#n-none').textContent = none;
     ['ok','part','miss'].forEach(function(k){ $('#b-' + k).style.width = (c[k] / total * 100) + '%'; });
     $('#b-unk').style.width = (c.unk / total * 100) + '%';
     paintDiagram();
@@ -1255,7 +1265,7 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
     { x:280,  y:64,  w:280,  h:508, n:'2', t:'Access and control',      o:'PLATFORM' },
     { x:590,  y:64,  w:420,  h:508, n:'3', t:'Running in the cluster',  o:'PLATFORM AND APP TEAM' },
     { x:1040, y:64,  w:180,  h:508, n:'4', t:'Azure and internet',      o:'SHARED' },
-    { x:20,   y:604, w:1200, h:136, n:'5', t:'Monitoring and response', o:'PLATFORM AND SOC', cw:280, note:'Collects logs and alerts from all layers' }
+    { x:20,   y:604, w:1200, h:136, n:'5', t:'Monitoring and response', o:'PLATFORM AND SOC', cw:280, note:'Configured log and alert sources' }
   ];
   /* st = step in the value chain (1 to 5) */
   var COMP = {
@@ -1304,40 +1314,40 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
   ];
   /* [risk, component, why it sits here] */
   var PLACE = [
-    ['K01','git','Manifests and Helm charts define the desired setup. Admission can change it. Check securityContext, hostPath and hostNetwork in the actual pod.'],
-    ['K01','nsA','Insecure settings take effect when the pod runs.'],
+    ['K01','git','Compare securityContext, hostPath and hostNetwork in manifests with the running pod.'],
+    ['K01','nsA','Check the effective security settings of running pods.'],
     ['K01','nodes','An attacker who breaks out of a container can reach the node and the processes and files on it.',
       { q: 'container escapes, where an attacker exploits a vulnerability to gain access to the host system and all the processes/files running on that host', u: 'https://kubernetes.io/docs/concepts/security/multi-tenancy/#sandboxing-containers' }],
-    ['K02','arm','Azure roles on the AKS resource control who can change the setup and fetch the kubeconfig.'],
-    ['K02','api','Check which authorisation the cluster uses for Entra identities. Kubernetes RBAC controls the permissions of ServiceAccounts.'],
-    ['K02','ci','Give the deploy identity only the permissions it needs. Microsoft advises against cluster-admin for pipelines.'],
+    ['K02','arm','Check who can change the AKS resource or fetch kubeconfig.'],
+    ['K02','api','Check authorisation for Entra identities and ServiceAccounts.'],
+    ['K02','ci','Give the deploy identity only the permissions it needs.'],
     ['K02','nsA','ServiceAccounts with roles that can read secrets or create pods.'],
     ['K03','git','Secrets in code, YAML or Helm values.'],
     ['K03','ci','Stored credentials in pipeline variables.'],
-    ['K03','etcd','Secrets are stored here with the platform\'s storage encryption. Consider KMS where needed.'],
+    ['K03','etcd','Check the encryption configured for stored Secrets.'],
     ['K03','nsA','Consider who can read Secrets directly or through pods, environment variables and logs.'],
-    ['K03','kv','Key Vault can deliver secrets through the SDK or the Secrets Store CSI Driver.'],
-    ['K04','adm','Admission control can reject changes and some connections. Reading objects skips it.'],
-    ['K04','plat','Azure Policy uses Gatekeeper pods in the cluster. Check policies, enforcement and exceptions.'],
-    ['K04','arm','Azure Policy assignments, the effect (for example Deny or Audit) and exceptions are managed in Azure.'],
-    ['K05','ew','Traffic between namespaces is allowed by default; check which network controls restrict it.'],
-    ['K05','egress','Limit outbound traffic to the destinations the apps need. NAT Gateway gives outbound addresses and scale. Microsoft pairs it with Azure Firewall for traffic inspection.'],
-    ['K06','api','Public endpoint by default. It should be private or limited to known IP addresses.'],
+    ['K03','kv','Check how each workload receives secrets from Key Vault.'],
+    ['K04','adm','Check which requests are covered by admission policies.'],
+    ['K04','plat','Check policy enforcement and exceptions in the cluster.'],
+    ['K04','arm','Check Azure Policy assignments, effects and exceptions.'],
+    ['K05','ew','Check which controls restrict traffic between namespaces.'],
+    ['K05','egress','Verify that apps can reach only approved destinations. Identify the service that inspects outbound traffic.'],
+    ['K06','api','Check that API access is private or limited to known IP addresses.'],
     ['K06','ing','Which Services and routes are exposed to the internet, and should they be?'],
-    ['K07','ing','Ingress NGINX gets no security fixes from the project after March 2026. Microsoft supports critical security fixes for NGINX in application routing until the end of November 2026.'],
+    ['K07','ing','Check support deadlines and migration plans for ingress components.'],
     ['K07','plat','Add-ons, operators and third-party components need an owner and an update routine.'],
-    ['K07','nodes','Kubernetes version, node OS and upgrade channel. Azure Linux 2.0 no longer gets patches.'],
-    ['K08','nsA','Workload identity ties a ServiceAccount to an Entra identity. Check the identity\'s access to the target resources.'],
-    ['K08','nodes','If IMDS is reachable, a pod can try to fetch a token for a managed identity on the node.'],
-    ['K08','data','The target: Azure resources reached with an identity obtained from the cluster.'],
+    ['K07','nodes','Check support for the deployed Kubernetes and node OS versions. Review the upgrade channel.'],
+    ['K08','nsA','Check that each workload identity has only the Azure access its app needs.'],
+    ['K08','nodes','Review which workloads can reach IMDS and which permissions the node identity needs.'],
+    ['K08','data','Check which Azure resources each cluster identity can reach.'],
     ['K09','entra','MFA and Conditional Access for human administrators; separate controls for machine identities.'],
-    ['K09','api','Local accounts and the admin kubeconfig skip Entra ID.'],
+    ['K09','api','Check whether local accounts and shared admin credentials are in use.'],
     ['K09','ci','The pipeline should use workload identity federation, not stored credentials.'],
     ['K10','logs','Send the relevant control plane logs to the chosen log destination, for example Log Analytics, with diagnostic settings.'],
-    ['K10','def','Defender can alert on suspicious API calls and activity in running workloads.'],
+    ['K10','def','Test which API and workload events produce an alert.'],
     ['K10','soc','Alerts need an agreed owner and a response routine.'],
-    ['SC','git','Dependencies and base images are chosen here.'],
-    ['SC','ci','Scanning in CI. A pipeline that many people can change is itself a target.'],
+    ['SC','git','Review dependencies and base images.'],
+    ['SC','ci','Check CI scans and who can change the deployment workflow.'],
     ['SC','acr','Check which images are scanned, and when they were last scanned.']
   ];
 
@@ -1449,13 +1459,7 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
       var pc = placesAt(selComp);
       el.textContent = COMP[selComp].t + ': ' + (pc.length ? pc.map(function(p){ return p[0]; }).join(', ') : 'no markers in this example') + '.';
     } else {
-      var counts = Object.keys(boxEls).map(function(id){ return [id, placesAt(id).length]; })
-        .filter(function(c){ return c[1] > 0; })
-        .sort(function(a, b){ return b[1] - a[1]; });
-      var cut = counts.length ? counts[Math.min(4, counts.length - 1)][1] : 0;
-      var top = counts.filter(function(c){ return c[1] >= cut; });
-      el.textContent = 'Most markers in the example: ' + top.map(function(c){ return COMP[c[0]].t + ' (' + c[1] + ')'; }).join(', ') +
-        '. Pick a risk above, or tap a marker or box in the diagram.';
+      el.textContent = '';
     }
   }
 
@@ -1612,7 +1616,20 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true o
     rdlg.scrollTop = 0;
   }
   if (rdlg){
-    rdlg.addEventListener('click', function(e){ if (e.target === rdlg) rdlg.close(); });
+    rdlg.addEventListener('click', function(e){
+      if (e.target === rdlg){ rdlg.close(); return; }
+      var link = e.target.closest('a[href^="#"]');
+      if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var id = link.hash.slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      rdlg._opener = null;
+      rdlg.close();
+      openSection(id);
+      var headingLink = $('.sec-link', target);
+      if (headingLink) headingLink.focus({ preventScroll: true });
+    });
     rdlg.addEventListener('close', function(){ var o = rdlg._opener; if (o){ try { o.focus({ preventScroll: true }); } catch(e){} } });
   }
 

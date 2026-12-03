@@ -152,3 +152,26 @@ Only the statements below were checked. "Facts checked" on the page stays at 24 
 | Service mesh: "consider if this is used as a security control" | None | Advice, so the tag was removed. Not confirmed by a source. |
 
 Still tagged: the main question, the platform and app team split, the owner per step and per layer, the link between attack paths and items, the placement of risks and owners in the map, the IMDS restriction and deployment safeguards combination, and five of the six false positive bullets. No source was found that states these.
+
+## Statement review, 2 Dec 2026
+
+The editorial, AKS platform and governance reviewers cross-checked proposed changes.
+This was a focused recheck. The full fact-check date stays 24 Nov 2026.
+
+| Item | Evidence and verdict |
+|---|---|
+| Read-only assessment access | [Microsoft's kubeconfig access reference](https://learn.microsoft.com/en-us/azure/aks/control-kubeconfig-access) distinguishes retrieving the kubeconfig from assigning API access on Entra-integrated clusters and equates Cluster User with Cluster Admin without Entra integration. Confirmed. The method now asks for scoped access or evidence from the platform team and records access and sampling gaps. |
+| Node SSH and named previews | [Node public IPs](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups) documents public node IPs and the need for an appropriate network rule. The earlier private-node wording was too broad. Preview labels confirmed in [node SSH](https://learn.microsoft.com/en-us/azure/aks/manage-ssh-node-access), [IMDS restriction](https://learn.microsoft.com/en-us/azure/aks/imds-restriction), [Pod Sandboxing](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing) and [Confidential Containers](https://learn.microsoft.com/en-us/azure/aks/confidential-containers-overview#limitations). |
+| Ingress migration | [AKS ingress overview](https://learn.microsoft.com/en-us/azure/aks/concepts-network-ingress) confirms the November 2026 support cutoff and still contradicts the [Istio feature guide](https://learn.microsoft.com/en-us/azure/aks/istio-gateway-api). Confirmed as a documentation conflict. The stated cutoff has passed, so the guide gives the next step for existing users. |
+| Enforcement and running workloads | [Deployment safeguards](https://learn.microsoft.com/en-us/azure/aks/deployment-safeguards) documents fail-open for its Azure Policy webhook. [Azure Policy for Kubernetes](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/policy-for-kubernetes) describes policy effects on existing and newly created resources. Confirmed with narrower wording. K01 points to K04 for enforcement and the supply chain check now covers workflow change permissions. |
+| Deployment admission and app traffic | [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#use-case) confirms that the ReplicaSet creates Pods. [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/#workload-resources-and-pod-templates) confirms that enforce mode applies to the resulting Pods. [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/#the-two-sorts-of-pod-isolation) confirms reply traffic for allowed connections. [Workload ID](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview#pod-labels) documents workload configuration. Confirmed. The HTML and ASCII flow now distinguish rollout from admission and replies from app-initiated connections. |
+| Runtime evidence and status | The runtime method now asks for an observation window and an observed outcome per scenario. The map describes checks and configured sources. Unknown and Not assessed now have separate counts, matching the map and text export. |
+
+No live cluster was used. The existing jq filter passed nine synthetic cases
+covering host namespaces, privileged containers, hostPath and clean pods.
+
+Two consecutive statement reviews found no remaining issues after the corrections.
+All 26 diagram quotations matched their linked sources. The section anchors
+and local links passed. Chrome checks at 1360 px and 390 px passed for all tabs,
+status counts, text export, reset, and dialog navigation and focus. No page
+overflow or first-party console errors appeared.
