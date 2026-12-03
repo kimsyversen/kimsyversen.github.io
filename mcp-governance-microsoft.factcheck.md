@@ -954,3 +954,20 @@ revised diagrams, acceptance criteria and policy handoffs.
 
 The full source-review date remains 19 Nov 2026. Documentation was checked.
 No Microsoft tenant or deployed pipeline was used for acceptance testing.
+
+The follow-up review confirmed that Foundry applies `allowed_tools` to each
+agent MCP tool. A project connection can supply the endpoint and credentials.
+Removing access requires removing the tool from the agent and verifying the
+published configuration. Confirmed against [Foundry MCP setup](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol#best-practices)
+and [Foundry gateway verification](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/governance#troubleshooting).
+
+The quote checker matched 233 of 245 records. Four Microsoft Community Hub
+pages returned HTTP 403 to its fetcher. The 12 affected records (V52, V80,
+V300 to V305, V313, V315, V316 and V325) were checked directly against those
+four published articles. The 142 reviewed presentation texts and 224
+evidence links passed the local checks. Chrome checks at 1360 px and 390 px
+covered both views, preview approval navigation and local links. No horizontal
+page overflow or first-party console errors appeared.
+
+Two consecutive statement reviews of the final page found no remaining issues
+in either design or the four companion figures.

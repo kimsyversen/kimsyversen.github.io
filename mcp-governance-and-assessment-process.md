@@ -6,6 +6,10 @@
 
 ## Process overview
 
+- **Server baseline (once):** Approve the server, publisher or operator, transport and auth once into the Approved MCP Catalog.
+- **Use-case scope (per use):** Approve the users, data, permissions and combined tools for each use case.
+- **Catalog reuse:** Server already in the catalog? Reuse its server evidence and assess only the new use case.
+
 | Step | Activity | Responsible | Outcome |
 |---|---|---|---|
 | 1 | Request | Requester | Completed intake request |
@@ -18,7 +22,7 @@
 
 ## Step 1 - Request
 
-Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
+Check the Approved MCP Catalog first and note if the server is already approved. Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
 | Request field | Example request for GitHub issue management |
 |---|---|
@@ -60,7 +64,7 @@ Check what the running account and tools can read or change, including access th
 | Medium | Non-sensitive internal data or limited write access, with restricted (sandboxed) execution |
 | High | Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution (such as arbitrary shell or code execution) |
 
-For example, a server with restricted execution and access limited to reading and creating issues in a non-sensitive internal repository is medium risk. If it can also read sensitive data, classify it as high risk.
+Classify the use case, not just the server: the same cataloged server can be medium risk for reading and creating issues in a non-sensitive internal repository, and high risk if another team connects it to sensitive data.
 
 If access is unclear, plan the assessment at the highest plausible level. The security assessor confirms the level during assessment. If the assessor still lacks enough evidence, keep the request pending and access disabled until the uncertainty is resolved.
 
@@ -70,7 +74,7 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 
 ## Step 3 - Assess
 
-Prepare an isolated test environment and obtain authorization for active testing. Follow the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
+If the server version or endpoint already has an active catalog baseline, reuse its server evidence (provenance, supply chain and transport) and assess only the use-case controls (permissions, data, users and cross-tool exposure). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
 
 Use the [verification methods](#3-security-signals-and-verification-methods) to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.
 
@@ -105,11 +109,11 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 
 | Risk level | Approver |
 |---|---|
-| Low | Environment administrator |
+| Low | Environment administrator. Pre-approved (self-service) only when reusing a cataloged server behind a managed gateway or host that enforces read-only access, user-delegated auth and isolation from untrusted-content/write combinations. |
 | Medium | Security assessor |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 
-When the approvers reach a decision, record it with the date, their names and their rationale. For an approval, include the approved baseline and any restrictions.
+When the approvers reach a decision, record it with the date, their names and their rationale. An approval covers both the server baseline and the specific use-case scope (users, tools, data and any restrictions).
 
 **Outcome:** A documented approval decision with any conditions.
 
@@ -253,7 +257,7 @@ Run active tests in an isolated environment with restricted network access, synt
 
 1. **Set the assessment scope.**
    - **Confirm the target.** Identify the publisher or operator, and check effective central, user and workspace settings to confirm which executable and package version or endpoint the client uses.
-   - **Select the checks.** Record the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [evidence to collect](#scanning-applicability-matrix).
+   - **Select the checks.** Record the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [evidence to collect](#scanning-applicability-matrix). For an already-cataloged server version or endpoint, reuse valid server baseline evidence and scope checks to the new use case.
    - **Record the client’s access.** Identify the client, its running account, available credentials and tools, untrusted content sources and runtime restrictions.
 
 2. **Inspect artifacts before running code.**
@@ -423,4 +427,4 @@ Keep the workflow, intake form, assessment checklist and catalog linked so revie
 | MCP Governance and Assessment Process | Summarize the [five steps](#process-overview), owners and decisions in one to two pages. | Everyone |
 | MCP Request Form | Collect the [seven intake fields](#step-1-request). Aim for a form the requester can complete in five minutes. | Requesters |
 | MCP Security Assessment Checklist | Keep the selected controls, verification methods, scan results and [evidence records](#4-evaluate-and-record-evidence) together with the approval decision. | Security assessors and environment administrators |
-| Approved MCP Catalog | Maintain a searchable register of approved servers, their configurations, restrictions and owners. Update it when the [environment administrator enables or suspends access](#step-5-enable-and-monitor). | Everyone |
+| Approved MCP Catalog | Maintain a searchable register of approved server baselines and their approved use cases (users, configurations, restrictions and owners). Update it when the [environment administrator enables or suspends access](#step-5-enable-and-monitor). | Everyone |

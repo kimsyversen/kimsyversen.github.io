@@ -80,7 +80,7 @@ ol,ul{padding-left:1.35rem}
 .pane-nav a{padding-block:.2rem}
 .pane-nav a+a{margin-left:auto}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1rem}
-.criteria>div{padding:.7rem;background:#f0f4ed;border-radius:.45rem}
+.criteria>div{padding:.7rem;background:#f0f4ed;color:var(--ink);border-radius:.45rem}
 .criteria dd{margin-bottom:0}
 .check-list{margin:0;padding-left:1.1rem}
 .check-list li+li{margin-top:.3rem}
@@ -423,6 +423,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       <div class="flow-head">
         <h2 id="process-overview"><a class="sec-link" href="#process-overview">Process overview</a></h2>
       </div>
+      <dl class="criteria" aria-label="Approval scope">
+        <div><dt>Server baseline (once)</dt><dd>Approve the server, publisher or operator, transport and auth once into the Approved MCP Catalog.</dd></div>
+        <div><dt>Use-case scope (per use)</dt><dd>Approve the users, data, permissions and combined tools for each use case.</dd></div>
+        <div><dt>Catalog reuse</dt><dd>Server already in the catalog? Reuse its server evidence and assess only the new use case.</dd></div>
+      </dl>
       <nav aria-label="Intake steps" id="intake-steps" tabindex="-1" hidden>
         <ol class="steps">
           <li><a href="#step-1-request" data-step><span class="step-number">01</span><span class="step-name">Request</span></a></li>
@@ -442,8 +447,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </header>
             <div class="map-actions">
               <details class="map-action" data-detail="request-name">
-                <summary>Name the server<small>Server name and official link</small></summary>
-                <p>Include a link to the server or package so the environment administrator can identify what will run.</p>
+                <summary>Name the server<small>Catalog check, server name and link</small></summary>
+                <p>Check the Approved MCP Catalog first. If the server is already listed, note that you are requesting a new use case; otherwise include a link to the server or package.</p>
               </details>
               <details class="map-action" data-detail="request-use">
                 <summary>Describe the use<small>Business need, users, systems and data</small></summary>
@@ -473,7 +478,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               </details>
               <details class="map-action" data-detail="classify-risk">
                 <summary>Assign the highest risk level<small>Low, medium or high</small></summary>
-                <p>For example, limited write access with restricted execution is medium risk. Access to sensitive data raises it to high risk.</p>
+                <p>Classify the use case, not just the server. For example, limited write access with restricted execution is medium risk; access to sensitive data on the same server raises it to high risk.</p>
               </details>
             </div>
             <a class="map-outcome" href="#step-2-classify" data-step>Recorded deployment model and risk level</a>
@@ -486,8 +491,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </header>
             <div class="map-actions">
               <details class="map-action" data-detail="assess-scan">
-                <summary>Scan before running code<small>Check available artifacts and prepare isolated tests</small></summary>
-                <p>Follow the <a href="#1-assessment-execution">assessment sequence</a> to check available artifacts before running them and obtain authorization for active tests.</p>
+                <summary>Scan before running code<small>Reuse catalog baseline or scan artifacts</small></summary>
+                <p>Follow the <a href="#1-assessment-execution">assessment sequence</a>. If the server version or endpoint already has an active catalog baseline, reuse its server evidence and assess only the new use case.</p>
               </details>
               <details class="map-action" data-detail="assess-domains">
                 <summary>Verify the four domains<small>Identity, permissions, provenance and change</small></summary>
@@ -509,7 +514,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="map-actions">
               <details class="map-action" data-detail="approve-route">
                 <summary>Route by risk<small>Use the designated approval authority</small></summary>
-                <p>Low risk goes to the environment administrator, medium to the security assessor, and high to the security assessor and the relevant system or data owner.</p>
+                <p>Low risk goes to the environment administrator (or self-service when reusing a cataloged server behind a managed gateway that enforces low-risk guardrails), medium to the security assessor, and high to the security assessor and the relevant system or data owner.</p>
               </details>
               <details class="map-action" data-detail="approve-controls">
                 <summary>Review the control results<small>PASS, FAIL, UNKNOWN or N/A</small></summary>
@@ -567,7 +572,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p>Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
+          <p>Check the Approved MCP Catalog first and note if the server is already approved. Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Request field</th><th scope="col">Example request for GitHub issue management</th></tr></thead>
           <tbody>
@@ -611,7 +616,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div><dt>Medium</dt><dd>Non-sensitive internal data or limited write access, with restricted (sandboxed) execution</dd></div>
             <div><dt>High</dt><dd>Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution (such as arbitrary shell or code execution)</dd></div>
           </dl>
-          <p data-for="classify-risk">For example, a server with restricted execution and access limited to reading and creating issues in a non-sensitive internal repository is medium risk. If it can also read sensitive data, classify it as high risk.</p>
+          <p data-for="classify-risk">Classify the use case, not just the server: the same cataloged server can be medium risk for reading and creating issues in a non-sensitive internal repository, and high risk if another team connects it to sensitive data.</p>
           <p data-for="classify-access">If access is unclear, plan the assessment at the highest plausible level. The security assessor confirms the level during assessment. If the assessor still lacks enough evidence, keep the request pending and access disabled until the uncertainty is resolved.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 2 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-3-assess" data-step>Assess →</a></nav>
@@ -626,7 +631,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="assess-scan">Prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
+          <p data-for="assess-scan">If the server version or endpoint already has an active catalog baseline, reuse its server evidence (provenance, supply chain and transport) and assess only the use-case controls (permissions, data, users and cross-tool exposure). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -665,12 +670,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll" data-for="approve-route"><table>
           <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Low</th><td>Environment administrator</td></tr>
+            <tr><th scope="row">Low</th><td>Environment administrator. Pre-approved (self-service) only when reusing a cataloged server behind a managed gateway or host that enforces read-only access, user-delegated auth and isolation from untrusted-content/write combinations.</td></tr>
             <tr><th scope="row">Medium</th><td>Security assessor</td></tr>
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
         </table></div>
-          <p data-for="approve-decide">When the approvers reach a decision, record it with the date, their names and their rationale. For an approval, include the approved baseline and any restrictions.</p>
+          <p data-for="approve-decide">When the approvers reach a decision, record it with the date, their names and their rationale. An approval covers both the server baseline and the specific use-case scope (users, tools, data and any restrictions).</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -978,7 +983,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <li><div><b>Set the assessment scope.</b>
               <ul>
                 <li><b>Confirm the target.</b> Identify the publisher or operator, and check effective central, user and workspace settings to confirm which executable and package version or endpoint the client uses.</li>
-                <li><b>Select the checks.</b> Record the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">evidence to collect</a>.</li>
+                <li><b>Select the checks.</b> Record the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">evidence to collect</a>. For an already-cataloged server version or endpoint, reuse valid server baseline evidence and scope checks to the new use case.</li>
                 <li><b>Record the client’s access.</b> Identify the client, its running account, available credentials and tools, untrusted content sources and runtime restrictions.</li>
               </ul>
             </div></li>
@@ -1174,7 +1179,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">MCP Governance and Assessment Process</th><td>Summarize the <a href="#process-overview">five steps</a>, owners and decisions in one to two pages.</td><td>Everyone</td></tr>
           <tr><th scope="row">MCP Request Form</th><td>Collect the <a href="#step-1-request">seven intake fields</a>. Aim for a form the requester can complete in five minutes.</td><td>Requesters</td></tr>
           <tr><th scope="row">MCP Security Assessment Checklist</th><td>Keep the selected controls, verification methods, scan results and <a href="#4-evaluate-and-record-evidence">evidence records</a> together with the approval decision.</td><td>Security assessors and environment administrators</td></tr>
-          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved servers, their configurations, restrictions and owners. Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables or suspends access</a>.</td><td>Everyone</td></tr>
+          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved server baselines and their approved use cases (users, configurations, restrictions and owners). Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables or suspends access</a>.</td><td>Everyone</td></tr>
         </tbody>
       </table></div>
       </section>

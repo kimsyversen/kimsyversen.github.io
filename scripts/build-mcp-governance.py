@@ -415,7 +415,7 @@ LAYER_ROWS = [
      f"ACP supports deployment-pipeline automation {ev('pp-pipe')}, MCP server-level blocking but not per-tool blocks {ev('pp-block')}, and connector blocking also blocks dependent MCP tools {ev('studio')}. Microsoft ties ACP general availability to each workload's design-time rollout {ev('rel-acp-rollout')}. Mixed mode preserves classic policies, which still apply to Copilot Studio virtual connectors without a dedicated agent setting {ev('rel-acp-mixed', 'rel-acp-virtual', 'pp-custom')}. The API tutorial lacks an MCP-specific example; verify this path in the target tenant {ev('pp-api')}."],
     [control_label("foundry", "Policy sync, Foundry", "Objective B"),
      "Foundry",
-     f"Configure each approved MCP connection with a nonempty allowed tool list. Remove the connection when no tools should be allowed. Limit who can create or change connections. Verify the policy and effective server URL for each deployed runtime.",
+     f"Set a nonempty <code>allowed_tools</code> list on each agent MCP tool for an approved endpoint. Remove that tool from the agent when it should have no access to the endpoint. Limit who can add or edit MCP tools and project connections. Verify the published agent configuration and effective server URL for each deployed runtime.",
      f"An MCP tool restricts access with a nonempty allowed tool list. An empty list allows every tool {ev('fy-allowed')}."],
     [control_label("m365", "Policy sync, Microsoft 365 Copilot", "Objective B"),
      "Microsoft 365 Copilot",
