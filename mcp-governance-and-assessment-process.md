@@ -168,7 +168,7 @@ The monitoring owner and environment administrator watch for [configuration drif
 
 ### Recommended controls
 
-Apply your existing software controls to the packages you deploy. For every integration, also review the access the agent gains when it can use several tools together.
+Manage deployed MCP server packages through your normal dependency management (approved registries, version pinning, scanning) and runtime security controls (isolation, network egress, least-privileged identity).
 
 | Control | Recommendation |
 |---|---|
@@ -264,7 +264,8 @@ Run active tests in an isolated environment with restricted network access, synt
    - Connect from the isolated test environment after static checks complete.
    - Inventory all advertised tools, resources, prompts, server instructions and required authentication.
 
-4. **Review how server content could influence tool use.**
+4. **Review combined tool access and untrusted content.**
+   - Review the combined access the agent gains when this server’s tools can be used alongside other enabled tools.
    - Inspect tool definitions, resources, prompts and sample responses as untrusted input (even when assisted by an AI tool).
    - Record who controls that content and what actions it could trigger through the agent’s other tools.
 

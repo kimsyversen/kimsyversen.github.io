@@ -194,15 +194,19 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   --loop:#744b80;
 }
 .map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
-.map-steps{margin:0;padding:0;list-style:none}
+.map-steps{position:relative;z-index:1;align-items:start;margin:0;padding:0;list-style:none}
 .map-card{
   --accent:#8b4120;--tint:#f7e9de;
-  position:relative;display:flex;flex-direction:column;min-width:0;
+  position:relative;display:flex;flex-direction:column;min-width:0;min-height:31.5rem;
   background:var(--white);border:1px solid var(--line);
   border-radius:.65rem;padding:clamp(.65rem,1.15vw,1.15rem);
 }
 .map-card:nth-child(2){--accent:#2d538d;--tint:#eaf0fa}
 .map-card:nth-child(3){--accent:#1c6450;--tint:#e5f1e9}
+.map-card:nth-child(3)::before{
+  content:"";position:absolute;top:100%;left:50%;translate:-50% 0;
+  border:4px solid transparent;border-bottom-color:var(--loop);border-top:0;pointer-events:none;
+}
 .map-card:nth-child(4){--accent:#765525;--tint:#f5eddb}
 .map-card:nth-child(5){--accent:#744b80;--tint:#f2eaf5}
 .map-card:not(:last-child)::after{
@@ -218,7 +222,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-card h3{font-size:clamp(1.08rem,1.48vw,1.43rem);letter-spacing:-.025em;overflow-wrap:anywhere}
 .map-owner{margin-top:.2rem;color:var(--muted);font-size:.76rem}
 .map-actions{flex:1;display:flex;flex-direction:column;padding-block:.32rem .5rem}
-.map-action{flex:1;margin:0;border:0;border-bottom:1px solid #e8ede6;border-radius:0;background:transparent}
+.map-action{flex:none;margin:0;border:0;border-bottom:1px solid #e8ede6;border-radius:0;background:transparent}
 .map-action:last-child{border-bottom:0}
 .map-action :is(summary,button),.map-route summary{
   list-style:none;position:relative;padding:.6rem 1rem .6rem 0;
@@ -262,6 +266,26 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .action-pop-step:disabled{opacity:.35;cursor:default}
 .action-pop-controls .action-pop-close{margin:0}
 .action-pop-body{font-size:.88rem;line-height:1.5}
+.term-btn{
+  padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  text-decoration:underline dotted var(--green);text-underline-offset:.22em;
+}
+.term-btn:hover,.term-btn[aria-expanded="true"]{color:var(--green)}
+.term-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+.term-pop{
+  position:fixed;inset:auto;margin:0;width:min(26rem,calc(100vw - 1.5rem));max-height:calc(100vh - 1.5rem);overflow:auto;
+  padding:.8rem .95rem .9rem;border:1px solid var(--line);border-radius:.55rem;background:var(--white);color:var(--ink);
+  box-shadow:0 10px 28px #162b2922,0 1px 3px #162b2918;
+}
+.term-pop:focus{outline:none}
+.term-pop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;margin-bottom:.45rem}
+#term-pop-title{font-family:var(--sans);font-weight:700;font-size:.96rem;line-height:1.3;color:var(--green)}
+.term-pop-close{
+  display:grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;margin:-.25rem -.35rem 0 0;padding:0;border:0;border-radius:.3rem;
+  background:transparent;color:var(--muted);font:inherit;font-size:1.15rem;line-height:1;cursor:pointer;
+}
+.term-pop-close:hover{background:var(--paper);color:var(--ink)}
+#term-pop-body{font-size:.88rem;line-height:1.5;color:var(--ink)}
 .action-pop-body .pane-content>:first-child{margin-top:0}
 .action-pop-body .pane-content>:last-child{margin-bottom:0}
 .action-pop-body h4{margin-block:.9rem .35rem;font-size:.95rem}
@@ -294,19 +318,19 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--accent);font-size:.82rem}
 .map-route summary::after{right:.7rem;top:.55rem}
 .map-route p{padding:0 .75rem}
-.map-branches{position:relative;padding-bottom:.1rem}
+.map-branches{position:relative;z-index:0;padding-bottom:.1rem}
 .map-branches::before{
-  content:"";position:absolute;inset:0 var(--half-card) 1.18rem calc(50% - 1px);
+  content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
   border:1px dashed var(--loop);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
-}
-.map-branches::after{
-  content:"";position:absolute;top:0;left:calc(50% - 4px);
-  border:4px solid transparent;border-bottom-color:var(--loop);border-top:0;pointer-events:none;
 }
 .map-stop{grid-column:4;margin:1.6rem 0 .65rem;position:relative;--accent:#923926;--tint:#faece6;--route-line:#dfb8aa}
 .map-stop::before{
-  content:"";position:absolute;bottom:100%;left:1rem;width:.55rem;height:1.67rem;
-  background:var(--accent);clip-path:polygon(41% 0,59% 0,59% 76%,100% 76%,50% 100%,0 76%,41% 76%);
+  content:"";position:absolute;bottom:calc(100% + 4px);left:1.22rem;width:2px;height:24rem;
+  background:var(--accent);pointer-events:none;
+}
+.map-stop::after{
+  content:"";position:absolute;bottom:100%;left:1rem;
+  border:4.5px solid transparent;border-top-color:var(--accent);border-bottom:0;pointer-events:none;
 }
 .map-return{grid-column:3/6;--accent:var(--loop);--tint:#f2eaf5;--route-line:#d4bddb}
 .map-branches a{font-weight:700}
@@ -314,14 +338,14 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 @media(max-width:1080px){
   .map-view .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
   .map-steps,.map-branches{display:block}
-  .map-card{padding:.9rem 1rem}
+  .map-card{min-height:0;padding:.9rem 1rem}
   .map-card+.map-card{margin-top:1.4rem}
   .map-card-head{min-height:0}
   .map-card h3{font-size:1.25rem}
   .map-card:not(:last-child)::after{top:100%;left:50%;width:1.45rem;transform-origin:left center;transform:rotate(90deg);translate:0 -.32rem}
   .map-action :is(summary,button){font-size:.93rem}
   .map-action small,.map-action p,.map-route p,.map-outcome{font-size:.85rem}
-  .map-branches::before,.map-branches::after,.map-stop::before{display:none}
+  .map-card:nth-child(3)::before,.map-branches::before,.map-stop::before,.map-stop::after{display:none}
   .map-route{width:auto;max-width:none}
   .map-stop{margin-top:.85rem}
 }
@@ -355,7 +379,8 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .pane-meta{border:0;padding:0}
   .pane dl{display:flex;gap:1.4rem}
   .map-view .panes[hidden]{display:block!important}
-  .mast,.steps,.pane-nav,.workflow-map,.action-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
+  .mast,.steps,.pane-nav,.workflow-map,.action-pop,.term-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
+  .term-btn{text-decoration:none}
   .mandatory-group[hidden]{display:block!important}
   .mandatory-controls tr[hidden]{display:table-row!important}
   .row-status{display:none!important}
@@ -713,7 +738,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major" aria-labelledby="recommended-controls">
           <h3 id="recommended-controls"><a class="sec-link" href="#recommended-controls">Recommended controls</a></h3>
-          <p>Apply your existing software controls to the packages you deploy. For every integration, also review the access the agent gains when it can use several tools together.</p>
+          <p>Manage deployed MCP server packages through your normal dependency management (approved registries, version pinning, scanning) and runtime security controls (isolation, network egress, least-privileged identity).</p>
           <details id="recommended-controls-list"><summary>Recommended platform guardrails (9 controls)</summary><div class="details-content">
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Enterprise controls table"><table class="stack-table">
             <thead><tr><th scope="col">Control</th><th scope="col">Recommendation</th></tr></thead>
@@ -969,8 +994,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <li>Inventory all advertised tools, resources, prompts, server instructions and required authentication.</li>
               </ul>
             </div></li>
-            <li><div><b>Review how server content could influence tool use.</b>
+            <li><div><b>Review combined tool access and untrusted content.</b>
               <ul>
+                <li>Review the combined access the agent gains when this server’s tools can be used alongside other enabled tools.</li>
                 <li>Inspect tool definitions, resources, prompts and sample responses as untrusted input (even when assisted by an AI tool).</li>
                 <li>Record who controls that content and what actions it could trigger through the agent’s other tools.</li>
               </ul>
@@ -1005,21 +1031,21 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table class="stack-table">
         <thead><tr><th scope="col">Technique</th><th scope="col">Local (stdio or Streamable HTTP)</th><th scope="col">Internally hosted (remote)</th><th scope="col">Externally hosted (remote)</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Provenance and identity verification</th><td>Required</td><td>Required</td><td>Required</td></tr>
-          <tr><th scope="row">Dependency inventory and vulnerability scanning</th><td>Required</td><td>Required</td><td>If available</td></tr>
-          <tr><th scope="row">Static code analysis (SAST)</th><td>Required</td><td>Required</td><td>If available</td></tr>
-          <tr><th scope="row">Static malware indicator scanning</th><td>Required</td><td>Required</td><td>If available</td></tr>
-          <tr><th scope="row">Secret scanning</th><td>Required</td><td>Required</td><td>If available</td></tr>
-          <tr><th scope="row">MCP-specific scanning and capability discovery</th><td>Required</td><td>Required</td><td>Required</td></tr>
-          <tr><th scope="row">Client configuration, connection security and caller access</th><td>Required for the configured transport</td><td>Required for the configured transport</td><td>Required for the configured transport</td></tr>
-          <tr><th scope="row">Running account and inherited credentials</th><td>Required (workstation account)</td><td>Required (workload identity and service credentials)</td><td>Required for the client or agent. Obtain operator evidence for the server.</td></tr>
-          <tr><th scope="row">Untrusted content and cross-tool exposure analysis</th><td>Required</td><td>Required</td><td>Required</td></tr>
-          <tr><th scope="row">Indirect prompt injection testing</th><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td></tr>
-          <tr><th scope="row">Runtime behavioral analysis</th><td>Required</td><td>Required</td><td>Required for observable behavior</td></tr>
-          <tr><th scope="row">Third-party operator security assessment</th><td>N/A</td><td>As applicable (if run on a managed third-party platform)</td><td>Required</td></tr>
-          <tr><th scope="row">Update mechanism analysis</th><td>Required (launch command, package manager and auto-updates)</td><td>Required (deployment pipeline, image tags and dependencies)</td><td>Operator evidence and inspection of observable changes</td></tr>
-          <tr><th scope="row">Change baseline and runtime enforcement verification</th><td>Required</td><td>Required</td><td>Required</td></tr>
-          <tr><th scope="row">Action traceability</th><td>Required (host/client policy decision and downstream logs)</td><td>Required</td><td>Required (operator evidence or customer-accessible audit logs for server-side decisions)</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Confirm who built, signed or operates the server, and check that the package or endpoint matches official publisher documentation.">Provenance and identity verification</button></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="List all direct and transitive software libraries (for example, via an SBOM) and check them against known vulnerability databases.">Dependency inventory and vulnerability scanning</button></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Inspect source code or build artifacts without running them to find security flaws such as command injection, path traversal or unsafe file access.">Static code analysis (SAST)</button></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Scan packages and install scripts before execution for obfuscated code, suspicious network calls, unexpected binaries or known malware signatures.">Static malware indicator scanning</button></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Search source code, configuration files and container layers for hardcoded API keys, tokens, passwords or private keys.">Secret scanning</button></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Connect in the test environment to list all advertised tools, resources, prompts and server instructions, and scan them for hidden instructions or tool poisoning.">MCP-specific scanning and capability discovery</button></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Inspect how the MCP client connects (stdio launch settings or HTTP endpoint), verify transport encryption and origin checks, and test who can discover or call capabilities.">Client configuration, connection security and caller access</button></th><td>Required for the configured transport</td><td>Required for the configured transport</td><td>Required for the configured transport</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Identify the OS account or workload identity running the server and test whether it can read unrelated local or cloud credentials (such as SSH keys, Git tokens or cloud profiles).">Running account and inherited credentials</button></th><td>Required (workstation account)</td><td>Required (workload identity and service credentials)</td><td>Required for the client or agent. Obtain operator evidence for the server.</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Identify data sources external actors can influence and review what risky actions the agent could take if this server is combined with other enabled tools.">Untrusted content and cross-tool exposure analysis</button></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Feed synthetic untrusted content containing hidden instructions through the server to verify the agent does not run out-of-scope actions or bypass human approvals.">Indirect prompt injection testing</button></th><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Run the server in a sandbox and observe actual filesystem access, spawned child processes, outbound network destinations and tool behavior against what is advertised.">Runtime behavioral analysis</button></th><td>Required</td><td>Required</td><td>Required for observable behavior</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Review the hosting provider's security documentation, audit reports (such as SOC 2 or pen-test summaries) and terms for coverage of the service and controls under review.">Third-party operator security assessment</button></th><td>N/A</td><td>As applicable (if run on a managed third-party platform)</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Check how the server and its dependencies update (floating version ranges, npx auto-downloads, container tags or provider rollouts) to prevent unreviewed code changes.">Update mechanism analysis</button></th><td>Required (launch command, package manager and auto-updates)</td><td>Required (deployment pipeline, image tags and dependencies)</td><td>Operator evidence and inspection of observable changes</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Record the approved configuration and capability fingerprint, then test that production policies actually block unapproved servers, tools or out-of-scope operations.">Change baseline and runtime enforcement verification</button></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Run a test action and verify production logs link the initiating user or workload owner to the requested operation, authorization decision and outcome.">Action traceability</button></th><td>Required (host/client policy decision and downstream logs)</td><td>Required</td><td>Required (operator evidence or customer-accessible audit logs for server-side decisions)</td></tr>
         </tbody>
       </table></div>
             </div>
@@ -1173,6 +1199,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </nav>
   </div>
   <div class="action-pop-body"></div>
+</div>
+<div class="term-pop" id="term-pop" popover tabindex="-1" role="dialog" aria-labelledby="term-pop-title">
+  <div class="term-pop-head">
+    <h4 id="term-pop-title"></h4>
+    <button class="term-pop-close" type="button" aria-label="Close">×</button>
+  </div>
+  <p id="term-pop-body"></p>
 </div>
 <script>
 const mapView = new URLSearchParams(location.search).get('view') !== 'detail';
@@ -1574,6 +1607,68 @@ document.querySelector('.flow').addEventListener('click', (event) => {
     pane.scrollIntoView();
   }
 });
+
+const termPop = document.getElementById('term-pop');
+if (termPop && typeof termPop.showPopover === 'function') {
+  const termTitle = document.getElementById('term-pop-title');
+  const termBody = document.getElementById('term-pop-body');
+  let activeTerm = null;
+  let closedTerm = null;
+
+  const placeTerm = () => {
+    if (!activeTerm) return;
+    const gap = 8;
+    const anchor = activeTerm.getBoundingClientRect();
+    const width = termPop.offsetWidth;
+    const height = termPop.offsetHeight;
+    let top = anchor.bottom + gap;
+    if (top + height > innerHeight - gap && anchor.top - height - gap >= gap) top = anchor.top - height - gap;
+    top = Math.max(gap, Math.min(top, innerHeight - height - gap));
+    const left = Math.max(gap, Math.min(anchor.left, innerWidth - width - gap));
+    termPop.style.top = `${top}px`;
+    termPop.style.left = `${left}px`;
+  };
+
+  const openTerm = (btn) => {
+    if (activeTerm) {
+      activeTerm.setAttribute('aria-expanded', 'false');
+      termPop.hidePopover();
+    }
+    termTitle.textContent = btn.textContent.trim();
+    termBody.textContent = btn.dataset.def || '';
+    activeTerm = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    termPop.showPopover();
+    placeTerm();
+    termPop.focus({preventScroll:true});
+  };
+
+  for (const btn of document.querySelectorAll('.term-btn')) {
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (closedTerm === btn) { closedTerm = null; return; }
+      openTerm(btn);
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    const trigger = event.target.closest('.term-btn');
+    closedTerm = activeTerm && trigger === activeTerm ? activeTerm : null;
+  }, true);
+  termPop.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed' || !activeTerm) return;
+    const trigger = activeTerm;
+    activeTerm = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (!termPop.contains(document.activeElement) && document.activeElement !== document.body) return;
+    trigger.focus({preventScroll:true});
+  });
+  termPop.querySelector('.term-pop-close').addEventListener('click', () => termPop.hidePopover());
+  addEventListener('resize', placeTerm);
+  addEventListener('scroll', placeTerm, {passive:true});
+}
 </script>
 </body>
 </html>
