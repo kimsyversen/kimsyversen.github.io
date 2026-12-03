@@ -6,3 +6,9 @@ Recorded 27 November 2026.
 - **Use three capability-based risk levels and approval authorities as proposed defaults.** Adapt them to the organization's existing governance. Do not add numerical scores, complex RACI matrices or extra tiers initially.
 - **Treat the mandatory controls as the minimum production checklist.** Add platform-specific controls where needed.
 - **Treat the scanning applicability matrix as a proposed baseline.** Validate it against available tools and deployment environments. Scanner coverage for the listed checks has not been independently benchmarked.
+
+Recorded 3 December 2026.
+
+- **Keep the mandatory controls under "How to govern MCP servers".** They are one of the three control layers (guardrails, approval gates, evidence checks), not a step of assessment execution. The assessment sequence links to them.
+- **Give each local HTTP rule one home.** Per-user isolation on shared hosts belongs to `Workstation HTTP listener`. `Network transport` covers encryption and applies to local HTTP only when policy requires it.
+- **Keep the approval authority as it is.** Security defines the risk levels. The people who classify and assess are trusted to apply them, so the approval routing needs no extra separation of duties.

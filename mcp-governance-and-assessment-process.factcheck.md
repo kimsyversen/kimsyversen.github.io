@@ -2,6 +2,16 @@
 
 Source review updated 3 December 2026.
 
+### Consistency and readability review, 3 December 2026
+
+No sources were re-fetched. This pass changed wording, structure and one control trigger:
+
+- **Network transport.** `Local (Streamable HTTP)` is now `Required if` policy requires encryption. The shared multi-user host rule lives only in `Workstation HTTP listener`, which already requires per-user isolation (OS-ACL IPC, a separate network namespace or TLS with a user-private key). The old single-user loopback bullet contradicted the control's own scope and was removed. Counts are unchanged (`local-http`: 11 / 13 / 3).
+- **Structure.** Moved `Mandatory controls for production approval` from inside `1. Assessment execution` to `How to govern MCP servers`, after `Recommended controls`, so the three control layers sit together. The id and all links are unchanged.
+- **Status definitions.** Section 4 now defines PASS, FAIL, UNKNOWN and N/A, and states that UNKNOWN blocks approval like FAIL. This matches the existing `Rejected` rule.
+- **Terms.** `tier` became `risk level`, `provider evidence` became `operator evidence`, `Provider-hosted service` became `Externally hosted service`, `environment administration or security` became `the environment administrator or security assessor`, `catalogue` became `catalog`, and the Step 3 domain `Provenance` became `Provenance and supply chain`. Map outcomes now match the Markdown process table.
+- **Sync.** A sentence-level diff of HTML and Markdown left only layout labels (disclosure counts, badges, navigation). Section links, duplicate ids and broken anchors were checked in both files. `section_anchors.py --check` passed. Browser checks at 390 and 1024 CSS pixels showed no page overflow and no console errors, and the deployment filter link from Step 2 still filters the moved table.
+
 ### Mandatory controls applicability review, 3 December 2026
 
 Re-verified all 27 mandatory controls across the four deployment models (`Local (stdio)`, `Local (Streamable HTTP)`, `Internally hosted`, `Externally hosted`) against the MCP specifications (`2024-11-05` through `2026-07-28`) and the NHI local and remote guides, and updated both HTML and Markdown:
