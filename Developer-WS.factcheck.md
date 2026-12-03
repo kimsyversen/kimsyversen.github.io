@@ -2775,3 +2775,26 @@ Focused clarity and completeness pass on `Developer-WS.html`. `Sources checked 2
 
 - `What you get and what remains` (`#scope-and-residual-risk`): synthesises claims already verified in the 10 November and 27 November checks (including VS Code agent sandboxing not being a VM boundary, `[preview]` status of managed sandbox enforcement and Windows sandbox, content exclusion not being filesystem isolation, `ChatToolsAutoApprove` VS Code 1.148.0 source reading `[inference]`, Defender process event gaps, and OpenTelemetry identity-capture disagreement) plus explicit scope boundaries and non-preview architecture advice. Verdict: OK (no new unverified vendor claims added).
 - `D01` (non-npm install/build hooks), `D04` (symlink dummy-secret test), `D07` (non-preview OS/container/VM/network fallback and unauthenticated localhost/Docker socket test), `#the-ten-risks` (unmapped OWASP categories), and `#statusdef` (D01–D10 vs D11–D17 tally boundary): advice and scope clarifications aligned with `AGENTS.md` §2, §3, and §6. Verdict: OK.
+
+## Focused statement review, 2 Dec 2026
+
+The editorial, endpoint security and governance reviewers independently
+checked the proposed changes. The page keeps 27 November as the last full
+source check. This review examined the following changes.
+
+| Item | Evidence and verdict |
+|---|---|
+| Execution scope and sandbox | [VS Code remote agent sessions](https://code.visualstudio.com/docs/agents/run/remote-agent-sessions#_work-in-a-remote-workspace) and [sandbox controls](https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_when-your-organization-manages-sandboxing) support checking the execution host. Managed enforcement remains in preview. The baseline advice uses separate execution and network controls. |
+| D03 local extension packages | [Microsoft extension management](https://code.visualstudio.com/docs/enterprise/extensions#_configure-allowed-extensions) confirms the allowlist matches locally supplied VSIX identifiers and does not verify origin or prevent local file changes. Distribution and installed-file checks are separate. |
+| D06 initial policy delivery | [Microsoft enterprise AI settings](https://code.visualstudio.com/docs/enterprise/manage-ai-settings#_understand-mcp-registry-policy-refresh-failures) confirms the missing restriction on initial fetch failure without a cached GitHub registry policy. The finding applies to editor-managed MCP. |
+| D08 historical example | The [CVE record with Microsoft CNA data](https://nvd.nist.gov/vuln/detail/CVE-2025-53773) lists affected Visual Studio 2022 versions. The researcher separately describes VS Code Copilot. The page no longer gives the CVE as the VS Code version reference. |
+| D09 and D17 telemetry | [VS Code monitoring](https://code.visualstudio.com/docs/agents/guides/monitoring-agents#_identity-capture) and [GitHub managed telemetry](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings#telemetry) separate content capture from identity capture. The guide calls for separate review and verification of exported fields. |
+| Scope, checklists and export | The terminology distinguishes the authored checklist from its OWASP mappings and separates first-control effort from further-risk relevance. Status definitions cover the full set of applicable checks. The text export identifies D01 to D10 and its export date, and tells readers to retain the assessment evidence separately. |
+
+No Copilot tenant or managed workstation was used to test policy enforcement.
+
+A follow-up pass verified that a repeated D10 link reopens the checklist item
+after a filter hides it. Two subsequent statement reviews found no remaining
+issues. Chrome checks at 1360 px and 390 px passed for the tally, scoped text
+export, reset, and deep-link navigation and focus. No page overflow or
+first-party console errors appeared.
