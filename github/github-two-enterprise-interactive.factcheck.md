@@ -1347,3 +1347,29 @@ Scope: the 12 sentences tagged inference. 7 tags removed, each by rewriting the 
 | A.e2 | Cloud-provider claim support varies. | Supported: claim conditions and their format depend on the provider (OIDC reference). |
 
 Still tagged, no source found that says it: c.bound (two sentences), c.ident (browser profile), A.p8 (IP allow list and data leaving), B.e2 (what isolation depends on).
+
+## Focused statement review, 3 Dec 2026
+
+Technical editorial, GitHub platform and governance reviewers checked the
+revised diagram, role descriptions, evidence and proposed checks.
+
+| Item | Evidence and verdict |
+| --- | --- |
+| Hosting and approval boundaries | The Gate 0 check covers all components named in the decision. Export remains the release authority’s decision. The SOC check verifies the approved fields and recipients in both domains. These are design requirements. |
+| Build, publish and deploy | [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) requires GitHub-hosted runners for the GitHub Actions path. B separates public publishing, internal deployment and untrusted fork PRs. [GitHub OIDC](https://docs.github.com/en/enterprise-cloud@latest/actions/reference/security/oidc) distinguishes issuer, audience and subject validation. [GitHub deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) documents reviewer, self-review and administrator-bypass settings. Confirmed and reflected in the proposed tests. |
+| Coverage and policy | [GitHub code scanning merge protection](https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/set-merge-protection) documents the native feature prerequisites. Approved equivalents use protected status checks. Design B forbids individual repository transfers in. Its coverage check includes existing repositories when an organization joins. |
+| Public contributions | [GitHub SAML SSO scope](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-identity-and-access-management-with-saml-single-sign-on) and [fork workflow approvals](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#fork-pull-request-workflows-from-outside-collaborators) support the narrower statements. Pages visibility is separate from B repository visibility. |
+| Evidence and text | Verified 129 quotes against 47 source pages. Preview badges mark the relevant named features. The design has a text description of the interactive flow, and drift checks identify API coverage and manual follow-up. |
+
+No tenant was used to test the proposed controls.
+
+The follow-up review aligned B’s transfer check with its design rule and
+documented the prerequisite for the A proxy restriction. Confirmed in
+[GitHub repository transfers](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository#repository-transfers-and-organizations)
+and [GitHub Enterprise access restrictions](https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-access-to-githubcom-using-a-corporate-proxy#enabling-access-restrictions).
+
+Two consecutive statement reviews found no remaining issues. The final
+verifier passed for 129 quotes and 892 reviewed texts outside the descriptions.
+Chrome at 1360 px and 390 px opened all 106 diagram items and exercised all
+16 filters. The release, OIDC, preview, evidence and focus checks passed
+without page overflow or first-party console errors.

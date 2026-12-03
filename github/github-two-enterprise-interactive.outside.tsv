@@ -1,7 +1,7 @@
 verdict	where	text
 L	g0 title	Gate 0: approve the hosting service before loading classified content
 R	g0 summary	A decision for the security authority, not a product setting. If no option is accredited, do not proceed.
-R	g0 proposed check	An approval record exists for the service, the region, support access and every connected data processor.
+R	g0 proposed check	Check the dated approval, named approver and approved configuration. Verify that it covers service, region, administrator and support access, identity, runners, scanners, logs, backups and connected data processors. Record any restrictions and review date.
 L	g1 title	1  Enterprise Cloud on github.com
 L	g2 title	2  Cloud with data residency (GHE.com)
 L	g3 title	3  Self-hosted or accredited platform
@@ -18,7 +18,7 @@ L	c.xfer step	Signed manifest, hash logged
 L	c.xfer step	Intake: verify, quarantine, scan, pin
 L	c.soc title	Common SOC view
 R	c.soc summary	Approved, minimized metadata only.
-R	c.soc proposed check	Sample the shared feed and confirm it holds no repo names, paths or user identities from A.
+R	c.soc proposed check	Compare the shared feed with the approved field list and recipient scope for both domains. Confirm it contains only approved summary fields and no detailed log records.
 L	A.people title	Cleared people
 R	A.people summary	Need-to-know groups. Managed workstation, signed commits, controlled egress.
 R	A.people proposed check	Try to reach GitHub from an unmanaged device and from a managed one with a personal account.
@@ -74,7 +74,7 @@ L	B.p2 title	Public repos only in publishing org
 R	B.p2 proposed check	Set a repo to public in internal-engineering as a member. Expected: it is blocked. Repeat as an organization owner and record both results. In internal-engineering, publish a Pages site from a private repo as a member. Expected: public visibility is not offered. Repeat as an organization owner and list existing public sites.
 L	B.p3 title	Enterprise rulesets baseline
 R	B.p3 proposed check	Negative tests as in A: push to main, force push, bypass.
-R	B.p4 proposed check	Create a repo in each org and confirm the baseline appears.
+R	B.p4 proposed check	Create a repo in each org and confirm the baseline appears. Verify the baseline on existing repos in newly admitted orgs. In a test organization, record which member and owner roles can receive repositories. Verify that audit review detects unexpected incoming transfers.
 R	B.p5 proposed check	Check that a workflow from a fork cannot read any secret.
 L	B.p6 title	PAT lifetimes bounded
 R	B.p6 proposed check	Test organization access using member tokens whose configured lifetime exceeds the limit, including a newly created token. Test administrator accounts separately.
@@ -113,7 +113,7 @@ L	A.o3 chip	Shared tooling, policy as code
 L	A.o3 chip	No blanket read to systems
 L	A.o3.pol title	policy-as-code
 R	A.o3.pol summary	Changes reviewed by security, two approvals.
-R	A.o3.pol proposed check	Change a live setting by hand. The drift check should flag it.
+R	A.o3.pol proposed check	Change a tracked setting in a test organization. The drift check should flag it.
 L	A.o3.tool title	shared-tooling
 R	A.o3.tool summary	Pinned, signed and reviewed before builds use it.
 R	A.o3.tool proposed check	Check that builds reference tools by commit, not by tag.
@@ -143,7 +143,7 @@ L	B.o3 chip	SAML enforced, SCIM configured
 L	B.o3.exp title	experiments
 R	B.o3.exp summary	No secrets or internal data. Archived when unused.
 R	B.o3.exp proposed check	List repos with no activity for 90 days. They should be archived.
-L	B.o3.part title	Partners recertified
+L	B.o3.part title	Sandbox partner grants
 R	B.o3.part summary	Own review cycle, scoped publisher roles.
 R	B.o3.part proposed check	List partner grants without an expiry date. There should be none.
 L	A.e1 title	Ephemeral runners
@@ -162,7 +162,7 @@ L	B.e2 title	Public CI, isolated
 R	B.e2 summary	Hosted runners, no secrets.
 R	B.e2 proposed check	Open a fork PR and confirm it cannot read secrets or reach internal hosts.
 R	B.e3 summary	B targets only, rejects A.
-R	B.e3 proposed check	Use an identity from A to deploy to B. It must fail.
+R	B.e3 proposed check	Confirm the target accepts an approved B deployment. It must reject identities from A, other issuers, incorrect audiences and unapproved repositories.
 L	A.v1 title	Audit and security events
 R	A.v1 summary	Git, alerts, IdP, proxy, EDR.
 R	A.v1 proposed check	Trigger a test alert and follow it to the archive.
@@ -177,7 +177,7 @@ L	B.v3 title	Domain B SIEM and SOC
 R	B.v3 summary	Name the gaps in SIEM coverage of public activity.
 R	B.v3 proposed check	Document which activities in B the SIEM cannot see.
 L	L.a title	A · Sensitive
-R	L.a proposed check	Try to deploy by skipping a step. Each step should block.
+R	L.a proposed check	On a test target, verify that each gate blocks an unapproved deployment. Test self-approval and administrator bypass.
 L	L.a lane step	Approved PR
 L	L.a lane step	Isolated CI
 L	L.a lane step	Checks
@@ -185,12 +185,13 @@ L	L.a lane step	Signed artifact
 L	L.a lane step	Env approval
 L	L.a lane step	Protected target
 L	L.brel title	B · Release
-R	L.brel proposed check	Try to publish a release without the approval.
+R	L.brel proposed check	Verify that only the approved public release workflow can publish a package, and only the internal release workflow can deploy to its B target. Both require the recorded release approval.
+L	L.brel lane note	Separate public publishing and internal deployment.
 L	L.brel lane step	Reviewed commit
-L	L.brel lane step	Trusted build
+L	L.brel lane step	Trusted build per path
 L	L.brel lane step	Signed release
 L	L.brel lane step	Release approval
-L	L.brel lane step	B target
+L	L.brel lane step	Registry or internal target
 L	L.bpr title	B · Untrusted PR
 R	L.bpr proposed check	Use a fork PR to try reading a deployment secret and reaching controlled internal test endpoints. Expected: both fail. Record the results.
 R	L.bpr lane note	No secrets. No route to internal or sensitive systems.
@@ -234,7 +235,7 @@ L	ops.12 title	Threat model upkeep per system
 L	ops.13 title	Continuity mirror, rehearsed
 L	ops.14 title	Metrics and developer feedback
 L	ops.15 title	Onboarding, knowledge base, champions
-L	acc.1 title	Security authority: classification, hosting, export
+L	acc.1 title	Security authority: classification and hosting
 L	acc.2 title	Enterprise owners: baseline, audit delivery
 L	acc.3 title	Org owners: teams, apps, runners
 L	acc.4 title	Repo owners: review, remediation, deploys
@@ -243,7 +244,7 @@ L	acc.6 title	Governance: exceptions, vendor review, exercises
 L	acc.7 title	System security leads: threat model
 L	acc.8 title	Champions: training, coding standard
 L	acc.9 title	Compliance: audits, access reviews
-R	flow banner build	Code reaches a protected target. A and B must use separate runners, identities and targets.
+R	flow banner build	Use separate runners, identities and targets for A and B. In B, separate trusted public publishing from internal deployment and untrusted fork PRs.
 R	flow banner untrusted	Public fork pull requests must run without deployment grants: no secrets and no route to internal or sensitive systems.
 R	flow banner export	A to B only through the approved transfer service, after the release authority decides.
 R	flow banner intake	B to A only after verification, quarantine, scanning and pinning.
@@ -282,22 +283,24 @@ R	A.idp description[2]	This design chooses SAML.
 R	B.people description[0]	Employees and approved partners are assigned through the relevant organization IdP integrations.
 R	B.people description[1]	Require a separate device zone from A.
 L	B.people description[2]	Partners added as outside collaborators are not covered by SAML or the drift check; review them under ops.5.
-L	B.people description[3]	Do not require corporate SSO for external contributors to public repositories; members still authenticate through SAML.
-L	B.people description[4]	Contributors may also hold separately approved private access, so review grants rather than assuming identity categories are exclusive.
+R	B.people description[3]	Require members to use SAML for protected organization access.
+R	B.people description[4]	Keep public contributions open to external contributors.
+R	B.people description[5]	Review separately approved private grants for public contributors.
 R	B.idp description[0]	Use a separate SAML and SCIM integration for each B organization, with credentials separate from A.
 R	B.idp description[3]	For team grants, configure supported team synchronization or separate automation and reconcile it.
 R	B.scim description[1]	Enforce SAML and configure SCIM separately in each organization.
 R	A.p1 description[1]	This design uses private only.
 R	A.p1 description[2]	User-owned repos and private forking are turned off, and visibility changes are restricted.
 R	A.p2 description[0]	Restrict repository creation, deletion and transfer to approved actors.
-R	A.p2 description[2]	Review allow lists and member-privilege settings.
+R	A.p2 description[1]	Use enterprise and organization repository management settings and require owner review for exceptions.
 R	A.p3 description[0]	Use enterprise branch and tag rulesets targeting all in-scope repositories or custom-property selections.
 R	A.p3 description[1]	For protected branches require two approvals, code-owner review, stale-review dismissal, latest-push approval and signed commits.
-R	A.p3 description[3]	Restrict force pushes and deletions.
-R	A.p3 description[4]	Review bypass lists and uses.
-R	A.p3 description[6]	Keep existing protection active until the replacement is Active.
+R	A.p3 description[4]	Otherwise, make the approved equivalent scanner a required status check.
+R	A.p3 description[5]	Restrict force pushes and deletions.
+R	A.p3 description[6]	Review bypass lists and uses.
+R	A.p3 description[8]	Keep existing protection active until the replacement is Active.
 R	A.p4 description[0]	Attach a security configuration to every repo and set it as the default for new ones.
-R	A.p4 description[3]	Approved equivalents may replace them.
+R	A.p4 description[3]	Where using an approved equivalent, enforce and test its required checks.
 R	A.p4 description[4]	Configure delegated push-protection bypass; review who can bypass.
 R	A.p4 description[6]	Set a remediation deadline per alert severity.
 R	A.p5 description[0]	Allow approved actions and reusable workflows.
@@ -314,8 +317,10 @@ R	A.p7 description[3]	Correlate with proxy and endpoint evidence.
 R	A.p7 description[5]	The stream must run from day one.
 R	A.p8 description[0]	Access only through a mandatory corporate proxy plus network allow lists.
 R	A.p8 description[1]	Block Git over SSH and unsupported upload paths.
-L	A.p8 description[8]	Conditional Access needs OIDC, which this design does not choose.
-L	A.p8 description[9]	Use the GitHub IP allow list unless accreditation requires switching A to OIDC.
+R	A.p8 description[3]	Have an enterprise owner enable Enterprise access restrictions.
+R	A.p8 description[5]	Route supported traffic through that proxy.
+L	A.p8 description[10]	Conditional Access needs OIDC, which this design does not choose.
+L	A.p8 description[11]	Use the GitHub IP allow list unless accreditation requires switching A to OIDC.
 R	A.p9 description[0]	Every repo carries properties such as system, class and owner.
 R	A.p9 description[2]	Those baselines follow the data, not the repo name.
 R	A.p10 description[1]	This design decides membership in one place.
@@ -331,9 +336,9 @@ R	A.p13 description[3]	Assess runner or sandbox isolation and spending controls.
 R	A.p13 description[5]	Require independent network controls.
 R	A.p14 description[0]	Delegate organization duties with security manager or custom roles instead of broad Admin where suitable.
 R	A.p14 description[2]	Assign it only within an approved compartment.
-R	A.p14 description[4]	Assign that role only with recorded approval.
+R	A.p14 description[4]	Assign that role only to approved teams and record the approval.
 R	A.p14 description[5]	This design requires two owners per organization, no Admin base permission, named app managers and a short enterprise-owner list.
-R	A.p15 description[0]	Dependency review is a required check.
+R	A.p15 description[0]	Require dependency review or an approved equivalent as a protected status check.
 R	A.p15 description[1]	Lockfiles are mandatory, and install-time lifecycle scripts are off in builds.
 R	A.p15 description[2]	Builds produce signed artifacts with provenance, and deploys verify them.
 L	A.p15 description[3]	Dependabot proposes updates only from the approved mirror, after intake.
@@ -346,14 +351,16 @@ R	A.p16 description[5]	Each has its own copy.
 R	B.p1 description[0]	Two-factor is required for every organization in the enterprise.
 R	B.p1 description[3]	Watch for organizations that appear outside the enterprise.
 L	B.p2 description[0]	Public repositories belong only in public-open-source by rule.
-L	B.p2 description[1]	Members cannot create them elsewhere, but organization owners can.
-R	B.p2 description[2]	In every other organization, members may create private repositories only and may not change repository visibility, so the aim is that no private repo is made public by mistake.
+R	B.p2 description[1]	In every other organization, members may create private repositories only and may not change repository visibility, so the aim is that no private repo is made public by mistake.
+R	B.p2 description[2]	In every other organization, allow private GitHub Pages sites only.
 R	B.p2 description[5]	Keep the owner list short and review every other organization for public repositories on a schedule.
 R	B.p3 description[0]	Apply enterprise branch and tag rulesets to all in-scope repositories or custom-property selections.
 R	B.p3 description[2]	Allow no bypass by default; document any emergency exception and review its use.
 R	B.p4 description[0]	Apply security configurations to existing repositories and set defaults for new ones.
 R	B.p4 description[1]	Enable Code Security and Secret Protection for private repositories as the baseline requires.
 R	B.p4 description[4]	Verify coverage and entitlements per feature.
+R	B.p4 description[5]	Prohibit transfers of individual repositories into B.
+R	B.p4 description[6]	Review any unexpected incoming repository for baseline coverage, existing access and integrations before allowing use.
 R	B.p6 description[3]	Review administrator accounts and test their effects.
 R	B.p7 description[0]	Audit and Git events stream to B's own archive.
 R	B.p7 description[3]	Correlate with endpoint and network evidence.
@@ -371,10 +378,10 @@ R	B.p13 description[3]	Require reviewed models, MCP integrations, PR protections
 R	B.p13 description[4]	Assess each execution environment and enforce spending controls.
 R	B.p15 description[0]	Require dependency review checks, lockfiles and disabled install-time lifecycle scripts where supported.
 R	B.p15 description[1]	Use OIDC trusted publishing where supported.
-R	B.p15 description[4]	Verify release provenance separately.
-R	B.p15 description[5]	Use Dependabot for supported package and action updates.
+R	B.p15 description[5]	Verify release provenance separately.
+R	B.p15 description[6]	Use Dependabot for supported package and action updates.
 L	B.p16 description[0]	Approved workflows and actions live in a platform repository in internal-engineering, owned by a platform team, with versions, changelog, code owners and required reviews.
-L	B.p16 description[1]	Public CI reuses only workflows kept in public repositories in public-open-source, without deployment grants.
+R	B.p16 description[1]	Untrusted fork PR workflows reuse only public workflows in public-open-source and receive no publishing or deployment grants.
 R	B.p16 description[2]	B has its own copy and never reads A.
 R	A.o1 description[0]	One organization per critical system.
 R	A.o1 description[1]	Teams come from IdP groups and base access is none, so the aim is that private repositories are visible only to people who are granted access.
@@ -405,20 +412,22 @@ R	B.o1.tools description[0]	Use private visibility with explicit grants.
 R	B.o1.tools description[3]	Private visibility is the design choice here.
 R	B.o2 description[0]	The only organization where this design permits public repositories.
 R	B.o2 description[1]	Name release approvers.
-L	B.o2 description[2]	Do not require corporate SSO for external contributors; members still authenticate through SAML.
-L	B.o2 description[3]	Access to non-public resources requires separate approved grants.
+R	B.o2 description[4]	Approve access to non-public resources separately.
 R	B.o2.proj description[0]	Check history, artifacts, metadata and logs before publishing.
 R	B.o2.proj description[1]	Content from A requires approved transfer.
 R	B.o2.proj description[4]	Verify provenance for each release.
 R	B.o2.pr description[0]	Pull requests from outside run on separate hosted runners without deployment grants.
 R	B.o2.pr description[1]	No secrets, no route to internal runners, registries or targets.
+R	B.o2.pr description[3]	Require approval for all outside collaborators.
+R	B.o2.pr description[4]	Apply the untrusted-code restrictions in the Actions baseline as well.
 R	B.o3 description[0]	The place for experiments in this design.
 R	B.o3 description[1]	Private only, no public repos, SAML enforced and SCIM configured like every other org.
 R	B.o3 description[2]	It holds no secrets or internal data.
 R	B.o3.exp description[0]	Throwaway work.
 R	B.o3.exp description[1]	No secrets and no internal data.
 R	B.o3.exp description[2]	Archived when unused, and review remaining access separately.
-R	B.o3.part description[0]	Partners are recertified on their own review cycle, with scoped roles and an expiry.
+R	B.o3.part description[0]	Apply the B partner review cycle to any sandbox grant.
+R	B.o3.part description[1]	Scope each role and record its expiry.
 R	A.e1 description[0]	Require disposable runners per system or trust level, selected repository/workflow access, restricted repository-level runner creation, patched images, removed disks/caches and controlled egress.
 R	A.e1 description[4]	Do not rely on groups or disposal alone to isolate untrusted code.
 R	A.e2 description[0]	Use short-lived OIDC deployment credentials.
@@ -431,7 +440,7 @@ R	A.e3 description[2]	Provenance attestations are verified before a deploy, and 
 R	B.e1 description[0]	Self-hosted runners for internal work, with their own credentials, separate from A and from public CI.
 R	B.e2 description[0]	Run public fork PRs on separate GitHub-hosted workers with a read-only job token, no deployment secrets and no private-network connection.
 R	B.e3 description[0]	Short-lived OIDC identity for B targets only.
-L	B.e3 description[1]	B targets trust only the B repository or environment subject, so tokens from A fail.
+R	B.e3 description[1]	Require the approved B enterprise issuer, the target-specific audience and the exact approved B repository or environment subject.
 R	A.v1 description[0]	Audit and Git events, security alerts through supported APIs or webhooks, IdP and privileged-access logs, proxy, endpoint and runner telemetry.
 R	A.v1 description[1]	Webhook receivers validate signatures and handle replays and duplicates.
 R	A.v2 description[0]	Events go to an immutable archive in the sensitive zone.
@@ -445,7 +454,12 @@ R	B.v3 description[0]	A SIEM and SOC for domain B.
 R	B.v3 description[2]	State the gaps in what the SIEM sees.
 R	L.a description[0]	Code reaches a classified target only through an approved PR, an isolated ephemeral runner, required checks, a signed artifact, an approval on a protected environment and a short-lived OIDC identity.
 R	L.a description[1]	Targets reject identities from B.
-R	L.brel description[0]	Public and internal releases come from a reviewed commit, a trusted build, checks, a signed release and a release approval, then deploy to B targets only.
+R	L.a description[2]	Restrict the environment to approved refs.
+R	L.a description[3]	Require an independent reviewer, prevent self-review and disable administrator bypass.
+R	L.brel description[0]	Start from a reviewed commit, pass required checks and approve the signed release.
+R	L.brel description[1]	Build internal releases on the B internal pool and deploy them to approved B targets.
+R	L.brel description[2]	Use a separate trusted GitHub-hosted workflow to publish public packages to approved registries.
+R	L.brel description[3]	Fork PR workflows receive no publishing grants.
 R	L.bpr description[0]	Pull requests from outside are treated as hostile.
 R	L.bpr description[1]	They run without deployment grants and only report status back.
 R	L.bpr description[2]	No secrets and no route to internal or sensitive systems.
@@ -458,7 +472,8 @@ R	L.ir description[0]	Detect, contain, rotate credentials and preserve evidence,
 R	L.ir description[1]	Exercises cover the cases where the IdP, the collector or GitHub itself is the problem.
 R	ops.1 description[0]	Every repo has an owner, a class and a retention rule, kept in custom properties and checked for gaps.
 R	ops.2 description[0]	Enterprise and organization settings live in code.
-R	ops.2 description[1]	A scheduled job reports any setting that has drifted.
+R	ops.2 description[1]	Use a scheduled job to compare defined policy settings with values the service exposes.
+R	ops.2 description[2]	Assign a manual check and review date for settings the job cannot verify.
 R	ops.3 description[0]	Backups cover Git history, LFS, issues, packages and settings.
 R	ops.3 description[1]	Check what the tool really restores.
 R	ops.4 description[0]	Restores are tested, with recovery point and recovery time targets agreed with each system owner.
@@ -489,7 +504,7 @@ L	acc.1 description[0]	Decides classification, approves the hosting service, and
 R	acc.2 description[0]	Own the enterprise baseline and make sure audit data is delivered.
 R	acc.2 description[1]	Keep a short named owner list.
 R	acc.2 description[2]	Delegate through suitable enterprise roles.
-R	acc.2 description[5]	Assign the enterprise role only with recorded approval.
+R	acc.2 description[5]	Assign the enterprise role only to approved teams and record the approval.
 R	acc.3 description[0]	Own organization teams, installed apps and runner groups.
 R	acc.4 description[0]	Own code review, remediation of findings and deployments for their repo.
 R	acc.5 description[0]	Own detection and response, and keep the evidence.
@@ -630,7 +645,7 @@ L	script	E · ENTERPRISE POLICY
 L	script	configure and verify baseline coverage
 L	script	O · ORGANIZATIONS R · REPOSITORIES
 N	script	<button type="button" class="nd orgh" data-id="
-L	script	Repositories
+L	script	Repositories and checks
 N	script	card repo
 L	script	workflows run
 L	script	EXECUTION
@@ -647,7 +662,7 @@ R	script	External process, outside GitHub. Remove if transfers are prohibited.
 R	script	BUILD AND DEPLOY Each domain has its own runners, identity and target.
 R	script	EXCHANGE AND RESPOND Transfer is an external process. Remove it if prohibited.
 R	script	PLATFORM OPERATIONS Per domain.
-R	script	ACCOUNTABILITY Every control has a named owner.
+L	script	ACCOUNTABILITY Assign a named owner to each control.
 L	script	GHE.com feature differences
 L	script	Data storage and exceptions
 L	script	Managed account restrictions
@@ -821,6 +836,8 @@ L	script	Enterprise policy
 N	script	em
 N	script	inf
 L	script	Inference
+L	script	[preview]
+L	script	Preview
 N	script	ev-n
 L	script	Show evidence
 N	script	nearest
@@ -829,15 +846,13 @@ N	script	DEV.
 L	script	Design choice
 L	script	of 4.
 N	script	ev
-L	script	Evidence (quotes checked 22 Nov 2026)
+L	script	Evidence (quotes checked 3 Dec 2026)
 N	script	ol
 N	script	li
 N	script	ev-q
 N	script	_blank
 N	script	noopener
 L	script	Opens the source page at this passage in a new tab
-N	script	ev-note
-L	script	Sentences without a number are design requirements or labels.
 N	script	ul
 N	script	1.1rem
 L	script	Primary sources (22 Nov 2026)
@@ -857,13 +872,14 @@ L	page text	GitHub two-enterprise reference
 L	page text	Reference architecture · GitHub Enterprise Cloud
 L	page text	GitHub for classified, internal and public work
 L	page text	Two enterprises, three policy layers and shared operations on one page.
-L	page text	Facts checked
+L	page text	Last full fact check
 L	page text	22 Nov 2026
 L	page text	Basis
 L	page text	GitHub, npm and PyPI documentation
 L	page text	Names
 L	page text	illustrative
-L	page text	Proposed controls, not deployed guarantees. The tags are design labels, not statements about what a product does. Hosting alternatives apply to A; B stays on github.com for public work.
+L	page text	This is a proposed design. Hosting alternatives apply to A; B stays on github.com for public work.
+L	page text	Hosting approval comes first. Each enterprise uses its own identities, repositories and execution paths. Public publishing in B uses a separate build from internal deployments and untrusted pull requests. Approved transfers cross between A and B through an external service. Each domain keeps its own audit records and shares approved summaries with the common SOC.
 L	page text	Shared standards never mean shared access to source code or detailed logs.
 L	page text	Earlier editable drawings:
 L	page text	three-page draw.io
@@ -872,6 +888,6 @@ L	page text	one-page draw.io
 L	page text	Made with AI
 L	page text	This page was written with the help of AI. Its content has not necessarily been fully quality checked by a human.
 L	page text	Tags on this page
-L	page text	inference Interpretation by AI that is not stated in a source.
+L	page text	inference Interpretation by AI that is not stated in a source. preview A feature in preview.
 L	page text	Filters
 L	page text	Two-enterprise GitHub reference architecture
