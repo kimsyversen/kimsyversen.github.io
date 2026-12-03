@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
 <style>
-/* An editorial contents page: paper, ink, open space and numbered entries.
-   Blue marks navigation. Red marks risk in the drawings. */
+/* Editorial contents page grouped by domain.
+   Warm paper, charcoal ink, cobalt blue for navigation, red for risk in figures. */
 :root{
   color-scheme:light;
   --paper:#F6F3EC; --ink:#252A2D; --muted:#656A6B; --line:#D4D4CC;
@@ -31,97 +31,94 @@
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--blue);color:var(--paper)}
-.page{max-width:1240px;margin:0 auto;padding:36px max(24px,env(safe-area-inset-right,0px)) 36px max(24px,env(safe-area-inset-left,0px))}
+.page{max-width:1080px;margin:0 auto;padding:28px max(24px,env(safe-area-inset-right,0px)) 40px max(24px,env(safe-area-inset-left,0px))}
 h1,h2,h3,p{margin:0;font-size:inherit;font-weight:inherit}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:0.2em}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .skip{position:absolute;z-index:3;top:12px;left:24px;transform:translateY(-200%);padding:10px 16px;background:var(--paper);border:1px solid var(--blue)}
 .skip:focus{transform:none}
-.eyebrow{font:500 0.68rem/1.5 var(--sans);letter-spacing:0.12em;text-transform:uppercase}
+.eyebrow{font:500 0.72rem/1.4 var(--sans);letter-spacing:0.12em;text-transform:uppercase}
 
-/* A short introduction, with direct links and permanent footnote anchors. */
-.mast-line{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--ink);padding-top:16px}
-.jump{display:inline-flex;align-items:center;gap:18px;min-height:44px;font-size:0.78rem;text-decoration:none;white-space:nowrap}
-.jump span{font-size:1.2rem}
-.jump:hover{text-decoration:underline}
-.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;padding:42px 0 64px}
-h1{font:400 clamp(6.5rem,12.5vw,10rem)/0.85 var(--serif);letter-spacing:-0.055em;margin-left:-0.04em}
+/* Compact masthead: title, lead and section jumps stay above the fold. */
+header{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:36px}
+.mast-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 40px;align-items:baseline;padding-bottom:20px}
+h1{font:400 clamp(2.8rem,5vw,3.9rem)/0.92 var(--serif);letter-spacing:-0.04em}
 h1 span{color:var(--blue)}
-.sentence{max-width:39rem}
-.lead{font:400 clamp(1.65rem,2.7vw,2.1rem)/1.2 var(--serif);text-wrap:pretty}
-.reference{display:inline-block}
-sup{font-size:0.65em;line-height:0;vertical-align:0.5em}
-.mark{display:inline-block;min-width:24px;padding:12px 5px;text-align:center;text-decoration:none}
-.mark:hover{background:var(--wash);text-decoration:underline}
+.lead{font:400 clamp(1.18rem,1.9vw,1.42rem)/1.35 var(--serif);color:var(--ink)}
 
-/* One continuous list, with a clear reading order at every screen size. */
-.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.section-head h2{scroll-margin-top:24px}
+.jump-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.jump-label{color:var(--muted)}
+.jump-links{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0}
+.jump-links a{display:inline-flex;align-items:baseline;gap:6px;padding:6px 0;font-size:0.86rem;font-weight:500;text-decoration:none}
+.jump-links a:hover{text-decoration:underline}
+.jump-count{color:var(--muted);font-size:0.78rem;font-weight:400;font-variant-numeric:tabular-nums}
+
+/* Domain sections and compact editorial rows. */
+.group{margin-top:40px}
+.group:first-child{margin-top:0}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.section-head h2{scroll-margin-top:24px;color:var(--ink)}
+.section-count{color:var(--muted);font-size:0.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
 .list{list-style:none;margin:0;padding:0}
-.note{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr) 180px;grid-template-areas:"figure copy meta";gap:26px;align-items:start;padding:32px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.note{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) 156px;grid-template-areas:"figure copy meta";gap:24px;align-items:start;padding:20px 0 22px;border-bottom:1px solid var(--line);scroll-margin-top:24px;transition:background-color .12s}
 .note-copy{grid-area:copy;min-width:0}
-.note h3{font:400 clamp(1.7rem,2.5vw,2.1rem)/1.1 var(--serif);letter-spacing:-0.015em;text-wrap:pretty}
+.note h3{font:400 clamp(1.38rem,2vw,1.65rem)/1.15 var(--serif);letter-spacing:-0.01em}
 .note h3 a{color:var(--ink);text-decoration:none}
 .note h3 a::after{content:"";position:absolute;inset:0}
 .note h3 a:focus-visible{outline:none}
-.note:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:6px}
+.note:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:4px}
+.note:hover{background:var(--wash)}
 .note:hover h3 a,.note:target h3 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.12em}
 .note:target{background:var(--wash)}
-.description{margin-top:12px;font-size:0.9rem;line-height:1.6;max-width:37rem}
-.kind{grid-area:meta;display:grid;gap:10px;padding-top:6px;font-size:0.86rem;line-height:1.45}
-.category{font-weight:500}
+.description{margin-top:6px;font-size:0.88rem;line-height:1.55;color:var(--ink)}
+
+.kind{grid-area:meta;display:grid;gap:4px;padding-top:4px;font-size:0.82rem;line-height:1.45;text-align:right}
+.category{font-weight:500;color:var(--ink)}
 .updated{color:var(--muted)}
 .updated time{display:block;font-variant-numeric:tabular-nums}
-.fig{grid-area:figure;display:block;width:112px;height:78px;margin-top:5px;fill:none;stroke:var(--ink);stroke-width:1.4}
-.fig-intake{display:flex;align-items:flex-start;gap:4%;padding-top:12px}
-.fig-intake i{flex:1;height:16%;border:1px solid var(--ink)}
-.fig-intake i:last-child{border-color:var(--red)}
+
+.fig{grid-area:figure;display:block;width:96px;height:64px;margin-top:3px;fill:none;stroke:var(--ink);stroke-width:1.4}
 .fig .r{stroke:var(--red)}
 .fig .dot{fill:var(--red);stroke:none}
 
-/* The date and disclosure stay quiet but readable. */
-footer{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:52px;color:var(--muted);font-size:0.72rem;line-height:1.7}
-.footer-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.back{display:inline-flex;gap:16px;align-items:center;min-height:44px;text-decoration:none}
+/* Footer. */
+footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:0.76rem;line-height:1.65}
+.footer-meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.back{display:inline-flex;gap:10px;align-items:center;min-height:44px;text-decoration:none}
 .back:hover{text-decoration:underline}
-.ai-note{max-width:30rem;justify-self:end}
-.ai-note b{display:block;margin-bottom:5px;font-weight:500;color:var(--ink)}
+.ai-note b{display:block;margin-bottom:4px;font-weight:500;color:var(--ink)}
 
-@media (max-width:960px){
-  .intro{gap:40px;grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
-  .note{grid-template-columns:90px minmax(0,1fr) 140px;gap:20px}
-  .fig{width:84px;height:64px}
-  .kind{font-size:0.8rem}
+@media (max-width:860px){
+  .mast-grid{grid-template-columns:1fr;gap:12px}
+  .note{grid-template-columns:84px minmax(0,1fr) 132px;gap:18px}
+  .fig{width:84px;height:56px}
+  .kind{font-size:0.78rem}
 }
-@media (max-width:700px){
+@media (max-width:660px){
   .page{padding-top:20px}
-  .mast-line > .eyebrow{font-size:0.62rem}
-  .jump{gap:10px}
-  .intro{grid-template-columns:1fr;gap:28px;padding:30px 0 38px}
-  h1{font-size:6.5rem}
-  .sentence{max-width:32rem}
-  .note{grid-template-columns:minmax(0,1fr) 64px;grid-template-areas:"meta figure" "copy copy";gap:14px 12px;padding:24px 0 28px}
-  .kind{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:1px}
+  header{margin-bottom:28px}
+  .jump-nav{gap:4px 16px}
+  .jump-links{gap:2px 16px}
+  .note{grid-template-columns:minmax(0,1fr) 66px;grid-template-areas:"meta figure" "copy copy";gap:10px 12px;padding:18px 0 20px}
+  .kind{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:2px;text-align:left}
   .updated time{display:inline}
-  .fig{width:64px;height:44px;margin:0}
-  .note h3{font-size:1.85rem}
-  .description{font-size:0.88rem}
-  footer{grid-template-columns:1fr;gap:24px;margin-top:32px}
+  .fig{width:66px;height:44px;margin:0}
+  .note h3{font-size:1.5rem}
+  .description{font-size:0.86rem}
+  footer{grid-template-columns:1fr;gap:20px;margin-top:36px}
   .footer-meta{gap:0}
-  .ai-note{justify-self:start;max-width:28rem}
 }
 @media (forced-colors:active){
-  .note:target{outline:2px solid Highlight;outline-offset:6px}
-  .note h3 a:focus-visible{outline:2px solid LinkText;outline-offset:5px}
+  .note:target{outline:2px solid Highlight;outline-offset:4px}
+  .note h3 a:focus-visible{outline:2px solid LinkText;outline-offset:4px}
 }
 @media print{
-  :root{--paper:#fff;--ink:#000;--muted:#444;--line:#bbb;--blue:#000;--red:#9A2413}
+  :root{--paper:#fff;--ink:#000;--muted:#444;--line:#bbb;--blue:#000;--red:#9A2413;--wash:transparent}
   .page{padding:0}
-  .skip,.jump,.back{display:none}
+  .skip,.jump-nav,.back{display:none}
   .note{break-inside:avoid}
-  .intro{padding:28px 0}
   footer{margin-top:24px}
 }
 /* section links */
@@ -134,26 +131,131 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 </style>
 </head>
 <body>
-<a class="skip" href="#pages">Skip to pages</a>
+<a class="skip" href="#ai-agents-and-mcp">Skip to pages</a>
 <div class="page" id="top">
 
   <header>
-    <div class="mast-line">
-      <p class="eyebrow">Guides, maps &amp; references</p>
-      <a class="jump" href="#pages">Browse pages <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="intro">
+    <div class="mast-grid">
       <h1>Index<span>.</span></h1>
-      <div class="sentence">
-        <p class="lead">Security guides, risk maps and reference designs, each on a single page.</p>
-      </div>
+      <p class="lead">Security guides, risk maps and reference designs, each on a single page.</p>
     </div>
+    <nav class="jump-nav" aria-label="Sections">
+      <span class="eyebrow jump-label">Sections</span>
+      <ul class="jump-links" role="list">
+        <li><a href="#ai-agents-and-mcp">AI agents &amp; MCP <span class="jump-count">6</span></a></li>
+        <li><a href="#delivery-and-platforms">Delivery &amp; platforms <span class="jump-count">4</span></a></li>
+        <li><a href="#security-methods">Security methods <span class="jump-count">2</span></a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <section class="notes" aria-labelledby="pages">
+  <main id="pages">
+
+    <section class="group" aria-labelledby="ai-agents-and-mcp">
       <div class="section-head">
-        <h2 id="pages" class="eyebrow" tabindex="-1"><a class="sec-link" href="#pages">Newest added first</a></h2>
+        <h2 id="ai-agents-and-mcp" class="eyebrow" tabindex="-1"><a class="sec-link" href="#ai-agents-and-mcp">AI agents &amp; MCP</a></h2>
+        <span class="section-count">6 pages</span>
+      </div>
+      <ul class="list" role="list">
+
+        <li class="note" id="n3">
+          <div class="note-copy">
+            <h3><a href="MCP-Risk-Map.html">MCP risk map</a></h3>
+            <p class="description">Where the main risks sit when developers connect AI agents to MCP servers, what to check for each and where to start. Switch between a general and a Microsoft view, and between the OWASP MCP Top 10 and CoSAI risk lists.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <rect x="1" y="38" width="52" height="36"/>
+            <path d="M53 56L111 14M53 56H111M53 56L111 98"/>
+            <rect x="111" y="1" width="56" height="26"/>
+            <rect class="r" x="111" y="43" width="56" height="26"/>
+            <rect x="111" y="85" width="56" height="26"/>
+          </svg>
+          <p class="kind"><span class="category">Risk map</span><span class="updated">Updated <time datetime="2026-12-03">3 Dec 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n11">
+          <div class="note-copy">
+            <h3><a href="mcp-governance-microsoft-interactive.html">MCP governance in a Microsoft ecosystem</a></h3>
+            <p class="description">The MCP governance design as one interactive diagram, with the controls for each part, rollout tests, known gaps and the features that still need a preview pilot.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <rect x="1" y="38" width="38" height="36"/>
+            <rect x="65" y="38" width="38" height="36"/>
+            <rect x="129" y="38" width="38" height="36"/>
+            <path d="M39 56h26M59 51l6 5-6 5M103 56h26M123 51l6 5-6 5"/>
+            <circle class="r" cx="84" cy="56" r="4"/>
+          </svg>
+          <p class="kind"><span class="category">Reference design</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n12">
+          <div class="note-copy">
+            <h3><a href="mcp-governance-stride.html">MCP governance threat model</a></h3>
+            <p class="description">STRIDE per element and DREAD scores for the MCP governance design, with a data flow diagram and the public evidence level for each threat.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <rect x="1" y="20" width="44" height="30"/>
+            <rect x="123" y="20" width="44" height="30"/>
+            <rect x="62" y="68" width="44" height="30"/>
+            <path d="M45 35h78M117 30l6 5-6 5M84 50v18"/>
+            <rect class="r" x="74" y="29" width="20" height="12" rx="2"/>
+            <rect class="r" x="132" y="56" width="20" height="12" rx="2"/>
+          </svg>
+          <p class="kind"><span class="category">Threat model</span><span class="updated">Updated <time datetime="2026-11-28">28 Nov 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n16">
+          <div class="note-copy">
+            <h3><a href="mcp-governance-and-assessment-process.html">MCP governance and assessment process</a></h3>
+            <p class="description">Five interactive steps from request to monitoring, with the security assessment methodology and production approval controls.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <rect x="6" y="42" width="24" height="28"/>
+            <rect x="39" y="42" width="24" height="28"/>
+            <rect x="72" y="42" width="24" height="28"/>
+            <rect x="105" y="42" width="24" height="28"/>
+            <rect class="r" x="138" y="42" width="24" height="28"/>
+            <path d="M30 56h9M63 56h9M96 56h9M129 56h9"/>
+          </svg>
+          <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-12-03">3 Dec 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n13">
+          <div class="note-copy">
+            <h3><a href="vscode-guardrails.html">VS Code agent guardrails</a></h3>
+            <p class="description">Pick an agent action and settings, and see what Workspace Trust, approval and the sandbox do.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <path d="M12 56h36M64 56h36M116 56h14"/>
+            <path d="M48 30v52M100 30v52"/>
+            <path class="r" d="M132 26v60M126 32l12 12M126 68l12 12M138 32l-12 12M138 68l-12 12"/>
+            <rect x="14" y="50" width="12" height="12"/>
+          </svg>
+          <p class="kind"><span class="category">Guide</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n2">
+          <div class="note-copy">
+            <h3><a href="Developer-WS.html">Developer workstation risk map</a></h3>
+            <p class="description">Seventeen GitHub Copilot risks in VS Code, with mitigations and a ten-item checklist for managed workstations.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <rect x="1" y="1" width="166" height="110"/>
+            <path d="M1 19h166M56 19v92M112 19v92M56 65h56"/>
+            <circle class="dot" cx="16" cy="38" r="3"/><circle class="dot" cx="38" cy="58" r="3"/><circle class="dot" cx="20" cy="90" r="3"/>
+            <circle class="dot" cx="72" cy="36" r="3"/><circle class="dot" cx="94" cy="50" r="3"/><circle class="dot" cx="78" cy="88" r="3"/>
+            <circle class="dot" cx="130" cy="34" r="3"/><circle class="dot" cx="150" cy="52" r="3"/><circle class="dot" cx="126" cy="74" r="3"/><circle class="dot" cx="148" cy="96" r="3"/>
+          </svg>
+          <p class="kind"><span class="category">Risk map</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
+        </li>
+
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="delivery-and-platforms">
+      <div class="section-head">
+        <h2 id="delivery-and-platforms" class="eyebrow" tabindex="-1"><a class="sec-link" href="#delivery-and-platforms">Delivery &amp; platforms</a></h2>
+        <span class="section-count">4 pages</span>
       </div>
       <ul class="list" role="list">
 
@@ -172,63 +274,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <circle class="dot" cx="138" cy="94" r="4"/>
             <path class="r" d="M138 78v12"/>
           </svg>
-          <p class="kind"><span class="category">Interactive flow</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
-        </li>
-
-      <li class="note" id="n17">
-        <div class="note-copy">
-          <h3><a href="security-architecture-methodology.html">Security architecture methodology</a></h3>
-          <p class="description">A five-phase lifecycle from business context to assurance, with deliverables, exit tests, principles and framework mapping.</p>
-        </div>
-        <svg class="fig" viewBox="0 0 168 112" aria-hidden="true"><path d="M30 40h12M62 40h10M96 40h10M126 40h12M148 56v30H20V56M14 64l6-8 6 8"/><rect x="10" y="26" width="20" height="30"/><rect x="42" y="26" width="20" height="30"/><rect class="r" x="72" y="20" width="24" height="42"/><rect x="106" y="26" width="20" height="30"/><rect x="138" y="26" width="20" height="30"/></svg>
-        <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-11-28">28 Nov 2026</time></span></p>
-      </li>
-        <li class="note" id="n16">
-          <div class="note-copy">
-            <h3><a href="mcp-governance-and-assessment-process.html">MCP governance and assessment process</a></h3>
-            <p class="description">Five interactive steps from request to monitoring, with the security assessment methodology and production approval controls.</p>
-          </div>
-          <span class="fig fig-intake" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
-        </li>
-
-      <li class="note" id="n13">
-        <div class="note-copy">
-          <h3><a href="vscode-guardrails.html">VS Code agent guardrails</a></h3>
-          <p class="description">Pick an agent action and settings, and see what Workspace Trust, approval and the sandbox do.</p>
-        </div>
-        <svg class="fig" viewBox="0 0 168 112" aria-hidden="true"><path d="M12 56h36M64 56h36M116 56h14"/><path d="M48 30v52M100 30v52"/><path class="r" d="M132 26v60M126 32l12 12M126 68l12 12M138 32l-12 12M138 68l-12 12"/><rect x="14" y="50" width="12" height="12"/></svg>
-        <p class="kind"><span class="category">Explainer</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
-      </li>
-      <li class="note" id="n12">
-          <div class="note-copy">
-            <h3><a href="mcp-governance-stride.html">MCP governance threat model</a></h3>
-            <p class="description">STRIDE per element and DREAD scores for the MCP governance design, with a data flow diagram and the public evidence level for each threat.</p>
-          </div>
-          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
-            <rect x="1" y="20" width="44" height="30"/>
-            <rect x="123" y="20" width="44" height="30"/>
-            <rect x="62" y="68" width="44" height="30"/>
-            <path d="M45 35h78M117 30l6 5-6 5M84 50v18"/>
-            <rect class="r" x="74" y="29" width="20" height="12" rx="2"/>
-            <rect class="r" x="132" y="56" width="20" height="12" rx="2"/>
-          </svg>
-          <p class="kind"><span class="category">Threat model</span><span class="updated">Updated <time datetime="2026-11-28">28 Nov 2026</time></span></p>
-        </li>
-
-        <li class="note" id="n11">
-          <div class="note-copy">
-            <h3><a href="mcp-governance-microsoft-interactive.html">MCP governance in a Microsoft ecosystem</a></h3>
-            <p class="description">The MCP governance design as one interactive diagram, with the controls for each part, rollout tests, known gaps and the features that still need a preview pilot.</p>
-          </div>
-          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
-            <rect x="1" y="38" width="38" height="36"/>
-            <rect x="65" y="38" width="38" height="36"/>
-            <rect x="129" y="38" width="38" height="36"/>
-            <path d="M39 56h26M59 51l6 5-6 5M103 56h26M123 51l6 5-6 5"/>
-            <circle class="r" cx="84" cy="56" r="4"/>
-          </svg>
-          <p class="kind"><span class="category">Reference design</span><span class="updated">Updated <time datetime="2026-11-28">28 Nov 2026</time></span></p>
         </li>
 
         <li class="note" id="n10">
@@ -248,14 +294,54 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <li class="note" id="n5">
           <div class="note-copy">
             <h3><a href="github/github-two-enterprise-interactive.html">GitHub two-enterprise reference</a></h3>
-            <p class="description">Classified, internal and public work on GitHub: two enterprises, three policy layers and shared operations.</p>
+            <p class="description">An illustrative design for classified, internal and public work on GitHub, with two enterprises, three policy layers and shared operations.</p>
           </div>
           <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
             <rect x="1" y="1" width="62" height="110"/><path d="M1 23h62M1 45h62M1 67h62M1 89h62"/>
             <rect x="105" y="1" width="62" height="110"/><path d="M105 23h62M105 45h62M105 67h62M105 89h62"/>
             <path class="r" d="M63 45h41M98 40l6 5-6 5"/><path d="M105 67H64M70 62l-6 5 6 5"/>
           </svg>
-          <p class="kind"><span class="category">Reference design</span><span class="updated">Updated <time datetime="2026-11-26">26 Nov 2026</time></span></p>
+          <p class="kind"><span class="category">Reference design</span><span class="updated">Updated <time datetime="2026-12-03">3 Dec 2026</time></span></p>
+        </li>
+
+        <li class="note" id="n1">
+          <div class="note-copy">
+            <h3><a href="AKS-sikkerhetsvurdering.html">AKS security assessment</a></h3>
+            <p class="description">Assess Kubernetes in Azure for multiple application teams using ten OWASP risks and a separate supply chain check.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <rect x="1" y="1" width="166" height="30"/><path d="M1 8.5h166M1 16h166M1 23.5h166"/>
+            <path class="r" stroke-dasharray="4 3" d="M1 42h166"/>
+            <rect x="1" y="53" width="50" height="58"/><rect x="59" y="53" width="50" height="58"/><rect x="117" y="53" width="50" height="58"/>
+            <path d="M9 61h13v13H9zM30 61h13v13H30zM9 82h13v13H9zM67 61h13v13H67zM88 82h13v13H88zM125 61h13v13h-13zM146 61h13v13h-13zM146 82h13v13h-13z"/>
+          </svg>
+          <p class="kind"><span class="category">Guide</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
+        </li>
+
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="security-methods">
+      <div class="section-head">
+        <h2 id="security-methods" class="eyebrow" tabindex="-1"><a class="sec-link" href="#security-methods">Security methods</a></h2>
+        <span class="section-count">2 pages</span>
+      </div>
+      <ul class="list" role="list">
+
+        <li class="note" id="n17">
+          <div class="note-copy">
+            <h3><a href="security-architecture-methodology.html">Security architecture methodology</a></h3>
+            <p class="description">A five-phase lifecycle from business context to assurance, with deliverables, exit tests, principles and framework mapping.</p>
+          </div>
+          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
+            <path d="M30 40h12M62 40h10M96 40h10M126 40h12M148 56v30H20V56M14 64l6-8 6 8"/>
+            <rect x="10" y="26" width="20" height="30"/>
+            <rect x="42" y="26" width="20" height="30"/>
+            <rect class="r" x="72" y="20" width="24" height="42"/>
+            <rect x="106" y="26" width="20" height="30"/>
+            <rect x="138" y="26" width="20" height="30"/>
+          </svg>
+          <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-11-29">29 Nov 2026</time></span></p>
         </li>
 
         <li class="note" id="n4">
@@ -270,60 +356,17 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <path d="M45 56h36M76 51l6 5-6 5M125 56h15M134 51l6 5-6 5"/>
             <path class="r" stroke-dasharray="4 3" d="M62 1v110"/>
           </svg>
-          <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-11-28">28 Nov 2026</time></span></p>
-        </li>
-
-        <li class="note" id="n3">
-          <div class="note-copy">
-            <h3><a href="MCP-Risk-Map.html">MCP risk map</a></h3>
-            <p class="description">Where the main risks sit when developers connect AI agents to MCP servers, what to check for each and where to start. Switch between a general and a Microsoft view, and between the OWASP MCP Top 10 and CoSAI risk lists.</p>
-          </div>
-          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
-            <rect x="1" y="38" width="52" height="36"/>
-            <path d="M53 56L111 14M53 56H111M53 56L111 98"/>
-            <rect x="111" y="1" width="56" height="26"/>
-            <rect class="r" x="111" y="43" width="56" height="26"/>
-            <rect x="111" y="85" width="56" height="26"/>
-          </svg>
-          <p class="kind"><span class="category">Risk map</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
-        </li>
-
-        <li class="note" id="n2">
-          <div class="note-copy">
-            <h3><a href="Developer-WS.html">Developer workstation risk map</a></h3>
-            <p class="description">Map 17 risks of using GitHub Copilot in VS Code, with mitigations and a checklist for managed workstations.</p>
-          </div>
-          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
-            <rect x="1" y="1" width="166" height="110"/>
-            <path d="M1 19h166M56 19v92M112 19v92M56 65h56"/>
-            <circle class="dot" cx="16" cy="38" r="3"/><circle class="dot" cx="38" cy="58" r="3"/><circle class="dot" cx="20" cy="90" r="3"/>
-            <circle class="dot" cx="72" cy="36" r="3"/><circle class="dot" cx="94" cy="50" r="3"/><circle class="dot" cx="78" cy="88" r="3"/>
-            <circle class="dot" cx="130" cy="34" r="3"/><circle class="dot" cx="150" cy="52" r="3"/><circle class="dot" cx="126" cy="74" r="3"/><circle class="dot" cx="148" cy="96" r="3"/>
-          </svg>
-          <p class="kind"><span class="category">Risk map</span><span class="updated">Updated <time datetime="2026-12-02">2 Dec 2026</time></span></p>
-        </li>
-
-        <li class="note" id="n1">
-          <div class="note-copy">
-            <h3><a href="AKS-sikkerhetsvurdering.html">AKS security assessment</a></h3>
-            <p class="description">What to understand and how to go about it when a platform team runs Kubernetes in Azure for several application teams, with ten prioritised risks.</p>
-          </div>
-          <svg class="fig" viewBox="0 0 168 112" aria-hidden="true">
-            <rect x="1" y="1" width="166" height="30"/><path d="M1 8.5h166M1 16h166M1 23.5h166"/>
-            <path class="r" stroke-dasharray="4 3" d="M1 42h166"/>
-            <rect x="1" y="53" width="50" height="58"/><rect x="59" y="53" width="50" height="58"/><rect x="117" y="53" width="50" height="58"/>
-            <path d="M9 61h13v13H9zM30 61h13v13H30zM9 82h13v13H9zM67 61h13v13H67zM88 82h13v13H88zM125 61h13v13h-13zM146 61h13v13h-13zM146 82h13v13h-13z"/>
-          </svg>
-          <p class="kind"><span class="category">Beginner's guide</span><span class="updated">Updated <time datetime="2026-11-26">26 Nov 2026</time></span></p>
+          <p class="kind"><span class="category">Method</span><span class="updated">Updated <time datetime="2026-12-03">3 Dec 2026</time></span></p>
         </li>
 
       </ul>
     </section>
+
   </main>
 
   <footer>
     <div class="footer-meta">
-      <p>Last updated <time datetime="2026-12-02">2 Dec 2026</time></p>
+      <p>Last updated <time datetime="2026-12-03">3 Dec 2026</time></p>
       <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
     <p class="ai-note"><b>Made with AI</b><span>This page was written with the help of AI. Its content has not necessarily been fully quality checked by a human.</span></p>

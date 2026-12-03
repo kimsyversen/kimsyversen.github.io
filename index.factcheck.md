@@ -46,3 +46,21 @@ Checked 5 November 2026 for the index redesign. This checks the index against th
 ## Entry 12 review, 12 Nov 2026
 
 The revised MCP STRIDE description matches `mcp-governance-stride.html` and its row-by-row fact check: reviewed conditional scenarios, public evidence, explicit model limits, estimated DREAD scores and related controls. Entry number, URL and same-day content/footer dates are preserved. Link destinations are checked locally; browser rendering was blocked by the environment's URL policy in this session.
+
+## Catalogue review, 3 Dec 2026
+
+Compared all 12 titles, descriptions, dates and links with their destination
+pages and applicable Git changes. The order follows page addition and the
+entry IDs are preserved.
+
+| Item | Primary record | Verdict |
+| --- | --- | --- |
+| Security architecture methodology date | Git commits `febf39e` and `a28370c` | Corrected to 29 November. The index had retained the 28 November draft date. The page was added and its reader-facing attribution changed on 29 November in Oslo. |
+| Interactive Microsoft MCP governance date | Git commit `3b70720` | Corrected to 2 December, when the linked design and rollout checks changed. |
+| GitHub reference design | [Linked design](github/github-two-enterprise-interactive.html) | Clarified that the entry describes an illustrative design. |
+| Developer workstation and AKS entries | [Workstation guide](Developer-WS.html) and [AKS guide](AKS-sikkerhetsvurdering.html) | Seventeen workstation risks with ten checklist ratings. Ten AKS OWASP risks with a separate supply chain check. |
+
+Two consecutive statement reviews found no remaining issues. All 16 local
+links and 13 displayed dates passed, along with section anchors and stable
+entry IDs. Chrome at 1360 px and 390 px showed all 12 entries without page
+overflow or first-party console errors.
