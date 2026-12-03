@@ -1196,8 +1196,8 @@ label	Also check
 label	Check
 label	CoSAI
 label	Risk list
-label	Not assessed
-label	Not assessed for the Microsoft ecosystem
+label	See General
+label	General guidance for this risk
 label	CoSAI: Model Context Protocol (MCP) Security
 label	Coalition for Secure AI, Workstream 4. Marked Draft. Threat names, numbers and quoted sentences.
 label	MCP specification: tools
@@ -1737,3 +1737,22 @@ OWASP names MCP06 "Prompt Injection via Contextual Payloads" on the index page (
 | cspayload | [cosai](https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/model-context-protocol-security-1.pdf) | Unrestricted payload sizes or recursion depth in protocols enable |  | VERIFIED 26 Nov 2026 |
 | cstls | [cosai](https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/model-context-protocol-security-1.pdf) | TLS should be used to protect all data in transit. |  | VERIFIED 26 Nov 2026 |
 | cstamper | [cosai](https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/model-context-protocol-security-1.pdf) | Without integrity verification, malicious actors can modify tool definitions post-deployment, alter configuration files after approval, and inject malicious updates without detection |  | VERIFIED 26 Nov 2026 |
+
+## Focused statement review, 3 December 2026
+
+Editorial, platform security and governance reviewers checked the changes
+below. This review retains the full source-check date shown on the page.
+
+| Item | Evidence and verdict |
+|---|---|
+| M04 and M09 | The MCP [sampling specification](https://modelcontextprotocol.io/specification/2026-07-28/client/sampling#user-interaction-model) deprecates sampling and describes user control for existing support. [Elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation#user-interaction-model) handles requests for user input, with separate form and URL safeguards. Confirmed and split between the relevant checks. |
+| M05 and M07 | The Mitiga report describes a demonstration. The guide now summarizes exposure and the defensive response. The MCP [transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint) specifies Origin validation, local-only binding and access control separately. Confirmed. |
+| M08 and M14 | [Anthropic usage monitoring](https://code.claude.com/docs/en/monitoring-usage#audit-mcp-activity) confirms that detailed MCP telemetry can include arguments. The map describes configured policy and event sources without assuming universal coverage. [Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/secure-mcp-servers) distinguishes gateway inbound access from backend access. Confirmed. |
+| Status and coverage | The Microsoft export, cards and map identify M10 to M12 as general guidance where included. User ratings retain independent storage per view. Per-risk clear and view-wide reset update the radio state and tally without changing the saved keys. |
+| Navigation and tags | The fact check and status definitions are reachable by link. The existing hidden Risks tab and short visible diagram caption are retained. The diagram has an accessible route description. Named preview capabilities use the footer key. |
+
+Two consecutive statement reviews found no remaining issues. The checker
+passed for 218 quotes and 118 reviewed texts. Chrome checks at 1360 px and
+390 px covered separate view ratings, filtered reset, individual clear,
+status export, and focus after opening a status section or selecting a risk
+from the table. No page overflow or first-party console errors appeared.
