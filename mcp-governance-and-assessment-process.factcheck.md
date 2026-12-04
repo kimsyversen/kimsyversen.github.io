@@ -1,5 +1,11 @@
 # Fact check: MCP Governance and Assessment Process
 
+### Tool validation and bridge checklists, 4 December 2026
+
+Verified input validation and output sanitization against the [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations). The specification requires both. The examples of evidence are proposed approval criteria. The new control applies to servers exposing tools across all four deployments.
+
+Validated the 28 detailed rows against the overview totals. Chrome at 375 and 1440 CSS pixels showed each bridge combination matched the union of its component profiles, including the always-required filter. Checked component badges, external operator evidence, switching back to all controls, the classification link and bridge entry on reload. The catalog shortcut and example request opened by keyboard. No page overflow or console errors appeared in these checks. No live MCP deployment was assessed.
+
 ### Approval controls and requester handoff, 4 December 2026
 
 Verified the tool-call rate-limit requirement in the [MCP tools specification, revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations). The server requirements include “Rate limit tool invocations”. The checklist now requires evidence of this for every server exposing tools. The separate resource-limit check is an organizational approval criterion.
