@@ -42,3 +42,10 @@ Make every section linkable. Each `<section>` and each `<article>` that holds a 
 Prefer the simplest option with the least upkeep and explain any added complexity. Recommendations must work without preview features. Label preview features when mentioned.
 
 Do not tag recommendations. Word them as advice, as an instruction ("Have a person approve the merge") or with "should", so they cannot be read as documented behaviour.
+
+## 7. Git workflow
+
+- Make and commit changes on `dev`.
+- After verification, publish `dev` directly to `master` with `git push origin dev:master`. Do not create or merge pull requests.
+- Keep the update fast-forward only. Never force-push. If `master` has commits that `dev` does not, fetch and merge `origin/master` into `dev`, resolve conflicts and verify before retrying.
+- Confirm that GitHub `master` points to the intended commit after pushing.
