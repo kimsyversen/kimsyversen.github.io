@@ -82,12 +82,14 @@ If a team reuses an approved GitHub server for a new task without checking which
 | Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
 |---|---|---|---|---|---|
 | New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
-| Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | Assess the new use | Decide whether to approve this use | Check setup, update catalog and enable |
-| Approved server, self-service | Link the catalog entry | Confirm self-service conditions | No new assessment needed | Existing approval covers this use | Enable through the gateway or host |
+| Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | [Assess the new use](#assess-new-use) | Decide whether to approve this use | Check setup, update catalog and enable |
+| Approved server, self-service | Link the catalog entry | Confirm self-service conditions | No new assessment needed | Existing approval covers this use | [Enable through the gateway or host](#release-checks) |
 
 **Self-service conditions.** The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
 
 Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.
+
+<a id="assess-new-use"></a>
 
 If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
 

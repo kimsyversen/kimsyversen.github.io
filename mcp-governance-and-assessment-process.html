@@ -660,7 +660,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <th scope="row">Approved server<small>New use case</small></th>
                 <td class="is-full" data-step="Request">Describe the new use and link the catalog entry</td>
                 <td class="is-full" data-step="Classify">Record deployment and risk for this use</td>
-                <td class="is-changed" data-step="Assess"><a href="#map-assess">Assess the new use</a></td>
+                <td class="is-changed" data-step="Assess"><a href="#assess-new-use">Assess the new use</a></td>
                 <td class="is-changed" data-step="Approve">Decide whether to approve this use</td>
                 <td class="is-full" data-step="Enable">Check setup, update catalog and enable</td>
               </tr>
@@ -670,13 +670,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <td class="is-full" data-step="Classify">Confirm self-service conditions</td>
                 <td class="is-skipped" data-step="Assess">No new assessment needed</td>
                 <td class="is-skipped" data-step="Approve">Existing approval covers this use</td>
-                <td class="is-changed" data-step="Enable"><a href="#map-enable">Enable through the gateway or host</a></td>
+                <td class="is-changed" data-step="Enable"><a href="#release-checks">Enable through the gateway or host</a></td>
               </tr>
             </tbody>
           </table></div>
           <p data-for="assess-scan"><strong>Self-service conditions.</strong> The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
           <p data-for="assess-scan">Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.</p>
-          <p data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
+          <p id="assess-new-use" data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -734,7 +734,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <h4 data-for="enable-register">Release checks</h4>
+          <h4 id="release-checks" data-for="enable-register"><a class="sec-link" href="#release-checks">Release checks</a></h4>
           <ul data-for="enable-register">
             <li>Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.</li>
             <li>Record which events to monitor, the monitoring owner (for example, the owning development team or environment administrator) and when to escalate to the environment administrator or security assessor. Send a test event through the normal channel and confirm the monitoring owner receives it.</li>
