@@ -230,6 +230,39 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 }
 .map-action small{display:block;margin-top:.2rem;color:var(--muted);font-size:.77rem;font-weight:400;line-height:1.34}
 .map-action p,.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
+.action-pop{
+  --accent:var(--green);--tint:#e7f0e5;
+  position:fixed;inset:auto;margin:0;width:min(72rem,calc(100% - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
+  padding:1rem 1.15rem 1.15rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white);color:var(--ink);
+  box-shadow:0 10px 32px #162b2924,0 1px 3px #162b291a;
+}
+.action-pop:focus{outline:none}
+.action-pop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.action-pop-stage{display:inline-block;margin:0 0 .4rem;padding:.28rem .45rem;border-radius:.3rem;background:var(--tint);color:var(--accent);font:700 .74rem/1 var(--mono)}
+#action-pop-title{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
+.action-pop-meta{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin:.45rem 0 0;font-size:.82rem}
+.action-pop-meta dt{display:inline;color:var(--muted);font-weight:650}
+.action-pop-meta dt::after{content:": "}
+.action-pop-meta dd{display:inline;margin:0}
+.action-pop-close{
+  display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;margin:-.3rem -.45rem 0 0;padding:0;border:0;border-radius:.3rem;
+  background:transparent;color:var(--muted);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;
+}
+.action-pop-close:hover{background:var(--paper);color:var(--ink)}
+.action-pop-controls{display:flex;align-items:center;gap:.2rem;flex:none}
+.action-pop-step{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--muted);font:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+.action-pop-step:hover:not(:disabled){background:var(--paper);color:var(--ink)}
+.action-pop-step:disabled{opacity:.35;cursor:default}
+.action-pop-controls .action-pop-close{margin:0}
+.action-pop-body{font-size:.88rem;line-height:1.5}
+.action-pop-body .pane-content>:first-child{margin-top:0}
+.action-pop-body .pane-content>:last-child{margin-bottom:0}
+.action-pop-body h4{margin-block:.9rem .35rem;font-size:.95rem}
+.action-pop-body table{font-size:.85rem}
+.action-pop-body th,.action-pop-body td{padding:.45rem .65rem;overflow-wrap:normal}
+.action-pop-body th:first-child{width:38%}
+.action-pop-body .criteria{margin:.35rem 0 .6rem}
+.action-pop-body .criteria>div{padding:.55rem .6rem}
 .term-btn{
   padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
   text-decoration:underline dotted var(--green);text-underline-offset:.22em;
@@ -344,7 +377,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .pane-meta{border:0;padding:0}
   .pane dl{display:flex;gap:1.4rem}
   .map-view .panes[hidden]{display:block!important}
-  .mast,.steps,.pane-nav,.workflow-map,.term-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
+  .mast,.steps,.pane-nav,.workflow-map,.action-pop,.term-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
   .term-btn{text-decoration:none}
   .mandatory-group[hidden]{display:block!important}
   .mandatory-controls tr[hidden]{display:table-row!important}
@@ -1229,6 +1262,21 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     <a href="#top">Back to top ↑</a>
   </footer>
 </div>
+<div class="action-pop" id="action-pop" popover tabindex="-1" role="dialog" aria-labelledby="action-pop-title">
+  <div class="action-pop-head">
+    <div>
+      <p class="action-pop-stage"></p>
+      <h4 id="action-pop-title"></h4>
+      <dl class="action-pop-meta"></dl>
+    </div>
+    <nav class="action-pop-controls" aria-label="Step details">
+      <button class="action-pop-step" id="action-pop-prev" type="button" aria-label="Previous step" title="Previous step" disabled>‹</button>
+      <button class="action-pop-step" id="action-pop-next" type="button" aria-label="Next step" title="Next step" disabled>›</button>
+      <button class="action-pop-close" type="button" aria-label="Close">×</button>
+    </nav>
+  </div>
+  <div class="action-pop-body"></div>
+</div>
 <div class="term-pop" id="term-pop" popover tabindex="-1" role="dialog" aria-labelledby="term-pop-title">
   <div class="term-pop-head">
     <h4 id="term-pop-title"></h4>
@@ -1420,6 +1468,101 @@ for (const toggle of workflowMap.querySelectorAll('.stage-toggle')) {
   });
   stackedMap.addEventListener('change', update);
   update();
+}
+
+const pop = document.getElementById('action-pop');
+if (mapView && typeof pop.showPopover === 'function') {
+  const popStage = pop.querySelector('.action-pop-stage');
+  const popTitle = document.getElementById('action-pop-title');
+  const popMeta = pop.querySelector('.action-pop-meta');
+  const popBody = pop.querySelector('.action-pop-body');
+  const previousStep = document.getElementById('action-pop-prev');
+  const nextStep = document.getElementById('action-pop-next');
+  let openTrigger = null;
+  let closedTrigger = null;
+
+  const cleanCopy = (node) => {
+    const copy = node.cloneNode(true);
+    for (const element of [copy, ...copy.querySelectorAll('*')]) {
+      element.removeAttribute('id');
+    }
+    return copy;
+  };
+
+  const place = () => {
+    if (!openTrigger) return;
+    const gap = 8;
+    pop.style.maxHeight = `calc(100vh - ${gap * 2}px)`;
+    const anchor = openTrigger.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const height = pop.offsetHeight;
+    let top = anchor.bottom + gap;
+    if (top + height > innerHeight - gap && anchor.top - height - gap >= gap) top = anchor.top - height - gap;
+    top = Math.max(gap, Math.min(top, innerHeight - height - gap));
+    const left = Math.max(gap, Math.min(anchor.left, document.documentElement.clientWidth - width - gap));
+    pop.style.top = `${top}px`;
+    pop.style.left = `${left}px`;
+  };
+
+  let stepIndex = 0;
+  const renderStep = (index) => {
+    stepIndex = index;
+    const pane = document.getElementById(stepLinks[index].hash.slice(1));
+    popStage.textContent = pane.querySelector('.step-number').textContent;
+    popTitle.textContent = pane.querySelector('h3').textContent.trim();
+    popMeta.replaceChildren(...[...pane.querySelectorAll('.pane-meta dl > div')].map(cleanCopy));
+    popBody.replaceChildren(cleanCopy(pane.querySelector('.pane-content')));
+    previousStep.disabled = index === 0;
+    nextStep.disabled = index === stepLinks.length - 1;
+    pop.scrollTop = 0;
+  };
+
+  stepLinks.forEach((trigger, index) => {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', pop.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (closedTrigger === trigger) { closedTrigger = null; return; }
+      openTrigger?.setAttribute('aria-expanded', 'false');
+      openTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      renderStep(index);
+      pop.showPopover();
+      place();
+      pop.focus({preventScroll:true});
+    });
+  });
+  const navigateStep = (offset) => {
+    renderStep(stepIndex + offset);
+    place();
+    if (previousStep.disabled) nextStep.focus();
+    if (nextStep.disabled) previousStep.focus();
+  };
+  previousStep.addEventListener('click', () => navigateStep(-1));
+  nextStep.addEventListener('click', () => navigateStep(1));
+
+  // Light dismiss closes on pointerdown, so remember the trigger to stop its click from reopening.
+  document.addEventListener('pointerdown', (event) => {
+    const trigger = event.target.closest('.map-outcome');
+    closedTrigger = openTrigger && trigger === openTrigger ? openTrigger : null;
+  }, true);
+  pop.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed' || !openTrigger) return;
+    const trigger = openTrigger;
+    openTrigger = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (!pop.contains(document.activeElement) && document.activeElement !== document.body) return;
+    trigger.focus({preventScroll:true});
+  });
+  pop.querySelector('.action-pop-close').addEventListener('click', () => pop.hidePopover());
+  pop.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) pop.hidePopover();
+  });
+  addEventListener('resize', place);
+  addEventListener('scroll', place, {passive:true});
 }
 
 function showStep(pane) {
