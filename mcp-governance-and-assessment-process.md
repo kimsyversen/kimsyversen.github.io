@@ -1,6 +1,6 @@
 # MCP Governance and Assessment Process
 
-**Purpose:** Assess and approve MCP servers before enabling access. Verify the approved configuration at release, then monitor for material changes that require reassessment. The risk level decides who approves, and every applicable mandatory control must pass.
+A Model Context Protocol (MCP) server can give an AI assistant tools, such as the ability to read and create issues in GitHub repositories. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.
 
 **Scope:** All local, internally hosted and externally hosted MCP servers.
 
@@ -73,13 +73,17 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 
 ## Step 3 - Assess
 
+<a id="map-reuse"></a>
+
 ### New server or new use case?
 
 | Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
 |---|---|---|---|---|---|
 | New server (not in the catalog) | Full | Full | Server and use case | Server and use case | Add to catalog |
 | Approved server (new use case) | Note catalog entry | Full | Use case only | Use case only | Full |
-| Approved server behind a managed gateway (read-only, low risk) | Note catalog entry | Must be low risk | Skipped | Pre-approved | Self-service |
+| Approved server behind a managed gateway or host | Note catalog entry | Low risk only. The gateway or host enforces read-only access within the user’s own permissions and prevents untrusted input from being combined with tools that write or send data out. | Skipped | Pre-approved | Self-service |
+
+Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.
 
 If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
 
@@ -100,13 +104,13 @@ Send the designated approver the [control results and supporting evidence](#4-ev
 
 ## Step 4 - Approve
 
-Every applicable [mandatory control](#mandatory-controls-for-production-approval) must pass before production approval, including approval with restrictions.
+Every applicable [mandatory control](#mandatory-controls-for-production-approval) must pass before production approval, including approval with restrictions. While the assessor gathers missing evidence, the request stays pending and access stays off.
 
 | Decision | Meaning |
 |---|---|
 | Approved | Production requirements are met without additional restrictions. |
-| Approved with restrictions | Production requirements are met with additional safeguards that have been tested and can be enforced. |
-| Rejected | The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence. |
+| Approved with restrictions | Production requirements are met with tested, enforceable restrictions. For example, the team requests several repositories. The approver authorizes one after the assessor verifies that the assistant can create an issue there and that access to the other requested repositories is blocked. |
+| Rejected | At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence. |
 
 Review the evidence behind each [control status](#4-evaluate-and-record-evidence) (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.
 
@@ -116,7 +120,7 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 
 | Risk level | Approver |
 |---|---|
-| Low | Environment administrator. Pre-approved (self-service) only when reusing a server already approved in the catalog behind a managed gateway or host that enforces read-only access using the user’s own permissions, and blocks mixing untrusted input with write or outbound tools. |
+| Low | Environment administrator. Self-service is pre-approved only under the [gateway or host conditions in Step 3](#map-reuse). |
 | Medium | Security assessor |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 

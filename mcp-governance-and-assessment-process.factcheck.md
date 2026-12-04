@@ -2,6 +2,10 @@
 
 Source review updated 3 December 2026.
 
+### Reader clarity review, 4 December 2026
+
+Confirmed the MCP definition against the [official introduction](https://modelcontextprotocol.io/docs/getting-started/intro). The GitHub request and restricted approval are illustrative. Checked the self-service conditions against the recorded approval policy and the pending and rejected outcomes against the existing assessment and approval rules.
+
 ### Reuse route matrix, 4 December 2026
 
 No sources were re-fetched. The collapsed "Server already approved?" note above the map was removed. The first Assess action now reads "New server or new use case?", and a route matrix sits at the top of the Step 3 detail under the `map-reuse` id. Each cell was checked against existing page text: `Use case only` at Assess matches the Step 3 detail paragraph, `Use case only` at Approve matches the server-baseline and use-case split in the decisions log, and `Must be low risk`, `Pre-approved` and `Self-service` match the `Low` row of the approval table. `Skipped` at Assess for the managed-gateway route restates the earlier note's "turn it on directly". `section_anchors.py --check` passed. Browser checks at 1440 and 375 px showed no sideways scroll. The card detail, the "Compare the routes" link, the Assess popover and the old `#map-reuse` address all show the matrix.

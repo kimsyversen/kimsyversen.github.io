@@ -427,7 +427,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </div>
     <div class="hero">
       <h1>MCP Governance and Assessment Process</h1>
-      <p class="hero-copy">Assess and approve local, internally hosted and externally hosted MCP servers before enabling access. Verify the approved configuration at release, then monitor for material changes that require reassessment. The risk level decides who approves, and every applicable mandatory control must pass.</p>
+      <p class="hero-copy">A Model Context Protocol (MCP) server can give an AI assistant tools, such as the ability to read and create issues in GitHub repositories. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.</p>
     </div>
   </header>
   <main id="main">
@@ -664,15 +664,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <td class="is-full" data-step="Enable">Full</td>
               </tr>
               <tr>
-                <th scope="row">Approved server behind a managed gateway<small>Read-only, low risk</small></th>
+                <th scope="row">Approved server behind a managed gateway or host</th>
                 <td class="is-full" data-step="Request">Note catalog entry</td>
-                <td class="is-full" data-step="Classify">Must be low risk</td>
+                <td class="is-full" data-step="Classify">Low risk only. The gateway or host enforces read-only access within the user’s own permissions and prevents untrusted input from being combined with tools that write or send data out.</td>
                 <td class="is-skipped" data-step="Assess">Skipped</td>
                 <td class="is-skipped" data-step="Approve">Pre-approved</td>
                 <td class="is-changed" data-step="Enable"><a href="#map-enable">Self-service</a></td>
               </tr>
             </tbody>
           </table></div>
+          <p data-for="assess-scan">Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.</p>
           <p data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
@@ -698,13 +699,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions.</p>
+          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions. While the assessor gathers missing evidence, the request stays pending and access stays off.</p>
           <div class="table-scroll" data-for="approve-decide"><table>
           <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
             <tr><th scope="row">Approved</th><td>Production requirements are met without additional restrictions.</td></tr>
-            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with additional safeguards that have been tested and can be enforced.</td></tr>
-            <tr><th scope="row">Rejected</th><td>The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence.</td></tr>
+            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with tested, enforceable restrictions. For example, the team requests several repositories. The approver authorizes one after the assessor verifies that the assistant can create an issue there and that access to the other requested repositories is blocked.</td></tr>
+            <tr><th scope="row">Rejected</th><td>At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence.</td></tr>
           </tbody>
         </table></div>
           <p data-for="approve-controls">Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
@@ -712,7 +713,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll" data-for="approve-route"><table>
           <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Low</th><td>Environment administrator. Pre-approved (self-service) only when reusing a server already approved in the catalog behind a managed gateway or host that enforces read-only access using the user’s own permissions, and blocks mixing untrusted input with write or outbound tools.</td></tr>
+            <tr><th scope="row">Low</th><td>Environment administrator. Self-service is pre-approved only under the <a href="#map-reuse">gateway or host conditions in Step 3</a>.</td></tr>
             <tr><th scope="row">Medium</th><td>Security assessor</td></tr>
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
