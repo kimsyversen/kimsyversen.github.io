@@ -193,41 +193,25 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .workflow-map{
   --map-gap:clamp(1.2rem,2vw,2rem);
   --half-card:calc((100% - 4 * var(--map-gap)) / 10);
-  --connector:#6c817a;
-  --loop:#744b80;
-  --reuse:#1c6450;
+  --reuse:var(--green);
 }
+.workflow-map :focus-visible{outline-color:var(--green)}
 .map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
-.map-steps{position:relative;z-index:1;align-items:start;margin:0;padding:0;list-style:none}
+.map-steps{margin:0;padding:0;list-style:none}
 .map-card{
-  --accent:#8b4120;--tint:#f7e9de;
-  position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;
-  background:var(--white);border:1px solid var(--line);
-  border-radius:.65rem;padding:clamp(.65rem,1.15vw,1.15rem);
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  padding-block:.95rem .8rem;border-top:1px solid var(--ink);
 }
-.map-card:nth-child(2){--accent:#2d538d;--tint:#eaf0fa}
-.map-card:nth-child(3){--accent:#1c6450;--tint:#e5f1e9}
 .map-card:nth-child(3)::before{
   content:"";position:absolute;top:100%;left:50%;translate:-50% 0;
-  border:4px solid transparent;border-bottom-color:var(--loop);border-top:0;pointer-events:none;
+  border:4px solid transparent;border-bottom-color:var(--muted);border-top:0;
 }
-.map-card:nth-child(4){--accent:#765525;--tint:#f5eddb}
-.map-card:nth-child(5){--accent:#744b80;--tint:#f2eaf5}
-.map-card:not(:last-child)::after{
-  content:"";position:absolute;top:3.8rem;left:100%;width:calc(var(--map-gap) + 2px);height:.65rem;
-  background:var(--connector);clip-path:polygon(0 41%,76% 41%,76% 0,100% 50%,76% 100%,76% 59%,0 59%);
-  pointer-events:none;
-}
-.map-steps:not(:has(.map-action[open])){align-items:stretch}
 .stage-body{display:flex;flex:1;flex-direction:column}
-.map-card-head{border-bottom:1px solid var(--line);padding-bottom:.65rem;min-height:0}
-.map-number{
-  display:inline-block;margin-bottom:.36rem;padding:.3rem .45rem;border-radius:.3rem;
-  background:var(--tint);color:var(--accent);font:700 .76rem/1 var(--mono);
-}
+.map-card-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:.55rem}
+.map-number{color:var(--muted);font:500 .76rem/1 var(--mono)}
 .map-card h3{font-size:clamp(1.08rem,1.48vw,1.43rem);letter-spacing:-.025em;overflow-wrap:anywhere}
-.handoff{margin:.5rem 0 0;padding-left:.55rem;border-left:3px solid var(--accent);font-weight:700;line-height:1.3;font-size:.97rem}
-.map-owner{margin-top:.2rem;color:var(--muted);font-size:.76rem}
+.map-owner{grid-column:2;margin:.2rem 0 .55rem;color:var(--muted);font-size:.82rem;line-height:1.4}
+.handoff{margin:.4rem 0 .65rem;font-size:.9rem;line-height:1.45}
 .map-actions{flex:1;display:flex;flex-direction:column;padding-block:.32rem .5rem}
 .map-action{flex:none;margin:0;border:0;border-bottom:1px solid #e8ede6;border-radius:0;background:transparent}
 .map-action:last-child{border-bottom:0}
@@ -237,11 +221,11 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 }
 .map-action summary::-webkit-details-marker,.map-route summary::-webkit-details-marker{display:none}
 .map-action summary::after,.map-route summary::after{
-  content:"+";position:absolute;right:0;top:.61rem;font-weight:700;color:var(--accent);
+  content:"+";position:absolute;right:0;top:.61rem;font-weight:700;color:var(--green);
 }
 .map-action[open]>summary::after,.map-route[open]>summary::after{content:"−"}
 .map-action summary:hover,.map-action[open]>summary,.map-route summary:hover,.map-route[open]>summary{
-  color:var(--accent);background:transparent;border-bottom:0;
+  color:var(--green);background:transparent;border-bottom:0;
 }
 .map-action small{display:block;margin-top:.2rem;color:var(--muted);font-size:.77rem;font-weight:400;line-height:1.34}
 .map-action p,.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
@@ -265,19 +249,14 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 }
 .term-pop-close:hover{background:var(--paper);color:var(--ink)}
 #term-pop-body{font-size:.88rem;line-height:1.5;color:var(--ink)}
-.catalog-shortcut{align-self:flex-start;display:inline-block;margin-top:.25rem;font-size:.85rem}
-.map-outcome{
-  display:block;padding:.65rem .7rem;border-radius:.35rem;background:var(--tint);color:var(--accent);
-  font-size:.77rem;line-height:1.35;font-weight:750;text-decoration:none;
-}
-.map-outcome::after{content:" →";white-space:nowrap}
-.map-outcome:hover{text-decoration:underline}
-.map-outcome[aria-current="step"]{outline:1px solid var(--accent)}
+.catalog-shortcut{align-self:flex-start;margin:.4rem 0 .65rem;font-size:.9rem}
+.map-outcome{align-self:flex-start;padding-block:.3rem;color:var(--green);font-size:.86rem;font-weight:600}
+.map-outcome[aria-current="step"]{text-decoration-thickness:2px}
 .map-route{
   position:relative;width:fit-content;max-width:min(100%,38rem);margin:0 auto;
-  border-color:var(--route-line);background:var(--tint);
+  border-color:var(--line);background:var(--paper);
 }
-.map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--accent);font-size:.82rem}
+.map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--green);font-size:.82rem}
 .map-route summary::after{right:.7rem;top:.55rem}
 .map-route p{padding:0 .75rem}
 .route-table{border-collapse:separate;border-spacing:.4rem;margin:.2rem -.4rem .6rem;width:calc(100% + .8rem);table-layout:fixed;font-size:.84rem}
@@ -296,27 +275,23 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .route-table .is-skipped{border:1px dashed #a7b6ae;color:var(--muted)}
 .map-branches{position:relative;z-index:0;padding:1.15rem 0 .1rem}
 .map-branches::before{
-  content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
-  border:1px dashed var(--loop);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
+  content:"";position:absolute;inset:0 var(--half-card) 1.18rem calc(50% - 1px);
+  border:1px dashed var(--muted);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
 }
-.map-return{grid-column:3/6;--accent:var(--loop);--tint:#f2eaf5;--route-line:#d4bddb}
+.map-return{grid-column:3/6}
 .map-branches a{font-weight:700}
 
 @media(max-width:1080px){
   .map-view .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
   .map-steps,.map-branches{display:block}
-  .map-card{padding:.6rem .8rem}
-  .map-card+.map-card{margin-top:.35rem}
-  .map-card-head{position:relative;display:grid;grid-template-columns:auto 1fr auto;column-gap:.65rem;align-items:baseline;padding:0;border:0}
-  .map-number{grid-column:1;grid-row:1;margin:0}
-  .map-card h3{grid-column:2;grid-row:1;font-size:1.13rem}
-  .map-owner,.handoff{grid-column:2;margin:.1rem 0 0}
-  .catalog-shortcut{grid-column:2;justify-self:start;position:relative;z-index:1;font-size:.78rem}
+  .map-card{padding:.65rem 0;border-color:var(--line)}
+  .map-card:last-child{border-bottom:1px solid var(--line)}
+  .map-card-head{position:relative;grid-template-columns:auto 1fr auto}
+  .map-card h3{font-size:1.13rem}
+  .map-owner{margin:.1rem 0 0}
   .stage-toggle::before{content:"";position:absolute;inset:0}
   .map-card h3 a{position:relative;z-index:1}
-  .handoff{padding:0;border:0;color:var(--accent);font-size:.88rem}
-  .map-card:not(:last-child)::after{display:none}
-  .stage-toggle{grid-column:3;grid-row:1/4;align-self:stretch;border:0;background:transparent;color:var(--accent);cursor:pointer;width:2.75rem}
+  .stage-toggle{grid-column:3;grid-row:1/3;align-self:stretch;border:0;background:transparent;color:var(--green);cursor:pointer;width:2.75rem}
   .stage-toggle::after{content:"";display:inline-block;width:.55rem;height:.55rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
   .stage-toggle[aria-expanded="true"]::after{transform:rotate(225deg)}
   .stage-body{margin-top:.6rem;border-top:1px solid var(--line)}
@@ -337,7 +312,6 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .mast nav a{font-size:.82rem;padding-block:.2rem}
   .map-view .hero{padding-block:1rem}
   .map-view .flow{padding-top:.8rem}
-  .map-card{padding:.45rem .65rem}
   .steps{display:block;margin-bottom:1rem}
   .steps li+li{margin-top:.38rem}
   .steps li:not(:last-child)::after{display:none}
@@ -428,8 +402,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="map-number" aria-hidden="true">01</span>
               <h3 id="map-request"><a class="sec-link" href="#map-request">Request</a></h3>
               <p class="map-owner">Requester</p>
-              <p class="handoff">Completed intake request</p>
-              <a class="catalog-shortcut" href="#map-reuse">Server already in the catalog?</a>
               <button class="stage-toggle" type="button" aria-label="Request actions" aria-expanded="false" aria-controls="request-actions" hidden></button>
             </header>
             <div id="request-actions" class="stage-body">
@@ -447,6 +419,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>For example, request permission to read repositories and create issues, and name the team manager as the owner.</p>
                 </details>
               </div>
+              <a class="catalog-shortcut" href="#map-reuse">Already in the catalog?</a>
               <a class="map-outcome" href="#step-1-request" data-step>View example request</a>
             </div>
           </li>
@@ -455,7 +428,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="map-number" aria-hidden="true">02</span>
               <h3 id="map-classify"><a class="sec-link" href="#map-classify">Classify</a></h3>
               <p class="map-owner">Environment administrator</p>
-              <p class="handoff">Deployment and risk level</p>
               <button class="stage-toggle" type="button" aria-label="Classify actions" aria-expanded="false" aria-controls="classify-actions" hidden></button>
             </header>
             <div id="classify-actions" class="stage-body">
@@ -473,6 +445,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>Classify the use case, not just the server. For example, limited write access with restricted execution is medium risk; access to sensitive data on the same server raises it to high risk.</p>
                 </details>
               </div>
+              <p class="handoff">Record the deployment model and highest applicable risk level.</p>
               <a class="map-outcome" href="#step-2-classify" data-step>View risk criteria</a>
             </div>
           </li>
@@ -481,7 +454,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="map-number" aria-hidden="true">03</span>
               <h3 id="map-assess"><a class="sec-link" href="#map-assess">Assess</a></h3>
               <p class="map-owner">Security assessor</p>
-              <p class="handoff">Verified assessment evidence</p>
               <button class="stage-toggle" type="button" aria-label="Assess actions" aria-expanded="false" aria-controls="assess-actions" hidden></button>
             </header>
             <div id="assess-actions" class="stage-body">
@@ -496,9 +468,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 </details>
                 <details class="map-action">
                   <summary>Record evidence and safeguards<small>Findings, unresolved controls and proposed restrictions</small></summary>
-                  <p>Send the designated approver the <a href="#4-evaluate-and-record-evidence">control results and evidence</a>, the proposed baseline and any recommended safeguards.</p>
+                  <p>Include the proposed baseline and link each finding to its <a href="#4-evaluate-and-record-evidence">control result and evidence</a>.</p>
                 </details>
               </div>
+              <p class="handoff">Send the findings and proposed restrictions to the approver.</p>
               <a class="map-outcome" href="#step-3-assess" data-step>View assessment routes</a>
             </div>
           </li>
@@ -507,7 +480,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="map-number" aria-hidden="true">04</span>
               <h3 id="map-approve"><a class="sec-link" href="#map-approve">Approve</a></h3>
               <p class="map-owner">Designated approver</p>
-              <p class="handoff">Approval requires all applicable mandatory controls to pass</p>
               <button class="stage-toggle" type="button" aria-label="Approve actions" aria-expanded="false" aria-controls="approve-actions" hidden></button>
             </header>
             <div id="approve-actions" class="stage-body">
@@ -525,6 +497,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>Use the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> to decide whether to approve, approve with tested restrictions, or reject the request.</p>
                 </details>
               </div>
+              <p class="handoff"><strong>Every applicable mandatory control must pass.</strong></p>
               <a class="map-outcome" href="#step-4-approve" data-step>View approval criteria</a>
             </div>
           </li>
@@ -533,14 +506,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="map-number" aria-hidden="true">05</span>
               <h3 id="map-enable"><a class="sec-link" href="#map-enable">Enable and monitor</a></h3>
               <p class="map-owner">Environment administrator and monitoring owner</p>
-              <p class="handoff">Approved access under monitoring</p>
               <button class="stage-toggle" type="button" aria-label="Enable and monitor actions" aria-expanded="false" aria-controls="enable-actions" hidden></button>
             </header>
             <div id="enable-actions" class="stage-body">
               <div class="map-actions">
                 <details class="map-action">
                   <summary>Register and set up monitoring<small>Catalog, restrictions and monitoring owner</small></summary>
-                  <p>Before enabling production access, the environment administrator verifies the deployed configuration and restrictions against the approval record, and confirms that the monitoring owner receives a test event.</p>
+                  <p>Verify that the deployed configuration and restrictions match the approval record.</p>
                 </details>
                 <details class="map-action">
                   <summary>Watch for material changes<small>Software, access, hosting, usage and risks</small></summary>
@@ -551,6 +523,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>The environment administrator can suspend access immediately if compromise is suspected. Restore access after reassessment, approval and release checks. If approval is revoked, disable access and update the catalog.</p>
                 </details>
               </div>
+              <p class="handoff">Confirm the monitoring owner receives a test event before enabling access.</p>
               <a class="map-outcome" href="#step-5-enable-and-monitor" data-step>View release checks</a>
             </div>
           </li>
