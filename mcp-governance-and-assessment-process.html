@@ -116,6 +116,8 @@ tbody tr:nth-child(even){background:#f3f6ef}
 @keyframes control-accent-fade{0%,28%{box-shadow:inset 4px 0 0 var(--green)}100%{box-shadow:inset 4px 0 0 transparent}}
 .mandatory-controls tbody tr.is-highlighted>*{animation:control-fade 3.2s ease-out forwards}
 .mandatory-controls tbody tr.is-highlighted>th{animation:control-fade 3.2s ease-out forwards,control-accent-fade 3.2s ease-out forwards}
+.mandatory-controls tbody tr.is-group-highlighted>*{background:#dff6b8}
+.mandatory-controls tbody tr.is-group-highlighted>th{box-shadow:inset 4px 0 0 var(--green)}
 .mandatory-controls tbody tr.is-first-visible>*{border-top:0}
 .control-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:.85rem 0 .45rem}
 .details-content>.control-toolbar{margin-top:.1rem}
@@ -244,7 +246,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-action p,.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
 .action-pop{
   --accent:var(--green);--tint:#e7f0e5;
-  position:fixed;inset:auto;margin:0;width:min(46rem,calc(100vw - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
+  position:fixed;inset:auto;margin:0;width:min(72rem,calc(100% - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
   padding:1rem 1.15rem 1.15rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white);color:var(--ink);
   box-shadow:0 10px 32px #162b2924,0 1px 3px #162b291a;
 }
@@ -427,7 +429,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </div>
     <div class="hero">
       <h1>MCP Governance and Assessment Process</h1>
-      <p class="hero-copy">Assess and approve local, internally hosted and externally hosted MCP servers before enabling access. Verify the approved configuration at release, then monitor for material changes that require reassessment. The risk level decides who approves, and every applicable mandatory control must pass.</p>
+      <p class="hero-copy">A Model Context Protocol (MCP) server can give an AI assistant tools, such as the ability to read and create issues in GitHub repositories. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.</p>
     </div>
   </header>
   <main id="main">
@@ -635,6 +637,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div>
           <div class="pane-content">
           <h4 data-for="assess-scan" id="map-reuse"><a class="sec-link" href="#map-reuse">New server or new use case?</a></h4>
+          <p data-for="assess-scan">If a team reuses an approved GitHub server for a new task without checking which repositories it can access, the assistant could expose private issues to people outside the approved group.</p>
           <div data-for="assess-scan"><table class="route-table">
             <thead>
               <tr>
@@ -649,31 +652,33 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tbody>
               <tr>
                 <th scope="row">New server<small>Not in the catalog</small></th>
-                <td class="is-full" data-step="Request">Full</td>
-                <td class="is-full" data-step="Classify">Full</td>
-                <td class="is-full" data-step="Assess">Server and use case</td>
-                <td class="is-full" data-step="Approve">Server and use case</td>
-                <td class="is-full" data-step="Enable">Add to catalog</td>
+                <td class="is-full" data-step="Request">Submit a request</td>
+                <td class="is-full" data-step="Classify">Record deployment and risk level</td>
+                <td class="is-full" data-step="Assess">Assess the server and its use</td>
+                <td class="is-full" data-step="Approve">Decide whether to approve both</td>
+                <td class="is-full" data-step="Enable">Check setup, add to catalog and enable</td>
               </tr>
               <tr>
                 <th scope="row">Approved server<small>New use case</small></th>
-                <td class="is-full" data-step="Request">Note catalog entry</td>
-                <td class="is-full" data-step="Classify">Full</td>
-                <td class="is-changed" data-step="Assess"><a href="#map-assess">Use case only</a></td>
-                <td class="is-changed" data-step="Approve">Use case only</td>
-                <td class="is-full" data-step="Enable">Full</td>
+                <td class="is-full" data-step="Request">Describe the new use and link the catalog entry</td>
+                <td class="is-full" data-step="Classify">Record deployment and risk for this use</td>
+                <td class="is-changed" data-step="Assess"><a href="#assess-new-use">Assess the new use</a></td>
+                <td class="is-changed" data-step="Approve">Decide whether to approve this use</td>
+                <td class="is-full" data-step="Enable">Check setup, update catalog and enable</td>
               </tr>
               <tr>
-                <th scope="row">Approved server behind a managed gateway<small>Read-only, low risk</small></th>
-                <td class="is-full" data-step="Request">Note catalog entry</td>
-                <td class="is-full" data-step="Classify">Must be low risk</td>
-                <td class="is-skipped" data-step="Assess">Skipped</td>
-                <td class="is-skipped" data-step="Approve">Pre-approved</td>
-                <td class="is-changed" data-step="Enable"><a href="#map-enable">Self-service</a></td>
+                <th scope="row">Approved server<small>Self-service</small></th>
+                <td class="is-full" data-step="Request">Link the catalog entry</td>
+                <td class="is-full" data-step="Classify">Confirm self-service conditions</td>
+                <td class="is-skipped" data-step="Assess">No new assessment needed</td>
+                <td class="is-skipped" data-step="Approve">Existing approval covers this use</td>
+                <td class="is-changed" data-step="Enable"><a href="#release-checks">Enable through the gateway or host</a></td>
               </tr>
             </tbody>
           </table></div>
-          <p data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
+          <p data-for="assess-scan"><strong>Self-service conditions.</strong> The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
+          <p data-for="assess-scan">Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.</p>
+          <p id="assess-new-use" data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -698,13 +703,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions.</p>
+          <p data-for="approve-decide">Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions. While the assessor gathers missing evidence, the request stays pending and access stays off.</p>
           <div class="table-scroll" data-for="approve-decide"><table>
           <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
             <tr><th scope="row">Approved</th><td>Production requirements are met without additional restrictions.</td></tr>
-            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with additional safeguards that have been tested and can be enforced.</td></tr>
-            <tr><th scope="row">Rejected</th><td>The risk is unacceptable, or an applicable mandatory control has failed or lacks sufficient evidence.</td></tr>
+            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with tested, enforceable restrictions. For example, the team requests several repositories. The approver authorizes one after the assessor verifies that the assistant can create an issue there and that access to the other requested repositories is blocked.</td></tr>
+            <tr><th scope="row">Rejected</th><td>At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence.</td></tr>
           </tbody>
         </table></div>
           <p data-for="approve-controls">Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
@@ -712,7 +717,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll" data-for="approve-route"><table>
           <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Low</th><td>Environment administrator. Pre-approved (self-service) only when reusing a server already approved in the catalog behind a managed gateway or host that enforces read-only access using the user’s own permissions, and blocks mixing untrusted input with write or outbound tools.</td></tr>
+            <tr><th scope="row">Low</th><td>Environment administrator. Self-service is pre-approved only under the <a href="#map-reuse">gateway or host conditions in Step 3</a>.</td></tr>
             <tr><th scope="row">Medium</th><td>Security assessor</td></tr>
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
@@ -731,7 +736,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <h4 data-for="enable-register">Release checks</h4>
+          <h4 id="release-checks" data-for="enable-register"><a class="sec-link" href="#release-checks">Release checks</a></h4>
           <ul data-for="enable-register">
             <li>Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.</li>
             <li>Record which events to monitor, the monitoring owner (for example, the owning development team or environment administrator) and when to escalate to the environment administrator or security assessor. Send a test event through the normal channel and confirm the monitoring owner receives it.</li>
@@ -821,7 +826,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tbody>
             <tr class="matrix-section"><th colspan="5" scope="colgroup">Required by deployment</th></tr>
             <tr>
-              <th scope="row"><a href="#ctrl-caller-access" data-highlight="ctrl-caller-access ctrl-access-limits ctrl-resource-limits-and-secure-failure ctrl-publisher-or-operator-identity ctrl-enforcement-of-restrictions ctrl-action-traceability ctrl-revocation">Core controls (7)</a><small>Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation</small></th>
+              <th scope="row"><a id="core-controls" href="#core-controls" data-highlight="ctrl-caller-access ctrl-access-limits ctrl-resource-limits-and-secure-failure ctrl-publisher-or-operator-identity ctrl-enforcement-of-restrictions ctrl-action-traceability ctrl-revocation">Core controls (7)</a><small>Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation</small></th>
               <td><span class="status-badge is-req">Required</span></td>
               <td><span class="status-badge is-req">Required</span></td>
               <td><span class="status-badge is-req">Required</span></td>
@@ -1451,7 +1456,7 @@ if (mapView && typeof pop.showPopover === 'function') {
     let top = anchor.bottom + gap;
     if (top + height > innerHeight - gap && anchor.top - height - gap >= gap) top = anchor.top - height - gap;
     top = Math.max(gap, Math.min(top, innerHeight - height - gap));
-    const left = Math.max(gap, Math.min(anchor.left, innerWidth - width - gap));
+    const left = Math.max(gap, Math.min(anchor.left, document.documentElement.clientWidth - width - gap));
     pop.style.top = `${top}px`;
     pop.style.left = `${left}px`;
   };
@@ -1549,12 +1554,19 @@ function showStep(pane) {
 
 let highlightTimer = null;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clearControlHighlights = () => {
+  clearTimeout(highlightTimer);
+  for (const row of document.querySelectorAll('.mandatory-controls .is-highlighted, .mandatory-controls .is-group-highlighted')) {
+    row.classList.remove('is-highlighted', 'is-group-highlighted');
+  }
+};
 const highlightControls = (rows) => {
   const validRows = rows.filter((row) => row?.matches?.('.mandatory-controls tbody tr'));
   if (!validRows.length) return;
-  clearTimeout(highlightTimer);
-  for (const prev of document.querySelectorAll('.mandatory-controls tbody tr.is-highlighted')) {
-    prev.classList.remove('is-highlighted');
+  clearControlHighlights();
+  if (validRows.length > 1) {
+    for (const row of validRows) row.classList.add('is-group-highlighted');
+    return;
   }
   void validRows[0].offsetWidth;
   for (const row of validRows) row.classList.add('is-highlighted');
@@ -1562,6 +1574,10 @@ const highlightControls = (rows) => {
     for (const row of validRows) row.classList.remove('is-highlighted');
   }, 3300);
 };
+
+function groupControls(link) {
+  return link.dataset.highlight.split(/\s+/).map((id) => document.getElementById(id)).filter(Boolean);
+}
 
 function revealControls(targets, scroll) {
   if (!targets.length) return;
@@ -1588,7 +1604,12 @@ function revealTarget(scroll) {
   else if (mapView) showStep(null);
   else if (!hash) showStep(panes[0]);
 
+  clearControlHighlights();
   if (!target) return;
+  if (target.dataset.highlight) {
+    revealControls(groupControls(target), scroll);
+    return;
+  }
   if (target.matches('.mandatory-controls tbody tr')) {
     revealControls([target], scroll);
     return;
@@ -1625,12 +1646,9 @@ document.addEventListener('click', (event) => {
   if (hashLink && !hashLink.hasAttribute('data-step')) {
     const target = document.getElementById(hashLink.hash.slice(1));
     if (target) {
-      const highlightIds = hashLink.dataset.highlight ? hashLink.dataset.highlight.split(/\s+/).filter(Boolean) : [];
-      if (highlightIds.length || target.matches('.mandatory-controls tbody tr')) {
+      if (hashLink.dataset.highlight || target.matches('.mandatory-controls tbody tr')) {
         event.preventDefault();
-        const targets = highlightIds.length
-          ? highlightIds.map((id) => document.getElementById(id)).filter(Boolean)
-          : [target];
+        const targets = hashLink.dataset.highlight ? groupControls(hashLink) : [target];
         if (location.hash !== hashLink.hash) history.pushState(null, '', hashLink.hash);
         revealControls(targets, true);
         return;
