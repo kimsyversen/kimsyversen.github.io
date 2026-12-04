@@ -36,33 +36,12 @@ h3{font-size:1.3rem;line-height:1.25}
 h4{font-size:1.04rem}
 p+p,p+ul,ul+p,dl+p,table+p{margin-top:.8rem}
 ol,ul{padding-left:1.35rem}
-.flow{
-  padding:clamp(1rem,3vw,2.2rem);
-  background:linear-gradient(120deg,#1b3b34,var(--dark) 63%);
-  color:var(--white);border-radius:1.15rem;
-}
-.flow-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.flow{padding:1.1rem 0 0;border-top:1px solid var(--line)}
+.flow-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;flex-wrap:wrap;margin-bottom:.65rem}
 .flow h2{font-size:clamp(1.75rem,3vw,2.65rem)}
-.flow .steps a:focus-visible{outline-color:var(--mint)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem;list-style:none;margin:0 0 1.25rem;padding:0}
-.steps li{position:relative;min-width:0}
-.steps li:not(:last-child)::after{
-  content:"";position:absolute;top:50%;translate:0 -50%;left:calc(100% + .24rem);width:1.05rem;height:.55rem;
-  clip-path:polygon(0 41%,68% 41%,68% 0,100% 50%,68% 100%,68% 59%,0 59%);
-  background-color:var(--mint);opacity:.7;pointer-events:none;
-}
-.steps a{
-  display:grid;grid-template-rows:auto 1fr;gap:.65rem;height:100%;min-height:5.65rem;
-  padding:.8rem .9rem;border:1px solid var(--dark-line);border-radius:.66rem;
-  background:#24433c;color:var(--white);text-decoration:none;
-  transition:background .17s,border-color .17s;
-}
-.steps a:hover{border-color:var(--mint);background:#30574c}
-.steps a[aria-current="step"]{background:var(--mint);border-color:var(--mint);color:#162b29}
 .step-number{font:650 .82rem/1.2 var(--mono);letter-spacing:.08em}
-.step-name{font-weight:700;line-height:1.25}
 .pane{
-  background:var(--white);color:var(--ink);border-radius:.8rem;padding:clamp(1rem,3vw,2.15rem);
+  background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:.8rem;margin-top:1.2rem;padding:clamp(1rem,3vw,2.15rem);
   display:grid;grid-template-columns:minmax(10rem,.83fr) minmax(0,2.25fr);gap:clamp(1rem,3.5vw,2.7rem)
 }
 .pane:not([hidden]) ~ .pane:not([hidden]){margin-top:1rem}
@@ -170,6 +149,10 @@ summary{cursor:pointer;padding:.75rem .9rem;color:var(--green);font-weight:650;o
 summary:hover{background:#edf3e9}
 details[open]>summary{background:#edf3e9;border-bottom:1px solid var(--line)}
 .details-content{padding:.7rem .85rem .85rem}
+.mandatory-group{border-color:#dde5de;border-radius:.45rem;margin:.45rem 0}
+.mandatory-group>summary{padding:.6rem .8rem;background:var(--paper);font-size:.94rem}
+.mandatory-group>summary:hover,.mandatory-group[open]>summary{background:#edf3e9}
+.mandatory-group[open]{border-left:3px solid var(--green)}
 .execution{margin:.65rem 0;padding:0;list-style:none;counter-reset:task}
 .execution>li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line);counter-increment:task}
 .execution>li::before{content:counter(task,decimal-leading-zero);align-self:start;background:#e7f0e5;border-radius:.3rem;padding:.25rem .3rem;color:var(--green);font:700 .79rem var(--mono);text-align:center}
@@ -182,14 +165,11 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .skip{position:absolute;left:1rem;top:1rem;translate:0 -200%;z-index:1;background:var(--white);padding:.6rem}
 .skip:focus{translate:0}
 
-.map-view .wrap{width:min(1510px,calc(100% - clamp(28px,6.7vw,100px)))}
-.map-view .document-grid,.map-view footer{width:min(1220px,100%);margin-inline:auto}
-.map-view .hero{padding-block:clamp(1.5rem,2.5vw,2.15rem) 1.25rem}
-.map-view h1{font-size:clamp(2.45rem,5vw,4.6rem)}
-.map-view .hero-copy{margin-top:.75rem}
-.map-view .flow{background:none;color:var(--ink);padding:1.1rem 0 0;border-top:1px solid var(--line);border-radius:0}
-.map-view .flow-head{margin-bottom:.65rem}
-.map-view .pane{margin-top:1.2rem;border:1px solid var(--line)}
+.wrap{width:min(1510px,calc(100% - clamp(28px,6.7vw,100px)));margin-inline:auto}
+.document-grid,footer{width:min(1220px,100%);margin-inline:auto}
+.hero{padding-block:clamp(1.5rem,2.5vw,2.15rem) 1.25rem}
+h1{font-size:clamp(2.45rem,5vw,4.6rem)}
+.hero-copy{margin-top:.75rem}
 .workflow-map{
   --map-gap:clamp(1.2rem,2vw,2rem);
   --half-card:calc((100% - 4 * var(--map-gap)) / 10);
@@ -197,22 +177,32 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 }
 .workflow-map :focus-visible{outline-color:var(--green)}
 .map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
-.map-steps{margin:0;padding:0;list-style:none}
+.map-steps{position:relative;z-index:1;align-items:start;margin:0;padding:0;list-style:none}
 .map-card{
-  position:relative;display:flex;flex-direction:column;min-width:0;
+  --card-pad:clamp(.65rem,1.15vw,1.15rem);
+  position:relative;display:flex;flex-direction:column;min-width:0;min-height:32rem;
   background:var(--white);border:1px solid var(--line);
-  border-radius:.65rem;padding:clamp(.65rem,1.15vw,1.15rem);
+  border-radius:.65rem;padding:var(--card-pad);
+}
+.map-card:not(:last-child)::after{
+  content:"";position:absolute;top:2.2rem;left:100%;width:calc(var(--map-gap) + 1px);height:.55rem;
+  background:var(--muted);opacity:.65;
+  clip-path:polygon(0 44%,74% 44%,74% 0,100% 50%,74% 100%,74% 56%,0 56%);
+  pointer-events:none;
 }
 .map-card:nth-child(3)::before{
   content:"";position:absolute;top:100%;left:50%;translate:-50% 0;
-  border:4px solid transparent;border-bottom-color:var(--muted);border-top:0;
+  border:4px solid transparent;border-bottom-color:var(--muted);border-top:0;pointer-events:none;
 }
 .stage-body{display:flex;flex:1;flex-direction:column}
-.map-card-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:.55rem}
-.map-number{color:var(--muted);font:500 .76rem/1 var(--mono)}
+.map-card-head{
+  display:grid;grid-template-columns:auto 1fr;align-items:baseline;align-content:start;column-gap:.55rem;
+  min-height:6.95rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);
+}
+.map-number{color:var(--muted);font:600 .76rem/1 var(--mono)}
 .map-card h3{font-size:clamp(1.08rem,1.48vw,1.43rem);letter-spacing:-.025em;overflow-wrap:anywhere}
-.map-owner{grid-column:2;margin:.2rem 0 .55rem;color:var(--muted);font-size:.82rem;line-height:1.4}
-.handoff{margin:.4rem 0 .65rem;font-size:.9rem;line-height:1.45}
+.map-owner{grid-column:2;margin:.2rem 0 0;color:var(--muted);font-size:.82rem;line-height:1.35}
+.handoff{margin:.4rem 0 .7rem;font-size:.88rem;line-height:1.45}
 .map-actions{flex:1;display:flex;flex-direction:column;padding-block:.32rem .5rem}
 .map-action{flex:none;margin:0;border:0;border-bottom:1px solid #e8ede6;border-radius:0;background:transparent}
 .map-action:last-child{border-bottom:0}
@@ -283,9 +273,17 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 }
 .term-pop-close:hover{background:var(--paper);color:var(--ink)}
 #term-pop-body{font-size:.88rem;line-height:1.5;color:var(--ink)}
-.catalog-shortcut{align-self:flex-start;margin:.4rem 0 .65rem;font-size:.9rem}
-.map-outcome{align-self:flex-start;padding-block:.3rem;color:var(--green);font-size:.86rem;font-weight:600}
-.map-outcome[aria-current="step"]{text-decoration-thickness:2px}
+.catalog-shortcut{align-self:flex-start;margin:.4rem 0 .7rem;font-size:.86rem}
+.map-outcome{
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+  margin:.15rem calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad));
+  padding:.62rem var(--card-pad);border-top:1px solid var(--line);border-radius:0 0 .62rem .62rem;
+  background:#f3f6f0;color:var(--green);font-size:.83rem;font-weight:650;text-decoration:none;
+  transition:background .15s;
+}
+.map-outcome::after{content:"→";flex:none}
+.map-outcome:hover{background:#e7f0e5;text-decoration:none}
+.map-outcome[aria-current="step"]{background:#e7f0e5;text-decoration:underline}
 .map-route{
   position:relative;width:fit-content;max-width:min(100%,38rem);margin:0 auto;
   border-color:var(--line);background:var(--paper);
@@ -309,18 +307,33 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .route-table .is-skipped{border:1px dashed #a7b6ae;color:var(--muted)}
 .map-branches{position:relative;z-index:0;padding:1.15rem 0 .1rem}
 .map-branches::before{
-  content:"";position:absolute;inset:0 var(--half-card) 1.18rem calc(50% - 1px);
+  content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
   border:1px dashed var(--muted);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
+}
+.map-stop{
+  grid-column:4;margin:.3rem 0 .65rem;position:relative;
+  border-color:#dfb8aa;background:#faf0ec;
+}
+.map-stop summary{color:#8c3422}
+.map-stop summary::after{color:#8c3422}
+.map-stop summary:hover,.map-stop[open]>summary{color:#8c3422}
+.map-stop::before{
+  content:"";position:absolute;bottom:calc(100% + 4px);left:1.2rem;width:1.5px;height:24rem;
+  background:#b46a5a;pointer-events:none;
+}
+.map-stop::after{
+  content:"";position:absolute;bottom:100%;left:.98rem;
+  border:4.5px solid transparent;border-top-color:#b46a5a;border-bottom:0;pointer-events:none;
 }
 .map-return{grid-column:3/6}
 .map-branches a{font-weight:700}
 
 @media(max-width:1080px){
-  .map-view .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
+  .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
   .map-steps,.map-branches{display:block}
-  .map-card{padding:.6rem .8rem}
+  .map-card{--card-pad:.75rem;min-height:0}
   .map-card+.map-card{margin-top:.35rem}
-  .map-card-head{position:relative;grid-template-columns:auto 1fr auto}
+  .map-card-head{position:relative;grid-template-columns:auto 1fr auto;min-height:0;padding-bottom:0;border-bottom:0}
   .map-card h3{font-size:1.13rem}
   .map-owner{margin:.1rem 0 0}
   .stage-toggle::before{content:"";position:absolute;inset:0}
@@ -331,26 +344,18 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .stage-body{margin-top:.6rem;border-top:1px solid var(--line)}
   .map-action summary{font-size:.93rem}
   .map-action small,.map-action p,.map-route p,.map-outcome{font-size:.85rem}
-  .map-card:nth-child(3)::before,.map-branches::before{display:none}
+  .map-card:not(:last-child)::after,.map-card:nth-child(3)::before,.map-branches::before,.map-stop::before,.map-stop::after{display:none}
   .map-branches{padding-top:.85rem}
+  .map-stop{margin:0 0 .5rem}
   .map-route{width:auto;max-width:none}
 }
-@media(max-width:850px){
-  .steps{gap:1rem}
-  .steps li:not(:last-child)::after{left:calc(100% + .12rem);width:.72rem}
-  .steps a{padding:.65rem}
-}
 @media(max-width:640px){
-  .map-card{padding:.45rem .65rem}
+  .map-card{--card-pad:.6rem}
   .mast{padding-block:.65rem;gap:.4rem}
   .mast nav{gap:.3rem .75rem}
   .mast nav a{font-size:.82rem;padding-block:.2rem}
-  .map-view .hero{padding-block:1rem}
-  .map-view .flow{padding-top:.8rem}
-  .steps{display:block;margin-bottom:1rem}
-  .steps li+li{margin-top:.38rem}
-  .steps li:not(:last-child)::after{display:none}
-  .steps a{grid-template-columns:2.2rem minmax(0,1fr);grid-template-rows:auto;min-height:2.65rem;align-items:center;gap:.4rem;padding:.4rem .65rem}
+  .hero{padding-block:1rem}
+  .flow{padding-top:.8rem}
   .pane{grid-template-columns:minmax(0,1fr);gap:.85rem}
   .pane-meta{border-right:0;border-bottom:1px solid var(--line);padding:0 0 .4rem}
   .pane dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.45rem}
@@ -369,15 +374,15 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .mandatory-controls tbody tr.is-highlighted>th{box-shadow:inset 4px 0 0 var(--green)}
 }
 @media print{
-  .wrap,.map-view .wrap{width:auto}
+  .wrap{width:auto}
   .flow,.pane,.reference{color:#000;background:#fff;border:0;padding:.5rem 0}
   .flow h2{color:#000}
   .pane[hidden]{display:grid!important}
   .pane{display:block!important;border-top:1px solid #999;border-radius:0}
   .pane-meta{border:0;padding:0}
   .pane dl{display:flex;gap:1.4rem}
-  .map-view .panes[hidden]{display:block!important}
-  .mast,.steps,.pane-nav,.workflow-map,.action-pop,.term-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
+  .panes[hidden]{display:block!important}
+  .mast,.pane-nav,.workflow-map,.action-pop,.term-pop,.control-toolbar,.filter-summary,.bulk-toggle,footer a{display:none!important}
   .term-btn{text-decoration:none}
   .mandatory-group[hidden]{display:block!important}
   .mandatory-controls tr[hidden]{display:table-row!important}
@@ -398,7 +403,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 @media print{h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{display:none}}
 </style>
 </head>
-<body id="top" class="map-view">
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header>
@@ -413,7 +418,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </div>
     <div class="hero">
       <h1>MCP Governance and Assessment Process</h1>
-      <p class="hero-copy">Decide who may use a Model Context Protocol (MCP) server, what it may access and who approves it. <a href="#github-issue-creation-with-restricted-approval">See the GitHub approval example</a>.</p>
+      <p class="hero-copy">Decide who may use a Model Context Protocol (MCP) server, what it may access and who approves it.</p>
     </div>
   </header>
   <main id="main">
@@ -421,15 +426,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       <div class="flow-head">
         <h2 id="process-overview"><a class="sec-link" href="#process-overview">Process overview</a></h2>
       </div>
-      <nav aria-label="Intake steps" id="intake-steps" tabindex="-1" hidden>
-        <ol class="steps">
-          <li><a href="#step-1-request" data-step><span class="step-number">01</span><span class="step-name">Request</span></a></li>
-          <li><a href="#step-2-classify" data-step><span class="step-number">02</span><span class="step-name">Classify</span></a></li>
-          <li><a href="#step-3-assess" data-step><span class="step-number">03</span><span class="step-name">Assess</span></a></li>
-          <li><a href="#step-4-approve" data-step><span class="step-number">04</span><span class="step-name">Approve</span></a></li>
-          <li><a href="#step-5-enable-and-monitor" data-step><span class="step-number">05</span><span class="step-name">Enable and monitor</span></a></li>
-        </ol>
-      </nav>
       <div class="workflow-map" id="workflow-map" tabindex="-1">
         <ol class="map-steps" role="list" aria-label="Intake workflow">
           <li class="map-card">
@@ -454,7 +450,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>For example, request permission to read repositories and create issues, and name the team manager as the owner.</p>
                 </details>
               </div>
-              <a class="catalog-shortcut" href="#map-reuse">Already in the catalog?</a>
+              <a class="catalog-shortcut" href="#map-reuse">Server already approved?</a>
               <a class="map-outcome" href="#step-1-request" data-step>View example request</a>
             </div>
           </li>
@@ -564,6 +560,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </li>
         </ol>
         <div class="map-branches">
+          <details class="map-route map-stop" id="map-rejected">
+            <summary>04 → Rejected</summary>
+            <p>Record the decision and keep access disabled if the risk is unacceptable or an applicable mandatory control fails or lacks sufficient evidence.</p>
+          </details>
           <details class="map-route map-return" id="map-reassessment">
             <summary>Reassess after a material change</summary>
             <p>If deployment or risk inputs change, <a href="#map-classify">return to Classify</a> first. In every case, <a href="#map-assess">repeat the affected assessment checks</a>, retain the updated evidence and <a href="#map-approve">obtain a new decision</a> before enabling changed or suspended access.</p>
@@ -581,7 +581,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p>Check the Approved MCP Catalog first. <a href="#map-reuse">Server already in the catalog?</a> Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
+          <p>Check the Approved MCP Catalog first. <a href="#map-reuse">Server already approved?</a> Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Request field</th><th scope="col">Example request for GitHub issue management</th></tr></thead>
           <tbody>
@@ -1238,7 +1238,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Assessment context</th><td>On 29 Nov 2026, reviewer A checked one example-server v1.2 executable with test verifier v1.0 in SHA-256 mode.</td></tr>
         </tbody>
       </table></div>
-        <p>For an example of evidence supporting an approval restriction, see <a href="#github-issue-creation-with-restricted-approval">the GitHub issue handoff</a>. Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
+        <p>Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
         <p>Keep the supporting evidence with the decision, protect sensitive information and exclude raw credentials from reports. When the integration is reassessed, keep the updated evidence with the new decision.</p>
         </section>
       </section>
@@ -1285,7 +1285,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <p id="term-pop-body"></p>
 </div>
 <script>
-const mapView = new URLSearchParams(location.search).get('view') !== 'detail';
 const bindBulkToggle = (buttonId, selector, expandLabel, collapseLabel) => {
   const button = document.getElementById(buttonId);
   const items = [...document.querySelectorAll(selector)];
@@ -1439,21 +1438,10 @@ if (mandatoryToolbar && deployButtons.length) {
   }
   bridgeProfiles.addEventListener('change', () => applyMandatoryFilter('bridge'));
 }
-const stepLinks = Array.from(document.querySelectorAll(mapView ? '.map-outcome' : '.steps a'));
+const stepLinks = Array.from(document.querySelectorAll('.map-outcome'));
 const panes = Array.from(document.querySelectorAll('.pane'));
 const paneGroup = document.querySelector('.panes');
-const stepNav = document.getElementById('intake-steps');
 const workflowMap = document.getElementById('workflow-map');
-const narrow = matchMedia('(max-width: 640px)');
-
-if (!mapView) {
-  document.body.classList.remove('map-view');
-  stepNav.hidden = false;
-  workflowMap.hidden = true;
-}
-for (const link of document.querySelectorAll('.pane-nav a:first-child')) {
-  link.href = mapView ? '#workflow-map' : '#intake-steps';
-}
 
 const stackedMap = matchMedia('(max-width: 1080px)');
 for (const toggle of workflowMap.querySelectorAll('.stage-toggle')) {
@@ -1471,7 +1459,7 @@ for (const toggle of workflowMap.querySelectorAll('.stage-toggle')) {
 }
 
 const pop = document.getElementById('action-pop');
-if (mapView && typeof pop.showPopover === 'function') {
+if (typeof pop.showPopover === 'function') {
   const popStage = pop.querySelector('.action-pop-stage');
   const popTitle = document.getElementById('action-pop-title');
   const popMeta = pop.querySelector('.action-pop-meta');
@@ -1620,12 +1608,9 @@ function revealControls(targets, scroll) {
 function revealTarget(scroll) {
   const hash = location.hash.slice(1);
   if (hash === 'bridge-checklist') applyMandatoryFilter('bridge');
-  let target = document.getElementById(hash);
-  if (mapView && target === stepNav) target = workflowMap;
+  const target = document.getElementById(hash);
   const pane = target?.closest('.pane');
-  if (pane) showStep(pane);
-  else if (mapView) showStep(null);
-  else if (!hash) showStep(panes[0]);
+  showStep(pane || null);
 
   clearControlHighlights();
   if (!target) return;
@@ -1646,7 +1631,6 @@ function revealTarget(scroll) {
   if (scroll) target.scrollIntoView();
 }
 
-if (!mapView) showStep(panes[0]);
 revealTarget(Boolean(location.hash));
 window.addEventListener('hashchange', () => revealTarget(true));
 
@@ -1690,10 +1674,8 @@ document.querySelector('.flow').addEventListener('click', (event) => {
   event.preventDefault();
   showStep(pane);
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  if (mapView || narrow.matches || event.detail === 0 || link.closest('.pane')) {
-    pane.querySelector('h3').focus({preventScroll:true});
-    pane.scrollIntoView();
-  }
+  pane.querySelector('h3').focus({preventScroll:true});
+  pane.scrollIntoView();
 });
 
 const termPop = document.getElementById('term-pop');
