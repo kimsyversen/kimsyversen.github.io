@@ -116,6 +116,8 @@ tbody tr:nth-child(even){background:#f3f6ef}
 @keyframes control-accent-fade{0%,28%{box-shadow:inset 4px 0 0 var(--green)}100%{box-shadow:inset 4px 0 0 transparent}}
 .mandatory-controls tbody tr.is-highlighted>*{animation:control-fade 3.2s ease-out forwards}
 .mandatory-controls tbody tr.is-highlighted>th{animation:control-fade 3.2s ease-out forwards,control-accent-fade 3.2s ease-out forwards}
+.mandatory-controls tbody tr.is-group-highlighted>*{background:#dff6b8}
+.mandatory-controls tbody tr.is-group-highlighted>th{box-shadow:inset 4px 0 0 var(--green)}
 .mandatory-controls tbody tr.is-first-visible>*{border-top:0}
 .control-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:.85rem 0 .45rem}
 .details-content>.control-toolbar{margin-top:.1rem}
@@ -824,7 +826,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tbody>
             <tr class="matrix-section"><th colspan="5" scope="colgroup">Required by deployment</th></tr>
             <tr>
-              <th scope="row"><a href="#ctrl-caller-access" data-highlight="ctrl-caller-access ctrl-access-limits ctrl-resource-limits-and-secure-failure ctrl-publisher-or-operator-identity ctrl-enforcement-of-restrictions ctrl-action-traceability ctrl-revocation">Core controls (7)</a><small>Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation</small></th>
+              <th scope="row"><a id="core-controls" href="#core-controls" data-highlight="ctrl-caller-access ctrl-access-limits ctrl-resource-limits-and-secure-failure ctrl-publisher-or-operator-identity ctrl-enforcement-of-restrictions ctrl-action-traceability ctrl-revocation">Core controls (7)</a><small>Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation</small></th>
               <td><span class="status-badge is-req">Required</span></td>
               <td><span class="status-badge is-req">Required</span></td>
               <td><span class="status-badge is-req">Required</span></td>
@@ -1552,12 +1554,19 @@ function showStep(pane) {
 
 let highlightTimer = null;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clearControlHighlights = () => {
+  clearTimeout(highlightTimer);
+  for (const row of document.querySelectorAll('.mandatory-controls .is-highlighted, .mandatory-controls .is-group-highlighted')) {
+    row.classList.remove('is-highlighted', 'is-group-highlighted');
+  }
+};
 const highlightControls = (rows) => {
   const validRows = rows.filter((row) => row?.matches?.('.mandatory-controls tbody tr'));
   if (!validRows.length) return;
-  clearTimeout(highlightTimer);
-  for (const prev of document.querySelectorAll('.mandatory-controls tbody tr.is-highlighted')) {
-    prev.classList.remove('is-highlighted');
+  clearControlHighlights();
+  if (validRows.length > 1) {
+    for (const row of validRows) row.classList.add('is-group-highlighted');
+    return;
   }
   void validRows[0].offsetWidth;
   for (const row of validRows) row.classList.add('is-highlighted');
@@ -1565,6 +1574,10 @@ const highlightControls = (rows) => {
     for (const row of validRows) row.classList.remove('is-highlighted');
   }, 3300);
 };
+
+function groupControls(link) {
+  return link.dataset.highlight.split(/\s+/).map((id) => document.getElementById(id)).filter(Boolean);
+}
 
 function revealControls(targets, scroll) {
   if (!targets.length) return;
@@ -1591,7 +1604,12 @@ function revealTarget(scroll) {
   else if (mapView) showStep(null);
   else if (!hash) showStep(panes[0]);
 
+  clearControlHighlights();
   if (!target) return;
+  if (target.dataset.highlight) {
+    revealControls(groupControls(target), scroll);
+    return;
+  }
   if (target.matches('.mandatory-controls tbody tr')) {
     revealControls([target], scroll);
     return;
@@ -1628,12 +1646,9 @@ document.addEventListener('click', (event) => {
   if (hashLink && !hashLink.hasAttribute('data-step')) {
     const target = document.getElementById(hashLink.hash.slice(1));
     if (target) {
-      const highlightIds = hashLink.dataset.highlight ? hashLink.dataset.highlight.split(/\s+/).filter(Boolean) : [];
-      if (highlightIds.length || target.matches('.mandatory-controls tbody tr')) {
+      if (hashLink.dataset.highlight || target.matches('.mandatory-controls tbody tr')) {
         event.preventDefault();
-        const targets = highlightIds.length
-          ? highlightIds.map((id) => document.getElementById(id)).filter(Boolean)
-          : [target];
+        const targets = hashLink.dataset.highlight ? groupControls(hashLink) : [target];
         if (location.hash !== hashLink.hash) history.pushState(null, '', hashLink.hash);
         revealControls(targets, true);
         return;
