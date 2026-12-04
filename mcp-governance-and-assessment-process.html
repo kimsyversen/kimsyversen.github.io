@@ -194,7 +194,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   --loop:#744b80;
   --reuse:#1c6450;
 }
-.map-steps,.map-branches,.map-reuse-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
+.map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
 .map-steps{position:relative;z-index:1;align-items:start;margin:0;padding:0;list-style:none}
 .map-card{
   --accent:#8b4120;--tint:#f7e9de;
@@ -207,10 +207,6 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-card:nth-child(3)::before{
   content:"";position:absolute;top:100%;left:50%;translate:-50% 0;
   border:4px solid transparent;border-bottom-color:var(--loop);border-top:0;pointer-events:none;
-}
-.map-card:nth-child(3) .map-card-head::before{
-  content:"";position:absolute;bottom:100%;left:50%;translate:-50% 0;
-  border:4.5px solid transparent;border-top-color:var(--reuse);border-bottom:0;pointer-events:none;
 }
 .map-card:nth-child(4){--accent:#765525;--tint:#f5eddb}
 .map-card:nth-child(5){--accent:#744b80;--tint:#f2eaf5}
@@ -323,33 +319,31 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--accent);font-size:.82rem}
 .map-route summary::after{right:.7rem;top:.55rem}
 .map-route p{padding:0 .75rem}
-.map-reuse-bar{position:relative;z-index:0;padding-bottom:1.15rem}
-.map-reuse-bar::before{
-  content:"";position:absolute;inset:1.18rem 50% -1rem calc(3 * var(--half-card) + var(--map-gap));
-  border:1px dashed var(--reuse);border-bottom:0;border-radius:.55rem .55rem 0 0;pointer-events:none;
-}
-.map-reuse{grid-column:2/4;z-index:1;--accent:var(--reuse);--tint:#e5f1e9;--route-line:#b6d2c5}
-.map-reuse a{font-weight:700}
-.map-branches{position:relative;z-index:0;padding-bottom:.1rem}
+.route-table{border-collapse:separate;border-spacing:.4rem;margin:.2rem -.4rem .6rem;width:calc(100% + .8rem);table-layout:fixed;font-size:.84rem}
+.route-table th,.route-table td{padding:.5rem .6rem;line-height:1.3;overflow-wrap:normal;vertical-align:middle}
+.route-table thead th{background:none;padding-block:0;color:var(--muted);font-size:.78rem;font-weight:650}
+.route-table thead th:first-child{width:22%;padding-left:0}
+.route-table thead span{font:700 .74rem/1 var(--mono);color:var(--ink);margin-right:.2rem}
+.route-table tbody tr+tr>*{border-top:0}
+.route-table tbody tr:nth-child(even){background:none}
+.route-table tbody th{padding-left:0;font-weight:650}
+.route-table tbody th small{display:block;margin-top:.12rem;color:var(--muted);font-size:.76rem;font-weight:400}
+.route-table td{border-radius:.4rem}
+.route-table .is-full{background:#f0f4ed}
+.route-table .is-changed{background:#e5f1e9;border:1px solid #b6d2c5;color:var(--reuse);font-weight:700}
+.route-table .is-changed a{color:inherit}
+.route-table .is-skipped{border:1px dashed #a7b6ae;color:var(--muted)}
+.map-branches{position:relative;z-index:0;padding:1.15rem 0 .1rem}
 .map-branches::before{
   content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
   border:1px dashed var(--loop);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
-}
-.map-stop{grid-column:4;margin:1.6rem 0 .65rem;position:relative;--accent:#923926;--tint:#faece6;--route-line:#dfb8aa}
-.map-stop::before{
-  content:"";position:absolute;bottom:calc(100% + 4px);left:1.22rem;width:2px;height:24rem;
-  background:var(--accent);pointer-events:none;
-}
-.map-stop::after{
-  content:"";position:absolute;bottom:100%;left:1rem;
-  border:4.5px solid transparent;border-top-color:var(--accent);border-bottom:0;pointer-events:none;
 }
 .map-return{grid-column:3/6;--accent:var(--loop);--tint:#f2eaf5;--route-line:#d4bddb}
 .map-branches a{font-weight:700}
 
 @media(max-width:1080px){
   .map-view .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
-  .map-steps,.map-branches,.map-reuse-bar{display:block}
+  .map-steps,.map-branches{display:block}
   .map-card{min-height:0;padding:.9rem 1rem}
   .map-card+.map-card{margin-top:1.4rem}
   .map-card-head{min-height:0}
@@ -357,10 +351,9 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .map-card:not(:last-child)::after{top:100%;left:50%;width:1.45rem;transform-origin:left center;transform:rotate(90deg);translate:0 -.32rem}
   .map-action :is(summary,button){font-size:.93rem}
   .map-action small,.map-action p,.map-route p,.map-outcome{font-size:.85rem}
-  .map-card:nth-child(3)::before,.map-card:nth-child(3) .map-card-head::before,.map-reuse-bar::before,.map-branches::before,.map-stop::before,.map-stop::after{display:none}
-  .map-reuse-bar{padding-bottom:.85rem}
+  .map-card:nth-child(3)::before,.map-branches::before{display:none}
+  .map-branches{padding-top:.85rem}
   .map-route{width:auto;max-width:none}
-  .map-stop{margin-top:.85rem}
 }
 @media(max-width:850px){
   .steps{gap:1rem}
@@ -377,6 +370,12 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .pane dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.45rem}
   .pane h3{margin-bottom:.7rem}
   .criteria{grid-template-columns:minmax(0,1fr)}
+  .route-table,.route-table tbody,.route-table tr{display:block;margin:0;width:auto}
+  .route-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .route-table tbody tr+tr{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+  .route-table tbody th{display:block;padding:0 0 .4rem}
+  .route-table td{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem;margin-top:.3rem}
+  .route-table td::before{content:attr(data-step);color:var(--muted);font-weight:650}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -446,13 +445,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </ol>
       </nav>
       <div class="workflow-map" id="workflow-map" tabindex="-1">
-        <div class="map-reuse-bar">
-          <details class="map-route map-reuse" id="map-reuse">
-            <summary>Server already approved? Assess the use case only</summary>
-            <p><strong>Server approval (once):</strong> approve the server itself once — who built or runs it, how it connects and how it checks identity — and add it to the Approved MCP Catalog.</p>
-            <p><strong>Use-case approval (per use):</strong> approve the users, data, permissions and combined tools for each use case. For a server already approved in the catalog, <a href="#map-assess">skip server checks at Assess</a> — or turn it on directly (self-service) at <a href="#map-enable">Enable and monitor</a> if a managed gateway enforces read-only, low-risk limits.</p>
-          </details>
-        </div>
         <ol class="map-steps" role="list" aria-label="Intake workflow">
           <li class="map-card">
             <header class="map-card-head">
@@ -506,8 +498,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </header>
             <div class="map-actions">
               <details class="map-action" data-detail="assess-scan">
-                <summary>Scan before running code<small>Reuse approved server checks or scan code</small></summary>
-                <p>Follow the <a href="#1-assessment-execution">assessment sequence</a>. If the server version or endpoint is already approved in the catalog, reuse its server checks and assess only the new use case.</p>
+                <summary>New server or new use case?<small>Approved servers need use-case checks only.</small></summary>
+                <p>For a new server, follow the <a href="#1-assessment-execution">assessment sequence</a> and scan code before running it. <a href="#map-reuse">Compare the routes</a>.</p>
               </details>
               <details class="map-action" data-detail="assess-domains">
                 <summary>Verify the four domains<small>Identity, permissions, provenance and change</small></summary>
@@ -566,10 +558,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </li>
         </ol>
         <div class="map-branches">
-          <details class="map-route map-stop" id="map-rejected">
-            <summary>04 → Rejected</summary>
-            <p>Record the decision and keep the integration disabled if the risks are unacceptable or an applicable mandatory control fails or lacks sufficient evidence.</p>
-          </details>
           <details class="map-route map-return" id="map-reassessment">
             <summary>Reassess after a material change</summary>
             <p>If deployment or risk inputs change, <a href="#map-classify">return to Classify</a> first. In every case, <a href="#map-assess">repeat the affected assessment checks</a>, retain the updated evidence and <a href="#map-approve">obtain a new decision</a> before enabling changed or suspended access.</p>
@@ -646,6 +634,45 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
+          <h4 data-for="assess-scan" id="map-reuse"><a class="sec-link" href="#map-reuse">New server or new use case?</a></h4>
+          <div data-for="assess-scan"><table class="route-table">
+            <thead>
+              <tr>
+                <th scope="col">Route</th>
+                <th scope="col"><span>01</span> Request</th>
+                <th scope="col"><span>02</span> Classify</th>
+                <th scope="col"><span>03</span> Assess</th>
+                <th scope="col"><span>04</span> Approve</th>
+                <th scope="col"><span>05</span> Enable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">New server<small>Not in the catalog</small></th>
+                <td class="is-full" data-step="Request">Full</td>
+                <td class="is-full" data-step="Classify">Full</td>
+                <td class="is-full" data-step="Assess">Server and use case</td>
+                <td class="is-full" data-step="Approve">Server and use case</td>
+                <td class="is-full" data-step="Enable">Add to catalog</td>
+              </tr>
+              <tr>
+                <th scope="row">Approved server<small>New use case</small></th>
+                <td class="is-full" data-step="Request">Note catalog entry</td>
+                <td class="is-full" data-step="Classify">Full</td>
+                <td class="is-changed" data-step="Assess"><a href="#map-assess">Use case only</a></td>
+                <td class="is-changed" data-step="Approve">Use case only</td>
+                <td class="is-full" data-step="Enable">Full</td>
+              </tr>
+              <tr>
+                <th scope="row">Approved server behind a managed gateway<small>Read-only, low risk</small></th>
+                <td class="is-full" data-step="Request">Note catalog entry</td>
+                <td class="is-full" data-step="Classify">Must be low risk</td>
+                <td class="is-skipped" data-step="Assess">Skipped</td>
+                <td class="is-skipped" data-step="Approve">Pre-approved</td>
+                <td class="is-changed" data-step="Enable"><a href="#map-enable">Self-service</a></td>
+              </tr>
+            </tbody>
+          </table></div>
           <p data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
