@@ -77,6 +77,8 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 
 ### New server or new use case?
 
+If a team reuses an approved GitHub server for a new task without checking which repositories it can access, the assistant could expose private issues to people outside the approved group.
+
 | Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
 |---|---|---|---|---|---|
 | New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
