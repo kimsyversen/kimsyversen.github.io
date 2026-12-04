@@ -200,7 +200,8 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-steps{margin:0;padding:0;list-style:none}
 .map-card{
   position:relative;display:flex;flex-direction:column;min-width:0;
-  padding-block:.95rem .8rem;border-top:1px solid var(--ink);
+  background:var(--white);border:1px solid var(--line);
+  border-radius:.65rem;padding:clamp(.65rem,1.15vw,1.15rem);
 }
 .map-card:nth-child(3)::before{
   content:"";position:absolute;top:100%;left:50%;translate:-50% 0;
@@ -284,8 +285,8 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 @media(max-width:1080px){
   .map-view .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
   .map-steps,.map-branches{display:block}
-  .map-card{padding:.65rem 0;border-color:var(--line)}
-  .map-card:last-child{border-bottom:1px solid var(--line)}
+  .map-card{padding:.6rem .8rem}
+  .map-card+.map-card{margin-top:.35rem}
   .map-card-head{position:relative;grid-template-columns:auto 1fr auto}
   .map-card h3{font-size:1.13rem}
   .map-owner{margin:.1rem 0 0}
@@ -307,6 +308,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
   .steps a{padding:.65rem}
 }
 @media(max-width:640px){
+  .map-card{padding:.45rem .65rem}
   .mast{padding-block:.65rem;gap:.4rem}
   .mast nav{gap:.3rem .75rem}
   .mast nav a{font-size:.82rem;padding-block:.2rem}
