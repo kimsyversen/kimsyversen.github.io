@@ -2,6 +2,10 @@
 
 Source review updated 3 December 2026.
 
+### Route wording, 4 December 2026
+
+Checked the action in each route cell against the five process steps. The self-service conditions below the table retain the existing eligibility rules.
+
 ### Reader clarity review, 4 December 2026
 
 Confirmed the MCP definition against the [official introduction](https://modelcontextprotocol.io/docs/getting-started/intro). The GitHub request and restricted approval are illustrative. Checked the self-service conditions against the recorded approval policy and the pending and rejected outcomes against the existing assessment and approval rules.

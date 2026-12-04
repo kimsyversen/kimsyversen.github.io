@@ -79,9 +79,11 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 
 | Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
 |---|---|---|---|---|---|
-| New server (not in the catalog) | Full | Full | Server and use case | Server and use case | Add to catalog |
-| Approved server (new use case) | Note catalog entry | Full | Use case only | Use case only | Full |
-| Approved server behind a managed gateway or host | Note catalog entry | Low risk only. The gateway or host enforces read-only access within the user’s own permissions and prevents untrusted input from being combined with tools that write or send data out. | Skipped | Pre-approved | Self-service |
+| New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
+| Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | Assess the new use | Decide whether to approve this use | Check setup, update catalog and enable |
+| Approved server, self-service | Link the catalog entry | Confirm self-service conditions | No new assessment needed | Existing approval covers this use | Enable through the gateway or host |
+
+**Self-service conditions.** The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
 
 Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.
 

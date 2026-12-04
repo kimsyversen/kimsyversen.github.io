@@ -649,30 +649,31 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tbody>
               <tr>
                 <th scope="row">New server<small>Not in the catalog</small></th>
-                <td class="is-full" data-step="Request">Full</td>
-                <td class="is-full" data-step="Classify">Full</td>
-                <td class="is-full" data-step="Assess">Server and use case</td>
-                <td class="is-full" data-step="Approve">Server and use case</td>
-                <td class="is-full" data-step="Enable">Add to catalog</td>
+                <td class="is-full" data-step="Request">Submit a request</td>
+                <td class="is-full" data-step="Classify">Record deployment and risk level</td>
+                <td class="is-full" data-step="Assess">Assess the server and its use</td>
+                <td class="is-full" data-step="Approve">Decide whether to approve both</td>
+                <td class="is-full" data-step="Enable">Check setup, add to catalog and enable</td>
               </tr>
               <tr>
                 <th scope="row">Approved server<small>New use case</small></th>
-                <td class="is-full" data-step="Request">Note catalog entry</td>
-                <td class="is-full" data-step="Classify">Full</td>
-                <td class="is-changed" data-step="Assess"><a href="#map-assess">Use case only</a></td>
-                <td class="is-changed" data-step="Approve">Use case only</td>
-                <td class="is-full" data-step="Enable">Full</td>
+                <td class="is-full" data-step="Request">Describe the new use and link the catalog entry</td>
+                <td class="is-full" data-step="Classify">Record deployment and risk for this use</td>
+                <td class="is-changed" data-step="Assess"><a href="#map-assess">Assess the new use</a></td>
+                <td class="is-changed" data-step="Approve">Decide whether to approve this use</td>
+                <td class="is-full" data-step="Enable">Check setup, update catalog and enable</td>
               </tr>
               <tr>
-                <th scope="row">Approved server behind a managed gateway or host</th>
-                <td class="is-full" data-step="Request">Note catalog entry</td>
-                <td class="is-full" data-step="Classify">Low risk only. The gateway or host enforces read-only access within the user’s own permissions and prevents untrusted input from being combined with tools that write or send data out.</td>
-                <td class="is-skipped" data-step="Assess">Skipped</td>
-                <td class="is-skipped" data-step="Approve">Pre-approved</td>
-                <td class="is-changed" data-step="Enable"><a href="#map-enable">Self-service</a></td>
+                <th scope="row">Approved server<small>Self-service</small></th>
+                <td class="is-full" data-step="Request">Link the catalog entry</td>
+                <td class="is-full" data-step="Classify">Confirm self-service conditions</td>
+                <td class="is-skipped" data-step="Assess">No new assessment needed</td>
+                <td class="is-skipped" data-step="Approve">Existing approval covers this use</td>
+                <td class="is-changed" data-step="Enable"><a href="#map-enable">Enable through the gateway or host</a></td>
               </tr>
             </tbody>
           </table></div>
+          <p data-for="assess-scan"><strong>Self-service conditions.</strong> The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
           <p data-for="assess-scan">Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.</p>
           <p data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
