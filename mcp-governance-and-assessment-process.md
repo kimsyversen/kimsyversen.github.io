@@ -21,7 +21,7 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 
 ## Step 1 - Request
 
-Check the Approved MCP Catalog first. [Server already in the catalog?](#map-reuse) Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
+Check the Approved MCP Catalog first. [Server already approved?](#map-reuse) Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
 | Request field | Example request for GitHub issue management |
 |---|---|
@@ -441,7 +441,7 @@ Record gaps in [recommended controls](#recommended-controls) separately as findi
 | Evidence | Artifact verification report containing the calculated and approved digests. |
 | Assessment context | On 29 Nov 2026, reviewer A checked one example-server v1.2 executable with test verifier v1.0 in SHA-256 mode. |
 
-For an example of evidence supporting an approval restriction, see [the GitHub issue handoff](#github-issue-creation-with-restricted-approval). Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.
+Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.
 
 Keep the supporting evidence with the decision, protect sensitive information and exclude raw credentials from reports. When the integration is reassessed, keep the updated evidence with the new decision.
 
