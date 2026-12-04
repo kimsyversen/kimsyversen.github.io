@@ -244,7 +244,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin
 .map-action p,.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
 .action-pop{
   --accent:var(--green);--tint:#e7f0e5;
-  position:fixed;inset:auto;margin:0;width:min(46rem,calc(100vw - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
+  position:fixed;inset:auto;margin:0;width:min(72rem,calc(100% - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
   padding:1rem 1.15rem 1.15rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white);color:var(--ink);
   box-shadow:0 10px 32px #162b2924,0 1px 3px #162b291a;
 }
@@ -1453,7 +1453,7 @@ if (mapView && typeof pop.showPopover === 'function') {
     let top = anchor.bottom + gap;
     if (top + height > innerHeight - gap && anchor.top - height - gap >= gap) top = anchor.top - height - gap;
     top = Math.max(gap, Math.min(top, innerHeight - height - gap));
-    const left = Math.max(gap, Math.min(anchor.left, innerWidth - width - gap));
+    const left = Math.max(gap, Math.min(anchor.left, document.documentElement.clientWidth - width - gap));
     pop.style.top = `${top}px`;
     pop.style.left = `${left}px`;
   };
