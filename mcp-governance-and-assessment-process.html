@@ -457,7 +457,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="map-actions">
               <details class="map-action" data-detail="request-name">
                 <summary>Name the server<small>Catalog check, server name and link</small></summary>
-                <p>Check the Approved MCP Catalog first. If the server is already listed, note that you are requesting a new use case; otherwise include a link to the server or package.</p>
+                <p>Check the Approved MCP Catalog first. <a href="#map-reuse">Server already in the catalog?</a> For a new server, include a link to the server or package.</p>
               </details>
               <details class="map-action" data-detail="request-use">
                 <summary>Describe the use<small>Business need, users, systems and data</small></summary>
@@ -500,7 +500,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </header>
             <div class="map-actions">
               <details class="map-action" data-detail="assess-scan">
-                <summary>New server or new use case?<small>Approved servers need use-case checks only.</small></summary>
+                <summary>New server or new use case?<small>Check whether the existing approval still applies.</small></summary>
                 <p>For a new server, follow the <a href="#1-assessment-execution">assessment sequence</a> and scan code before running it. <a href="#map-reuse">Compare the routes</a>.</p>
               </details>
               <details class="map-action" data-detail="assess-domains">
@@ -577,7 +577,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p>Check the Approved MCP Catalog first and note if the server is already approved. Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
+          <p>Check the Approved MCP Catalog first. <a href="#map-reuse">Server already in the catalog?</a> Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Request field</th><th scope="col">Example request for GitHub issue management</th></tr></thead>
           <tbody>
@@ -662,7 +662,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <th scope="row">Approved server<small>New use case</small></th>
                 <td class="is-full" data-step="Request">Describe the new use and link the catalog entry</td>
                 <td class="is-full" data-step="Classify">Record deployment and risk for this use</td>
-                <td class="is-changed" data-step="Assess"><a href="#assess-new-use">Assess the new use</a></td>
+                <td class="is-changed" data-step="Assess"><a href="#assess-new-use">Confirm the baseline and assess the new use</a></td>
                 <td class="is-changed" data-step="Approve">Decide whether to approve this use</td>
                 <td class="is-full" data-step="Enable">Check setup, update catalog and enable</td>
               </tr>
@@ -676,9 +676,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               </tr>
             </tbody>
           </table></div>
-          <p data-for="assess-scan"><strong>Self-service conditions.</strong> The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
+          <p data-for="assess-scan"><strong>Self-service conditions.</strong> The catalog approval must be active and cover the current deployment and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
           <p data-for="assess-scan">Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.</p>
-          <p id="assess-new-use" data-for="assess-scan">If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
+          <p id="assess-new-use" data-for="assess-scan">Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the permissions, data, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p data-for="assess-domains">Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll" data-for="assess-domains"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -708,10 +708,19 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
             <tr><th scope="row">Approved</th><td>Production requirements are met without additional restrictions.</td></tr>
-            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with tested, enforceable restrictions. For example, the team requests several repositories. The approver authorizes one after the assessor verifies that the assistant can create an issue there and that access to the other requested repositories is blocked.</td></tr>
+            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with tested, enforceable restrictions.</td></tr>
             <tr><th scope="row">Rejected</th><td>At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence.</td></tr>
           </tbody>
         </table></div>
+          <div class="table-scroll" data-for="approve-decide"><table id="github-issue-creation-with-restricted-approval">
+            <caption>Example handoff for restricted GitHub issue creation</caption>
+            <thead><tr><th scope="col">Record field</th><th scope="col">Example entry</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Request</th><td>Create issues in repositories A and B. The team proposes enabling issue creation only in A.</td></tr>
+              <tr><th scope="row">Developer evidence</th><td>Using the same test identity and configuration, the developer created an issue in A. The attempt in B was denied. The developer confirmed that no issue appeared in B and attached both results to the request.</td></tr>
+              <tr><th scope="row">Assessment and decision</th><td>The assessor verified the restriction and recorded PASS. After all other applicable controls passed, the approver recorded approval for issue creation in A only.</td></tr>
+            </tbody>
+          </table></div>
           <p data-for="approve-controls">Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
           <h4 data-for="approve-route" id="approval-authority"><a class="sec-link" href="#approval-authority">Proposed approval authority</a></h4>
           <div class="table-scroll" data-for="approve-route"><table>
@@ -989,7 +998,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr id="ctrl-requests-for-user-input-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Requests for user input (elicitation)</th><td>Integrations with elicitation enabled</td><td><ul class="check-list"><li>Verify the host identifies the requesting server and lets the user decline or cancel.</li><li><b>Forms:</b> verify users can review and edit replies and the server never requests secrets such as passwords or API keys.</li></ul></td></tr>
           <tr id="ctrl-url-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">URL elicitation</th><td>Integrations with URL mode enabled</td><td><ul class="check-list"><li>Verify the host displays the full URL, never prefetches it or its metadata and opens it only with explicit consent.</li><li>Confirm the MCP client and model cannot inspect the opened page or user input.</li><li><b>Authorization flows:</b> verify only the user who started the request can complete it.</li></ul></td></tr>
           <tr id="ctrl-human-approval-for-sensitive-actions" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Human approval for sensitive actions</th><td>Tool actions that policy requires a person to approve</td><td>Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action.</td></tr>
-          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Rate or resource limits:</b> verify tool calls above the configured rate are throttled or rejected (by server, host, gateway or container), or that a configured resource limit stops excess work.</li><li><b>Fail closed:</b> verify operations requiring authorization have no effect when denied or when the check cannot complete.</li><li><b>Externally hosted:</b> test observable denials directly and obtain operator evidence for fail-closed fault handling and for rate limits where active burst testing is not authorized.</li></ul></td></tr>
+          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Tool calls:</b> for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li><li><b>Resource limits:</b> verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.</li><li><b>Fail closed:</b> verify operations requiring authorization have no effect when denied or when the check cannot complete.</li><li><b>Externally hosted:</b> test observable denials directly and obtain operator evidence for fail-closed fault handling and for rate limits where active burst testing is not authorized.</li></ul></td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#permissions-and-tool-surface">Permissions and tool surface signals</a>.</p>
@@ -1213,7 +1222,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Assessment context</th><td>On 29 Nov 2026, reviewer A checked one example-server v1.2 executable with test verifier v1.0 in SHA-256 mode.</td></tr>
         </tbody>
       </table></div>
-        <p>Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
+        <p>For an example of evidence supporting an approval restriction, see <a href="#github-issue-creation-with-restricted-approval">the GitHub issue handoff</a>. Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
         <p>Keep the supporting evidence with the decision, protect sensitive information and exclude raw credentials from reports. When the integration is reassessed, keep the updated evidence with the new decision.</p>
         </section>
       </section>

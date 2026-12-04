@@ -1,6 +1,12 @@
 # Fact check: MCP Governance and Assessment Process
 
-Source review updated 3 December 2026.
+### Approval controls and requester handoff, 4 December 2026
+
+Verified the tool-call rate-limit requirement in the [MCP tools specification, revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations). The server requirements include “Rate limit tool invocations”. The checklist now requires evidence of this for every server exposing tools. The separate resource-limit check is an organizational approval criterion.
+
+Checked the evidence reuse and self-service wording against the approval, reassessment and release rules. The GitHub handoff is illustrative. Chrome checks at 375 and 1440 CSS pixels covered the requester link, the evidence link to the restricted approval, direct navigation to both destinations and the revised control, page overflow and console errors. No live server was tested.
+
+Earlier source review updated 3 December 2026.
 
 ### Route wording, 4 December 2026
 

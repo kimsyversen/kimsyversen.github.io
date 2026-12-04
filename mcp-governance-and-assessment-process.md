@@ -21,7 +21,7 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 
 ## Step 1 - Request
 
-Check the Approved MCP Catalog first and note if the server is already approved. Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
+Check the Approved MCP Catalog first. [Server already in the catalog?](#map-reuse) Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
 | Request field | Example request for GitHub issue management |
 |---|---|
@@ -82,16 +82,16 @@ If a team reuses an approved GitHub server for a new task without checking which
 | Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
 |---|---|---|---|---|---|
 | New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
-| Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | [Assess the new use](#assess-new-use) | Decide whether to approve this use | Check setup, update catalog and enable |
+| Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | [Confirm the baseline and assess the new use](#assess-new-use) | Decide whether to approve this use | Check setup, update catalog and enable |
 | Approved server, self-service | Link the catalog entry | Confirm self-service conditions | No new assessment needed | Existing approval covers this use | [Enable through the gateway or host](#release-checks) |
 
-**Self-service conditions.** The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
+**Self-service conditions.** The catalog approval must be active and cover the current deployment and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
 
 Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.
 
 <a id="assess-new-use"></a>
 
-If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
+Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the permissions, data, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
 
 Use the [verification methods](#3-security-signals-and-verification-methods) to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.
 
@@ -115,8 +115,18 @@ Every applicable [mandatory control](#mandatory-controls-for-production-approval
 | Decision | Meaning |
 |---|---|
 | Approved | Production requirements are met without additional restrictions. |
-| Approved with restrictions | Production requirements are met with tested, enforceable restrictions. For example, the team requests several repositories. The approver authorizes one after the assessor verifies that the assistant can create an issue there and that access to the other requested repositories is blocked. |
+| Approved with restrictions | Production requirements are met with tested, enforceable restrictions. |
 | Rejected | At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence. |
+
+<a id="github-issue-creation-with-restricted-approval"></a>
+
+**Example handoff for restricted GitHub issue creation**
+
+| Record field | Example entry |
+|---|---|
+| Request | Create issues in repositories A and B. The team proposes enabling issue creation only in A. |
+| Developer evidence | Using the same test identity and configuration, the developer created an issue in A. The attempt in B was denied. The developer confirmed that no issue appeared in B and attached both results to the request. |
+| Assessment and decision | The assessor verified the restriction and recorded PASS. After all other applicable controls passed, the approver recorded approval for issue creation in A only. |
 
 Review the evidence behind each [control status](#4-evaluate-and-record-evidence) (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.
 
@@ -259,7 +269,7 @@ Every applicable control must pass before production approval.
 | URL elicitation | Integrations with URL mode enabled | Verify the host displays the full URL, never prefetches it or its metadata and opens it only with explicit consent.<br>Confirm the MCP client and model cannot inspect the opened page or user input.<br>**Authorization flows:** verify only the user who started the request can complete it. |
 | Human approval for sensitive actions | Tool actions that policy requires a person to approve | Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action. |
 | Action traceability | All integrations | Trace a test action in production logging from initiating user or workload owner through requested operation, authorization decision and outcome.<br>**Local (stdio):** trace the host or client policy decision and downstream audit log.<br>**Externally hosted:** obtain operator evidence or customer-accessible audit logs for server-side authorization decisions. |
-| Resource limits and secure failure | All integrations | **Rate or resource limits:** verify tool calls above the configured rate are throttled or rejected (by server, host, gateway or container), or that a configured resource limit stops excess work.<br>**Fail closed:** verify operations requiring authorization have no effect when denied or when the check cannot complete.<br>**Externally hosted:** test observable denials directly and obtain operator evidence for fail-closed fault handling and for rate limits where active burst testing is not authorized. |
+| Resource limits and secure failure | All integrations | **Tool calls:** for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)<br>**Resource limits:** verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.<br>**Fail closed:** verify operations requiring authorization have no effect when denied or when the check cannot complete.<br>**Externally hosted:** test observable denials directly and obtain operator evidence for fail-closed fault handling and for rate limits where active burst testing is not authorized. |
 | Revocation | All integrations | Verify that the environment administrator can disable the integration and cut off its access. |
 
 ## Security assessment methodology
@@ -429,7 +439,7 @@ Record gaps in [recommended controls](#recommended-controls) separately as findi
 | Evidence | Artifact verification report containing the calculated and approved digests. |
 | Assessment context | On 29 Nov 2026, reviewer A checked one example-server v1.2 executable with test verifier v1.0 in SHA-256 mode. |
 
-Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.
+For an example of evidence supporting an approval restriction, see [the GitHub issue handoff](#github-issue-creation-with-restricted-approval). Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.
 
 Keep the supporting evidence with the decision, protect sensitive information and exclude raw credentials from reports. When the integration is reassessed, keep the updated evidence with the new decision.
 
