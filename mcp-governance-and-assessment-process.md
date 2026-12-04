@@ -8,7 +8,6 @@
 
 - **Server approval (once):** Approve the server itself once — who built or runs it, how it connects and how it checks identity — and add it to the Approved MCP Catalog.
 - **Use-case approval (per use):** Approve the users, data, permissions and combined tools for each use case.
-- **Server already approved?** Reuse its server checks and assess only the new use case — or turn it on directly (self-service) if a managed gateway enforces read-only, low-risk limits.
 
 | Step | Activity | Responsible | Outcome |
 |---|---|---|---|
@@ -73,6 +72,14 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 <a id="step-3-assess"></a>
 
 ## Step 3 - Assess
+
+### New server or new use case?
+
+| Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
+|---|---|---|---|---|---|
+| New server (not in the catalog) | Full | Full | Server and use case | Server and use case | Add to catalog |
+| Approved server (new use case) | Note catalog entry | Full | Use case only | Use case only | Full |
+| Approved server behind a managed gateway (read-only, low risk) | Note catalog entry | Must be low risk | Skipped | Pre-approved | Self-service |
 
 If the server version or endpoint is already approved in the catalog, reuse its server checks (who built or runs it, code and dependencies, and connection security) and assess only the new use case (permissions, data, users and combined tools). Otherwise, prepare an isolated test environment and obtain authorization for active testing, following the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
 
