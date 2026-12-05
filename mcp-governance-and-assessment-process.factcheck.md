@@ -1,5 +1,17 @@
 # Fact check: MCP Governance and Assessment Process
 
+### Multi-persona statement-by-statement verification, 5 December 2026
+
+No external sources were re-fetched. Four specialist verification personas (MCP protocol/security, governance/process architecture, controls matrix/HTML/JS/Markdown parity, and editorial/completeness) audited every statement in `mcp-governance-and-assessment-process.html` and `mcp-governance-and-assessment-process.md`, with each deviation independently verified by a different persona before applying fixes. Ten confirmed deviations were resolved across Iteration 1 (9 items) and Iteration 3 (1 item), followed by two consecutive zero-finding iterations (Iterations 4 and 5):
+
+- **Risk-level confirmation handoff.** Added confirming and sending the final risk level to the designated approver for that level in Step 3 and Section 1 Step 7, closing the Step 2 → Step 3 → Step 4 handoff.
+- **Self-service wording and link.** Aligned Map card 04 with Step 3 (`#map-reuse`) and Step 4 (`#approval-authority`) on `managed gateway or host conditions`.
+- **Reassessment release checks.** Added completing `#release-checks` before enabling changed or suspended access in Map card 05, `#map-reassessment`, and the `Planned material change` row of Step 5.
+- **Layer 1 vs Layer 2 boundaries.** Scoped Layer 1 (`Recommended controls`) to platform-wide guardrails and automated checks, and cross-referenced the mandatory gates (`Publisher or operator identity`, `Artifact integrity`, `Downstream user access`) and Step 5 reassessment instead of duplicating binding gates as non-blocking recommendations.
+- **Catalog lifecycle and editorial consistency.** Added `or disables` to `Approved MCP Catalog` in Supporting documentation, standardized `Approved MCP Catalog` capitalization in Step 5, updated Section 4's illustrative record to `Provenance and supply chain / Artifact integrity`, unified trailing periods across all 41 Section 3 verification methods and all 15 `.map-action` subtitles, and replaced a straight apostrophe in Section 2's third-party operator tooltip.
+
+All 28 mandatory controls, overview matrix totals (`local-stdio`: 9/8/11; `local-http`, `internal`, `external`: 11/14/3; 8 `data-external-op` entries), 15 scanning techniques, 41 domain signals, internal `#` links, unique IDs, and HTML-to-Markdown parity were verified. `section_anchors.py --check` passed. No live MCP deployment was assessed.
+
 ### Tool validation and bridge checklists, 4 December 2026
 
 Verified input validation and output sanitization against the [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations). The specification requires both. The examples of evidence are proposed approval criteria. The new control applies to servers exposing tools across all four deployments.

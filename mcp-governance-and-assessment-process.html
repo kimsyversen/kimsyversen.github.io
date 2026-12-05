@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Five steps to request, assess, approve and monitor an MCP server, with a security assessment methodology.">
+<meta name="description" content="Five steps to request, assess, approve and monitor an MCP server, with an example security assessment approach.">
 <title>MCP Governance and Assessment Process</title>
 <style>
 :root{
@@ -490,7 +490,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div id="assess-actions" class="stage-body">
               <div class="map-actions">
                 <details class="map-action">
-                  <summary>New server or new use case?<small>Check whether the existing approval still applies.</small></summary>
+                  <summary>New server or new use case?<small>Check whether the existing approval still applies</small></summary>
                   <p>For a new server, follow the <a href="#1-assessment-execution">assessment sequence</a> and scan code before running it. <a href="#map-reuse">Compare the routes</a>.</p>
                 </details>
                 <details class="map-action">
@@ -517,7 +517,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <div class="map-actions">
                 <details class="map-action">
                   <summary>Route by risk<small>Use the designated approval authority</small></summary>
-                  <p>Low risk goes to the environment administrator (or self-service when reusing an approved server behind a managed gateway that enforces read-only, low-risk limits), medium to the security assessor, and high to the security assessor and the relevant system or data owner.</p>
+                  <p>Low risk goes to the environment administrator (or self-service under the <a href="#map-reuse">managed gateway or host conditions</a>), medium to the security assessor, and high to the security assessor and the relevant system or data owner.</p>
                 </details>
                 <details class="map-action">
                   <summary>Review the control results<small>PASS, FAIL, UNKNOWN or N/A</small></summary>
@@ -547,7 +547,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 </details>
                 <details class="map-action">
                   <summary>Watch for material changes<small>Software, access, hosting, usage and risks</small></summary>
-                  <p>Monitoring owners (such as owning development teams) and environment administrators watch for changes and escalate to the environment administrator or security assessor when needed. Reassess planned material changes before enabling them, revisiting classification if inputs change, then obtain a new approval decision.</p>
+                  <p>Monitoring owners (such as owning development teams) and environment administrators watch for changes and escalate to the environment administrator or security assessor when needed. Reassess planned material changes before enabling them, revisiting classification if inputs change, then obtain a new approval decision and complete the release checks.</p>
                 </details>
                 <details class="map-action">
                   <summary>Suspend affected access<small>Suspected compromise or a broken approval condition</small></summary>
@@ -566,7 +566,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </details>
           <details class="map-route map-return" id="map-reassessment">
             <summary>Reassess after a material change</summary>
-            <p>If deployment or risk inputs change, <a href="#map-classify">return to Classify</a> first. In every case, <a href="#map-assess">repeat the affected assessment checks</a>, retain the updated evidence and <a href="#map-approve">obtain a new decision</a> before enabling changed or suspended access.</p>
+            <p>If deployment or risk inputs change, <a href="#map-classify">return to Classify</a> first. In every case, <a href="#map-assess">repeat the affected assessment checks</a>, retain the updated evidence, <a href="#map-approve">obtain a new decision</a> and complete the <a href="#release-checks">release checks</a> before enabling changed or suspended access.</p>
           </details>
         </div>
       </div>
@@ -693,7 +693,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row"><a href="#change-control">Change control</a></th><td>How will the team detect changes, reassess them and suspend access if needed?</td></tr>
           </tbody>
         </table></div>
-          <p>Send the designated approver the <a href="#4-evaluate-and-record-evidence">control results and supporting evidence</a>, the proposed approval baseline and any recommended safeguards.</p>
+          <p>Confirm the risk level, then send the designated approver for that level the <a href="#4-evaluate-and-record-evidence">control results and supporting evidence</a>, the proposed approval baseline and any recommended safeguards.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 3 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-4-approve" data-step>Approve →</a></nav>
         </article>
@@ -753,7 +753,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <ul>
             <li>Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.</li>
             <li>Record which events to monitor, the monitoring owner (for example, the owning development team or environment administrator) and when to escalate to the environment administrator or security assessor. Send a test event through the normal channel and confirm the monitoring owner receives it.</li>
-            <li>Once all checks pass, register or update the integration in the approved MCP catalog, enable access and mark it active.</li>
+            <li>Once all checks pass, register or update the integration in the Approved MCP Catalog, enable access and mark it active.</li>
           </ul>
           <h4>Monitoring and reassessment</h4>
           <p>The monitoring owner and environment administrator watch for <a href="#mcp-client-configuration-scanning">configuration drift</a> (unapproved changes to live settings), notices from the publisher or operator, and new security risks. They escalate to the environment administrator or security assessor when needed. Reassess any material change to:</p>
@@ -767,7 +767,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Trigger</th><th scope="col">Response</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Planned material change</th><td>Revisit <a href="#step-2-classify">classification</a> if deployment or risk has changed. Repeat the affected checks and obtain <a href="#step-4-approve">a new approval decision</a> before enabling the change.</td></tr>
+            <tr><th scope="row">Planned material change</th><td>Revisit <a href="#step-2-classify">classification</a> if deployment or risk has changed. Repeat the affected checks, obtain <a href="#step-4-approve">a new approval decision</a> and complete the <a href="#release-checks">release checks</a> before enabling the change.</td></tr>
             <tr><th scope="row">Unexpected change that invalidates a mandatory control or approval condition</th><td>Suspend affected access and update the catalog. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks.</td></tr>
             <tr><th scope="row">Suspected compromise or credential exposure</th><td>The environment administrator suspends affected access immediately, updates the catalog and alerts the security assessor or incident process. Credential owners revoke any credentials that may be exposed. After containment and reassessment, the designated approver authorizes restoration and the environment administrator repeats the release checks.</td></tr>
             <tr><th scope="row">Approval revoked</th><td>The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog.</td></tr>
@@ -781,9 +781,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
     <div class="document-grid">
       <section class="reference" aria-labelledby="enterprise-controls-that-put-the-principles-into-practice">
-        <h2 id="enterprise-controls-that-put-the-principles-into-practice"><a class="sec-link" href="#enterprise-controls-that-put-the-principles-into-practice">How to govern MCP servers</a></h2>
+        <h2 id="enterprise-controls-that-put-the-principles-into-practice"><a class="sec-link" href="#enterprise-controls-that-put-the-principles-into-practice">Governance principles and controls</a></h2>
         <dl class="criteria" aria-label="How the control layers fit together">
-          <div><dt>1. Platform guardrails</dt><dd><a href="#recommended-controls">Recommended controls</a> that environment administrators set up once across all MCP servers.</dd></div>
+          <div><dt>1. Platform guardrails</dt><dd><a href="#recommended-controls">Recommended controls</a> that establish platform-wide guardrails and security hygiene across MCP servers.</dd></div>
           <div><dt>2. Approval gates</dt><dd><a href="#mandatory-controls-for-production-approval">Mandatory controls</a> that each server must pass before production approval.</dd></div>
           <div><dt>3. Evidence checks</dt><dd><a href="#3-security-signals-and-verification-methods">Signals and verification methods</a> that assessors use to prove the gates and spot wider risks.</dd></div>
         </dl>
@@ -811,12 +811,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <tr><th scope="row">Package governance</th><td>Use approved packages from approved publishers. Before reusing review evidence, verify that the client launches the reviewed executable with its reviewed dependencies. Launch the installed binary directly because <code>npx</code> can install a missing package in its cache.</td></tr>
               <tr><th scope="row">Software distribution</th><td>Configure deployments to install approved MCP server packages and dependencies only from a controlled internal registry.</td></tr>
               <tr><th scope="row">Version pinning and dependency locking</th><td>Pin each server package to its approved version and install dependencies from a reviewed lockfile. Lock direct and transitive versions to reduce the risk of automatically installing a compromised release through a version range.</td></tr>
-              <tr><th scope="row">Supply chain security</th><td>Verify the package’s provenance and scan the server and its direct and transitive dependencies for known vulnerabilities and malware. Investigate scanner findings before approval.</td></tr>
+              <tr><th scope="row">Supply chain security</th><td>Automate provenance checks (mandatory gates: <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a> and <a href="#ctrl-artifact-integrity">Artifact integrity</a>) and scan the server and its direct and transitive dependencies for known vulnerabilities and malware. Route scanner findings for investigation before approval.</td></tr>
               <tr><th scope="row">Execution isolation</th><td>Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process.</td></tr>
               <tr><th scope="row">Network security</th><td>Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use.</td></tr>
-              <tr><th scope="row">Identity</th><td>Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. For actions on behalf of a user, enforce that user’s permissions on the downstream operation and resource.</td></tr>
+              <tr><th scope="row">Identity</th><td>Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. Where a server acts on behalf of a user, configure user-scoped delegation rather than a shared service identity (mandatory gate: <a href="#ctrl-downstream-user-access">Downstream user access</a>).</td></tr>
               <tr><th scope="row">Tool approval and permissions</th><td>Scan server instructions, tool descriptions and prompts for signs of prompt injection, then review them manually. Check that sensitive tools behave as described. When approving servers and tools, <a href="#permissions-and-tool-surface">review their combined permissions</a> because a malicious description can steer the model into misusing another server’s tool.</td></tr>
-              <tr><th scope="row">Change management</th><td>Compare deployed versions, configuration, server instructions and tool definitions with the approved baseline. Reassess material changes and obtain approval before enabling them.</td></tr>
+              <tr><th scope="row">Change management</th><td>Automate baseline comparisons of deployed versions, configuration, server instructions and tool definitions against the approved baseline, and route material changes through <a href="#step-5-enable-and-monitor">Step 5 reassessment and approval</a>.</td></tr>
             </tbody>
           </table></div>
           </div></details>
@@ -1045,8 +1045,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
       </section>
       <section class="reference" aria-labelledby="security-assessment-methodology">
-        <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Security assessment methodology</a></h2>
-        <p>Before assessing an integration, agree on the <a href="#risk-level">risk levels</a>, <a href="#approval-authority">who can approve each level</a> and what evidence they need. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
+        <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Example security assessment approach</a></h2>
+        <p>Treat this as a starting baseline and adapt the depth, tooling and evidence to your environment. Before assessing an integration, agree on the <a href="#risk-level">risk levels</a>, <a href="#approval-authority">who can approve each level</a> and what evidence they need. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
         <section class="major methods" aria-labelledby="1-assessment-execution">
           <span id="3-assessment-execution"></span>
           <h3 id="1-assessment-execution"><a class="sec-link" href="#1-assessment-execution">1. Assessment execution</a></h3>
@@ -1094,8 +1094,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </div></li>
             <li><div><b>Send the assessment to the approver.</b>
               <ul>
-                <li><a href="#4-evaluate-and-record-evidence">Record the result and supporting evidence</a> for each selected control.</li>
-                <li>Send the proposed baseline and recommendation, highlighting any unresolved controls and required safeguards.</li>
+                <li>Confirm the risk level and <a href="#4-evaluate-and-record-evidence">record the result and supporting evidence</a> for each selected control.</li>
+                <li>Send the confirmed risk level, proposed baseline and recommendation to the designated approver for that level, highlighting any unresolved controls and required safeguards.</li>
               </ul>
             </div></li>
           </ol>
@@ -1119,7 +1119,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Identify data sources external actors can influence and review what risky actions the agent could take if this server is combined with other enabled tools.">Untrusted content and cross-tool exposure analysis</button></th><td>Required</td><td>Required</td><td>Required</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Feed synthetic untrusted content containing hidden instructions through the server to verify the agent does not run out-of-scope actions or bypass human approvals.">Indirect prompt injection testing</button></th><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Run the server in a sandbox and observe actual filesystem access, spawned child processes, outbound network destinations and tool behavior against what is advertised.">Runtime behavioral analysis</button></th><td>Required</td><td>Required</td><td>Required for observable behavior</td></tr>
-          <tr><th scope="row"><button type="button" class="term-btn" data-def="Review the hosting provider's security documentation, audit reports (such as SOC 2 or pen-test summaries) and terms for coverage of the service and controls under review.">Third-party operator security assessment</button></th><td>N/A</td><td>As applicable (if run on a managed third-party platform)</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Review the hosting provider’s security documentation, audit reports (such as SOC 2 or pen-test summaries) and terms for coverage of the service and controls under review.">Third-party operator security assessment</button></th><td>N/A</td><td>As applicable (if run on a managed third-party platform)</td><td>Required</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Check how the server and its dependencies update (floating version ranges, npx auto-downloads, container tags or provider rollouts) to prevent unreviewed code changes.">Update mechanism analysis</button></th><td>Required (launch command, package manager and auto-updates)</td><td>Required (deployment pipeline, image tags and dependencies)</td><td>Operator evidence and inspection of observable changes</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Record the approved configuration and capability fingerprint, then test that production policies actually block unapproved servers, tools or out-of-scope operations.">Change baseline and runtime enforcement verification</button></th><td>Required</td><td>Required</td><td>Required</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Run a test action and verify production logs link the initiating user or workload owner to the requested operation, authorization decision and outcome.">Action traceability</button></th><td>Required (host/client policy decision and downstream logs)</td><td>Required</td><td>Required (operator evidence or customer-accessible audit logs for server-side decisions)</td></tr>
@@ -1137,13 +1137,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
         <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Server identity, URL, domain and operator</th><td>Verify publisher affiliation, endpoint identity and TLS for network endpoints</td><td>Partial</td></tr>
+          <tr><th scope="row">Server identity, URL, domain and operator</th><td>Verify publisher affiliation, endpoint identity and TLS for network endpoints.</td><td>Partial</td></tr>
           <tr><th scope="row">Authentication mechanism and OAuth metadata</th><td>Identify how the server authenticates callers. Where it uses OAuth, compare the discovery metadata with the configuration.</td><td>Partial</td></tr>
-          <tr><th scope="row">Token audience, issuer and expiration</th><td>Use test credentials to confirm that valid tokens work and tokens with the wrong audience, an untrusted issuer or an expired lifetime are rejected</td><td>Partial</td></tr>
-          <tr><th scope="row">Requested and granted scopes</th><td>Compare the scopes requested and granted during authorization with the permissions the use case requires</td><td>Partial</td></tr>
+          <tr><th scope="row">Token audience, issuer and expiration</th><td>Use test credentials to confirm that valid tokens work and tokens with the wrong audience, an untrusted issuer or an expired lifetime are rejected.</td><td>Partial</td></tr>
+          <tr><th scope="row">Requested and granted scopes</th><td>Compare the scopes requested and granted during authorization with the permissions the use case requires.</td><td>Partial</td></tr>
           <tr><th scope="row">Credential handling and inherited environment variables</th><td>Scan the source and configuration, then inspect which environment variables the process inherits in the sandbox.</td><td>Partial</td></tr>
           <tr><th scope="row">Running account and inherited credentials (SSH keys, Git, cloud and package registry credentials)</th><td>Identify the running account, its inherited privileges and the credential stores it can reach. Use synthetic credentials to check isolation.</td><td>Partial</td></tr>
-          <tr><th scope="row">Token passthrough and downstream credentials</th><td>Trace outbound credential use on authenticated and anonymous downstream API calls</td><td>Partial</td></tr>
+          <tr><th scope="row">Token passthrough and downstream credentials</th><td>Trace outbound credential use on authenticated and anonymous downstream API calls.</td><td>Partial</td></tr>
           <tr><th scope="row">Shared or long-lived credentials</th><td>Review configuration and documentation to identify credentials used by multiple workloads or retained for long periods.</td><td>Partial</td></tr>
         </tbody>
       </table></div>
@@ -1161,11 +1161,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Prompt injection and tool poisoning indicators</th><td>Use signature checks and AI-assisted analysis to flag suspicious metadata or representative responses for review.</td><td>Partial</td></tr>
           <tr><th scope="row">Exposure to untrusted content and indirect prompt injection</th><td>Identify who can control retrieved content. Use synthetic content in the intended client or agent to test exposure at the assessed risk level.</td><td>Partial</td></tr>
           <tr><th scope="row">Cross-tool attack potential</th><td>Review the combined permissions of available tools. Check with representative synthetic inputs that out-of-scope actions stay blocked.</td><td>Partial</td></tr>
-          <tr><th scope="row">Effective permissions to underlying systems</th><td>Inspect the granted permissions and test whether the identity can access systems or actions outside the business need</td><td>Partial</td></tr>
-          <tr><th scope="row">Filesystem access, network destinations and child processes</th><td>Inspect the code and observe which files, network destinations and child processes the server accesses in the sandbox</td><td>Partial</td></tr>
-          <tr><th scope="row">Telemetry, external data recipients and sensitive data disclosure</th><td>Use data-flow analysis, source inspection, controlled network monitoring or operator documentation</td><td>Partial</td></tr>
+          <tr><th scope="row">Effective permissions to underlying systems</th><td>Inspect the granted permissions and test whether the identity can access systems or actions outside the business need.</td><td>Partial</td></tr>
+          <tr><th scope="row">Filesystem access, network destinations and child processes</th><td>Inspect the code and observe which files, network destinations and child processes the server accesses in the sandbox.</td><td>Partial</td></tr>
+          <tr><th scope="row">Telemetry, external data recipients and sensitive data disclosure</th><td>Use data-flow analysis, source inspection, controlled network monitoring or operator documentation.</td><td>Partial</td></tr>
           <tr><th scope="row">Hidden functionality and input validation</th><td>Inspect the source and use authorized negative tests to check how the server handles unexpected input.</td><td>Partial</td></tr>
-          <tr><th scope="row">Tool naming collisions</th><td>Verify that the client or gateway distinguishes tools with the same name across approved servers</td><td>Automatable</td></tr>
+          <tr><th scope="row">Tool naming collisions</th><td>Verify that the client or gateway distinguishes tools with the same name across approved servers.</td><td>Automatable</td></tr>
         </tbody>
       </table></div>
         <p>Compare observed behavior with the tool’s description and annotations. Investigate excessive privileges, malicious instructions directed at the model, arbitrary command execution or unsafe tool combinations. Trace unexpected destinations and any disclosure of sensitive data.</p>
@@ -1176,16 +1176,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
         <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Publisher, maintainer and vendor affiliation</th><td>Check that the registry and repository identify the publisher named in official vendor documentation</td><td>Partial</td></tr>
+          <tr><th scope="row">Publisher, maintainer and vendor affiliation</th><td>Check that the registry and repository identify the publisher named in official vendor documentation.</td><td>Partial</td></tr>
           <tr><th scope="row">Relationship between repository and distributed artifact</th><td>Use available build provenance and attestations to verify that the artifact came from the reviewed repository.</td><td>Partial</td></tr>
-          <tr><th scope="row">Package version and artifact digest pinning</th><td>Compare the version and digest with independently approved values</td><td>Automatable</td></tr>
+          <tr><th scope="row">Package version and artifact digest pinning</th><td>Compare the version and digest with independently approved values.</td><td>Automatable</td></tr>
           <tr><th scope="row">Signatures and attestations</th><td>Verify the signature, the identity of the trusted signer and the artifact covered by the attestation.</td><td>Automatable</td></tr>
           <tr><th scope="row">Direct and transitive dependencies</th><td>Generate a software bill of materials and use software composition analysis to inspect the dependency tree.</td><td>Automatable</td></tr>
           <tr><th scope="row">Known vulnerabilities and malware</th><td>Check the artifact and its dependencies against vulnerability databases, malware signatures and threat intelligence.</td><td>Automatable</td></tr>
           <tr><th scope="row">Suspicious code, obfuscation, installation scripts and dynamic downloads</th><td>Use static analysis, malware scanning and AI-assisted review to identify code or downloads that need investigation.</td><td>Partial</td></tr>
           <tr><th scope="row">Embedded credentials</th><td>Scan available source and artifacts for embedded secrets.</td><td>Automatable</td></tr>
-          <tr><th scope="row">Maintenance, publisher and release history</th><td>Review package age, release activity, maintainer and ownership changes, and changes in signing identity where historical evidence is available</td><td>Partial</td></tr>
-          <tr><th scope="row">Package impersonation and typosquatting</th><td>Compare names and publisher namespaces against official vendor and registry information</td><td>Partial</td></tr>
+          <tr><th scope="row">Maintenance, publisher and release history</th><td>Review package age, release activity, maintainer and ownership changes, and changes in signing identity where historical evidence is available.</td><td>Partial</td></tr>
+          <tr><th scope="row">Package impersonation and typosquatting</th><td>Compare names and publisher namespaces against official vendor and registry information.</td><td>Partial</td></tr>
           <tr><th scope="row">Externally hosted service security</th><td>Review the operator’s documentation and security assessment for coverage of the service under review.</td><td>Manual</td></tr>
         </tbody>
       </table></div>
@@ -1203,11 +1203,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Prompt wording used for approval</th><td>When approval depends on prompt wording, record the messages returned by <code>prompts/get</code> for representative fixed inputs. Repeat with the same inputs during change monitoring and review changes to the approved wording.</td><td>Partial</td></tr>
           <tr><th scope="row">Changes to code, dependencies and permissions</th><td>Compare current scan results and configuration with the approved baseline.</td><td>Automatable</td></tr>
           <tr><th scope="row">Update mechanisms, floating versions/tags and runtime code downloads</th><td>Inspect startup commands, package configuration and source code. Observe what gets updated or downloaded during controlled execution.</td><td>Partial</td></tr>
-          <tr id="mcp-client-configuration-scanning"><th scope="row">Deployed MCP client configuration and configuration drift</th><td>Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline</td><td>Automatable</td></tr>
-          <tr><th scope="row">Enforcement of approved servers, tools and access restrictions</th><td>Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway</td><td>Partial</td></tr>
-          <tr><th scope="row">Ability to disable the integration and revoke access</th><td>Disable the test integration and verify that its managed access path no longer reaches the target system. If the integration has credentials, revoke them and verify they no longer work</td><td>Partial</td></tr>
+          <tr id="mcp-client-configuration-scanning"><th scope="row">Deployed MCP client configuration and configuration drift</th><td>Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Enforcement of approved servers, tools and access restrictions</th><td>Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway.</td><td>Partial</td></tr>
+          <tr><th scope="row">Ability to disable the integration and revoke access</th><td>Disable the test integration and verify that its managed access path no longer reaches the target system. If the integration has credentials, revoke them and verify they no longer work.</td><td>Partial</td></tr>
           <tr><th scope="row">Audit logging and action traceability</th><td>Correlate a test request with its authorization and execution records. For unattended actions, use the workload identity to look up its accountable owner. Exclude secrets and unnecessary sensitive payloads.</td><td>Partial</td></tr>
-          <tr><th scope="row">Third-party operator change notification</th><td>Check available operator documentation and agreements for which changes are reported and how notice is delivered</td><td>Manual</td></tr>
+          <tr><th scope="row">Third-party operator change notification</th><td>Check available operator documentation and agreements for which changes are reported and how notice is delivered.</td><td>Manual</td></tr>
         </tbody>
       </table></div>
         <p>Investigate unapproved changes, dependencies that can change at launch, uncontrolled upgrades, unauthorized client settings, bypassable policies, gaps in audit evidence or failed revocation. For an externally hosted server, a capability fingerprint covers only the visible interface. Seek operator evidence for changes to the underlying service.</p>
@@ -1228,7 +1228,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll"><table class="evidence-record">
         <thead><tr><th scope="col">Field</th><th scope="col">Illustrative artifact integrity record</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Domain / control</th><td>Provenance / artifact integrity</td></tr>
+          <tr><th scope="row">Domain / control</th><td>Provenance and supply chain / Artifact integrity</td></tr>
           <tr><th scope="row">Signal</th><td>SHA-256 digest of executable artifact</td></tr>
           <tr><th scope="row">Verification method</th><td>Calculate the executable’s SHA-256 digest and compare it with the independently approved digest.</td></tr>
           <tr><th scope="row">Expected result</th><td>The calculated digest matches the approved digest.</td></tr>
@@ -1251,7 +1251,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">MCP Governance and Assessment Process</th><td>Summarize the <a href="#process-overview">five steps</a>, owners and decisions in one to two pages.</td><td>Everyone</td></tr>
           <tr><th scope="row">MCP Request Form</th><td>Collect the <a href="#step-1-request">seven intake fields</a>. Aim for a form the requester can complete in five minutes.</td><td>Requesters</td></tr>
           <tr><th scope="row">MCP Security Assessment Checklist</th><td>Keep the selected controls, verification methods, scan results and <a href="#4-evaluate-and-record-evidence">evidence records</a> together with the approval decision.</td><td>Security assessors and environment administrators</td></tr>
-          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved servers and their approved use cases (users, configurations, restrictions and owners). Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables or suspends access</a>.</td><td>Everyone</td></tr>
+          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved servers and their approved use cases (users, configurations, restrictions and owners). Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables, suspends or disables access</a>.</td><td>Everyone</td></tr>
         </tbody>
       </table></div>
       </section>

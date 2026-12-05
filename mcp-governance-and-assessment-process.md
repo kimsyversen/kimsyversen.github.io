@@ -102,7 +102,7 @@ Use the [verification methods](#3-security-signals-and-verification-methods) to 
 | **Provenance and supply chain** | What evidence ties the running software or hosted service to its claimed source? |
 | **Change control** | How will the team detect changes, reassess them and suspend access if needed? |
 
-Send the designated approver the [control results and supporting evidence](#4-evaluate-and-record-evidence), the proposed approval baseline and any recommended safeguards.
+Confirm the risk level, then send the designated approver for that level the [control results and supporting evidence](#4-evaluate-and-record-evidence), the proposed approval baseline and any recommended safeguards.
 
 **Outcome:** A completed security assessment with findings and recommended safeguards.
 
@@ -152,7 +152,7 @@ When the approvers reach a decision, record it with the date, their names and th
 
 - Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.
 - Record which events to monitor, the monitoring owner (for example, the owning development team or environment administrator) and when to escalate to the environment administrator or security assessor. Send a test event through the normal channel and confirm the monitoring owner receives it.
-- Once all checks pass, register or update the integration in the approved MCP catalog, enable access and mark it active.
+- Once all checks pass, register or update the integration in the Approved MCP Catalog, enable access and mark it active.
 
 ### Monitoring and reassessment
 
@@ -167,7 +167,7 @@ The monitoring owner and environment administrator watch for [configuration drif
 
 | Trigger | Response |
 |---|---|
-| Planned material change | Revisit [classification](#step-2-classify) if deployment or risk has changed. Repeat the affected checks and obtain [a new approval decision](#step-4-approve) before enabling the change. |
+| Planned material change | Revisit [classification](#step-2-classify) if deployment or risk has changed. Repeat the affected checks, obtain [a new approval decision](#step-4-approve) and complete the [release checks](#release-checks) before enabling the change. |
 | Unexpected change that invalidates a mandatory control or approval condition | Suspend affected access and update the catalog. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks. |
 | Suspected compromise or credential exposure | The environment administrator suspends affected access immediately, updates the catalog and alerts the security assessor or incident process. Credential owners revoke any credentials that may be exposed. After containment and reassessment, the designated approver authorizes restoration and the environment administrator repeats the release checks. |
 | Approval revoked | The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog. |
@@ -178,11 +178,11 @@ The monitoring owner and environment administrator watch for [configuration drif
 
 <a id="enterprise-controls-that-put-the-principles-into-practice"></a>
 
-## How to govern MCP servers
+## Governance principles and controls
 
 | Layer | What it covers |
 |---|---|
-| **1. Platform guardrails** | [Recommended controls](#recommended-controls) that environment administrators set up once across all MCP servers. |
+| **1. Platform guardrails** | [Recommended controls](#recommended-controls) that establish platform-wide guardrails and security hygiene across MCP servers. |
 | **2. Approval gates** | [Mandatory controls](#mandatory-controls-for-production-approval) that each server must pass before production approval. |
 | **3. Evidence checks** | [Signals and verification methods](#3-security-signals-and-verification-methods) that assessors use to prove the gates and spot wider risks. |
 
@@ -206,12 +206,12 @@ Manage deployed MCP server packages through your normal dependency management (a
 | Package governance | Use approved packages from approved publishers. Before reusing review evidence, verify that the client launches the reviewed executable with its reviewed dependencies. Launch the installed binary directly because `npx` can install a missing package in its cache. |
 | Software distribution | Configure deployments to install approved MCP server packages and dependencies only from a controlled internal registry. |
 | Version pinning and dependency locking | Pin each server package to its approved version and install dependencies from a reviewed lockfile. Lock direct and transitive versions to reduce the risk of automatically installing a compromised release through a version range. |
-| Supply chain security | Verify the package’s provenance and scan the server and its direct and transitive dependencies for known vulnerabilities and malware. Investigate scanner findings before approval. |
+| Supply chain security | Automate provenance checks (mandatory gates: [Publisher or operator identity and Artifact integrity](#mandatory-controls-for-production-approval)) and scan the server and its direct and transitive dependencies for known vulnerabilities and malware. Route scanner findings for investigation before approval. |
 | Execution isolation | Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process. |
 | Network security | Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use. |
-| Identity | Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. For actions on behalf of a user, enforce that user’s permissions on the downstream operation and resource. |
+| Identity | Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. Where a server acts on behalf of a user, configure user-scoped delegation rather than a shared service identity (mandatory gate: [Downstream user access](#mandatory-controls-for-production-approval)). |
 | Tool approval and permissions | Scan server instructions, tool descriptions and prompts for signs of prompt injection, then review them manually. Check that sensitive tools behave as described. When approving servers and tools, [review their combined permissions](#permissions-and-tool-surface) because a malicious description can steer the model into misusing another server’s tool. |
-| Change management | Compare deployed versions, configuration, server instructions and tool definitions with the approved baseline. Reassess material changes and obtain approval before enabling them. |
+| Change management | Automate baseline comparisons of deployed versions, configuration, server instructions and tool definitions against the approved baseline, and route material changes through [Step 5 reassessment and approval](#step-5-enable-and-monitor). |
 
 ### Mandatory controls for production approval
 
@@ -274,9 +274,9 @@ Every applicable control must pass before production approval.
 | Resource limits and secure failure | All integrations | **Tool calls:** for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)<br>**Resource limits:** verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.<br>**Fail closed:** verify operations requiring authorization have no effect when denied or when the check cannot complete.<br>**Externally hosted:** test observable denials directly and obtain operator evidence for fail-closed fault handling and for rate limits where active burst testing is not authorized. |
 | Revocation | All integrations | Verify that the environment administrator can disable the integration and cut off its access. |
 
-## Security assessment methodology
+## Example security assessment approach
 
-Before assessing an integration, agree on the [risk levels](#risk-level), [who can approve each level](#approval-authority) and what evidence they need. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
+Treat this as a starting baseline and adapt the depth, tooling and evidence to your environment. Before assessing an integration, agree on the [risk levels](#risk-level), [who can approve each level](#approval-authority) and what evidence they need. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
 
 <a id="3-assessment-execution"></a>
 
@@ -313,8 +313,8 @@ Run active tests in an isolated environment with restricted network access, synt
    - If approved, the environment administrator checks the live deployment against this baseline [before enabling access](#step-5-enable-and-monitor).
 
 7. **Send the assessment to the approver.**
-   - [Record the result and supporting evidence](#4-evaluate-and-record-evidence) for each selected control.
-   - Send the proposed baseline and recommendation, highlighting any unresolved controls and required safeguards.
+   - Confirm the risk level and [record the result and supporting evidence](#4-evaluate-and-record-evidence) for each selected control.
+   - Send the confirmed risk level, proposed baseline and recommendation to the designated approver for that level, highlighting any unresolved controls and required safeguards.
 
 ### 2. Scanning techniques and applicability
 
@@ -354,13 +354,13 @@ These tables list the concrete signals to collect and how to verify them when ru
 
 | Signal to collect | Verification method | Automation |
 |---|---|---|
-| Server identity, URL, domain and operator | Verify publisher affiliation, endpoint identity and TLS for network endpoints | Partial |
+| Server identity, URL, domain and operator | Verify publisher affiliation, endpoint identity and TLS for network endpoints. | Partial |
 | Authentication mechanism and OAuth metadata | Identify how the server authenticates callers. Where it uses OAuth, compare the discovery metadata with the configuration. | Partial |
-| Token audience, issuer and expiration | Use test credentials to confirm that valid tokens work and tokens with the wrong audience, an untrusted issuer or an expired lifetime are rejected | Partial |
-| Requested and granted scopes | Compare the scopes requested and granted during authorization with the permissions the use case requires | Partial |
+| Token audience, issuer and expiration | Use test credentials to confirm that valid tokens work and tokens with the wrong audience, an untrusted issuer or an expired lifetime are rejected. | Partial |
+| Requested and granted scopes | Compare the scopes requested and granted during authorization with the permissions the use case requires. | Partial |
 | Credential handling and inherited environment variables | Scan the source and configuration, then inspect which environment variables the process inherits in the sandbox. | Partial |
 | Running account and inherited credentials (SSH keys, Git, cloud and package registry credentials) | Identify the running account, its inherited privileges and the credential stores it can reach. Use synthetic credentials to check isolation. | Partial |
-| Token passthrough and downstream credentials | Trace outbound credential use on authenticated and anonymous downstream API calls | Partial |
+| Token passthrough and downstream credentials | Trace outbound credential use on authenticated and anonymous downstream API calls. | Partial |
 | Shared or long-lived credentials | Review configuration and documentation to identify credentials used by multiple workloads or retained for long periods. | Partial |
 
 Investigate any accepted invalid credential, unsafe token handling or token passthrough. Check whether the running account can use unrelated credentials or has more privilege than the task needs.
@@ -375,11 +375,11 @@ Investigate any accepted invalid credential, unsafe token handling or token pass
 | Prompt injection and tool poisoning indicators | Use signature checks and AI-assisted analysis to flag suspicious metadata or representative responses for review. | Partial |
 | Exposure to untrusted content and indirect prompt injection | Identify who can control retrieved content. Use synthetic content in the intended client or agent to test exposure at the assessed risk level. | Partial |
 | Cross-tool attack potential | Review the combined permissions of available tools. Check with representative synthetic inputs that out-of-scope actions stay blocked. | Partial |
-| Effective permissions to underlying systems | Inspect the granted permissions and test whether the identity can access systems or actions outside the business need | Partial |
-| Filesystem access, network destinations and child processes | Inspect the code and observe which files, network destinations and child processes the server accesses in the sandbox | Partial |
-| Telemetry, external data recipients and sensitive data disclosure | Use data-flow analysis, source inspection, controlled network monitoring or operator documentation | Partial |
+| Effective permissions to underlying systems | Inspect the granted permissions and test whether the identity can access systems or actions outside the business need. | Partial |
+| Filesystem access, network destinations and child processes | Inspect the code and observe which files, network destinations and child processes the server accesses in the sandbox. | Partial |
+| Telemetry, external data recipients and sensitive data disclosure | Use data-flow analysis, source inspection, controlled network monitoring or operator documentation. | Partial |
 | Hidden functionality and input validation | Inspect the source and use authorized negative tests to check how the server handles unexpected input. | Partial |
-| Tool naming collisions | Verify that the client or gateway distinguishes tools with the same name across approved servers | Automatable |
+| Tool naming collisions | Verify that the client or gateway distinguishes tools with the same name across approved servers. | Automatable |
 
 Compare observed behavior with the tool’s description and annotations. Investigate excessive privileges, malicious instructions directed at the model, arbitrary command execution or unsafe tool combinations. Trace unexpected destinations and any disclosure of sensitive data.
 
@@ -387,16 +387,16 @@ Compare observed behavior with the tool’s description and annotations. Investi
 
 | Signal to collect | Verification method | Automation |
 |---|---|---|
-| Publisher, maintainer and vendor affiliation | Check that the registry and repository identify the publisher named in official vendor documentation | Partial |
+| Publisher, maintainer and vendor affiliation | Check that the registry and repository identify the publisher named in official vendor documentation. | Partial |
 | Relationship between repository and distributed artifact | Use available build provenance and attestations to verify that the artifact came from the reviewed repository. | Partial |
-| Package version and artifact digest pinning | Compare the version and digest with independently approved values | Automatable |
+| Package version and artifact digest pinning | Compare the version and digest with independently approved values. | Automatable |
 | Signatures and attestations | Verify the signature, the identity of the trusted signer and the artifact covered by the attestation. | Automatable |
 | Direct and transitive dependencies | Generate a software bill of materials and use software composition analysis to inspect the dependency tree. | Automatable |
 | Known vulnerabilities and malware | Check the artifact and its dependencies against vulnerability databases, malware signatures and threat intelligence. | Automatable |
 | Suspicious code, obfuscation, installation scripts and dynamic downloads | Use static analysis, malware scanning and AI-assisted review to identify code or downloads that need investigation. | Partial |
 | Embedded credentials | Scan available source and artifacts for embedded secrets. | Automatable |
-| Maintenance, publisher and release history | Review package age, release activity, maintainer and ownership changes, and changes in signing identity where historical evidence is available | Partial |
-| Package impersonation and typosquatting | Compare names and publisher namespaces against official vendor and registry information | Partial |
+| Maintenance, publisher and release history | Review package age, release activity, maintainer and ownership changes, and changes in signing identity where historical evidence is available. | Partial |
+| Package impersonation and typosquatting | Compare names and publisher namespaces against official vendor and registry information. | Partial |
 | Externally hosted service security | Review the operator’s documentation and security assessment for coverage of the service under review. | Manual |
 
 Investigate unverified publishers or executable dependencies, signs of impersonation or compromise, exploitable vulnerabilities and unexplained obfuscation. A verified origin still calls for a software review. Use package age, popularity and ownership changes to guide that review.
@@ -411,11 +411,11 @@ Investigate unverified publishers or executable dependencies, signs of impersona
 | Prompt wording used for approval | When approval depends on prompt wording, record the messages returned by `prompts/get` for representative fixed inputs. Repeat with the same inputs during change monitoring and review changes to the approved wording. | Partial |
 | Changes to code, dependencies and permissions | Compare current scan results and configuration with the approved baseline. | Automatable |
 | Update mechanisms, floating versions/tags and runtime code downloads | Inspect startup commands, package configuration and source code. Observe what gets updated or downloaded during controlled execution. | Partial |
-| <a id="mcp-client-configuration-scanning"></a>Deployed MCP client configuration and configuration drift | Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline | Automatable |
-| Enforcement of approved servers, tools and access restrictions | Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway | Partial |
-| Ability to disable the integration and revoke access | Disable the test integration and verify that its managed access path no longer reaches the target system. If the integration has credentials, revoke them and verify they no longer work | Partial |
+| <a id="mcp-client-configuration-scanning"></a>Deployed MCP client configuration and configuration drift | Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline. | Automatable |
+| Enforcement of approved servers, tools and access restrictions | Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway. | Partial |
+| Ability to disable the integration and revoke access | Disable the test integration and verify that its managed access path no longer reaches the target system. If the integration has credentials, revoke them and verify they no longer work. | Partial |
 | Audit logging and action traceability | Correlate a test request with its authorization and execution records. For unattended actions, use the workload identity to look up its accountable owner. Exclude secrets and unnecessary sensitive payloads. | Partial |
-| Third-party operator change notification | Check available operator documentation and agreements for which changes are reported and how notice is delivered | Manual |
+| Third-party operator change notification | Check available operator documentation and agreements for which changes are reported and how notice is delivered. | Manual |
 
 Investigate unapproved changes, dependencies that can change at launch, uncontrolled upgrades, unauthorized client settings, bypassable policies, gaps in audit evidence or failed revocation. For an externally hosted server, a capability fingerprint covers only the visible interface. Seek operator evidence for changes to the underlying service.
 
@@ -432,7 +432,7 @@ Record gaps in [recommended controls](#recommended-controls) separately as findi
 
 | Field | Illustrative artifact integrity record |
 |---|---|
-| Domain / control | Provenance / artifact integrity |
+| Domain / control | Provenance and supply chain / Artifact integrity |
 | Signal | SHA-256 digest of executable artifact |
 | Verification method | Calculate the executable’s SHA-256 digest and compare it with the independently approved digest. |
 | Expected result | The calculated digest matches the approved digest. |
@@ -456,4 +456,4 @@ Keep the workflow, intake form, assessment checklist and catalog linked so revie
 | MCP Governance and Assessment Process | Summarize the [five steps](#process-overview), owners and decisions in one to two pages. | Everyone |
 | MCP Request Form | Collect the [seven intake fields](#step-1-request). Aim for a form the requester can complete in five minutes. | Requesters |
 | MCP Security Assessment Checklist | Keep the selected controls, verification methods, scan results and [evidence records](#4-evaluate-and-record-evidence) together with the approval decision. | Security assessors and environment administrators |
-| Approved MCP Catalog | Maintain a searchable register of approved servers and their approved use cases (users, configurations, restrictions and owners). Update it when the [environment administrator enables or suspends access](#step-5-enable-and-monitor). | Everyone |
+| Approved MCP Catalog | Maintain a searchable register of approved servers and their approved use cases (users, configurations, restrictions and owners). Update it when the [environment administrator enables, suspends or disables access](#step-5-enable-and-monitor). | Everyone |
