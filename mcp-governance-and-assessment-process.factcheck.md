@@ -1,5 +1,17 @@
 # Fact check: MCP Governance and Assessment Process
 
+### Multi-persona statement-by-statement verification, 6 December 2026
+
+No external sources were re-fetched. Four specialist verification personas (MCP protocol/security, governance/process architecture, controls matrix/HTML/JS/Markdown parity, and editorial/compliance) audited every statement in `mcp-governance-and-assessment-process.html` and `mcp-governance-and-assessment-process.md`. Every reported deviation was independently verified by a different specialist persona before applying changes. Five confirmed deviations were fixed across Iteration 1 (4 items) and Iteration 2 (1 item), followed by two consecutive zero-finding iterations across all four personas (Iterations 3 and 4):
+
+- **Shared multi-user host TLS isolation (`Workstation HTTP listener`).** Clarified `TLS with a user-private key` to `mutual TLS (mTLS) with a user-private client key`, because one-way server TLS does not prevent other local users on a shared host from connecting to a loopback TCP listener. Mirrored in Markdown.
+- **Server-side shared cache (`Resource read authorization`).** Added `server` alongside `client, host or gateway` in the shared-cache test condition so server-side resource caches are explicitly covered alongside intermediaries. Mirrored in Markdown.
+- **Externally hosted resource limits (`Resource limits and secure failure`).** Added `server-side resource limits` to the externally hosted operator-evidence requirement so CPU, memory or other resource limits (required even for servers without tools) are covered when not directly observable. Mirrored in Markdown.
+- **Deployment overview bridge rule (`#mandatory-controls-by-deployment`).** Added `For a local bridge to a hosted server, apply both local and hosted controls.` above the overview matrix before the interactive bridge checklist link, restoring standalone/print completeness and parity with Markdown and Step 2.
+- **Local Streamable HTTP logging scope (`Action traceability` in Section 2).** Scoped the local column parenthetical to `Required (for stdio: host/client policy decision and downstream logs)` so `Local (Streamable HTTP)` stays aligned with `ctrl-action-traceability` (full logging path including local server authorization decisions). Mirrored in Markdown.
+
+`python3 -I scripts/section_anchors.py --check` passed (exit code 0), with 101 unique HTML IDs, zero broken internal `#` links, and exact matrix/count parity (`local-stdio`: 9/8/11; `local-http`, `internal`, `external`: 11/14/3; 8 `data-external-op` entries; 9 recommended controls; 15 scanning techniques; 41 domain signals). The `n16` entry and footer in `index.html` were updated to 6 December 2026. No live MCP deployment was assessed.
+
 ### Multi-persona statement-by-statement verification, 5 December 2026
 
 No external sources were re-fetched. Four specialist verification personas (MCP protocol/security, governance/process architecture, controls matrix/HTML/JS/Markdown parity, and editorial/completeness) audited every statement in `mcp-governance-and-assessment-process.html` and `mcp-governance-and-assessment-process.md`, with each deviation independently verified by a different persona before applying fixes. Ten confirmed deviations were resolved across Iteration 1 (9 items) and Iteration 3 (1 item), followed by two consecutive zero-finding iterations (Iterations 4 and 5):
