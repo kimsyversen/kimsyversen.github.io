@@ -137,7 +137,7 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 | Risk level | Approver |
 |---|---|
 | Low | Environment administrator. Self-service is pre-approved only under the [gateway or host conditions in Step 3](#map-reuse). |
-| Medium | Security assessor |
+| Medium | Security assessor; use an independent approver where policy requires separation of duties. |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 
 When the approvers reach a decision, record it with the date, their names and their rationale. An approval covers both the approved server (version or endpoint) and the specific use case (users, tools, data and any restrictions).
@@ -183,7 +183,7 @@ The monitoring owner and environment administrator watch for [configuration drif
 | Layer | What it covers |
 |---|---|
 | **1. Platform guardrails** | [Recommended controls](#recommended-controls) that establish platform-wide guardrails and security hygiene across MCP servers. |
-| **2. Approval gates** | [Mandatory controls](#mandatory-controls-for-production-approval) that each server must pass before production approval. |
+| **2. Approval gates** | [Mandatory controls](#mandatory-controls-for-production-approval) that each proposed deployment and use case must meet before production approval. |
 | **3. Evidence checks** | [Signals and verification methods](#3-security-signals-and-verification-methods) that assessors use to prove the gates and spot wider risks. |
 
 ### Governing principles
@@ -215,7 +215,7 @@ Manage deployed MCP server packages through your normal dependency management (a
 
 ### Mandatory controls for production approval
 
-Every applicable control must pass before production approval.
+These are proposed organizational approval requirements, not a summary of MCP protocol MUST statements. For example, this baseline requires authenticated callers for local Streamable HTTP, while the protocol says servers SHOULD implement proper authentication. Every applicable control must pass before production approval. [MCP transport security guidance](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint).
 
 **Overview by deployment model.** Hosted columns assume Streamable HTTP (mark HTTP controls N/A for custom non-HTTP transports). For a local bridge to a hosted server, apply both local and hosted controls.
 
@@ -274,9 +274,9 @@ Every applicable control must pass before production approval.
 | Resource limits and secure failure | All integrations | **Tool calls:** for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)<br>**Resource limits:** verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.<br>**Fail closed:** verify operations requiring authorization have no effect when denied or when the check cannot complete.<br>**Externally hosted:** test observable denials directly and obtain operator evidence for server-side resource limits, fail-closed fault handling and for rate limits where active burst testing is not authorized. |
 | Revocation | All integrations | Verify that the environment administrator can disable the integration and cut off its access. |
 
-## Example security assessment approach
+## Assessor reference: security assessment approach
 
-Treat this as a starting baseline and adapt the depth, tooling and evidence to your environment. Before assessing an integration, agree on the [risk levels](#risk-level), [who can approve each level](#approval-authority) and what evidence they need. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
+This optional assessor reference supplements the five-step process. Treat it as a starting baseline and adapt the depth, tooling and evidence to your environment. Before assessing an integration, agree on the [risk levels](#risk-level), [who can approve each level](#approval-authority) and what evidence they need. The four-domain structure is adapted from the [NHI MCP Server Trust Assessment Guide](https://nhimg.org/mcp-server-trust-assessment-guide), with endpoint and agent-context guidance from [Backslash Security](https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it).
 
 <a id="3-assessment-execution"></a>
 
@@ -430,7 +430,7 @@ For every applicable mandatory control, compare the observed result with the pas
 
 Record gaps in [recommended controls](#recommended-controls) separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.
 
-| Field | Illustrative artifact integrity record |
+| Field | Hypothetical artifact integrity record |
 |---|---|
 | Domain / control | Provenance and supply chain / Artifact integrity |
 | Signal | SHA-256 digest of executable artifact |
@@ -439,7 +439,7 @@ Record gaps in [recommended controls](#recommended-controls) separately as findi
 | Observed result | The two digests matched. |
 | Status | PASS |
 | Evidence | Artifact verification report containing the calculated and approved digests. |
-| Assessment context | On 29 Nov 2026, reviewer A checked one example-server v1.2 executable with test verifier v1.0 in SHA-256 mode. |
+| Assessment context | Hypothetical example only; no assessment event is represented. Example-server v1.2 is checked with test verifier v1.0 in SHA-256 mode. |
 
 Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.
 

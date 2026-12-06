@@ -517,7 +517,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <div class="map-actions">
                 <details class="map-action">
                   <summary>Route by risk<small>Use the designated approval authority</small></summary>
-                  <p>Low risk goes to the environment administrator (or self-service under the <a href="#map-reuse">managed gateway or host conditions</a>), medium to the security assessor, and high to the security assessor and the relevant system or data owner.</p>
+                  <p>Low risk goes to the environment administrator (or self-service under the <a href="#map-reuse">managed gateway or host conditions</a>), medium to the security assessor (or an independent approver where policy requires separation of duties), and high to the security assessor and the relevant system or data owner.</p>
                 </details>
                 <details class="map-action">
                   <summary>Review the control results<small>PASS, FAIL, UNKNOWN or N/A</small></summary>
@@ -731,7 +731,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
           <tbody>
             <tr><th scope="row">Low</th><td>Environment administrator. Self-service is pre-approved only under the <a href="#map-reuse">gateway or host conditions in Step 3</a>.</td></tr>
-            <tr><th scope="row">Medium</th><td>Security assessor</td></tr>
+            <tr><th scope="row">Medium</th><td>Security assessor; use an independent approver where policy requires separation of duties.</td></tr>
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
         </table></div>
@@ -784,7 +784,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <h2 id="enterprise-controls-that-put-the-principles-into-practice"><a class="sec-link" href="#enterprise-controls-that-put-the-principles-into-practice">Governance principles and controls</a></h2>
         <dl class="criteria" aria-label="How the control layers fit together">
           <div><dt>1. Platform guardrails</dt><dd><a href="#recommended-controls">Recommended controls</a> that establish platform-wide guardrails and security hygiene across MCP servers.</dd></div>
-          <div><dt>2. Approval gates</dt><dd><a href="#mandatory-controls-for-production-approval">Mandatory controls</a> that each server must pass before production approval.</dd></div>
+          <div><dt>2. Approval gates</dt><dd><a href="#mandatory-controls-for-production-approval">Mandatory controls</a> that each proposed deployment and use case must meet before production approval.</dd></div>
           <div><dt>3. Evidence checks</dt><dd><a href="#3-security-signals-and-verification-methods">Signals and verification methods</a> that assessors use to prove the gates and spot wider risks.</dd></div>
         </dl>
         <section class="major" aria-labelledby="governing-principles">
@@ -823,7 +823,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major" aria-labelledby="mandatory-controls-for-production-approval">
           <h3 id="mandatory-controls-for-production-approval"><a class="sec-link" href="#mandatory-controls-for-production-approval">Mandatory controls for production approval</a></h3>
-          <p>Every applicable control must pass before production approval.</p>
+          <p>These are proposed organizational approval requirements, not a summary of MCP protocol MUST statements. For example, this baseline requires authenticated callers for local Streamable HTTP, while the protocol says servers SHOULD implement proper authentication. Every applicable control must pass before production approval. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint">MCP transport security guidance</a>.</p>
           <details id="detailed-control-descriptions"><summary>Find controls for your deployment</summary><div class="details-content" id="bridge-checklist">
           <div class="control-toolbar" id="mandatory-control-toolbar" hidden>
             <div class="filter-group" role="group" aria-label="Deployment model">
@@ -1045,8 +1045,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
       </section>
       <section class="reference" aria-labelledby="security-assessment-methodology">
-        <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Example security assessment approach</a></h2>
-        <p>Treat this as a starting baseline and adapt the depth, tooling and evidence to your environment. Before assessing an integration, agree on the <a href="#risk-level">risk levels</a>, <a href="#approval-authority">who can approve each level</a> and what evidence they need. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
+        <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Assessor reference: security assessment approach</a></h2>
+        <p>This optional assessor reference supplements the five-step process. Treat it as a starting baseline and adapt the depth, tooling and evidence to your environment. Before assessing an integration, agree on the <a href="#risk-level">risk levels</a>, <a href="#approval-authority">who can approve each level</a> and what evidence they need. The four-domain structure is adapted from the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with endpoint and agent-context guidance from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
         <section class="major methods" aria-labelledby="1-assessment-execution">
           <span id="3-assessment-execution"></span>
           <h3 id="1-assessment-execution"><a class="sec-link" href="#1-assessment-execution">1. Assessment execution</a></h3>
@@ -1226,7 +1226,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </ul>
         <p>Record gaps in <a href="#recommended-controls">recommended controls</a> separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.</p>
         <div class="table-scroll"><table class="evidence-record">
-        <thead><tr><th scope="col">Field</th><th scope="col">Illustrative artifact integrity record</th></tr></thead>
+        <thead><tr><th scope="col">Field</th><th scope="col">Hypothetical artifact integrity record</th></tr></thead>
         <tbody>
           <tr><th scope="row">Domain / control</th><td>Provenance and supply chain / Artifact integrity</td></tr>
           <tr><th scope="row">Signal</th><td>SHA-256 digest of executable artifact</td></tr>
@@ -1235,7 +1235,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Observed result</th><td>The two digests matched.</td></tr>
           <tr><th scope="row">Status</th><td>PASS</td></tr>
           <tr><th scope="row">Evidence</th><td>Artifact verification report containing the calculated and approved digests.</td></tr>
-          <tr><th scope="row">Assessment context</th><td>On 29 Nov 2026, reviewer A checked one example-server v1.2 executable with test verifier v1.0 in SHA-256 mode.</td></tr>
+          <tr><th scope="row">Assessment context</th><td>Hypothetical example only; no assessment event is represented. Example-server v1.2 is checked with test verifier v1.0 in SHA-256 mode.</td></tr>
         </tbody>
       </table></div>
         <p>Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
