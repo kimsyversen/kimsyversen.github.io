@@ -443,11 +443,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 </details>
                 <details class="map-action">
                   <summary>Describe the use case<small>Business need, users, systems and data</small></summary>
-                  <p>For example, a development team wants help managing issues in its internal repositories.</p>
+                  <p>For example, a QA team wants Playwright MCP to check a test form in two staging environments.</p>
                 </details>
                 <details class="map-action">
                   <summary>Specify access and owner<small>Required permissions and business owner</small></summary>
-                  <p>For example, request permission to read repositories and create issues, and name the team manager as the owner.</p>
+                  <p>For example, request permission to view and submit the form using synthetic data, and name the QA lead as the owner.</p>
                 </details>
               </div>
               <a class="catalog-shortcut" href="#map-reuse">Server already approved?</a>
@@ -583,15 +583,15 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="pane-content">
           <p>Check the Approved MCP Catalog first. <a href="#map-reuse">Server already approved?</a> Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
-          <thead><tr><th scope="col">Request field</th><th scope="col">Example request for GitHub issue management</th></tr></thead>
+          <thead><tr><th scope="col">Request field</th><th scope="col">Example request for Playwright MCP</th></tr></thead>
           <tbody>
-            <tr><th scope="row">MCP server</th><td>GitHub MCP Server</td></tr>
-            <tr><th scope="row">Link to server or package</th><td><a href="https://github.com/github/github-mcp-server">github/github-mcp-server</a></td></tr>
-            <tr><th scope="row">Business justification</th><td>Assist developers with issue management</td></tr>
-            <tr><th scope="row">Intended users</th><td>Development team</td></tr>
-            <tr><th scope="row">Systems and data accessed</th><td>Internal GitHub repositories</td></tr>
-            <tr><th scope="row">Required permissions</th><td>Read repositories, create issues</td></tr>
-            <tr><th scope="row">Business owner</th><td>Development team manager</td></tr>
+            <tr><th scope="row">MCP server</th><td>Playwright MCP</td></tr>
+            <tr><th scope="row">Link to server or package</th><td><a href="https://github.com/microsoft/playwright-mcp">microsoft/playwright-mcp</a></td></tr>
+            <tr><th scope="row">Business justification</th><td>Check that a form still works after a release</td></tr>
+            <tr><th scope="row">Intended users</th><td>QA team</td></tr>
+            <tr><th scope="row">Systems and data accessed</th><td>QA staging and shared staging, using synthetic test data</td></tr>
+            <tr><th scope="row">Required permissions</th><td>View and submit the test form in both environments</td></tr>
+            <tr><th scope="row">Business owner</th><td>QA lead</td></tr>
           </tbody>
         </table></div>
           </div>
@@ -625,7 +625,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div><dt>Medium</dt><dd>Non-sensitive internal data or limited write access, with restricted (sandboxed) execution</dd></div>
             <div><dt>High</dt><dd>Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution (such as arbitrary shell or code execution)</dd></div>
           </dl>
-          <p>Classify the use case, not just the server: the same approved server can be medium risk for reading and creating issues in a non-sensitive internal repository, and high risk if another team connects it to sensitive data.</p>
+          <p>In the Playwright MCP example, the client launches the server locally over stdio in a sandbox with a dedicated test identity. Submitting the form creates a test record, so the use case is medium risk if the assessor verifies that execution and writes are limited to the requested test scope.</p>
           <p>If access is unclear, plan the assessment at the highest plausible level. The security assessor confirms the level during assessment. If the assessor still lacks enough evidence, keep the request pending and access disabled until the uncertainty is resolved.</p>
           </div>
           <nav class="pane-nav" aria-label="Step 2 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-3-assess" data-step>Assess →</a></nav>
@@ -641,7 +641,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div>
           <div class="pane-content">
           <h4 id="map-reuse"><a class="sec-link" href="#map-reuse">New server or new use case?</a></h4>
-          <p>If a team reuses an approved GitHub server for a new task without checking which repositories it can access, the assistant could expose private issues to people outside the approved group.</p>
           <div><table class="route-table">
             <thead>
               <tr>
@@ -681,7 +680,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </tbody>
           </table></div>
           <p><strong>Self-service conditions.</strong> The catalog approval must be active and cover the current deployment and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
-          <p>Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.</p>
+          <p>If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.</p>
           <p id="assess-new-use">Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the permissions, data, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p>Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll"><table>
@@ -716,13 +715,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">Rejected</th><td>At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence.</td></tr>
           </tbody>
         </table></div>
-          <div class="table-scroll"><table id="github-issue-creation-with-restricted-approval">
-            <caption>Example handoff for restricted GitHub issue creation</caption>
+          <div class="table-scroll" id="github-issue-creation-with-restricted-approval"><table id="playwright-mcp-restricted-approval">
+            <caption>Example handoff for restricted Playwright MCP use</caption>
             <thead><tr><th scope="col">Record field</th><th scope="col">Example entry</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Request</th><td>Create issues in repositories A and B. The team proposes enabling issue creation only in A.</td></tr>
-              <tr><th scope="row">Developer evidence</th><td>Using the same test identity and configuration, the developer created an issue in A. The attempt in B was denied. The developer confirmed that no issue appeared in B and attached both results to the request.</td></tr>
-              <tr><th scope="row">Assessment and decision</th><td>The assessor verified the restriction and recorded PASS. After all other applicable controls passed, the approver recorded approval for issue creation in A only.</td></tr>
+              <tr><th scope="row">Request</th><td>View and submit the test form in QA staging and shared staging. Limit the approval to QA staging to avoid disrupting other teams’ tests.</td></tr>
+              <tr><th scope="row">Test evidence</th><td>With the restricted sandbox policy and dedicated test identity, the tester viewed the form and confirmed that submission created one test record in QA staging. The sandbox blocked access to shared staging, and the tester verified that no test record was created there.</td></tr>
+              <tr><th scope="row">Assessment and decision</th><td>The assessor verified the restriction and recorded PASS. Once all applicable controls passed, the approver authorized the QA team to view and submit the test form with synthetic data in QA staging only.</td></tr>
             </tbody>
           </table></div>
           <p>Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
@@ -853,7 +852,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr id="ctrl-local-process-launch" data-local-stdio="req" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Local process launch</th><td>Local (stdio) and local (Streamable HTTP) workstation processes</td><td>Verify who controls the launch or service configuration, which local account runs the server and which credentials or environment variables it inherits. <a href="https://nhimg.org/local-mcp-server-security-guide">Local hardening guide</a></td></tr>
           <tr id="ctrl-workstation-http-listener" data-local-stdio="no" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Workstation HTTP listener</th><td>Local (Streamable HTTP) services intended only for use on the same device</td><td><ul class="check-list"><li>Verify the local service binds only to loopback (<code>127.0.0.1</code> or <code>::1</code>, the IPv6 loopback address defined by <a href="https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3">RFC 4291 §2.5.3</a>) so other network hosts cannot reach it (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint">MCP transport guidance</a>).</li><li><b>Shared multi-user hosts:</b> isolate the listener by user (OS-ACL IPC, a separate network namespace or mutual TLS (mTLS) with a user-private client key).</li></ul></td></tr>
           <tr id="ctrl-http-origin-validation" data-local-stdio="no" data-local-http="req" data-internal="req" data-external="req"><th scope="row">HTTP origin validation</th><td>Local (Streamable HTTP), internally hosted and externally hosted HTTP servers (Streamable HTTP and legacy HTTP+SSE)</td><td>Verify that the server validates the <code>Origin</code> header on incoming connections and rejects a present, invalid <code>Origin</code> header (with HTTP 403 for Streamable HTTP).</td></tr>
-          <tr id="ctrl-http-header-consistency" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">HTTP header consistency</th><td>Body-processing Streamable HTTP servers using MCP revision 2026-07-28</td><td>Verify that the server rejects a mismatch between a mirrored request header and its corresponding body value with HTTP 400 and the JSON-RPC error <code>HeaderMismatch</code>. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation">MCP server validation</a></td></tr>
+          <tr id="ctrl-http-header-consistency" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">HTTP header consistency</th><td>Body-processing Streamable HTTP servers using MCP revision 2026-07-28</td><td>Verify that the server rejects each header validation failure with HTTP 400 and JSON-RPC error code <code>-32020</code> (<code>HeaderMismatch</code>). Cover missing required headers, malformed header values and mismatches between mirrored headers and their corresponding body values. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation">MCP server validation</a></td></tr>
           <tr id="ctrl-oauth-discovery-destinations" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth discovery destinations</th><td>Clients that fetch OAuth discovery metadata (HTTP transports)</td><td><ul class="check-list"><li>Verify the client restricts metadata and endpoint requests to approved destinations.</li><li>Verify resolved addresses and each redirect against the same network policy.</li></ul></td></tr>
           <tr id="ctrl-oauth-authorization-code-protection" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow (HTTP transports)</td><td><ul class="check-list"><li>Verify the client uses Proof Key for Code Exchange (PKCE) and selects <code>S256</code> when technically capable.</li><li>Confirm it stops before authorization if authorization server metadata advertises no usable PKCE challenge method.</li></ul></td></tr>
           <tr id="ctrl-oauth-proxy-consent" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth proxy consent</th><td>MCP proxies using a static upstream client ID for multiple or dynamically registered MCP clients (HTTP transports)</td><td>Approve one client for a test user, then verify the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server.</td></tr>

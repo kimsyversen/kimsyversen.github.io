@@ -1,6 +1,6 @@
 # MCP Governance and Assessment Process
 
-A Model Context Protocol (MCP) server can give an AI assistant tools, such as the ability to read and create issues in GitHub repositories. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.
+A Model Context Protocol (MCP) server can give an AI assistant tools, such as the ability to view and submit a test form through Playwright MCP. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.
 
 **Scope:** All local, internally hosted and externally hosted MCP servers.
 
@@ -23,15 +23,15 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 
 Check the Approved MCP Catalog first. [Server already approved?](#map-reuse) Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
-| Request field | Example request for GitHub issue management |
+| Request field | Example request for Playwright MCP |
 |---|---|
-| MCP server | GitHub MCP Server |
-| Link to server or package | [github/github-mcp-server](https://github.com/github/github-mcp-server) |
-| Business justification | Assist developers with issue management |
-| Intended users | Development team |
-| Systems and data accessed | Internal GitHub repositories |
-| Required permissions | Read repositories, create issues |
-| Business owner | Development team manager |
+| MCP server | Playwright MCP |
+| Link to server or package | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
+| Business justification | Check that a form still works after a release |
+| Intended users | QA team |
+| Systems and data accessed | QA staging and shared staging, using synthetic test data |
+| Required permissions | View and submit the test form in both environments |
+| Business owner | QA lead |
 
 **Outcome:** A completed intake request.
 
@@ -63,7 +63,7 @@ Check what the running account and tools can read or change, including access th
 | Medium | Non-sensitive internal data or limited write access, with restricted (sandboxed) execution |
 | High | Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution (such as arbitrary shell or code execution) |
 
-Classify the use case, not just the server: the same approved server can be medium risk for reading and creating issues in a non-sensitive internal repository, and high risk if another team connects it to sensitive data.
+In the Playwright MCP example, the client launches the server locally over stdio in a sandbox with a dedicated test identity. Submitting the form creates a test record, so the use case is medium risk if the assessor verifies that execution and writes are limited to the requested test scope.
 
 If access is unclear, plan the assessment at the highest plausible level. The security assessor confirms the level during assessment. If the assessor still lacks enough evidence, keep the request pending and access disabled until the uncertainty is resolved.
 
@@ -77,8 +77,6 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 
 ### New server or new use case?
 
-If a team reuses an approved GitHub server for a new task without checking which repositories it can access, the assistant could expose private issues to people outside the approved group.
-
 | Route | 01 Request | 02 Classify | 03 Assess | 04 Approve | 05 Enable |
 |---|---|---|---|---|---|
 | New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
@@ -87,7 +85,7 @@ If a team reuses an approved GitHub server for a new task without checking which
 
 **Self-service conditions.** The catalog approval must be active and cover the current deployment and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
 
-Creating a GitHub issue is a write. Even if the server is in the catalog, the team needs assessment and approval for this new use.
+If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.
 
 <a id="assess-new-use"></a>
 
@@ -119,14 +117,15 @@ Every applicable [mandatory control](#mandatory-controls-for-production-approval
 | Rejected | At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence. |
 
 <a id="github-issue-creation-with-restricted-approval"></a>
+<a id="playwright-mcp-restricted-approval"></a>
 
-**Example handoff for restricted GitHub issue creation**
+**Example handoff for restricted Playwright MCP use**
 
 | Record field | Example entry |
 |---|---|
-| Request | Create issues in repositories A and B. The team proposes enabling issue creation only in A. |
-| Developer evidence | Using the same test identity and configuration, the developer created an issue in A. The attempt in B was denied. The developer confirmed that no issue appeared in B and attached both results to the request. |
-| Assessment and decision | The assessor verified the restriction and recorded PASS. After all other applicable controls passed, the approver recorded approval for issue creation in A only. |
+| Request | View and submit the test form in QA staging and shared staging. Limit the approval to QA staging to avoid disrupting other teams’ tests. |
+| Test evidence | With the restricted sandbox policy and dedicated test identity, the tester viewed the form and confirmed that submission created one test record in QA staging. The sandbox blocked access to shared staging, and the tester verified that no test record was created there. |
+| Assessment and decision | The assessor verified the restriction and recorded PASS. Once all applicable controls passed, the approver authorized the QA team to view and submit the test form with synthetic data in QA staging only. |
 
 Review the evidence behind each [control status](#4-evaluate-and-record-evidence) (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.
 
@@ -252,7 +251,7 @@ These are proposed organizational approval requirements, not a summary of MCP pr
 | Local process launch | Local (stdio) and local (Streamable HTTP) workstation processes | Verify who controls the launch or service configuration, which local account runs the server and which credentials or environment variables it inherits. [Local hardening guide](https://nhimg.org/local-mcp-server-security-guide) |
 | Workstation HTTP listener | Local (Streamable HTTP) services intended only for use on the same device | Verify the local service binds only to loopback (`127.0.0.1` or `::1`, the IPv6 loopback address defined by [RFC 4291 §2.5.3](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3)) so other network hosts cannot reach it ([MCP transport guidance](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint)).<br>**Shared multi-user hosts:** isolate the listener by user (OS-ACL IPC, a separate network namespace or mutual TLS (mTLS) with a user-private client key). |
 | HTTP origin validation | Local (Streamable HTTP), internally hosted and externally hosted HTTP servers (Streamable HTTP and legacy HTTP+SSE) | Verify that the server validates the `Origin` header on incoming connections and rejects a present, invalid `Origin` header (with HTTP 403 for Streamable HTTP). |
-| HTTP header consistency | Body-processing Streamable HTTP servers using MCP revision 2026-07-28 | Verify that the server rejects a mismatch between a mirrored request header and its corresponding body value with HTTP 400 and the JSON-RPC error `HeaderMismatch`. [MCP server validation](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation) |
+| HTTP header consistency | Body-processing Streamable HTTP servers using MCP revision 2026-07-28 | Verify that the server rejects each header validation failure with HTTP 400 and JSON-RPC error code `-32020` (`HeaderMismatch`). Cover missing required headers, malformed header values and mismatches between mirrored headers and their corresponding body values. [MCP server validation](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation) |
 | OAuth discovery destinations | Clients that fetch OAuth discovery metadata (HTTP transports) | Verify the client restricts metadata and endpoint requests to approved destinations.<br>Verify resolved addresses and each redirect against the same network policy. |
 | OAuth authorization code protection | Clients using the OAuth authorization code flow (HTTP transports) | Verify the client uses Proof Key for Code Exchange (PKCE) and selects `S256` when technically capable.<br>Confirm it stops before authorization if authorization server metadata advertises no usable PKCE challenge method. |
 | OAuth proxy consent | MCP proxies using a static upstream client ID for multiple or dynamically registered MCP clients (HTTP transports) | Approve one client for a test user, then verify the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server. |

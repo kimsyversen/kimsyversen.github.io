@@ -1,5 +1,11 @@
 # Fact check: MCP Governance and Assessment Process
 
+### Header validation and Playwright MCP example, 6 December 2026
+
+- **HTTP header consistency.** Verified against [MCP Streamable HTTP server validation](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation). Body-processing servers using revision 2026-07-28 return HTTP 400 and JSON-RPC `-32020` (`HeaderMismatch`) for missing required headers, malformed values and header/body mismatches. The checklist covers all three cases.
+- **Playwright MCP handoff.** The [official README](https://github.com/microsoft/playwright-mcp#playwright-mcp) confirms browser automation and shows a client launching `@playwright/mcp` locally. Its [security guidance](https://github.com/microsoft/playwright-mcp#security) puts isolation outside the server. The staging systems, sandbox network policy, access outcomes and approval are hypothetical. No Playwright MCP deployment or live protocol endpoint was tested.
+- **Page checks.** The section-anchor check passed. In Chrome at 320, 390 and 1280 CSS pixels, the intake and approval popovers showed the new example, and both approval fragments and the header control fragment opened the intended content. The page fit without horizontal overflow or uncaught JavaScript errors. The index entry opened the updated page.
+
 ### Multi-persona statement-by-statement verification, 6 December 2026
 
 For the multi-persona audit summarized below, no external sources were re-fetched. A follow-up spot-check is recorded after that audit. Four specialist verification personas (MCP protocol/security, governance/process architecture, controls matrix/HTML/JS/Markdown parity, and editorial/compliance) audited every statement in `mcp-governance-and-assessment-process.html` and `mcp-governance-and-assessment-process.md`. Every reported deviation was independently verified by a different specialist persona before applying changes. Five confirmed deviations were fixed across Iteration 1 (4 items) and Iteration 2 (1 item), followed by two consecutive zero-finding iterations across all four personas (Iterations 3 and 4):
