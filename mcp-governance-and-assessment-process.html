@@ -310,21 +310,6 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
   content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
   border:1px dashed var(--muted);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
 }
-.map-stop{
-  grid-column:4;margin:.3rem 0 .65rem;position:relative;
-  border-color:#dfb8aa;background:#faf0ec;
-}
-.map-stop summary{color:#8c3422}
-.map-stop summary::after{color:#8c3422}
-.map-stop summary:hover,.map-stop[open]>summary{color:#8c3422}
-.map-stop::before{
-  content:"";position:absolute;bottom:calc(100% + 4px);left:1.2rem;width:1.5px;height:24rem;
-  background:#b46a5a;pointer-events:none;
-}
-.map-stop::after{
-  content:"";position:absolute;bottom:100%;left:.98rem;
-  border:4.5px solid transparent;border-top-color:#b46a5a;border-bottom:0;pointer-events:none;
-}
 .map-return{grid-column:3/6}
 .map-branches a{font-weight:700}
 
@@ -344,9 +329,8 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
   .stage-body{margin-top:.6rem;border-top:1px solid var(--line)}
   .map-action summary{font-size:.93rem}
   .map-action small,.map-action p,.map-route p,.map-outcome{font-size:.85rem}
-  .map-card:not(:last-child)::after,.map-card:nth-child(3)::before,.map-branches::before,.map-stop::before,.map-stop::after{display:none}
+  .map-card:not(:last-child)::after,.map-card:nth-child(3)::before,.map-branches::before{display:none}
   .map-branches{padding-top:.85rem}
-  .map-stop{margin:0 0 .5rem}
   .map-route{width:auto;max-width:none}
 }
 @media(max-width:640px){
@@ -520,12 +504,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>Low risk goes to the environment administrator (or self-service under the <a href="#map-reuse">managed gateway or host conditions</a>), medium to the security assessor (or an independent approver where policy requires separation of duties), and high to the security assessor and the relevant system or data owner.</p>
                 </details>
                 <details class="map-action">
-                  <summary>Review the control results<small>PASS, FAIL, UNKNOWN or N/A</small></summary>
-                  <p>Check the evidence for each result and the justification for any control marked N/A.</p>
+                  <summary>Approve or restrict<small>Approve as requested, or with tested restrictions</small></summary>
+                  <p>Record the approved server, use case and any enforceable restrictions once all applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> pass.</p>
                 </details>
-                <details class="map-action">
-                  <summary>Record the decision<small>Approve, restrict or reject</small></summary>
-                  <p>Use the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> to decide whether to approve, approve with tested restrictions, or reject the request.</p>
+                <details class="map-action" id="map-rejected">
+                  <summary>Reject<small>Unacceptable risk, failed control or missing evidence</small></summary>
+                  <p>Record the reason and keep access disabled.</p>
                 </details>
               </div>
               <p class="handoff"><strong>Every applicable mandatory control must pass.</strong></p>
@@ -560,10 +544,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </li>
         </ol>
         <div class="map-branches">
-          <details class="map-route map-stop" id="map-rejected">
-            <summary>04 → Rejected</summary>
-            <p>Record the decision and keep access disabled if the risk is unacceptable or an applicable mandatory control fails or lacks sufficient evidence.</p>
-          </details>
           <details class="map-route map-return" id="map-reassessment">
             <summary>Reassess after a material change</summary>
             <p>If deployment or risk inputs change, <a href="#map-classify">return to Classify</a> first. In every case, <a href="#map-assess">repeat the affected assessment checks</a>, retain the updated evidence, <a href="#map-approve">obtain a new decision</a> and complete the <a href="#release-checks">release checks</a> before enabling changed or suspended access.</p>
@@ -1624,6 +1604,11 @@ function revealTarget(scroll) {
   if (activeDeploy !== 'all' && target.closest('.mandatory-group')?.hidden) {
     applyMandatoryFilter('all', { autoOpen: false });
   }
+  const stageBody = target.closest('.stage-body');
+  if (stageBody?.hidden) {
+    workflowMap.querySelector(`.stage-toggle[aria-controls="${stageBody.id}"]`)?.setAttribute('aria-expanded', 'true');
+    stageBody.hidden = false;
+  }
   for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
     disclosure.open = true;
   }
@@ -1658,6 +1643,11 @@ document.addEventListener('click', (event) => {
         if (location.hash !== hashLink.hash) history.pushState(null, '', hashLink.hash);
         revealControls(targets, true);
         return;
+      }
+      const stageBody = target.closest('.stage-body');
+      if (stageBody?.hidden) {
+        workflowMap.querySelector(`.stage-toggle[aria-controls="${stageBody.id}"]`)?.setAttribute('aria-expanded', 'true');
+        stageBody.hidden = false;
       }
       for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
         disclosure.open = true;

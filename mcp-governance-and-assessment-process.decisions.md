@@ -18,3 +18,7 @@ Recorded 3 December 2026.
 Recorded 6 December 2026.
 
 - **Clarify Medium-risk approval independence.** Keep the security assessor as the proposed Medium-risk approver, while stating that an independent approver should be used when the organization's policy requires separation of duties. Reason: the assessor otherwise could approve their own assessment.
+
+Recorded 7 December 2026.
+
+- **Keep the Approve overview card focused on routing and outcomes.** Fold `Rejected` (`#map-rejected`) into the `Approve` card instead of showing a separate stop card below it, and leave worksheet status codes (`PASS`, `FAIL`, `UNKNOWN`, `N/A`) to the Step 4 detail and Section 4 evidence guidance.
