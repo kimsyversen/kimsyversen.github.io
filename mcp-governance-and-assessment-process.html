@@ -154,10 +154,16 @@ details[open]>summary{background:#edf3e9;border-bottom:1px solid var(--line)}
 .mandatory-group>summary:hover,.mandatory-group[open]>summary{background:#edf3e9}
 .mandatory-group[open]{border-left:3px solid var(--green)}
 .execution{margin:.65rem 0;padding:0;list-style:none;counter-reset:task}
-.execution>li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--line);counter-increment:task}
+.execution>li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--line);counter-increment:task}
 .execution>li::before{content:counter(task,decimal-leading-zero);align-self:start;background:#e7f0e5;border-radius:.3rem;padding:.25rem .3rem;color:var(--green);font:700 .79rem var(--mono);text-align:center}
+.execution-step{margin:0;border:0;border-radius:0;background:transparent}
+.execution-step>summary{list-style:none;position:relative;padding:.12rem 1.5rem .12rem 0;color:var(--ink);font-weight:650;background:transparent}
+.execution-step>summary::-webkit-details-marker{display:none}
+.execution-step>summary::after{content:"+";position:absolute;right:.15rem;top:.12rem;font-weight:700;color:var(--green)}
+.execution-step[open]>summary::after{content:"−"}
+.execution-step>summary:hover,.execution-step[open]>summary{color:var(--green);background:transparent;border-bottom:0}
 .reference ul{margin:.6rem 0}
-.execution>li ul{margin:.35rem 0 0}
+.execution>li ul{margin:.45rem 0 .15rem}
 .execution ul li+li{margin-top:.35rem}
 .bulk-toggle{margin:.45rem 0 .2rem;padding:.38rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--white);color:var(--green);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
 .bulk-toggle:hover{background:#edf3e9}
@@ -426,12 +432,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>Check the Approved MCP Catalog first. For a new server, include a link to the server or package.</p>
                 </details>
                 <details class="map-action">
-                  <summary>Describe the use case<small>Business need, users, systems and data</small></summary>
-                  <p>For example, a QA team wants Playwright MCP to check a test form in two staging environments.</p>
+                  <summary>Describe the use case<small>Business need, users, client and target environments</small></summary>
+                  <p>For example, a QA team wants Playwright MCP in VS Code to check a test form in two non-production staging environments.</p>
                 </details>
                 <details class="map-action">
-                  <summary>Specify access and owner<small>Required permissions and business owner</small></summary>
-                  <p>For example, request permission to view and submit the form using synthetic data, and name the QA lead as the owner.</p>
+                  <summary>Specify access and owner<small>Data sensitivity, untrusted content, permissions and owner</small></summary>
+                  <p>For example, confirm synthetic data with no untrusted content, request permission to view and submit the form, and name the QA lead as the owner.</p>
                 </details>
               </div>
               <a class="catalog-shortcut" href="#map-reuse">Server already approved?</a>
@@ -453,7 +459,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 </details>
                 <details class="map-action">
                   <summary>Check effective access<small>What the integration can actually reach or change</small></summary>
-                  <p>Check what the running account and tools can actually read or change, including inherited credentials and data reachable through other tools. If access is unclear, plan the assessment at the highest plausible risk level. The security assessor confirms the level during assessment.</p>
+                  <p>Check what the running account and tools can actually read or change, including inherited credentials and data reachable through other tools. If credentials or network access can reach a higher-sensitivity environment such as production without enforceable isolation, classify at that highest reachable level. If access is unclear, plan the assessment at the highest plausible risk level. The security assessor confirms the level during assessment.</p>
                 </details>
                 <details class="map-action">
                   <summary>Assign the highest risk level<small>Low, medium or high</small></summary>
@@ -569,7 +575,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">Link to server or package</th><td><a href="https://github.com/microsoft/playwright-mcp">microsoft/playwright-mcp</a></td></tr>
             <tr><th scope="row">Business justification</th><td>Check that a form still works after a release</td></tr>
             <tr><th scope="row">Intended users</th><td>QA team</td></tr>
-            <tr><th scope="row">Systems and data accessed</th><td>QA staging and shared staging, using synthetic test data</td></tr>
+            <tr><th scope="row">Client and runtime environment</th><td>VS Code on QA workstations (proposed local deployment)</td></tr>
+            <tr><th scope="row">Target environments and systems</th><td>QA staging and shared staging test-form apps (non-production)</td></tr>
+            <tr><th scope="row">Data classification and untrusted content</th><td>Synthetic test data; no external or untrusted content</td></tr>
             <tr><th scope="row">Required permissions</th><td>View and submit the test form in both environments</td></tr>
             <tr><th scope="row">Business owner</th><td>QA lead</td></tr>
           </tbody>
@@ -600,6 +608,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <p>Apply the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> for the recorded deployment and transport: <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-stdio">Local (stdio)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-http">Local (Streamable HTTP)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="internal">Internally hosted</a> or <a href="#mandatory-controls-for-production-approval" data-filter-deploy="external">Externally hosted</a>. For a local bridge or proxy, assess both the local executable and the hosted server. <a href="#bridge-checklist" data-filter-deploy="bridge">Open the combined bridge checklist</a>.</p>
           <h4 id="risk-level"><a class="sec-link" href="#risk-level">Proposed risk levels</a></h4>
           <p>Check what the running account and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.</p>
+          <p>Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.</p>
           <dl class="criteria">
             <div><dt>Low</dt><dd>Public data or no data access, read-only, and restricted (sandboxed) execution</dd></div>
             <div><dt>Medium</dt><dd>Non-sensitive internal data or limited write access, with restricted (sandboxed) execution</dd></div>
@@ -659,9 +668,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               </tr>
             </tbody>
           </table></div>
-          <p><strong>Self-service conditions.</strong> The catalog approval must be active and cover the current deployment and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
+          <p><strong>Self-service conditions.</strong> The catalog approval must be active and cover the current deployment, client environment, target environments and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.</p>
           <p>If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.</p>
-          <p id="assess-new-use">Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the permissions, data, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
+          <p id="assess-new-use">Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the client environment, target environments, permissions, data classification, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p>Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -714,7 +723,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
         </table></div>
-          <p>When the approvers reach a decision, record it with the date, their names and their rationale. An approval covers both the approved server (version or endpoint) and the specific use case (users, tools, data and any restrictions).</p>
+          <p>When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case (users, client and target environments, tools, data classification and any restrictions).</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -739,7 +748,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <ul>
             <li>The software version or artifact, server operator or hosting environment.</li>
             <li>Client configuration, authentication, accessible credentials, permissions or enforcement controls.</li>
-            <li>The intended use, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.</li>
+            <li>The intended use, client or target environments, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.</li>
             <li>Known security risks.</li>
           </ul>
           <h4>When to reassess, suspend or disable access</h4>
@@ -747,6 +756,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <thead><tr><th scope="col">Trigger</th><th scope="col">Response</th></tr></thead>
           <tbody>
             <tr><th scope="row">Planned material change</th><td>Revisit <a href="#step-2-classify">classification</a> if deployment or risk has changed. Repeat the affected checks, obtain <a href="#step-4-approve">a new approval decision</a> and complete the <a href="#release-checks">release checks</a> before enabling the change.</td></tr>
+            <tr><th scope="row">Scheduled review due</th><td>Confirm the server, client and target environments, operator evidence and restrictions still match the approval record. Revisit classification and assessment for any change, then renew or revoke approval.</td></tr>
             <tr><th scope="row">Unexpected change that invalidates a mandatory control or approval condition</th><td>Suspend affected access and update the catalog. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks.</td></tr>
             <tr><th scope="row">Suspected compromise or credential exposure</th><td>The environment administrator suspends affected access immediately, updates the catalog and alerts the security assessor or incident process. Credential owners revoke any credentials that may be exposed. After containment and reassessment, the designated approver authorizes restoration and the environment administrator repeats the release checks.</td></tr>
             <tr><th scope="row">Approval revoked</th><td>The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog.</td></tr>
@@ -1030,53 +1040,54 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <span id="3-assessment-execution"></span>
           <h3 id="1-assessment-execution"><a class="sec-link" href="#1-assessment-execution">1. Assessment execution</a></h3>
           <p>Run active tests in an isolated environment with restricted network access, synthetic data, dedicated least-privileged test credentials and mock secrets. Keep unapproved servers off employee workstations and obtain authorization before active testing (including third-party services).</p>
+          <button class="bulk-toggle" id="expand-execution-steps" type="button" aria-controls="execution-step-1 execution-step-2 execution-step-3 execution-step-4 execution-step-5 execution-step-6 execution-step-7" aria-expanded="false" hidden>Expand all steps</button>
           <ol class="execution">
-            <li><div><b>Set the assessment scope.</b>
+            <li><details class="execution-step" id="execution-step-1"><summary>Set the assessment scope</summary>
               <ul>
                 <li><b>Confirm the target.</b> Identify the publisher or operator, and check effective central, user and workspace settings to confirm which executable and package version or endpoint the client uses.</li>
                 <li><b>Select the checks.</b> Record the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">evidence to collect</a>. For a server version or endpoint already approved in the catalog, reuse valid server checks and check only what changes for the new use case.</li>
-                <li><b>Record the client’s access.</b> Identify the client, its running account, available credentials and tools, untrusted content sources and runtime restrictions.</li>
+                <li><b>Record the client’s access.</b> Identify the client, its running account, target environments, available credentials and tools, untrusted content sources and runtime enforcement boundaries.</li>
               </ul>
-            </div></li>
-            <li><div><b>Inspect artifacts before running code.</b>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-2"><summary>Inspect artifacts before running code</summary>
               <ul>
                 <li>Obtain available artifacts without executing them and use the <a href="#3-security-signals-and-verification-methods">domain verification methods</a> to check provenance, code, dependencies, malware indicators and embedded secrets.</li>
                 <li>Reuse enterprise tools where available, record tool versions and settings, and check data handling before sending code or metadata to an external scanner.</li>
               </ul>
-            </div></li>
-            <li><div><b>Record what the server exposes.</b>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-3"><summary>Record what the server exposes</summary>
               <ul>
                 <li>Connect from the isolated test environment after static checks complete.</li>
                 <li>Inventory all advertised tools, resources, prompts, server instructions and required authentication.</li>
               </ul>
-            </div></li>
-            <li><div><b>Review combined tool access and untrusted content.</b>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-4"><summary>Review combined tool access and untrusted content</summary>
               <ul>
                 <li>Review the combined access the agent gains when this server’s tools can be used alongside other enabled tools.</li>
                 <li>Inspect tool definitions, resources, prompts and sample responses as untrusted input (even when assisted by an AI tool).</li>
                 <li>Record who controls that content and what actions it could trigger through the agent’s other tools.</li>
               </ul>
-            </div></li>
-            <li><div><b>Test the applicable controls.</b>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-5"><summary>Test the applicable controls</summary>
               <ul>
                 <li>Use the <a href="#mandatory-controls-for-production-approval">mandatory pass conditions</a> to test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within authorized scope.</li>
                 <li>Keep destructive tests off production systems, and scale indirect prompt injection tests to the assessed risk level whenever the agent reads untrusted input.</li>
               </ul>
-            </div></li>
-            <li><div><b>Document the proposed approval baseline.</b>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-6"><summary>Document the proposed approval baseline</summary>
               <ul>
-                <li>Record the tested client configuration, permissions, server instructions, capability fingerprints, runtime restrictions, endpoint and auth settings (credential references only, never raw secrets).</li>
+                <li>Record the tested client configuration, target environments, permissions, server instructions, capability fingerprints, runtime restrictions, endpoint and auth settings (credential references only, never raw secrets).</li>
                 <li><b>Software you deploy:</b> record the server artifact, resolved dependencies and verified digests or integrity evidence.</li>
                 <li><b>Externally hosted service:</b> identify the endpoint operator and link its evidence for server-side controls.</li>
                 <li>If approved, the environment administrator checks the live deployment against this baseline <a href="#step-5-enable-and-monitor">before enabling access</a>.</li>
               </ul>
-            </div></li>
-            <li><div><b>Send the assessment to the approver.</b>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-7"><summary>Send the assessment to the approver</summary>
               <ul>
                 <li>Confirm the risk level and <a href="#4-evaluate-and-record-evidence">record the result and supporting evidence</a> for each selected control.</li>
                 <li>Send the confirmed risk level, proposed baseline and recommendation to the designated approver for that level, highlighting any unresolved controls and required safeguards.</li>
               </ul>
-            </div></li>
+            </details></li>
           </ol>
         </section>
         <section class="major methods" aria-labelledby="2-scanning-techniques-and-applicability">
@@ -1196,14 +1207,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major methods" aria-labelledby="4-evaluate-and-record-evidence">
           <h3 id="4-evaluate-and-record-evidence"><a class="sec-link" href="#4-evaluate-and-record-evidence">4. Evaluate and record evidence</a></h3>
-          <p>For every applicable mandatory control, compare the observed result with the pass condition and assign one status:</p>
-        <ul>
-          <li><b>PASS:</b> the result meets the pass condition.</li>
-          <li><b>FAIL:</b> the result does not meet it.</li>
-          <li><b>UNKNOWN:</b> the evidence is not enough to decide. Like FAIL, it blocks approval.</li>
-          <li><b>N/A:</b> the control does not apply. Record why.</li>
-        </ul>
+          <p>For every applicable mandatory control, compare the observed result with the pass condition and record <b>PASS</b>, <b>FAIL</b>, <b>UNKNOWN</b> or <b>N/A</b>. Treat <b>UNKNOWN</b> (insufficient evidence) as blocking approval like <b>FAIL</b>, and record why any <b>N/A</b> control does not apply.</p>
         <p>Record gaps in <a href="#recommended-controls">recommended controls</a> separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.</p>
+        <details id="example-evidence-record"><summary>Example evidence record (hypothetical)</summary><div class="details-content">
         <div class="table-scroll"><table class="evidence-record">
         <thead><tr><th scope="col">Field</th><th scope="col">Hypothetical artifact integrity record</th></tr></thead>
         <tbody>
@@ -1217,6 +1223,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">Assessment context</th><td>Hypothetical example only; no assessment event is represented. Example-server v1.2 is checked with test verifier v1.0 in SHA-256 mode.</td></tr>
         </tbody>
       </table></div>
+        </div></details>
         <p>Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
         <p>Keep the supporting evidence with the decision, protect sensitive information and exclude raw credentials from reports. When the integration is reassessed, keep the updated evidence with the new decision.</p>
         </section>
@@ -1228,9 +1235,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Audience</th></tr></thead>
         <tbody>
           <tr><th scope="row">MCP Governance and Assessment Process</th><td>Summarize the <a href="#process-overview">five steps</a>, owners and decisions in one to two pages.</td><td>Everyone</td></tr>
-          <tr><th scope="row">MCP Request Form</th><td>Collect the <a href="#step-1-request">seven intake fields</a>. Aim for a form the requester can complete in five minutes.</td><td>Requesters</td></tr>
+          <tr><th scope="row">MCP Request Form</th><td>Collect the <a href="#step-1-request">nine intake fields</a>. Aim for a form the requester can complete in five minutes.</td><td>Requesters</td></tr>
           <tr><th scope="row">MCP Security Assessment Checklist</th><td>Keep the selected controls, verification methods, scan results and <a href="#4-evaluate-and-record-evidence">evidence records</a> together with the approval decision.</td><td>Security assessors and environment administrators</td></tr>
-          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved servers and their approved use cases (users, configurations, restrictions and owners). Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables, suspends or disables access</a>.</td><td>Everyone</td></tr>
+          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved servers and their approved use cases (users, client and target environments, configurations, restrictions, owners and review dates). Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables, suspends or disables access</a>.</td><td>Everyone</td></tr>
         </tbody>
       </table></div>
       </section>
@@ -1287,6 +1294,7 @@ const bindBulkToggle = (buttonId, selector, expandLabel, collapseLabel) => {
   return update;
 };
 const updateMandatoryBulk = bindBulkToggle('expand-mandatory-controls', '.mandatory-group', 'Expand all control groups', 'Collapse all control groups');
+bindBulkToggle('expand-execution-steps', '.execution-step', 'Expand all steps', 'Collapse all steps');
 bindBulkToggle('expand-assessment-domains', '.assessment-domain', 'Expand all domains', 'Collapse all domains');
 
 const DEPLOY_PROFILES = {

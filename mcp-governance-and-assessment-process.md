@@ -7,7 +7,7 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 ## Process overview
 
 - **Server approval (once):** Approve the server itself once — who built or runs it, how it connects and how it checks identity — and add it to the Approved MCP Catalog.
-- **Use-case approval (per use):** Approve the users, data, permissions and combined tools for each use case.
+- **Use-case approval (per use):** Approve the users, client and target environments, data classification, permissions and combined tools for each use case.
 
 | Step | Activity | Responsible | Outcome |
 |---|---|---|---|
@@ -29,7 +29,9 @@ Check the Approved MCP Catalog first. [Server already approved?](#map-reuse) Des
 | Link to server or package | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
 | Business justification | Check that a form still works after a release |
 | Intended users | QA team |
-| Systems and data accessed | QA staging and shared staging, using synthetic test data |
+| Client and runtime environment | VS Code on QA workstations (proposed local deployment) |
+| Target environments and systems | QA staging and shared staging test-form apps (non-production) |
+| Data classification and untrusted content | Synthetic test data; no external or untrusted content |
 | Required permissions | View and submit the test form in both environments |
 | Business owner | QA lead |
 
@@ -57,6 +59,8 @@ Apply the [mandatory controls](#mandatory-controls-for-production-approval) for 
 
 Check what the running account and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.
 
+Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.
+
 | Risk | Criteria |
 |---|---|
 | Low | Public data or no data access, read-only, and restricted (sandboxed) execution |
@@ -83,13 +87,13 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 | Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | [Confirm the baseline and assess the new use](#assess-new-use) | Decide whether to approve this use | Check setup, update catalog and enable |
 | Approved server, self-service | Link the catalog entry | Confirm self-service conditions | No new assessment needed | Existing approval covers this use | [Enable through the gateway or host](#release-checks) |
 
-**Self-service conditions.** The catalog approval must be active and cover the current deployment and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
+**Self-service conditions.** The catalog approval must be active and cover the current deployment, client environment, target environments and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
 
 If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.
 
 <a id="assess-new-use"></a>
 
-Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the permissions, data, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
+Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the client environment, target environments, permissions, data classification, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the [assessment sequence](#1-assessment-execution) to inspect any code or packages you control before running them.
 
 Use the [verification methods](#3-security-signals-and-verification-methods) to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.
 
@@ -139,7 +143,7 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 | Medium | Security assessor; use an independent approver where policy requires separation of duties. |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 
-When the approvers reach a decision, record it with the date, their names and their rationale. An approval covers both the approved server (version or endpoint) and the specific use case (users, tools, data and any restrictions).
+When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case (users, client and target environments, tools, data classification and any restrictions).
 
 **Outcome:** A documented approval decision with any conditions.
 
@@ -159,7 +163,7 @@ The monitoring owner and environment administrator watch for [configuration drif
 
 - The software version or artifact, server operator or hosting environment.
 - Client configuration, authentication, accessible credentials, permissions or enforcement controls.
-- The intended use, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.
+- The intended use, client or target environments, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.
 - Known security risks.
 
 ### When to reassess, suspend or disable access
@@ -167,6 +171,7 @@ The monitoring owner and environment administrator watch for [configuration drif
 | Trigger | Response |
 |---|---|
 | Planned material change | Revisit [classification](#step-2-classify) if deployment or risk has changed. Repeat the affected checks, obtain [a new approval decision](#step-4-approve) and complete the [release checks](#release-checks) before enabling the change. |
+| Scheduled review due | Confirm the server, client and target environments, operator evidence and restrictions still match the approval record. Revisit classification and assessment for any change, then renew or revoke approval. |
 | Unexpected change that invalidates a mandatory control or approval condition | Suspend affected access and update the catalog. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks. |
 | Suspected compromise or credential exposure | The environment administrator suspends affected access immediately, updates the catalog and alerts the security assessor or incident process. Credential owners revoke any credentials that may be exposed. After containment and reassessment, the designated approver authorizes restoration and the environment administrator repeats the release checks. |
 | Approval revoked | The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog. |
@@ -286,7 +291,7 @@ Run active tests in an isolated environment with restricted network access, synt
 1. **Set the assessment scope.**
    - **Confirm the target.** Identify the publisher or operator, and check effective central, user and workspace settings to confirm which executable and package version or endpoint the client uses.
    - **Select the checks.** Record the applicable [mandatory controls](#mandatory-controls-for-production-approval) and [evidence to collect](#scanning-applicability-matrix). For a server version or endpoint already approved in the catalog, reuse valid server checks and check only what changes for the new use case.
-   - **Record the client’s access.** Identify the client, its running account, available credentials and tools, untrusted content sources and runtime restrictions.
+   - **Record the client’s access.** Identify the client, its running account, target environments, available credentials and tools, untrusted content sources and runtime enforcement boundaries.
 
 2. **Inspect artifacts before running code.**
    - Obtain available artifacts without executing them and use the [domain verification methods](#3-security-signals-and-verification-methods) to check provenance, code, dependencies, malware indicators and embedded secrets.
@@ -306,7 +311,7 @@ Run active tests in an isolated environment with restricted network access, synt
    - Keep destructive tests off production systems, and scale indirect prompt injection tests to the assessed risk level whenever the agent reads untrusted input.
 
 6. **Document the proposed approval baseline.**
-   - Record the tested client configuration, permissions, server instructions, capability fingerprints, runtime restrictions, endpoint and auth settings (credential references only, never raw secrets).
+   - Record the tested client configuration, target environments, permissions, server instructions, capability fingerprints, runtime restrictions, endpoint and auth settings (credential references only, never raw secrets).
    - **Software you deploy:** record the server artifact, resolved dependencies and verified digests or integrity evidence.
    - **Externally hosted service:** identify the endpoint operator and link its evidence for server-side controls.
    - If approved, the environment administrator checks the live deployment against this baseline [before enabling access](#step-5-enable-and-monitor).
@@ -420,12 +425,7 @@ Investigate unapproved changes, dependencies that can change at launch, uncontro
 
 ### 4. Evaluate and record evidence
 
-For every applicable mandatory control, compare the observed result with the pass condition and assign one status:
-
-- **PASS:** the result meets the pass condition.
-- **FAIL:** the result does not meet it.
-- **UNKNOWN:** the evidence is not enough to decide. Like FAIL, it blocks approval.
-- **N/A:** the control does not apply. Record why.
+For every applicable mandatory control, compare the observed result with the pass condition and record **PASS**, **FAIL**, **UNKNOWN** or **N/A**. Treat **UNKNOWN** (insufficient evidence) as blocking approval like **FAIL**, and record why any **N/A** control does not apply.
 
 Record gaps in [recommended controls](#recommended-controls) separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.
 
@@ -453,6 +453,6 @@ Keep the workflow, intake form, assessment checklist and catalog linked so revie
 | Component | Purpose | Audience |
 |---|---|---|
 | MCP Governance and Assessment Process | Summarize the [five steps](#process-overview), owners and decisions in one to two pages. | Everyone |
-| MCP Request Form | Collect the [seven intake fields](#step-1-request). Aim for a form the requester can complete in five minutes. | Requesters |
+| MCP Request Form | Collect the [nine intake fields](#step-1-request). Aim for a form the requester can complete in five minutes. | Requesters |
 | MCP Security Assessment Checklist | Keep the selected controls, verification methods, scan results and [evidence records](#4-evaluate-and-record-evidence) together with the approval decision. | Security assessors and environment administrators |
-| Approved MCP Catalog | Maintain a searchable register of approved servers and their approved use cases (users, configurations, restrictions and owners). Update it when the [environment administrator enables, suspends or disables access](#step-5-enable-and-monitor). | Everyone |
+| Approved MCP Catalog | Maintain a searchable register of approved servers and their approved use cases (users, client and target environments, configurations, restrictions, owners and review dates). Update it when the [environment administrator enables, suspends or disables access](#step-5-enable-and-monitor). | Everyone |
