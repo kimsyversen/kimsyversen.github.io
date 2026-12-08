@@ -1,6 +1,6 @@
 # MCP Governance and Assessment Process
 
-A Model Context Protocol (MCP) server can give an AI assistant tools, such as the ability to view and submit a test form through Playwright MCP. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.
+A Model Context Protocol (MCP) server can give an AI assistant tools to act on a user’s behalf. This proposed process helps an organization decide which teams may use those tools, where and with what permissions. An organization adopting it supplies its own request form, catalog of approved servers and approvers.
 
 **Scope:** All local, internally hosted and externally hosted MCP servers.
 
@@ -23,6 +23,8 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 
 Check the Approved MCP Catalog first. If an [active self-service profile](#self-service-catalog-profiles) covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
+In this example, a QA team can already use Playwright MCP to view a staging form. The team now wants to submit it.
+
 | Request field | Example request for Playwright MCP |
 |---|---|
 | MCP server | Playwright MCP |
@@ -32,7 +34,7 @@ Check the Approved MCP Catalog first. If an [active self-service profile](#self-
 | Client and runtime environment | VS Code on QA workstations (proposed local deployment) |
 | Target environments and systems | QA staging and shared staging test-form apps (non-production) |
 | Data classification and untrusted content | Synthetic test data; no external or untrusted content |
-| Required permissions | View and submit the test form in both environments |
+| Required permissions | Add permission to submit the test form in both environments |
 | Business owner | QA lead |
 
 **Outcome:** A completed intake request.
@@ -100,7 +102,7 @@ Teams can self-serve an active Low- or Medium-risk catalog profile that covers t
 
 High-risk uses and changes outside the active profile require assessment and use-case approval. Submit a request for write or execution tools, local package changes, open external content, or a new client, target environment or data class.
 
-If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.
+The Playwright MCP request follows the approved server, new use route. The existing approval covers viewing the staging form. Submitting it writes data and requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.
 
 <a id="assess-new-use"></a>
 
@@ -140,9 +142,9 @@ For multi-tool servers in interactive clients such as VS Code, prefer approving 
 
 | Record field | Example entry |
 |---|---|
-| Request | View and submit the test form in QA staging and shared staging. Limit the approval to QA staging to avoid disrupting other teams’ tests. |
+| Request | Extend the existing view-only approval to allow form submission in QA staging and shared staging. |
 | Test evidence | With the restricted sandbox policy and dedicated test identity, the tester viewed the form and confirmed that submission created one test record in QA staging. The sandbox blocked access to shared staging, and the tester verified that no test record was created there. |
-| Assessment and decision | The assessor verified the restriction and recorded PASS. Once all applicable controls passed, the approver authorized the QA team to view and submit the test form with synthetic data in QA staging only. |
+| Assessment and decision | To protect other teams’ tests, the assessor recommended excluding shared staging and recorded PASS for the tested restriction. Once all applicable controls passed, the approver authorized the QA team to view and submit the test form with synthetic data in QA staging only. |
 
 Review the evidence behind each [control status](#4-evaluate-and-record-evidence) (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.
 
@@ -163,6 +165,8 @@ Once the designated approver for that risk level authorizes a [self-service cata
 <a id="step-5-enable-and-monitor"></a>
 
 ## Step 5 - Enable and monitor
+
+For Playwright MCP, register form submission for QA staging only. If the browser gains access to shared staging, suspend the integration and reassess it.
 
 ### Release checks
 

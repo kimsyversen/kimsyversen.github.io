@@ -210,3 +210,7 @@ The restored step detail panel was checked in Chromium at the same five widths o
 
 - Verified the shorter panels against the existing proposed policy and hypothetical Playwright example. The request covers both staging environments. Approval covers QA staging only. No live integration was tested.
 - Confirmed all existing HTML ids were preserved. Chrome at 1440 and 375 pixels passed step navigation, disclosure, fragment and horizontal overflow checks without console errors. Some panels require vertical scrolling on phones.
+
+### Playwright MCP example, 8 December 2026
+
+- Checked the HTML and Markdown against the proposed catalog rules. The hypothetical team has view-only approval, requests submission in two staging environments and receives approval for QA staging only. The example illustrates a new use of an approved server. No live service was tested.
