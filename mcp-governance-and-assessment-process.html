@@ -201,7 +201,7 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 .stage-body{display:flex;flex:1;flex-direction:column}
 .map-card-head{
   display:grid;grid-template-columns:auto 1fr;align-items:baseline;align-content:start;column-gap:.55rem;
-  min-height:5.7rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);
+  padding-bottom:.6rem;border-bottom:1px solid var(--line);
 }
 .map-number{color:var(--muted);font:600 .76rem/1 var(--mono)}
 .map-card h3{font-size:clamp(1.08rem,1.35vw,1.25rem);letter-spacing:-.025em;overflow-wrap:anywhere}
@@ -299,11 +299,18 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 
 .map-branches{position:relative;z-index:0;padding:1.15rem 0 .1rem}
 .map-branches::before{
-  content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
+  content:"";position:absolute;inset:0 var(--half-card) auto calc(50% - 1px);height:2.3rem;
   border:1px dashed var(--muted);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
 }
 .map-return{grid-column:3/6}
 .map-branches a{font-weight:700}
+
+@media(min-width:1081px){
+  .map-card,.stage-body{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  .map-card{grid-row:span 4}
+  .stage-body{grid-row:span 3}
+  .handoff,.catalog-shortcut{align-self:end}
+}
 
 @media(max-width:1080px){
   .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
