@@ -21,7 +21,7 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 
 ## Step 1 - Request
 
-Check the Approved MCP Catalog first. [Server already approved?](#map-reuse) Describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
+Check the Approved MCP Catalog first. [Server already approved?](#map-reuse) If an active self-service catalog profile covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
 | Request field | Example request for Playwright MCP |
 |---|---|
@@ -63,9 +63,9 @@ Verify what technically limits the server to the requested target environments (
 
 | Risk | Criteria |
 |---|---|
-| Low | Public data or no data access, read-only, and restricted (sandboxed) execution |
-| Medium | Non-sensitive internal data or limited write access, with restricted (sandboxed) execution |
-| High | Sensitive data, privileged access, broad write access, destructive operations or unrestricted execution (such as arbitrary shell or code execution) |
+| Low | Curated public data or no data access, read-only, and either a hosted HTTPS endpoint or restricted (sandboxed) local execution |
+| Medium | Non-sensitive internal data, or limited write access technically restricted to non-production or low-impact targets, with a hosted endpoint or restricted (sandboxed) local execution |
+| High | Sensitive data, privileged access, production or public-publishing write access, destructive operations, open untrusted external content combined with write or outbound tools, or unrestricted local execution (such as arbitrary shell or code execution) |
 
 In the Playwright MCP example, the client launches the server locally over stdio in a sandbox with a dedicated test identity. Submitting the form creates a test record, so the use case is medium risk if the assessor verifies that execution and writes are limited to the requested test scope.
 
@@ -85,9 +85,9 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 |---|---|---|---|---|---|
 | New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
 | Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | [Confirm the baseline and assess the new use](#assess-new-use) | Decide whether to approve this use | Check setup, update catalog and enable |
-| Approved server, self-service | Link the catalog entry | Confirm self-service conditions | No new assessment needed | Existing approval covers this use | [Enable through the gateway or host](#release-checks) |
+| Approved server, self-service | No request needed | Covered by the catalog profile | No new assessment needed | Existing approval covers this use | [Use the approved catalog setup](#release-checks) |
 
-**Self-service conditions.** The catalog approval must be active and cover the current deployment, client environment, target environments and intended use. The use must be low risk. The managed gateway or host must enforce read-only access, limit users to their own permissions, and prevent untrusted input from being used with tools that write or send data out.
+**Self-service catalog profiles.** Two approved catalog profiles can be used directly without a per-team request: (1) **public read-only HTTPS endpoints** from a verified publisher that read curated public sources without credentials or non-public data, and (2) **technically enforced read-only profiles** of approved internal or multi-tool servers where write tools are disabled in the endpoint, server settings, token scope or gateway (not by prompt instructions or client confirmation dialogs), each user signs in with their own account, and the use stays within the approved client, target environments and data classification without open external user-submitted content. Requests for write or execution tools, local package changes, open external content, or new target environments or data classes follow the **New use case** route.
 
 If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.
 
@@ -120,6 +120,8 @@ Every applicable [mandatory control](#mandatory-controls-for-production-approval
 | Approved with restrictions | Production requirements are met with tested, enforceable restrictions. |
 | Rejected | At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence. |
 
+For multi-tool servers in interactive clients such as VS Code, prefer approving a technically enforced read-only catalog profile first. Approve write tools only when credentials, server settings, network rules or the target environment technically bound the impact (for example, a non-production test environment without public publishing); if write tools can reach production data or publish freely externally without an enforceable boundary, reject the write scope for that client and offer the read-only profile instead.
+
 <a id="github-issue-creation-with-restricted-approval"></a>
 <a id="playwright-mcp-restricted-approval"></a>
 
@@ -139,11 +141,11 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 
 | Risk level | Approver |
 |---|---|
-| Low | Environment administrator. Self-service is pre-approved only under the [gateway or host conditions in Step 3](#map-reuse). |
+| Low | Environment administrator |
 | Medium | Security assessor; use an independent approver where policy requires separation of duties. |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 
-When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case (users, client and target environments, tools, data classification and any restrictions).
+Once the designated approver for that risk level authorizes a [self-service catalog profile](#map-reuse), teams within its approved scope need no separate per-team approval. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).
 
 **Outcome:** A documented approval decision with any conditions.
 
@@ -171,7 +173,7 @@ The monitoring owner and environment administrator watch for [configuration drif
 | Trigger | Response |
 |---|---|
 | Planned material change | Revisit [classification](#step-2-classify) if deployment or risk has changed. Repeat the affected checks, obtain [a new approval decision](#step-4-approve) and complete the [release checks](#release-checks) before enabling the change. |
-| Scheduled review due | Confirm the server, client and target environments, operator evidence and restrictions still match the approval record. Revisit classification and assessment for any change, then renew or revoke approval. |
+| Scheduled review due | Confirm the server, client and target environments, any required operator evidence and restrictions still match the approval record. Revisit classification and assessment for any change, then renew or revoke approval. |
 | Unexpected change that invalidates a mandatory control or approval condition | Suspend affected access and update the catalog. Revisit classification if needed, repeat the affected checks and restore access only after a new approval and successful release checks. |
 | Suspected compromise or credential exposure | The environment administrator suspends affected access immediately, updates the catalog and alerts the security assessor or incident process. Credential owners revoke any credentials that may be exposed. After containment and reassessment, the designated approver authorizes restoration and the environment administrator repeats the release checks. |
 | Approval revoked | The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog. |
@@ -226,14 +228,14 @@ These are proposed organizational approval requirements, not a summary of MCP pr
 | Control or group | Local (stdio) | Local (Streamable HTTP) | Internally hosted | Externally hosted |
 |---|---|---|---|---|
 | **Required by deployment** | | | | |
-| **Core controls (7)** *(Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation)* | Required | Required | Required | Required *(Operator evidence for Access limits, Resource limits and secure failure, and Action traceability)* |
+| **Core controls (7)** *(Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation)* | Required | Required | Required | Required *(Operator evidence for server-side limits, resource controls and authorization logs when applicable)* |
 | **Local process launch** | Required | Required | N/A | N/A |
 | **Workstation HTTP listener** | N/A | Required | N/A | N/A |
 | **Artifact integrity** | Required | Required | Required | N/A |
-| **Production administration** | N/A | N/A | Required | Required *(Operator evidence)* |
+| **Production administration** | N/A | N/A | Required | Required if *(non-public data, credentials or writes; operator evidence)* |
 | **HTTP origin validation** | N/A | Required | Required | Required |
 | **Network transport** | N/A | Required if *(policy requires encryption)* | Required | Required |
-| **Permitted data use** | Required if *(accessing or sending data)* | Required if *(accessing or sending data)* | Required if *(accessing or sending data)* | Required *(Operator evidence)* |
+| **Permitted data use** | Required if *(accessing or sending data)* | Required if *(accessing or sending data)* | Required if *(accessing or sending data)* | Required *(Operator evidence when sending non-public data)* |
 | **Required only when a feature or setup applies** | | | | |
 | **HTTP header consistency** | N/A | Required if *(MCP 2026-07-28)* | Required if *(MCP 2026-07-28)* | Required if *(MCP 2026-07-28)* |
 | **OAuth client and proxy controls (3)** *(Discovery destinations, PKCE, proxy consent)* | N/A | Required if *(using MCP OAuth or proxy)* | Required if *(using MCP OAuth or proxy)* | Required if *(using MCP OAuth or proxy)* |
@@ -243,7 +245,7 @@ These are proposed organizational approval requirements, not a summary of MCP pr
 | **User and resource authorization (2)** *(Downstream user access, Resource read authorization)* | Required if *(acting for users or protecting resources)* | Required if *(acting for users or protecting resources)* | Required if *(acting for users or protecting resources)* | Required if *(acting for users or protecting resources)* |
 | **Host consent and human approval (4)** *(User consent, Elicitation, URL elicitation, Human approval)* | Required if *(interactive host, elicitation or approval policy)* | Required if *(interactive host, elicitation or approval policy)* | Required if *(interactive host, elicitation or approval policy)* | Required if *(interactive host, elicitation or approval policy)* |
 | **Tool input validation and output sanitization** | Required if *(exposes tools)* | Required if *(exposes tools)* | Required if *(exposes tools)* | Required if *(exposes tools)* |
-| **Total applicable (of 28)** | **9 always required** (8 required if applicable · 11 N/A) | **11 always required** (14 required if applicable · 3 N/A) | **11 always required** (14 required if applicable · 3 N/A) | **11 always required** (14 required if applicable · 3 N/A) |
+| **Total applicable (of 28)** | **9 always required** (8 required if applicable · 11 N/A) | **11 always required** (14 required if applicable · 3 N/A) | **11 always required** (14 required if applicable · 3 N/A) | **10 always required** (15 required if applicable · 3 N/A) |
 
 **Detailed control descriptions.**
 
@@ -260,22 +262,22 @@ These are proposed organizational approval requirements, not a summary of MCP pr
 | OAuth discovery destinations | Clients that fetch OAuth discovery metadata (HTTP transports) | Verify the client restricts metadata and endpoint requests to approved destinations.<br>Verify resolved addresses and each redirect against the same network policy. |
 | OAuth authorization code protection | Clients using the OAuth authorization code flow (HTTP transports) | Verify the client uses Proof Key for Code Exchange (PKCE) and selects `S256` when technically capable.<br>Confirm it stops before authorization if authorization server metadata advertises no usable PKCE challenge method. |
 | OAuth proxy consent | MCP proxies using a static upstream client ID for multiple or dynamically registered MCP clients (HTTP transports) | Approve one client for a test user, then verify the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server. |
-| Access limits | All integrations | Record the running account’s permitted system, filesystem and outbound network access. In the isolated assessment environment, directly test those limits using production-equivalent settings. At release, verify production settings match the tested baseline.<br>**Externally hosted:** test client-enforced restrictions in the isolated assessment environment and obtain operator evidence for server-side limits. |
-| Production administration | Internally or externally hosted services | Identify who can deploy or administer the service and verify production privileges are restricted and logged per actor.<br>Review internal access records for an internally hosted service, or obtain operator evidence for an externally hosted service. [Remote hardening guide](https://nhimg.org/remote-mcp-server-hardening-guide) |
+| Access limits | All integrations | Record the running account’s permitted system, filesystem and outbound network access. In the isolated assessment environment, directly test those limits using production-equivalent settings. At release, verify production settings match the tested baseline.<br>**Externally hosted:** test client- or gateway-enforced restrictions in the isolated assessment environment; obtain operator evidence when approval depends on server-side access limits. |
+| Production administration | Internally hosted services, and externally hosted services handling non-public data, credentials or state-changing operations | Identify who can deploy or administer the service and verify production privileges are restricted and logged per actor.<br>Review internal access records for an internally hosted service, or obtain operator evidence for an in-scope externally hosted service. [Remote hardening guide](https://nhimg.org/remote-mcp-server-hardening-guide) |
 | Provider custody of credentials | Externally hosted services that hold downstream credentials | Obtain evidence of how the provider protects and revokes the credentials it holds. [Remote hardening guide](https://nhimg.org/remote-mcp-server-hardening-guide) |
 | Downstream user access | Integrations acting on behalf of users | Test with two users who can call the same tool but own different records: each can act on permitted objects and is denied the other’s restricted objects.<br>**Local deployments:** run across two user accounts under the intended credential provisioning flow to confirm no shared over-privileged credential is used. |
 | Tenant isolation | Internally or externally hosted integrations shared by multiple tenants | **Internally hosted:** test identities from two tenants (or workload identities for unattended integrations) to confirm own-tenant access succeeds and cross-tenant reads and writes are denied.<br>**Externally hosted:** obtain operator evidence separating tenant data and state, and run the two-tenant test when two authorized test tenants or workspaces are available. [Remote hardening guide](https://nhimg.org/remote-mcp-server-hardening-guide) |
 | Resource read authorization | Servers exposing protected MCP resources | Request the same protected resource with an authorized and an unauthorized identity (separate local sessions or credentials for local servers): authorized succeeds and unauthorized is denied.<br>Cover all URI sources, including resource templates and links returned by tools.<br>**Shared cache:** if a server, client, host or gateway caches reads across identities, repeat the unauthorized request after the authorized read populates the cache and confirm no private content is returned. |
-| Permitted data use | All externally hosted integrations, and local or internally hosted integrations that access or transmit data (including into a cloud-hosted host or model) | Record the applicable data-handling rule and evidence permitting the intended use and recipients (resolve unclear cases with the data owner before approval).<br>**Externally hosted:** obtain operator or contractual evidence covering data retention, secondary use and sub-processors. |
+| Permitted data use | All externally hosted integrations, and local or internally hosted integrations that access or transmit data (including into a cloud-hosted host or model) | Record the applicable data-handling rule and evidence permitting the intended use and recipients (resolve unclear cases with the data owner before approval).<br>**Externally hosted:** for public read-only endpoints approved only for public queries, record that rule; when non-public data may be sent, obtain operator or contractual evidence covering data retention, secondary use and sub-processors. |
 | Token handling | Servers accepting bearer tokens, API keys or other access credentials (HTTP transports) | Verify the server rejects invalid and expired credentials, plus untrusted issuers and wrong audiences for OAuth or JWT tokens.<br>With a valid credential, verify it rejects operations outside the granted scope.<br>**Downstream calls:** verify the server never forwards the inbound MCP credential and uses a separate scoped credential when auth is required (for externally hosted servers, obtain operator evidence for unobservable backend calls). |
 | Enforcement of restrictions | All integrations | Verify production policy is configured to permit only approved servers and configurations, and block untrusted workspaces or projects from launching or connecting unapproved local or remote servers.<br>In the isolated assessment environment, directly test each restriction using production-equivalent policy (for example, denying a write under read-only access). At release, verify production policy matches the tested baseline.<br>**Untrusted content:** using synthetic untrusted input in the isolated assessment environment, confirm out-of-scope actions stay blocked and required human approvals still trigger. |
 | User consent | Hosts invoking tools or sharing user data | Verify the host obtains explicit user consent covering the tool use and data sharing.<br>Confirm calls or disclosures outside that consent are blocked. |
 | Requests for user input (elicitation) | Integrations with elicitation enabled | Verify the host identifies the requesting server and lets the user decline or cancel.<br>**Forms:** verify users can review and edit replies and the server never requests secrets such as passwords or API keys. |
 | URL elicitation | Integrations with URL mode enabled | Verify the host displays the full URL, never prefetches it or its metadata and opens it only with explicit consent.<br>Confirm the MCP client and model cannot inspect the opened page or user input.<br>**Authorization flows:** verify only the user who started the request can complete it. |
 | Human approval for sensitive actions | Tool actions that policy requires a person to approve | Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action. |
-| Action traceability | All integrations | In the isolated assessment environment, trace a synthetic test action through the deployed-equivalent logging path from initiating user or workload owner through requested operation, authorization decision and outcome. Verify that production logging is configured to capture the same fields.<br>**Local (stdio):** trace the host or client policy decision and downstream audit log.<br>**Externally hosted:** obtain operator evidence or customer-accessible audit logs for server-side authorization decisions. |
+| Action traceability | All integrations | In the isolated assessment environment, trace a synthetic test action through the deployed-equivalent logging path from initiating user or workload owner through requested operation, authorization decision (where applicable) and outcome. Verify that production logging is configured to capture the same fields.<br>**Local (stdio):** trace the host or client policy decision and downstream audit log.<br>**Externally hosted:** trace client or gateway logs for all calls, and obtain operator evidence or customer-accessible audit logs whenever the server makes authorization decisions or modifies state. |
 | Tool input validation and output sanitization | Servers exposing tools | Verify the server validates inputs for each exposed tool against its schema and allowed values. Record a valid request and an invalid request rejected before any action.<br>Verify that each tool sanitizes results for its intended output format. Record the expected handling of a harmless test marker and the returned result, including an error response where applicable. [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations) |
-| Resource limits and secure failure | All integrations | **Tool calls:** for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)<br>**Resource limits:** verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.<br>**Fail closed:** verify operations requiring authorization have no effect when denied or when the check cannot complete.<br>**Externally hosted:** test observable denials directly and obtain operator evidence for server-side resource limits, fail-closed fault handling and for rate limits where active burst testing is not authorized. |
+| Resource limits and secure failure | All integrations | **Tool calls:** for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. [MCP tool security requirements](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)<br>**Resource limits:** verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.<br>**Fail closed:** verify operations requiring authorization have no effect when denied or when the check cannot complete.<br>**Externally hosted:** test observable denials and client- or gateway-enforced timeouts or throttling directly. When non-public data, credentials or state-changing operations are in scope, obtain operator evidence for server-side resource limits, fail-closed fault handling and rate limits where active burst testing is not authorized. |
 | Revocation | All integrations | Verify that the environment administrator can disable the integration and cut off its access. |
 
 ## Assessor reference: security assessment approach
@@ -313,7 +315,7 @@ Run active tests in an isolated environment with restricted network access, synt
 6. **Document the proposed approval baseline.**
    - Record the tested client configuration, target environments, permissions, server instructions, capability fingerprints, runtime restrictions, endpoint and auth settings (credential references only, never raw secrets).
    - **Software you deploy:** record the server artifact, resolved dependencies and verified digests or integrity evidence.
-   - **Externally hosted service:** identify the endpoint operator and link its evidence for server-side controls.
+   - **Externally hosted service:** identify the endpoint operator and link any required operator evidence for server-side controls.
    - If approved, the environment administrator checks the live deployment against this baseline [before enabling access](#step-5-enable-and-monitor).
 
 7. **Send the assessment to the approver.**
@@ -328,7 +330,7 @@ Run active tests in an isolated environment with restricted network access, synt
 
 Select evidence by deployment model and connection checks by transport. Required means the assessor must collect the evidence. The approval decision rests on the [mandatory pass conditions](#mandatory-controls-for-production-approval).
 
-For an externally hosted server, test the behavior you can observe and verify that operator audit reports, test summaries or documentation cover the service, time period and controls under review.
+For an externally hosted server, test the behavior you can observe. When non-public data, credentials or state-changing operations are in scope, verify that operator audit reports, test summaries or documentation cover the service, time period and controls under review.
 
 | Technique | Local (stdio or Streamable HTTP) | Internally hosted (remote) | Externally hosted (remote) |
 |---|---|---|---|
@@ -339,14 +341,14 @@ For an externally hosted server, test the behavior you can observe and verify th
 | Secret scanning | Required | Required | If available |
 | MCP-specific scanning and capability discovery | Required | Required | Required |
 | Client configuration, connection security and caller access | Required for the configured transport | Required for the configured transport | Required for the configured transport |
-| Running account and inherited credentials | Required (workstation account) | Required (workload identity and service credentials) | Required for the client or agent. Obtain operator evidence for the server. |
+| Running account and inherited credentials | Required (workstation account) | Required (workload identity and service credentials) | Required for the client or agent; obtain operator evidence when the server holds credentials or accesses non-public data |
 | Untrusted content and cross-tool exposure analysis | Required | Required | Required |
 | Indirect prompt injection testing | Required for untrusted input, with risk-based depth | Required for untrusted input, with risk-based depth | Required for untrusted input, with risk-based depth |
 | Runtime behavioral analysis | Required | Required | Required for observable behavior |
-| Third-party operator security assessment | N/A | As applicable (if run on a managed third-party platform) | Required |
-| Update mechanism analysis | Required (launch command, package manager and auto-updates) | Required (deployment pipeline, image tags and dependencies) | Operator evidence and inspection of observable changes |
+| Third-party operator security assessment | N/A | As applicable (if run on a managed third-party platform) | Required when non-public data, credentials or writes are in scope |
+| Update mechanism analysis | Required (launch command, package manager and auto-updates) | Required (deployment pipeline, image tags and dependencies) | Inspect observable capability changes; obtain operator evidence when non-public data, credentials or writes are in scope |
 | Change baseline and runtime enforcement verification | Required | Required | Required |
-| Action traceability | Required (for stdio: host/client policy decision and downstream logs) | Required | Required (operator evidence or customer-accessible audit logs for server-side decisions) |
+| Action traceability | Required (for stdio: host/client policy decision and downstream logs) | Required | Required (client or gateway logs, plus operator evidence or customer-accessible audit logs for server-side authorization or writes) |
 
 <a id="1-security-signals-and-verification-methods"></a>
 
@@ -401,7 +403,7 @@ Compare observed behavior with the tool’s description and annotations. Investi
 | Embedded credentials | Scan available source and artifacts for embedded secrets. | Automatable |
 | Maintenance, publisher and release history | Review package age, release activity, maintainer and ownership changes, and changes in signing identity where historical evidence is available. | Partial |
 | Package impersonation and typosquatting | Compare names and publisher namespaces against official vendor and registry information. | Partial |
-| Externally hosted service security | Review the operator’s documentation and security assessment for coverage of the service under review. | Manual |
+| Externally hosted service security | Review the operator’s documentation and, when non-public data, credentials or writes are in scope, its security assessment for coverage of the service under review. | Manual |
 
 Investigate unverified publishers or executable dependencies, signs of impersonation or compromise, exploitable vulnerabilities and unexplained obfuscation. A verified origin still calls for a software review. Use package age, popularity and ownership changes to guide that review.
 
@@ -421,7 +423,7 @@ Investigate unverified publishers or executable dependencies, signs of impersona
 | Audit logging and action traceability | Correlate a test request with its authorization and execution records. For unattended actions, use the workload identity to look up its accountable owner. Exclude secrets and unnecessary sensitive payloads. | Partial |
 | Third-party operator change notification | Check available operator documentation and agreements for which changes are reported and how notice is delivered. | Manual |
 
-Investigate unapproved changes, dependencies that can change at launch, uncontrolled upgrades, unauthorized client settings, bypassable policies, gaps in audit evidence or failed revocation. For an externally hosted server, a capability fingerprint covers only the visible interface. Seek operator evidence for changes to the underlying service.
+Investigate unapproved changes, dependencies that can change at launch, uncontrolled upgrades, unauthorized client settings, bypassable policies, gaps in audit evidence or failed revocation. For an externally hosted server, a capability fingerprint covers only the visible interface. Seek operator evidence for changes to the underlying service when non-public data, credentials or writes are in scope.
 
 ### 4. Evaluate and record evidence
 
