@@ -50,8 +50,8 @@ ol,ul{padding-left:1.35rem}
 .pane .step-number{color:var(--green);display:block;margin-bottom:.55rem}
 .pane h3{font-size:clamp(1.8rem,3.4vw,3rem);margin-bottom:1rem}
 .pane dl{margin:0}
-.pane dt,.criteria dt,.eyebrow{font:700 .73rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--green)}
-.pane dd,.criteria dd{margin:.19rem 0 .7rem}
+.pane dt,.eyebrow{font:700 .73rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--green)}
+.pane dd{margin:.19rem 0 .7rem}
 .pane-content>:first-child{margin-top:0}
 .pane-content>:last-child{margin-bottom:0}
 .pane-content h4{margin-block:.95rem .4rem}
@@ -59,9 +59,6 @@ ol,ul{padding-left:1.35rem}
 .pane-nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;border-top:1px solid var(--line);padding-top:.75rem;font-size:.86rem;font-weight:650}
 .pane-nav a{padding-block:.2rem}
 .pane-nav a+a{margin-left:auto}
-.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1rem}
-.criteria>div{padding:.7rem;background:#f0f4ed;color:var(--ink);border-radius:.45rem}
-.criteria dd{margin-bottom:0}
 .check-list{margin:0;padding-left:1.1rem}
 .check-list li+li{margin-top:.3rem}
 .back-overview{font-size:.82rem;font-weight:650;white-space:nowrap}
@@ -184,10 +181,10 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 }
 .workflow-map :focus-visible{outline-color:var(--green)}
 .map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
-.map-steps{position:relative;z-index:1;align-items:start;margin:0;padding:0;list-style:none}
+.map-steps{position:relative;z-index:1;align-items:stretch;margin:0;padding:0;list-style:none}
 .map-card{
-  --card-pad:clamp(.65rem,1.15vw,1.15rem);
-  position:relative;display:flex;flex-direction:column;min-width:0;min-height:32rem;
+  --card-pad:clamp(.65rem,1vw,.9rem);
+  position:relative;display:flex;flex-direction:column;min-width:0;
   background:var(--white);border:1px solid var(--line);
   border-radius:.65rem;padding:var(--card-pad);
 }
@@ -204,32 +201,34 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 .stage-body{display:flex;flex:1;flex-direction:column}
 .map-card-head{
   display:grid;grid-template-columns:auto 1fr;align-items:baseline;align-content:start;column-gap:.55rem;
-  min-height:6.95rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);
+  min-height:5.7rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);
 }
 .map-number{color:var(--muted);font:600 .76rem/1 var(--mono)}
-.map-card h3{font-size:clamp(1.08rem,1.48vw,1.43rem);letter-spacing:-.025em;overflow-wrap:anywhere}
+.map-card h3{font-size:clamp(1.08rem,1.35vw,1.25rem);letter-spacing:-.025em;overflow-wrap:anywhere}
 .map-owner{grid-column:2;margin:.2rem 0 0;color:var(--muted);font-size:.82rem;line-height:1.35}
 .handoff{margin:.4rem 0 .7rem;font-size:.88rem;line-height:1.45}
-.map-actions{flex:1;display:flex;flex-direction:column;padding-block:.32rem .5rem}
-.map-action{flex:none;margin:0;border:0;border-bottom:1px solid #e8ede6;border-radius:0;background:transparent}
-.map-action:last-child{border-bottom:0}
-.map-action summary,.map-route summary{
+.map-actions{flex:1;list-style:none;margin:0;padding:.4rem 0}
+.map-actions li{margin:0;padding:.42rem 0;font-size:.88rem;line-height:1.35}
+.map-actions li+li{border-top:1px solid var(--line)}
+.step-example{background:#f0f4ed;border-left:3px solid var(--green);padding:.65rem .8rem}
+.step-example strong{display:block;color:var(--green)}
+.pane-content summary{padding:.55rem .75rem}
+.map-route summary{
   list-style:none;position:relative;padding:.6rem 1rem .6rem 0;
   font-size:.87rem;line-height:1.3;color:var(--ink);
 }
-.map-action summary::-webkit-details-marker,.map-route summary::-webkit-details-marker{display:none}
-.map-action summary::after,.map-route summary::after{
+.map-route summary::-webkit-details-marker{display:none}
+.map-route summary::after{
   content:"+";position:absolute;right:0;top:.61rem;font-weight:700;color:var(--green);
 }
-.map-action[open]>summary::after,.map-route[open]>summary::after{content:"−"}
-.map-action summary:hover,.map-action[open]>summary,.map-route summary:hover,.map-route[open]>summary{
+.map-route[open]>summary::after{content:"−"}
+.map-route summary:hover,.map-route[open]>summary{
   color:var(--green);background:transparent;border-bottom:0;
 }
-.map-action small{display:block;margin-top:.2rem;color:var(--muted);font-size:.77rem;font-weight:400;line-height:1.34}
-.map-action p,.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
+.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
 .action-pop{
   --accent:var(--green);--tint:#e7f0e5;
-  position:fixed;inset:auto;margin:0;width:min(72rem,calc(100% - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
+  position:fixed;inset:auto;margin:0;width:min(49rem,calc(100% - 1rem));max-height:calc(100vh - 1rem);overflow:auto;
   padding:1rem 1.15rem 1.15rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white);color:var(--ink);
   box-shadow:0 10px 32px #162b2924,0 1px 3px #162b291a;
 }
@@ -257,9 +256,8 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 .action-pop-body h4{margin-block:.9rem .35rem;font-size:.95rem}
 .action-pop-body table{font-size:.85rem}
 .action-pop-body th,.action-pop-body td{padding:.45rem .65rem;overflow-wrap:normal}
-.action-pop-body th:first-child{width:38%}
-.action-pop-body .criteria{margin:.35rem 0 .6rem}
-.action-pop-body .criteria>div{padding:.55rem .6rem}
+.action-pop-body th:first-child{width:33%}
+.pane-content .risk-table th:first-child{width:6rem}
 .term-btn{
   padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
   text-decoration:underline dotted var(--green);text-underline-offset:.22em;
@@ -298,20 +296,7 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 .map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--green);font-size:.82rem}
 .map-route summary::after{right:.7rem;top:.55rem}
 .map-route p{padding:0 .75rem}
-.route-table{border-collapse:separate;border-spacing:.4rem;margin:.2rem -.4rem .6rem;width:calc(100% + .8rem);table-layout:fixed;font-size:.84rem}
-.route-table th,.route-table td{padding:.5rem .6rem;line-height:1.3;overflow-wrap:anywhere;vertical-align:middle}
-.route-table thead th{background:none;padding-block:0;color:var(--muted);font-size:.78rem;font-weight:650}
-.route-table thead th:first-child{width:22%;padding-left:0}
-.route-table thead span{font:700 .74rem/1 var(--mono);color:var(--ink);margin-right:.2rem}
-.route-table tbody tr+tr>*{border-top:0}
-.route-table tbody tr:nth-child(even){background:none}
-.route-table tbody th{padding-left:0;font-weight:650}
-.route-table tbody th small{display:block;margin-top:.12rem;color:var(--muted);font-size:.76rem;font-weight:400}
-.route-table td{border-radius:.4rem}
-.route-table .is-full{background:#f0f4ed}
-.route-table .is-changed{background:#e5f1e9;border:1px solid #b6d2c5;color:var(--reuse);font-weight:700}
-.route-table .is-changed a{color:inherit}
-.route-table .is-skipped{border:1px dashed #a7b6ae;color:var(--muted)}
+
 .map-branches{position:relative;z-index:0;padding:1.15rem 0 .1rem}
 .map-branches::before{
   content:"";position:absolute;inset:-24rem var(--half-card) 1.18rem calc(50% - 1px);
@@ -334,17 +319,10 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
   .stage-toggle::after{content:"";display:inline-block;width:.55rem;height:.55rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
   .stage-toggle[aria-expanded="true"]::after{transform:rotate(225deg)}
   .stage-body{margin-top:.6rem;border-top:1px solid var(--line)}
-  .map-action summary{font-size:.93rem}
-  .map-action small,.map-action p,.map-route p,.map-outcome{font-size:.85rem}
+  .map-route p,.map-outcome{font-size:.85rem}
   .map-card:not(:last-child)::after,.map-card:nth-child(3)::before,.map-branches::before{display:none}
   .map-branches{padding-top:.85rem}
   .map-route{width:auto;max-width:none}
-  .route-table,.route-table tbody,.route-table tr{display:block;margin:0;width:auto}
-  .route-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .route-table tbody tr+tr{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
-  .route-table tbody th{display:block;padding:0 0 .4rem}
-  .route-table td{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem;margin-top:.3rem}
-  .route-table td::before{content:attr(data-step);color:var(--muted);font-weight:650}
 }
 @media(max-width:640px){
   .map-card{--card-pad:.6rem}
@@ -355,9 +333,10 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
   .flow{padding-top:.8rem}
   .pane{grid-template-columns:minmax(0,1fr);gap:.85rem}
   .pane-meta{border-right:0;border-bottom:1px solid var(--line);padding:0 0 .4rem}
-  .pane dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.45rem}
+  .action-pop{padding:.75rem}
+  .action-pop-body th,.action-pop-body td{padding:.4rem;overflow-wrap:anywhere}
+  .pane-content .risk-table th:first-child{width:4.6rem}
   .pane h3{margin-bottom:.7rem}
-  .criteria{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -427,20 +406,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <button class="stage-toggle" type="button" aria-label="Request actions" aria-expanded="false" aria-controls="request-actions" hidden></button>
             </header>
             <div id="request-actions" class="stage-body">
-              <div class="map-actions">
-                <details class="map-action">
-                  <summary>Name the server<small>Catalog check, server name and link</small></summary>
-                  <p>Check the Approved MCP Catalog first. Active self-service profiles need no request; for a new server or new access, include a link to the server or package.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Describe the use case<small>Business need, users, client and target environments</small></summary>
-                  <p>For example, a QA team wants Playwright MCP in VS Code to check a test form in two non-production staging environments.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Specify access and owner<small>Data sensitivity, untrusted content, permissions and owner</small></summary>
-                  <p>For example, confirm synthetic data with no untrusted content, request permission to view and submit the form, and name the QA lead as the owner.</p>
-                </details>
-              </div>
+              <ul class="map-actions">
+                <li>Identify the server</li>
+                <li>Describe the use case</li>
+                <li>Specify access and owner</li>
+              </ul>
               <a class="catalog-shortcut" href="#map-reuse">See catalog reuse routes</a>
               <a class="map-outcome" href="#step-1-request" data-step>View example request</a>
             </div>
@@ -453,20 +423,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <button class="stage-toggle" type="button" aria-label="Classify actions" aria-expanded="false" aria-controls="classify-actions" hidden></button>
             </header>
             <div id="classify-actions" class="stage-body">
-              <div class="map-actions">
-                <details class="map-action">
-                  <summary>Identify the deployment<small>Location, operator and transport</small></summary>
-                  <p>A client can launch a workstation server using stdio (direct process input/output) or connect to a local Streamable HTTP endpoint. Record the operator and transport for hosted endpoints too.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Check effective access<small>What the integration can actually reach or change</small></summary>
-                  <p>Check what the running account and tools can actually read or change, including inherited credentials and data reachable through other tools. If credentials or network access can reach a higher-sensitivity environment such as production without enforceable isolation, classify at that highest reachable level. If access is unclear, plan the assessment at the highest plausible risk level. The security assessor confirms the level during assessment.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Assign the highest risk level<small>Low, medium or high</small></summary>
-                  <p>Classify the use case, not just the server. For example, limited writes confined to a low-impact test environment are medium risk; access to sensitive data on the same server raises it to high risk.</p>
-                </details>
-              </div>
+              <ul class="map-actions">
+                <li>Identify the deployment</li>
+                <li>Check actual access</li>
+                <li>Assign the highest risk</li>
+              </ul>
               <p class="handoff">Record the deployment model and highest applicable risk level.</p>
               <a class="map-outcome" href="#step-2-classify" data-step>View risk criteria</a>
             </div>
@@ -479,20 +440,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <button class="stage-toggle" type="button" aria-label="Assess actions" aria-expanded="false" aria-controls="assess-actions" hidden></button>
             </header>
             <div id="assess-actions" class="stage-body">
-              <div class="map-actions">
-                <details class="map-action">
-                  <summary>Catalog reuse routes<small>Check whether the existing approval still applies</small></summary>
-                  <p>For a new server, follow the <a href="#1-assessment-execution">assessment sequence</a> and scan code before running it. <a href="#map-reuse">Compare the routes</a>.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Verify the four domains<small>Identity, permissions, provenance and change</small></summary>
-                  <p>Use the <a href="#3-security-signals-and-verification-methods">domain verification methods</a> to collect evidence. Review inconclusive automated results manually.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Record evidence and safeguards<small>Findings, unresolved controls and proposed restrictions</small></summary>
-                  <p>Include the proposed baseline and link each finding to its <a href="#4-evaluate-and-record-evidence">control result and evidence</a>.</p>
-                </details>
-              </div>
+              <ul class="map-actions">
+                <li>Check existing approval</li>
+                <li>Verify controls</li>
+                <li>Record findings</li>
+              </ul>
               <p class="handoff">Send the findings and proposed restrictions to the approver.</p>
               <a class="map-outcome" href="#step-3-assess" data-step>View assessment routes</a>
             </div>
@@ -505,20 +457,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <button class="stage-toggle" type="button" aria-label="Approve actions" aria-expanded="false" aria-controls="approve-actions" hidden></button>
             </header>
             <div id="approve-actions" class="stage-body">
-              <div class="map-actions">
-                <details class="map-action">
-                  <summary>Route by risk<small>Use the designated approval authority</small></summary>
-                  <p>Low risk goes to the environment administrator, medium to the security assessor (or an independent approver where policy requires separation of duties), and high to the security assessor and the relevant system or data owner. Active <a href="#self-service-catalog-profiles">self-service catalog profiles</a> need no per-team approval.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Approve or restrict<small>Approve as requested, or with tested restrictions</small></summary>
-                  <p>Record the approved server, use case and any enforceable restrictions once all applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> pass.</p>
-                </details>
-                <details class="map-action" id="map-rejected">
-                  <summary>Reject<small>Unacceptable risk, failed control or missing evidence</small></summary>
-                  <p>Record the reason and keep access disabled.</p>
-                </details>
-              </div>
+              <ul class="map-actions">
+                <li>Identify the approver</li>
+                <li>Set restrictions if needed</li>
+                <li id="map-rejected">Approve or reject</li>
+              </ul>
               <p class="handoff"><strong>Every applicable mandatory control must pass.</strong></p>
               <a class="map-outcome" href="#step-4-approve" data-step>View approval criteria</a>
             </div>
@@ -531,20 +474,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <button class="stage-toggle" type="button" aria-label="Enable and monitor actions" aria-expanded="false" aria-controls="enable-actions" hidden></button>
             </header>
             <div id="enable-actions" class="stage-body">
-              <div class="map-actions">
-                <details class="map-action">
-                  <summary>Register and set up monitoring<small>Catalog, restrictions and monitoring owner</small></summary>
-                  <p>Verify that the deployed configuration and restrictions match the approval record.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Watch for material changes<small>Software, access, hosting, usage and risks</small></summary>
-                  <p>Monitoring owners (such as owning development teams) and environment administrators watch for changes and escalate to the environment administrator or security assessor when needed. Reassess planned material changes before enabling them, revisiting classification if inputs change, then obtain a new approval decision and complete the release checks.</p>
-                </details>
-                <details class="map-action">
-                  <summary>Suspend affected access<small>Suspected compromise or a broken approval condition</small></summary>
-                  <p>The environment administrator can suspend access immediately if compromise is suspected. Restore access after reassessment, approval and release checks. If approval is revoked, disable access and update the catalog.</p>
-                </details>
-              </div>
+              <ul class="map-actions">
+                <li>Register approved access</li>
+                <li>Monitor changes</li>
+                <li>Suspend unsafe access</li>
+              </ul>
               <p class="handoff">Confirm the monitoring owner receives a test event before enabling access.</p>
               <a class="map-outcome" href="#step-5-enable-and-monitor" data-step>View release checks</a>
             </div>
@@ -564,25 +498,20 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <h3 id="step-1-request-heading" tabindex="-1"><a class="sec-link" href="#step-1-request-heading">Request</a></h3>
             <dl>
               <div><dt>Responsible</dt><dd>Requester</dd></div>
-              <div><dt>Outcome</dt><dd>A completed intake request</dd></div>
             </dl>
           </div>
           <div class="pane-content">
-          <p>Check the Approved MCP Catalog first. If an <a href="#self-service-catalog-profiles">active self-service profile</a> covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
+          <p>Check the Approved MCP Catalog. If an <a href="#self-service-catalog-profiles">active self-service profile</a> covers the work, use it directly. Otherwise, submit a request.</p>
           <div class="table-scroll"><table>
-          <thead><tr><th scope="col">Request field</th><th scope="col">Example request for Playwright MCP</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">MCP server</th><td>Playwright MCP</td></tr>
-            <tr><th scope="row">Link to server or package</th><td><a href="https://github.com/microsoft/playwright-mcp">microsoft/playwright-mcp</a></td></tr>
-            <tr><th scope="row">Business justification</th><td>Check that a form still works after a release</td></tr>
-            <tr><th scope="row">Intended users</th><td>QA team</td></tr>
-            <tr><th scope="row">Client and runtime environment</th><td>VS Code on QA workstations (proposed local deployment)</td></tr>
-            <tr><th scope="row">Target environments and systems</th><td>QA staging and shared staging test-form apps (non-production)</td></tr>
-            <tr><th scope="row">Data classification and untrusted content</th><td>Synthetic test data; no external or untrusted content</td></tr>
-            <tr><th scope="row">Required permissions</th><td>View and submit the test form in both environments</td></tr>
-            <tr><th scope="row">Business owner</th><td>QA lead</td></tr>
-          </tbody>
-        </table></div>
+            <thead><tr><th scope="col">Request field</th><th scope="col">Playwright MCP example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Server and client</th><td><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> in VS Code on QA workstations</td></tr>
+              <tr><th scope="row">Purpose</th><td>Check that a form works after each release.</td></tr>
+              <tr><th scope="row">Users and owner</th><td>QA team. The QA lead owns the request.</td></tr>
+              <tr><th scope="row">Access</th><td>View and submit the form in QA staging and shared staging.</td></tr>
+              <tr><th scope="row">Data</th><td>Synthetic test data only. No untrusted content.</td></tr>
+            </tbody>
+          </table></div>
           </div>
           <nav class="pane-nav" aria-label="Step 1 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-2-classify" data-step>Classify →</a></nav>
         </article>
@@ -592,11 +521,22 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <h3 id="step-2-classify-heading" tabindex="-1"><a class="sec-link" href="#step-2-classify-heading">Classify</a></h3>
             <dl>
               <div><dt>Responsible</dt><dd>Environment administrator</dd></div>
-              <div><dt>Outcome</dt><dd>Deployment model, operator, transport and risk level</dd></div>
             </dl>
           </div>
           <div class="pane-content">
-          <h4>Deployment model</h4>
+          <h4 id="risk-level"><a class="sec-link" href="#risk-level">Proposed risk levels</a></h4>
+          <p>Record deployment, operator and transport. Rate the highest access possible, including inherited credentials.</p>
+          <div class="table-scroll"><table class="risk-table">
+            <thead><tr><th scope="col">Risk</th><th scope="col">Effective access</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Low</th><td>Read-only curated public data or no data access. Requires hosted HTTPS or a local sandbox.</td></tr>
+              <tr><th scope="row">Medium</th><td>Read-only access to non-sensitive internal data or open public content, or limited writes confined to low-impact non-production targets. Requires hosting or a local sandbox.</td></tr>
+              <tr><th scope="row">High</th><td>Sensitive data, privileged access, broad or production writes, public publishing, destructive actions, unrestricted local execution, or open untrusted external content with write or outbound tools. Include anything outside Low and Medium.</td></tr>
+            </tbody>
+          </table></div>
+          <p>If unsure, assess at the highest plausible level. Keep access off until verified.</p>
+          <p class="step-example"><strong>Playwright MCP</strong> Form submission is Medium only if the assessor verifies that the sandbox and test account confine execution and writes to staging.</p>
+          <details><summary>Deployment models and connection methods</summary><div class="details-content">
           <p>Record where the server runs, who operates it and how the client reaches it. Two servers on the same workstation can need different connection checks.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Deployment</th><th scope="col">How the client connects</th></tr></thead>
@@ -607,17 +547,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </tbody>
           </table></div>
           <p>Apply the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> for the recorded deployment and transport: <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-stdio">Local (stdio)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-http">Local (Streamable HTTP)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="internal">Internally hosted</a> or <a href="#mandatory-controls-for-production-approval" data-filter-deploy="external">Externally hosted</a>. For a local bridge or proxy, assess both the local executable and the hosted server. <a href="#bridge-checklist" data-filter-deploy="bridge">Open the combined bridge checklist</a>.</p>
-          <h4 id="risk-level"><a class="sec-link" href="#risk-level">Proposed risk levels</a></h4>
+          </div></details>
+          <details><summary>How to verify access and environment limits</summary><div class="details-content">
           <p class="risk-links"><a href="#self-service-catalog-profiles">Self-service catalog profiles</a> <a href="#hosted-evidence">Hosted evidence</a></p>
           <p>Check what the running account and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.</p>
           <p>Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.</p>
-          <dl class="criteria">
-            <div><dt>Low</dt><dd>Read-only access to curated public data, or no data access, using a hosted HTTPS endpoint or sandboxed local execution</dd></div>
-            <div><dt>Medium</dt><dd>Read-only access to non-sensitive internal data or open public content, or limited writes technically confined to low-impact non-production targets. Use a hosted endpoint or sandboxed local execution.</dd></div>
-            <div><dt>High</dt><dd>Sensitive data, privileged access, broad writes, production writes, public publishing, destructive operations, open untrusted external content combined with write or outbound tools, or unrestricted local execution. Classify other uses outside the Low and Medium bounds as High.</dd></div>
-          </dl>
-          <p>In the Playwright MCP example, the client launches the server locally over stdio in a sandbox with a dedicated test identity. Submitting the form creates a test record, so the use case is medium risk if the assessor verifies that execution and writes are limited to the requested test scope.</p>
-          <p>If access is unclear, plan the assessment at the highest plausible level. The security assessor confirms the level during assessment. If the assessor still lacks enough evidence, keep the request pending and access disabled until the uncertainty is resolved.</p>
+          </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 2 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-3-assess" data-step>Assess →</a></nav>
         </article>
@@ -627,58 +562,32 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <h3 id="step-3-assess-heading" tabindex="-1"><a class="sec-link" href="#step-3-assess-heading">Assess</a></h3>
             <dl>
               <div><dt>Responsible</dt><dd>Security assessor</dd></div>
-              <div><dt>Outcome</dt><dd>A completed security assessment with findings and recommended safeguards</dd></div>
             </dl>
           </div>
           <div class="pane-content">
           <h4 id="map-reuse"><a class="sec-link" href="#map-reuse">Catalog reuse routes</a></h4>
-          <div><table class="route-table">
-            <thead>
-              <tr>
-                <th scope="col">Route</th>
-                <th scope="col"><span>01</span> Request</th>
-                <th scope="col"><span>02</span> Classify</th>
-                <th scope="col"><span>03</span> Assess</th>
-                <th scope="col"><span>04</span> Approve</th>
-                <th scope="col"><span>05</span> Enable</th>
-              </tr>
-            </thead>
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">Situation</th><th scope="col">Assessment route</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row">New server<small>Not in the catalog</small></th>
-                <td class="is-full" data-step="Request">Submit a request</td>
-                <td class="is-full" data-step="Classify">Record deployment and risk level</td>
-                <td class="is-full" data-step="Assess">Assess the server and its use</td>
-                <td class="is-full" data-step="Approve">Decide whether to approve both</td>
-                <td class="is-full" data-step="Enable">Check setup, add to catalog and enable</td>
-              </tr>
-              <tr>
-                <th scope="row">Approved server<small>New use case</small></th>
-                <td class="is-full" data-step="Request">Describe the new use and link the catalog entry</td>
-                <td class="is-full" data-step="Classify">Record deployment and risk for this use</td>
-                <td class="is-changed" data-step="Assess"><a href="#assess-new-use">Confirm the baseline and assess the new use</a></td>
-                <td class="is-changed" data-step="Approve">Decide whether to approve this use</td>
-                <td class="is-full" data-step="Enable">Check setup, update catalog and enable</td>
-              </tr>
-              <tr>
-                <th scope="row">Approved server<small>Self-service</small></th>
-                <td class="is-skipped" data-step="Request">No request needed</td>
-                <td class="is-skipped" data-step="Classify">Covered by the catalog profile</td>
-                <td class="is-skipped" data-step="Assess">No new assessment needed</td>
-                <td class="is-skipped" data-step="Approve">Existing approval covers this use</td>
-                <td class="is-changed" data-step="Enable">Use the active profile’s configuration</td>
-              </tr>
+              <tr><th scope="row">New server</th><td>Assess the server and its intended use. Both need approval.</td></tr>
+              <tr><th scope="row">Approved server, new use</th><td>Confirm the existing evidence still applies. Assess the new use and obtain approval.</td></tr>
+              <tr><th scope="row">Active self-service profile</th><td>Use the approved configuration directly. No new request, assessment or approval.</td></tr>
             </tbody>
           </table></div>
+          <p>Self-service requires a read-only Low or Medium profile covering the users, client, target environments, tools and data classification.</p>
+          <p class="step-example"><strong>Playwright MCP</strong> An approval to view the form does not cover submission. Verify the test identity and sandbox limits before approving writes.</p>
+          <details><summary>Self-service requirements and exclusions</summary><div class="details-content">
           <h4 id="self-service-catalog-profiles"><a class="sec-link" href="#self-service-catalog-profiles">Self-service catalog profiles</a></h4>
-          <p>Teams can self-serve an active Low- or Medium-risk catalog profile that covers their users, client, target environments, tools and data classification.</p>
           <ul>
             <li><b>Public read-only HTTPS endpoint.</b> Use a verified publisher. Limit sources to curated public data and queries to public information. Send no credentials.</li>
             <li><b>Enforced read-only profile.</b> For an approved internal or multi-tool server, disable write and execution tools through the endpoint, server settings, token scope or gateway. Each user signs in with their own account and keeps their existing downstream permissions. Exclude open external content.</li>
           </ul>
           <p>High-risk uses and changes outside the active profile require assessment and use-case approval. Submit a request for write or execution tools, local package changes, open external content, or a new client, target environment or data class.</p>
-          <p>If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.</p>
+          </div></details>
+          <details><summary>When to reuse server checks</summary><div class="details-content">
           <p id="assess-new-use">Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the client environment, target environments, permissions, data classification, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
+          </div></details>
+          <details><summary>Four assessment domains and evidence for approval</summary><div class="details-content">
           <p>Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
@@ -690,6 +599,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </tbody>
         </table></div>
           <p>Confirm the risk level, then send the designated approver for that level the <a href="#4-evaluate-and-record-evidence">control results and supporting evidence</a>, the proposed approval baseline and any recommended safeguards.</p>
+          </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 3 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-4-approve" data-step>Approve →</a></nav>
         </article>
@@ -699,19 +609,22 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <h3 id="step-4-approve-heading" tabindex="-1"><a class="sec-link" href="#step-4-approve-heading">Approve</a></h3>
             <dl>
               <div><dt>Responsible</dt><dd>Designated approver</dd></div>
-              <div><dt>Outcome</dt><dd>A documented approval decision with any conditions</dd></div>
             </dl>
           </div>
           <div class="pane-content">
-          <p>Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass before production approval, including approval with restrictions. While the assessor gathers missing evidence, the request stays pending and access stays off.</p>
+          <h4 id="approval-authority"><a class="sec-link" href="#approval-authority">Proposed approval authority</a></h4>
           <div class="table-scroll"><table>
-          <thead><tr><th scope="col">Decision</th><th scope="col">Meaning</th></tr></thead>
+          <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Approved</th><td>Production requirements are met without additional restrictions.</td></tr>
-            <tr><th scope="row">Approved with restrictions</th><td>Production requirements are met with tested, enforceable restrictions.</td></tr>
-            <tr><th scope="row">Rejected</th><td>At decision time, the approver rejects the request if the risk is unacceptable or an applicable mandatory control has failed or still lacks sufficient evidence. Record the reason, including any missing evidence.</td></tr>
+            <tr><th scope="row">Low</th><td>Environment administrator</td></tr>
+            <tr><th scope="row">Medium</th><td>Security assessor; use an independent approver where policy requires separation of duties.</td></tr>
+            <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
         </table></div>
+          <p>Approve as requested or with tested, enforceable restrictions. Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass for production.</p>
+          <p>Keep access off while evidence is pending. At decision time, reject and record the reason if risk is unacceptable, a required control fails or evidence is still missing.</p>
+          <p class="step-example"><strong>Playwright MCP</strong> Approve QA staging only. Tests confirmed that the sandbox blocked shared staging.</p>
+          <details><summary>Write access and the restricted approval record</summary><div class="details-content">
           <p>For multi-tool servers in interactive clients such as VS Code, prefer approving a technically enforced read-only catalog profile first. Approve write tools only when credentials, server settings, network rules or the target environment technically bound the impact (for example, a non-production test environment without public publishing); if write tools can reach production data or publish freely externally without an enforceable boundary, reject the write scope for that client and offer the read-only profile instead.</p>
           <div class="table-scroll" id="github-issue-creation-with-restricted-approval"><table id="playwright-mcp-restricted-approval">
             <caption>Example handoff for restricted Playwright MCP use</caption>
@@ -722,17 +635,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <tr><th scope="row">Assessment and decision</th><td>The assessor verified the restriction and recorded PASS. Once all applicable controls passed, the approver authorized the QA team to view and submit the test form with synthetic data in QA staging only.</td></tr>
             </tbody>
           </table></div>
+          </div></details>
+          <details><summary>Evidence and decision records</summary><div class="details-content">
           <p>Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
-          <h4 id="approval-authority"><a class="sec-link" href="#approval-authority">Proposed approval authority</a></h4>
-          <div class="table-scroll"><table>
-          <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Low</th><td>Environment administrator</td></tr>
-            <tr><th scope="row">Medium</th><td>Security assessor; use an independent approver where policy requires separation of duties.</td></tr>
-            <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
-          </tbody>
-        </table></div>
           <p>Once the designated approver for that risk level authorizes a <a href="#self-service-catalog-profiles">self-service catalog profile</a>, the environment administrator completes the release checks before activating it. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).</p>
+          </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -742,10 +649,20 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <h3 id="step-5-enable-and-monitor-heading" tabindex="-1"><a class="sec-link" href="#step-5-enable-and-monitor-heading">Enable and monitor</a></h3>
             <dl>
               <div><dt>Responsible</dt><dd>Environment administrator and monitoring owner</dd></div>
-              <div><dt>Outcome</dt><dd>Approved access, enabled and monitored for material changes</dd></div>
             </dl>
           </div>
           <div class="pane-content">
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">When</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Before enabling</th><td>Verify approval and restrictions, name a monitoring owner and test alerts. Update the catalog and enable only after all checks pass.</td></tr>
+              <tr><th scope="row">Material change</th><td>Reassess affected controls and obtain approval before enabling the change.</td></tr>
+              <tr><th scope="row">Broken approval condition or suspected compromise</th><td>Suspend affected access immediately. Escalate suspected incidents and revoke potentially exposed credentials.</td></tr>
+              <tr><th scope="row">Approval revoked</th><td>Disable access and update the catalog.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="step-example"><strong>Playwright MCP</strong> Register the QA-only configuration. Suspend access if the browser can reach shared staging.</p>
+          <details><summary>Release checks and monitoring responsibilities</summary><div class="details-content">
           <h4 id="release-checks"><a class="sec-link" href="#release-checks">Release checks</a></h4>
           <ul>
             <li>Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.</li>
@@ -760,7 +677,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <li>The intended use, client or target environments, data access, content sources, server instructions, approved prompt wording, available tools or agent capabilities.</li>
             <li>Known security risks.</li>
           </ul>
-          <h4>When to reassess, suspend or disable access</h4>
+          </div></details>
+          <details><summary>Review, suspension and recovery procedures</summary><div class="details-content">
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Trigger</th><th scope="col">Response</th></tr></thead>
           <tbody>
@@ -771,6 +689,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">Approval revoked</th><td>The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog.</td></tr>
           </tbody>
         </table></div>
+          </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 5 navigation"><a href="#workflow-map">↑ All steps</a></nav>
         </article>
@@ -1546,6 +1465,7 @@ if (typeof pop.showPopover === 'function') {
   pop.addEventListener('click', (event) => {
     if (event.target.closest('a[href]')) pop.hidePopover();
   });
+  popBody.addEventListener('toggle', place, true);
   addEventListener('resize', place);
   addEventListener('scroll', place, {passive:true});
 }

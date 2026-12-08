@@ -205,3 +205,8 @@ On 4 December 2026, Chromium checks at 320, 390, 1024, 1081 and 1440 CSS pixels 
 The revised phase layout was checked in Chromium at the same five widths on 4 December 2026. At 390 CSS pixels, all five collapsed phases and their owners fit in the initial 844-pixel viewport. The catalog shortcut, anchored stage links and keyboard disclosures passed. Desktop and phone screenshots were inspected for hierarchy and spacing.
 
 The restored step detail panel was checked in Chromium at the same five widths on 4 December 2026. All five phase links opened the corresponding details. Previous and next reached the adjacent phase, with the unavailable direction disabled at either end. Close and Escape returned focus to the opening link.
+
+### Five-step summary, 8 December 2026
+
+- Verified the shorter panels against the existing proposed policy and hypothetical Playwright example. The request covers both staging environments. Approval covers QA staging only. No live integration was tested.
+- Confirmed all existing HTML ids were preserved. Chrome at 1440 and 375 pixels passed step navigation, disclosure, fragment and horizontal overflow checks without console errors. Some panels require vertical scrolling on phones.
