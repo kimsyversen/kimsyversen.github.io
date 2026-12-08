@@ -7,7 +7,7 @@ Belongs to [index.html](index.html). Plan: [index.plan.md](index.plan.md).
 
 - (Superseded.) **Old front page moved to `Kstech.html`, content unchanged.** The name matches the page's own title. `git mv` keeps its history. The site root URL now shows the index, and no page in the repo linked to the old address by name.
 - (Superseded.) **A contents page, not a card grid.** One numbered row per page, newest first, set out like the contents of a printed report. Cards with coloured tops would look like a template, which is what this site avoids.
-- **Numbers are permanent.** A page keeps its number for good and a new page takes the next one, so a number can be used to refer to a page.
+- **Numbers are permanent.** A page keeps its number for good and a new page takes the next one, so a number can be used to refer to a page. (Exception: number 13 was used twice on 15 Nov 2026. See the 8 Dec 2026 notes.)
 - **Small line drawings instead of screenshots.** Screenshots go stale whenever a page changes. A drawing shows the idea of the page and stays true. Red marks the risk, the same meaning as the accent elsewhere.
 - (Superseded.) **Same printed look as `threatmodelling.html`.** Same fonts and colour tokens, so the index reads as part of the site.
 - **Plain HTML and CSS, no script.** There is nothing to filter on six rows, and without a script there is nothing to break.
@@ -68,18 +68,18 @@ Belongs to [index.html](index.html). Plan: [index.plan.md](index.plan.md).
 
 6 Nov 2026, entry 08
 
-- Add "Intune and MCP" as entry 08, category Design, updated 6 Nov 2026. The count reads 08 pages. Existing entries keep their numbers and ids.
+- Add "Intune and MCP" as entry 08, category Design, updated 6 Nov 2026. The count reads 08 pages. Existing entries keep their numbers and ids. (Corrected 8 Dec 2026: entry 08 never reached a committed `index.html`, and the committed count before `1ffd16d` was 07.)
 - The drawing shows three stepped boxes (deliver, enforce, detect) with a red dashed line along the bottom for the re-apply loop.
 
 ## 8 Nov 2026, work in progress pages moved to wip/
-- Moved `enterprise-ai-agent-governance-summary`, `enterprise-ai-agent-security-recommendation` and `Developer-WS2`, with all their notes, into `wip/`. Removed their three cards from the index. The index now lists 05 pages. The other pages keep their numbers 1 to 5.
+- Moved `enterprise-ai-agent-governance-summary`, `enterprise-ai-agent-security-recommendation` and `Developer-WS2`, with all their notes, into `wip/`. Removed their three cards from the index. (Corrected 8 Dec 2026: committed history shows two, `n6` and `n7`. Entry 08 never reached a committed `index.html`. `Developer-WS2` was committed straight to `wip/` (`d2f6d46`) and was never committed or published at the site root.) The index went from 07 to 06 pages, because entry 09 was added in the same commit (`1ffd16d`). The other pages keep their numbers 1 to 5.
 - Reason: the user asked to move them to the work-in-progress folder and hide them from the index.
-- Old URLs at the site root no longer work. The pages still open at `wip/<name>.html` if someone has the link. Moving the folder to `master` makes them public there too.
+- Old URLs at the site root no longer work for the two enterprise pages. All three pages open at `wip/<name>.html`, and `wip/` is on `master`, so they are public there.
 - Scripts under `scripts/` now read these pages from `wip/`. `Developer-WS2` links to `../Developer-WS.html`.
 
 8 Nov 2026, entry 09
 
-- Add "MCP governance in a Microsoft ecosystem" as entry 09, category Reference design, updated 8 Nov 2026. The count reads 06 pages. Entry numbers 6 to 8 belonged to pages moved to `wip/`, so they are not reused: old `#n6` to `#n8` anchors stay unused. Existing entries keep their numbers.
+- Add "MCP governance in a Microsoft ecosystem" as entry 09, category Reference design, updated 8 Nov 2026. The count reads 06 pages. Entry numbers 6 to 8 belonged to pages moved to `wip/`, so they are not reused: old `#n6` to `#n8` anchors stay unused. (Corrected 8 Dec 2026: only `#n6` and `#n7` were ever published. `n8` never reached a committed `index.html`.) Existing entries keep their numbers.
 - The drawing shows client, gateway and backend boxes with a red dashed line for the bypass route the design blocks.
 
 9 Nov 2026, at the owner's request
@@ -88,10 +88,17 @@ Belongs to [index.html](index.html). Plan: [index.plan.md](index.plan.md).
 - **One script adds the ids and links, `scripts/section_anchors.py`.** It never changes an id that exists, because old ids are public anchors. The three builders call it, so a rebuild keeps the links. `--check` fails if a section is missing one.
 - **Tab ids are reserved.** On the three tabbed pages the address `#basics` means a tab. A section id equal to a tab id would switch tabs instead of scrolling, so new ids skip those names.
 - **A link to a section inside a hidden tab opens that tab first.** The tab script on AKS, Developer-WS and MCP-Risk-Map now does this, at load and on address change.
-- **Headings that are links to another page are left alone.** The index entries already have ids on their rows (n1 to n9).
+- **Headings that are links to another page are left alone.** The index entries already have ids on their rows (n1 to n9). (Corrected 8 Dec 2026: the rows then were `n1` to `n5` and `n9`.)
 - **Index dates not moved.** Ids and links add no content, so no entry date or footer date changed.
 
 28 Nov 2026, entry 17
 
-- Add "Security Architecture Methodology" as entry 17, category Method, updated 28 Nov 2026. The count reads 11 pages.
+- Add "Security Architecture Methodology" as entry 17, category Method, updated 28 Nov 2026. The count reads 11 pages. (Corrected 8 Dec 2026: the page and entry were committed on 29 Nov 2026 (`febf39e`). The index kept the 28 Nov draft date, also used in this section's heading, until `89a447b` changed it to 29 Nov on 3 Dec.)
 - The drawing shows five phase boxes, the third in red, with a return line to the first.
+
+8 Dec 2026, entry numbers checked against git history
+
+- **Number 13 was used twice, and that stays.** Agentic DevSecOps took `n13` on 15 Nov 2026 (`a197de1`), and the merge into DevSecOps removed it 32 minutes later (`363d15d`). VS Code agent guardrails took `n13` the same day (`a77c43c`). Both commits are in `master`'s history, but no pushed `master` ever had the Agentic `n13` in `index.html`: the first push that day (`849261f`) already lacked it, and GitHub's push log for `master` agrees. `#n13` has pointed to VS Code agent guardrails on `master` since 15 Nov (`da7f047`), so moving it would break a public anchor.
+- **Entry 9 left the index on 12 Nov 2026 (`cc21946`)**, 39 minutes after the interactive version took entry 11 (`27e6011`). No note records why. The page is still published at its address. The only page that links to it is `wip/mcp-intake.html`. Since that page moved to `wip/` on 27 Nov 2026 (`dac8e56`), its relative link points to `wip/mcp-governance-microsoft.html`, which does not exist.
+- **Numbers in use or retired, from git history and these notes:** 1 AKS, 2 Developer-WS, 3 MCP-Risk-Map, 4 threatmodelling, 5 github-two-enterprise, 6 and 7 moved to `wip/` (`n6` enterprise-ai-agent-security-recommendation, `n7` enterprise-ai-agent-governance-summary, removed in `1ffd16d`), 8 assigned to Intune and MCP (Developer-WS2) in the 6 Nov notes but never committed to `index.html`, page committed straight to `wip/` (`d2f6d46`), 9 mcp-governance-microsoft (retired 12 Nov 2026, `cc21946`), 10 devsecops, 11 mcp-governance-microsoft-interactive, 12 mcp-governance-stride, 13 vscode-guardrails, 14 mcp-security (retired), 15 mcp-intake (retired), 16 mcp-governance-and-assessment-process (renamed from mcp-intake-process-v3), 17 security-architecture-methodology, 18 software-dependency-security.md (retired), 19 dependency-management-process. The next new entry takes `n20`.
+

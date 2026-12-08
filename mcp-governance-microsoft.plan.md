@@ -50,6 +50,7 @@ python3 -I scripts/check-enterprise-agent-labels.py mcp-governance-microsoft.htm
 - [x] Merge both markdown files and add the path selector
 - [x] Browser check both paths: light, 375px, console
 - [x] Moved out of `wip/` and listed in the index as entry 09 (2026-11-08)
+- [x] Removed from the index 12 Nov 2026 (`cc21946`). The page is still published at its address.
 
 - Parts table added 2026-11-08 under The design (20 rows, released and with preview). Preview gateway box in the figure aligned with the table (done).
 - Follow-up pass 2026-11-08: lead, Objectives and Designs lines, wording (path, Evidence), fact check column widths, headings, new open question 1, phone sticky switch. Done and checked.

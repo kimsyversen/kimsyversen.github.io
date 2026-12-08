@@ -15,13 +15,15 @@
 
 - `devsecops.html` holds both versions. A switch at the top selects DevSecOps or Agentic DevSecOps. Reason: the owner asked to see both on one page. The agentic page's design is the base, so the DevSecOps view now uses the same phase boxes and detail panel instead of the three lanes.
 - Each view is a `data-view` block. Only one is visible. The address `#view-agentic` or `#view-devsecops` selects a view, and a link to a section in the other view switches to it first. Without scripts both views show.
-- DevSecOps ids are unchanged. Agentic ids that collided (`lifecycle`, `map-heading`, the phase ids) got an `agentic-` prefix. The non-colliding ones (`risk-*`, `agent-risks`, `what-changes`) kept their names. Reason: public anchors must not change, and one page cannot have the same id twice.
+- DevSecOps ids are unchanged. Agentic ids that collided (`lifecycle`, `map-heading`, the phase ids) got an `agentic-` prefix. The non-colliding ones (`risk-*`, `agent-risks`, `what-changes`, `tag-key`, `h-tag-key`) kept their names. (Corrected 8 Dec 2026: the Review phase ids `review` and `phase-review` also got the prefix in `363d15d`, although the DevSecOps page had no Review phase. No note records why.) Reason: public anchors must not change, and one page cannot have the same id twice.
 - `agentic-devsecops.html` stays as a redirect to `devsecops.html#view-agentic`. It maps old anchors to the new ids. Reason: the old address is public. It has no notes of its own.
-- The index lists one entry (10, DevSecOps). Entry 13 (Agentic DevSecOps) is retired and its number is not reused.
+- (Recorded 8 Dec 2026. Aliases added 28 Nov 2026, `2bfd519`.) The tag key is shared by both views since 24 Nov 2026 (`73de1d5`). Its ids `tag-key` and `h-tag-key` have kept their names since the merge (`363d15d`). Old agentic links to them go through the aliases `agentic-tag-key` and `agentic-h-tag-key`, which open the shared heading with the agentic view selected. Reason: the old standalone page had both ids, and one page cannot have the same id twice.
+- (Superseded 15 Nov 2026, `a77c43c`.) Entry 13's number is not reused.
+- The index lists one entry (10, DevSecOps). Entry 13 (Agentic DevSecOps) is retired. VS Code agent guardrails took number 13 later on 15 Nov 2026 (`a77c43c`) and keeps it. See the 8 Dec 2026 notes in [index.decisions.md](index.decisions.md).
 - The DevSecOps panel lists governance, secure development and a link to that phase's row in the risk table with the count of risks. Reason: the table stays the one home for risks and their evidence.
 - Checkpoint phases (governance checkpoints, formerly diamonds) use the accent border and a "Checkpoint" label, as the agentic view does for human gates.
 - Both flows have ten boxes in two rows of five. Reason: ten in one row is too narrow at the page width.
-- The tag key appears only with the agentic view, the only view that uses tags.
+- (Superseded 24 Nov 2026, `d0f6b4f`, then `73de1d5`.) The tag key appeared only with the agentic view, the only view that used tags. The DevSecOps view began using tags in `00edc3f` and got its own key in `d0f6b4f`. `73de1d5` merged the two into one shared key.
 
 ---
 
@@ -50,7 +52,8 @@
 
 - The three-lane table is replaced by a row of eight phase boxes. Each box shows the phase and the output it hands on. Selecting a box shows that phase's task, input, output, human gate and risks. Reason: the owner asked for the diagram with clickable phases. A handoff is now stated once, as the output of a box, and no longer also as the input of the next row.
 - The diagram is HTML boxes, not an SVG drawing. Reason: eight boxes wrap to four columns and then to one column on narrow screens without a second drawing to keep in step.
-- Phase ids (`#plan`, `#phase-plan` and so on) are kept. A link to a phase selects it first. Without scripts all eight phases are shown.
+- (Superseded 15 Nov 2026, `363d15d`.) Phase ids (`#plan`, `#phase-plan` and so on) are kept. A link to a phase selects it first. Without scripts all eight phases are shown.
+- Since the merge into `devsecops.html`, the agentic phase ids carry the `agentic-` prefix, and `agentic-devsecops.html` maps the old anchors to them. A link to a phase selects it first. Without scripts all phases are shown.
 - Each phase lists two of the four changes with one sentence on how it shows up there, tagged `inference`, and links to the row in the table. Reason: the owner asked for risks per phase. The table stays the one home for risks, controls and source quotes. The phase lines only point to it.
 - The four table rows have new ids (`risk-untrusted-input`, `risk-agent-access`, `risk-human-approval`, `risk-traceable-handoffs`) so the phases can link to them.
 
