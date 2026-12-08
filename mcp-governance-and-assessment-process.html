@@ -55,6 +55,7 @@ ol,ul{padding-left:1.35rem}
 .pane-content>:first-child{margin-top:0}
 .pane-content>:last-child{margin-bottom:0}
 .pane-content h4{margin-block:.95rem .4rem}
+.risk-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
 .pane-nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;border-top:1px solid var(--line);padding-top:.75rem;font-size:.86rem;font-weight:650}
 .pane-nav a{padding-block:.2rem}
 .pane-nav a+a{margin-left:auto}
@@ -507,7 +508,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <div class="map-actions">
                 <details class="map-action">
                   <summary>Route by risk<small>Use the designated approval authority</small></summary>
-                  <p>Low risk goes to the environment administrator, medium to the security assessor (or an independent approver where policy requires separation of duties), and high to the security assessor and the relevant system or data owner. Active <a href="#map-reuse">self-service catalog profiles</a> need no per-team approval.</p>
+                  <p>Low risk goes to the environment administrator, medium to the security assessor (or an independent approver where policy requires separation of duties), and high to the security assessor and the relevant system or data owner. Active <a href="#self-service-catalog-profiles">self-service catalog profiles</a> need no per-team approval.</p>
                 </details>
                 <details class="map-action">
                   <summary>Approve or restrict<small>Approve as requested, or with tested restrictions</small></summary>
@@ -567,7 +568,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p>Check the Approved MCP Catalog first. If an <a href="#map-reuse">active self-service profile</a> covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
+          <p>Check the Approved MCP Catalog first. If an <a href="#self-service-catalog-profiles">active self-service profile</a> covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Request field</th><th scope="col">Example request for Playwright MCP</th></tr></thead>
           <tbody>
@@ -607,6 +608,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </table></div>
           <p>Apply the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> for the recorded deployment and transport: <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-stdio">Local (stdio)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="local-http">Local (Streamable HTTP)</a>, <a href="#mandatory-controls-for-production-approval" data-filter-deploy="internal">Internally hosted</a> or <a href="#mandatory-controls-for-production-approval" data-filter-deploy="external">Externally hosted</a>. For a local bridge or proxy, assess both the local executable and the hosted server. <a href="#bridge-checklist" data-filter-deploy="bridge">Open the combined bridge checklist</a>.</p>
           <h4 id="risk-level"><a class="sec-link" href="#risk-level">Proposed risk levels</a></h4>
+          <p class="risk-links"><a href="#self-service-catalog-profiles">Self-service catalog profiles</a> <a href="#hosted-evidence">Hosted evidence</a></p>
           <p>Check what the running account and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.</p>
           <p>Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.</p>
           <dl class="criteria">
@@ -668,6 +670,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               </tr>
             </tbody>
           </table></div>
+          <h4 id="self-service-catalog-profiles"><a class="sec-link" href="#self-service-catalog-profiles">Self-service catalog profiles</a></h4>
           <p>Teams can self-serve an active Low- or Medium-risk catalog profile that covers their users, client, target environments, tools and data classification.</p>
           <ul>
             <li><b>Public read-only HTTPS endpoint.</b> Use a verified publisher. Limit sources to curated public data and queries to public information. Send no credentials.</li>
@@ -729,7 +732,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
         </table></div>
-          <p>Once the designated approver for that risk level authorizes a <a href="#map-reuse">self-service catalog profile</a>, the environment administrator completes the release checks before activating it. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).</p>
+          <p>Once the designated approver for that risk level authorizes a <a href="#self-service-catalog-profiles">self-service catalog profile</a>, the environment administrator completes the release checks before activating it. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -1099,8 +1102,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <section class="major methods" aria-labelledby="2-scanning-techniques-and-applicability">
           <h3 id="2-scanning-techniques-and-applicability"><a class="sec-link" href="#2-scanning-techniques-and-applicability">2. Scanning techniques and applicability</a></h3>
           <p>Select evidence by deployment model and connection checks by transport. Required means the assessor must collect the evidence. The approval decision rests on the <a href="#mandatory-controls-for-production-approval">mandatory pass conditions</a>.</p>
+          <h4 id="hosted-evidence"><a class="sec-link" href="#hosted-evidence">Hosted evidence</a></h4>
+          <p>For an externally hosted server, test the behavior you can observe. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review. See <a href="#ctrl-access-limits">access limits</a> and <a href="#ctrl-resource-limits-and-secure-failure">resource limits and secure failure</a> for the pass conditions.</p>
           <details id="scanning-applicability-matrix"><summary>Evidence to collect by deployment model</summary><div class="details-content">
-          <p>For an externally hosted server, test the behavior you can observe. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review.</p>
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table class="stack-table">
         <thead><tr><th scope="col">Technique</th><th scope="col">Local (stdio or Streamable HTTP)</th><th scope="col">Internally hosted (remote)</th><th scope="col">Externally hosted (remote)</th></tr></thead>
         <tbody>

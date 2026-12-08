@@ -21,7 +21,7 @@ A Model Context Protocol (MCP) server can give an AI assistant tools, such as th
 
 ## Step 1 - Request
 
-Check the Approved MCP Catalog first. If an [active self-service profile](#map-reuse) covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
+Check the Approved MCP Catalog first. If an [active self-service profile](#self-service-catalog-profiles) covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.
 
 | Request field | Example request for Playwright MCP |
 |---|---|
@@ -57,6 +57,8 @@ Apply the [mandatory controls](#mandatory-controls-for-production-approval) for 
 
 ### Proposed risk levels
 
+[Self-service catalog profiles](#self-service-catalog-profiles) · [Hosted evidence](#hosted-evidence)
+
 Check what the running account and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.
 
 Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.
@@ -86,6 +88,10 @@ If access is unclear, plan the assessment at the highest plausible level. The se
 | New server | Submit a request | Record deployment and risk level | Assess the server and its use | Decide whether to approve both | Check setup, add to catalog and enable |
 | Approved server, new use | Describe the new use and link the catalog entry | Record deployment and risk for this use | [Confirm the baseline and assess the new use](#assess-new-use) | Decide whether to approve this use | Check setup, update catalog and enable |
 | Approved server, self-service | No request needed | Covered by the catalog profile | No new assessment needed | Existing approval covers this use | Use the active profile’s configuration |
+
+<a id="self-service-catalog-profiles"></a>
+
+### Self-service catalog profiles
 
 Teams can self-serve an active Low- or Medium-risk catalog profile that covers their users, client, target environments, tools and data classification.
 
@@ -150,7 +156,7 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 | Medium | Security assessor; use an independent approver where policy requires separation of duties. |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 
-Once the designated approver for that risk level authorizes a [self-service catalog profile](#map-reuse), the environment administrator completes the release checks before activating it. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).
+Once the designated approver for that risk level authorizes a [self-service catalog profile](#self-service-catalog-profiles), the environment administrator completes the release checks before activating it. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).
 
 **Outcome:** A documented approval decision with any conditions.
 
@@ -329,13 +335,17 @@ Run active tests in an isolated environment with restricted network access, synt
 
 ### 2. Scanning techniques and applicability
 
+Select evidence by deployment model and connection checks by transport. Required means the assessor must collect the evidence. The approval decision rests on the [mandatory pass conditions](#mandatory-controls-for-production-approval).
+
+<a id="hosted-evidence"></a>
+
+#### Hosted evidence
+
+For an externally hosted server, test the behavior you can observe. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review. See [access limits](mcp-governance-and-assessment-process.html#ctrl-access-limits) and [resource limits and secure failure](mcp-governance-and-assessment-process.html#ctrl-resource-limits-and-secure-failure) for the pass conditions.
+
 <a id="scanning-applicability-matrix"></a>
 
 #### Evidence to collect by deployment model
-
-Select evidence by deployment model and connection checks by transport. Required means the assessor must collect the evidence. The approval decision rests on the [mandatory pass conditions](#mandatory-controls-for-production-approval).
-
-For an externally hosted server, test the behavior you can observe. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review.
 
 | Technique | Local (stdio or Streamable HTTP) | Internally hosted (remote) | Externally hosted (remote) |
 |---|---|---|---|
