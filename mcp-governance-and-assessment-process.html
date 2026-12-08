@@ -298,7 +298,7 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 .map-route summary::after{right:.7rem;top:.55rem}
 .map-route p{padding:0 .75rem}
 .route-table{border-collapse:separate;border-spacing:.4rem;margin:.2rem -.4rem .6rem;width:calc(100% + .8rem);table-layout:fixed;font-size:.84rem}
-.route-table th,.route-table td{padding:.5rem .6rem;line-height:1.3;overflow-wrap:normal;vertical-align:middle}
+.route-table th,.route-table td{padding:.5rem .6rem;line-height:1.3;overflow-wrap:anywhere;vertical-align:middle}
 .route-table thead th{background:none;padding-block:0;color:var(--muted);font-size:.78rem;font-weight:650}
 .route-table thead th:first-child{width:22%;padding-left:0}
 .route-table thead span{font:700 .74rem/1 var(--mono);color:var(--ink);margin-right:.2rem}
@@ -338,6 +338,12 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
   .map-card:not(:last-child)::after,.map-card:nth-child(3)::before,.map-branches::before{display:none}
   .map-branches{padding-top:.85rem}
   .map-route{width:auto;max-width:none}
+  .route-table,.route-table tbody,.route-table tr{display:block;margin:0;width:auto}
+  .route-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .route-table tbody tr+tr{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+  .route-table tbody th{display:block;padding:0 0 .4rem}
+  .route-table td{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem;margin-top:.3rem}
+  .route-table td::before{content:attr(data-step);color:var(--muted);font-weight:650}
 }
 @media(max-width:640px){
   .map-card{--card-pad:.6rem}
@@ -351,12 +357,6 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
   .pane dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.45rem}
   .pane h3{margin-bottom:.7rem}
   .criteria{grid-template-columns:minmax(0,1fr)}
-  .route-table,.route-table tbody,.route-table tr{display:block;margin:0;width:auto}
-  .route-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .route-table tbody tr+tr{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
-  .route-table tbody th{display:block;padding:0 0 .4rem}
-  .route-table td{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem;margin-top:.3rem}
-  .route-table td::before{content:attr(data-step);color:var(--muted);font-weight:650}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -440,7 +440,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                   <p>For example, confirm synthetic data with no untrusted content, request permission to view and submit the form, and name the QA lead as the owner.</p>
                 </details>
               </div>
-              <a class="catalog-shortcut" href="#map-reuse">Server already approved?</a>
+              <a class="catalog-shortcut" href="#map-reuse">See catalog reuse routes</a>
               <a class="map-outcome" href="#step-1-request" data-step>View example request</a>
             </div>
           </li>
@@ -463,7 +463,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 </details>
                 <details class="map-action">
                   <summary>Assign the highest risk level<small>Low, medium or high</small></summary>
-                  <p>Classify the use case, not just the server. For example, limited write access with restricted execution is medium risk; access to sensitive data on the same server raises it to high risk.</p>
+                  <p>Classify the use case, not just the server. For example, limited writes confined to a low-impact test environment are medium risk; access to sensitive data on the same server raises it to high risk.</p>
                 </details>
               </div>
               <p class="handoff">Record the deployment model and highest applicable risk level.</p>
@@ -480,7 +480,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div id="assess-actions" class="stage-body">
               <div class="map-actions">
                 <details class="map-action">
-                  <summary>New server or new use case?<small>Check whether the existing approval still applies</small></summary>
+                  <summary>Catalog reuse routes<small>Check whether the existing approval still applies</small></summary>
                   <p>For a new server, follow the <a href="#1-assessment-execution">assessment sequence</a> and scan code before running it. <a href="#map-reuse">Compare the routes</a>.</p>
                 </details>
                 <details class="map-action">
@@ -567,7 +567,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <p>Check the Approved MCP Catalog first. <a href="#map-reuse">Server already approved?</a> If an active self-service catalog profile covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
+          <p>Check the Approved MCP Catalog first. If an <a href="#map-reuse">active self-service profile</a> covers your use, use that configuration directly without submitting a request. For a new server or additional capabilities such as write tools, describe the work the team needs to do, the access it needs and who owns the request. The security assessor handles technical verification during assessment.</p>
           <div class="table-scroll"><table>
           <thead><tr><th scope="col">Request field</th><th scope="col">Example request for Playwright MCP</th></tr></thead>
           <tbody>
@@ -610,9 +610,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <p>Check what the running account and tools can read or change, including access through inherited credentials (existing logins or keys already on that machine) and other tools. Assign the highest risk level that applies to that access.</p>
           <p>Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.</p>
           <dl class="criteria">
-            <div><dt>Low</dt><dd>Curated public data or no data access, read-only, and either a hosted HTTPS endpoint or restricted (sandboxed) local execution</dd></div>
-            <div><dt>Medium</dt><dd>Non-sensitive internal data, or limited write access technically restricted to non-production or low-impact targets, with a hosted endpoint or restricted (sandboxed) local execution</dd></div>
-            <div><dt>High</dt><dd>Sensitive data, privileged access, production or public-publishing write access, destructive operations, open untrusted external content combined with write or outbound tools, or unrestricted local execution (such as arbitrary shell or code execution)</dd></div>
+            <div><dt>Low</dt><dd>Read-only access to curated public data, or no data access, using a hosted HTTPS endpoint or sandboxed local execution</dd></div>
+            <div><dt>Medium</dt><dd>Read-only access to non-sensitive internal data or open public content, or limited writes technically confined to low-impact non-production targets. Use a hosted endpoint or sandboxed local execution.</dd></div>
+            <div><dt>High</dt><dd>Sensitive data, privileged access, broad writes, production writes, public publishing, destructive operations, open untrusted external content combined with write or outbound tools, or unrestricted local execution. Classify other uses outside the Low and Medium bounds as High.</dd></div>
           </dl>
           <p>In the Playwright MCP example, the client launches the server locally over stdio in a sandbox with a dedicated test identity. Submitting the form creates a test record, so the use case is medium risk if the assessor verifies that execution and writes are limited to the requested test scope.</p>
           <p>If access is unclear, plan the assessment at the highest plausible level. The security assessor confirms the level during assessment. If the assessor still lacks enough evidence, keep the request pending and access disabled until the uncertainty is resolved.</p>
@@ -629,7 +629,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </dl>
           </div>
           <div class="pane-content">
-          <h4 id="map-reuse"><a class="sec-link" href="#map-reuse">New server or new use case?</a></h4>
+          <h4 id="map-reuse"><a class="sec-link" href="#map-reuse">Catalog reuse routes</a></h4>
           <div><table class="route-table">
             <thead>
               <tr>
@@ -664,11 +664,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <td class="is-skipped" data-step="Classify">Covered by the catalog profile</td>
                 <td class="is-skipped" data-step="Assess">No new assessment needed</td>
                 <td class="is-skipped" data-step="Approve">Existing approval covers this use</td>
-                <td class="is-changed" data-step="Enable"><a href="#release-checks">Use the approved catalog setup</a></td>
+                <td class="is-changed" data-step="Enable">Use the active profile’s configuration</td>
               </tr>
             </tbody>
           </table></div>
-          <p><strong>Self-service catalog profiles.</strong> Two approved catalog profiles can be used directly without a per-team request: (1) <b>public read-only HTTPS endpoints</b> from a verified publisher that read curated public sources without credentials or non-public data, and (2) <b>technically enforced read-only profiles</b> of approved internal or multi-tool servers where write tools are disabled in the endpoint, server settings, token scope or gateway (not by prompt instructions or client confirmation dialogs), each user signs in with their own account, and the use stays within the approved client, target environments and data classification without open external user-submitted content. Requests for write or execution tools, local package changes, open external content, or new target environments or data classes follow the <b>New use case</b> route.</p>
+          <p>Teams can self-serve an active Low- or Medium-risk catalog profile that covers their users, client, target environments, tools and data classification.</p>
+          <ul>
+            <li><b>Public read-only HTTPS endpoint.</b> Use a verified publisher. Limit sources to curated public data and queries to public information. Send no credentials.</li>
+            <li><b>Enforced read-only profile.</b> For an approved internal or multi-tool server, disable write and execution tools through the endpoint, server settings, token scope or gateway. Each user signs in with their own account and keeps their existing downstream permissions. Exclude open external content.</li>
+          </ul>
+          <p>High-risk uses and changes outside the active profile require assessment and use-case approval. Submit a request for write or execution tools, local package changes, open external content, or a new client, target environment or data class.</p>
           <p>If the catalog already covers viewing the staging form with Playwright MCP, adding form submission still requires assessment and approval. The assessor checks that the browser uses the dedicated test identity and that sandbox network policy limits which environments it can reach.</p>
           <p id="assess-new-use">Reuse server checks only when the catalog approval is active and the evidence still covers the deployed server. Compare the deployment with the approved baseline. If the operator, software, authentication or connection settings have materially changed, repeat the affected checks. Assess the client environment, target environments, permissions, data classification, users and combined tools for the new use. For a new assessment or repeat test, prepare an isolated test environment and obtain authorization for active testing. Follow the <a href="#1-assessment-execution">assessment sequence</a> to inspect any code or packages you control before running them.</p>
           <p>Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
@@ -724,7 +729,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
           </tbody>
         </table></div>
-          <p>Once the designated approver for that risk level authorizes a <a href="#map-reuse">self-service catalog profile</a>, teams within its approved scope need no separate per-team approval. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).</p>
+          <p>Once the designated approver for that risk level authorizes a <a href="#map-reuse">self-service catalog profile</a>, the environment administrator completes the release checks before activating it. When the approvers reach a decision, record it with the date, their names, their rationale and any scheduled review date. An approval covers both the approved server (version or endpoint) and the specific use case or catalog profile (users, client and target environments, tools, data classification and any restrictions).</p>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#workflow-map">↑ All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
         </article>
@@ -857,17 +862,17 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll" tabindex="0" role="region" aria-label="Permissions and tool surface mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">Pass condition</th></tr></thead>
         <tbody>
-          <tr id="ctrl-access-limits" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Access limits</th><td>All integrations</td><td><ul class="check-list"><li>Record the running account’s permitted system, filesystem and outbound network access. In the isolated assessment environment, directly test those limits using production-equivalent settings. At release, verify production settings match the tested baseline.</li><li><b>Externally hosted:</b> test client- or gateway-enforced restrictions in the isolated assessment environment; obtain operator evidence when approval depends on server-side access limits.</li></ul></td></tr>
+          <tr id="ctrl-access-limits" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Access limits</th><td>All integrations</td><td><ul class="check-list"><li>Record and test the system, filesystem and outbound network limits on components you control in an isolated environment with production-equivalent settings. At release, verify production settings match the tested baseline.</li><li><b>Externally hosted:</b> obtain operator evidence when approval depends on server-side access limits.</li></ul></td></tr>
           <tr id="ctrl-downstream-user-access" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Downstream user access</th><td>Integrations acting on behalf of users</td><td><ul class="check-list"><li>Test with two users who can call the same tool but own different records: each can act on permitted objects and is denied the other’s restricted objects.</li><li><b>Local deployments:</b> run across two user accounts under the intended credential provisioning flow to confirm no shared over-privileged credential is used.</li></ul></td></tr>
           <tr id="ctrl-tenant-isolation" data-local-stdio="no" data-local-http="no" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Tenant isolation</th><td>Internally or externally hosted integrations shared by multiple tenants</td><td><ul class="check-list"><li><b>Internally hosted:</b> test identities from two tenants (or workload identities for unattended integrations) to confirm own-tenant access succeeds and cross-tenant reads and writes are denied.</li><li><b>Externally hosted:</b> obtain operator evidence separating tenant data and state, and run the two-tenant test when two authorized test tenants or workspaces are available. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></li></ul></td></tr>
           <tr id="ctrl-resource-read-authorization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Resource read authorization</th><td>Servers exposing protected MCP resources</td><td><ul class="check-list"><li>Request the same protected resource with an authorized and an unauthorized identity (separate local sessions or credentials for local servers): authorized succeeds and unauthorized is denied.</li><li>Cover all URI sources, including resource templates and links returned by tools.</li><li><b>Shared cache:</b> if a server, client, host or gateway caches reads across identities, repeat the unauthorized request after the authorized read populates the cache and confirm no private content is returned.</li></ul></td></tr>
-          <tr id="ctrl-permitted-data-use" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="req" data-external-op="1"><th scope="row">Permitted data use</th><td>All externally hosted integrations, and local or internally hosted integrations that access or transmit data (including into a cloud-hosted host or model)</td><td><ul class="check-list"><li>Record the applicable data-handling rule and evidence permitting the intended use and recipients (resolve unclear cases with the data owner before approval).</li><li><b>Externally hosted:</b> for public read-only endpoints approved only for public queries, record that rule; when non-public data may be sent, obtain operator or contractual evidence covering data retention, secondary use and sub-processors.</li></ul></td></tr>
+          <tr id="ctrl-permitted-data-use" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="req" data-external-op="1"><th scope="row">Permitted data use</th><td>All externally hosted integrations, and local or internally hosted integrations that access or transmit data (including into a cloud-hosted host or model)</td><td><ul class="check-list"><li>Record the applicable data-handling rule and evidence permitting the intended use and recipients (resolve unclear cases with the data owner before approval).</li><li><b>Externally hosted:</b> for a public read-only profile, record the public-only query rule and confirm the approved client sends public information only. When non-public data may be sent, obtain operator or contractual evidence covering data retention, secondary use and sub-processors.</li></ul></td></tr>
           <tr id="ctrl-user-consent" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">User consent</th><td>Hosts invoking tools or sharing user data</td><td><ul class="check-list"><li>Verify the host obtains explicit user consent covering the tool use and data sharing.</li><li>Confirm calls or disclosures outside that consent are blocked.</li></ul></td></tr>
           <tr id="ctrl-requests-for-user-input-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Requests for user input (elicitation)</th><td>Integrations with elicitation enabled</td><td><ul class="check-list"><li>Verify the host identifies the requesting server and lets the user decline or cancel.</li><li><b>Forms:</b> verify users can review and edit replies and the server never requests secrets such as passwords or API keys.</li></ul></td></tr>
           <tr id="ctrl-url-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">URL elicitation</th><td>Integrations with URL mode enabled</td><td><ul class="check-list"><li>Verify the host displays the full URL, never prefetches it or its metadata and opens it only with explicit consent.</li><li>Confirm the MCP client and model cannot inspect the opened page or user input.</li><li><b>Authorization flows:</b> verify only the user who started the request can complete it.</li></ul></td></tr>
           <tr id="ctrl-human-approval-for-sensitive-actions" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Human approval for sensitive actions</th><td>Tool actions that policy requires a person to approve</td><td>Verify that the action has no effect while approval is pending or after denial, and proceeds only when an authorized person approves that specific action.</td></tr>
           <tr id="ctrl-tool-input-validation-and-output-sanitization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Tool input validation and output sanitization</th><td>Servers exposing tools</td><td><ul class="check-list"><li>Verify the server validates inputs for each exposed tool against its schema and allowed values. Record a valid request and an invalid request rejected before any action.</li><li>Verify that each tool sanitizes results for its intended output format. Record the expected handling of a harmless test marker and the returned result, including an error response where applicable. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li></ul></td></tr>
-          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Tool calls:</b> for every server that exposes tools, verify that calls above the configured rate are throttled or rejected. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li><li><b>Resource limits:</b> verify that configured CPU, memory or other resource limits stop excess work. For a server without tools, require at least one such limit.</li><li><b>Fail closed:</b> verify operations requiring authorization have no effect when denied or when the check cannot complete.</li><li><b>Externally hosted:</b> test observable denials and client- or gateway-enforced timeouts or throttling directly. When non-public data, credentials or state-changing operations are in scope, obtain operator evidence for server-side resource limits, fail-closed fault handling and rate limits where active burst testing is not authorized.</li></ul></td></tr>
+          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Tool calls:</b> verify server-side rate limiting for every server that exposes tools. For an externally hosted server, use authorized observations or operator evidence. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li><li><b>Resource limits:</b> verify that CPU, memory or other configured limits stop excess work on components you control. For a server without tools, verify at least one such limit on the components you control.</li><li><b>Fail closed:</b> verify operations under your control have no effect when authorization is denied or cannot complete.</li><li><b>Externally hosted:</b> test observable denials and client- or gateway-enforced timeouts or throttling directly. When non-public data, credentials or state-changing operations are in scope, obtain operator evidence for server-side resource limits and authorization failure handling where applicable.</li></ul></td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#permissions-and-tool-surface">Permissions and tool surface signals</a>.</p>
@@ -914,7 +919,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <td><span class="status-badge is-req">Required</span></td>
               <td><span class="status-badge is-req">Required</span></td>
               <td><span class="status-badge is-req">Required</span></td>
-              <td><span class="status-badge is-req">Required</span><small>Operator evidence for server-side limits, resource controls and authorization logs when applicable</small></td>
+              <td><span class="status-badge is-req">Required</span><small>See each control for when operator evidence is required</small></td>
             </tr>
             <tr>
               <th scope="row"><a href="#ctrl-local-process-launch">Local process launch</a></th>
@@ -1095,7 +1100,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <h3 id="2-scanning-techniques-and-applicability"><a class="sec-link" href="#2-scanning-techniques-and-applicability">2. Scanning techniques and applicability</a></h3>
           <p>Select evidence by deployment model and connection checks by transport. Required means the assessor must collect the evidence. The approval decision rests on the <a href="#mandatory-controls-for-production-approval">mandatory pass conditions</a>.</p>
           <details id="scanning-applicability-matrix"><summary>Evidence to collect by deployment model</summary><div class="details-content">
-          <p>For an externally hosted server, test the behavior you can observe. When non-public data, credentials or state-changing operations are in scope, verify that operator audit reports, test summaries or documentation cover the service, time period and controls under review.</p>
+          <p>For an externally hosted server, test the behavior you can observe. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review.</p>
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table class="stack-table">
         <thead><tr><th scope="col">Technique</th><th scope="col">Local (stdio or Streamable HTTP)</th><th scope="col">Internally hosted (remote)</th><th scope="col">Externally hosted (remote)</th></tr></thead>
         <tbody>
@@ -1231,7 +1236,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </section>
       <section class="reference" aria-labelledby="supporting-documentation">
         <h2 id="supporting-documentation"><a class="sec-link" href="#supporting-documentation">Supporting documentation</a></h2>
-        <p>To adopt this proposed process, provide your own request form, catalog and approvers. Keep the workflow, intake form, assessment checklist and catalog linked so reviewers can trace an approved deployment back to its request and evidence.</p>
+        <p>To adopt this proposed process, provide your own request form, catalog and approvers. Keep the workflow, intake form, assessment checklist and catalog linked so reviewers can trace each approved deployment to its decision and evidence through the request or the active catalog profile.</p>
         <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Component table"><table class="stack-table">
         <thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Audience</th></tr></thead>
         <tbody>
@@ -1392,7 +1397,7 @@ const applyMandatoryFilter = (deploy, { autoOpen = true } = {}) => {
           wrap.append(makeBadge(isBridge ? profile.label + ': ' + label : label, componentStatus === 'req' ? 'is-req' : 'is-cond'));
         });
         if (profiles.includes(DEPLOY_PROFILES.external) && row.dataset.externalOp === '1') {
-          wrap.append(makeBadge('Operator evidence', 'is-op'));
+          wrap.append(makeBadge('See operator evidence rules', 'is-op'));
         }
         headingCell.append(wrap);
       }

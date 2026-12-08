@@ -1,5 +1,11 @@
 # Fact check: MCP Governance and Assessment Process
 
+### Risk routing, self-service scope and hosted evidence, 8 December 2026
+
+- **Protocol evidence verified.** [MCP tool security](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations) lists rate limiting as a server requirement and tool timeouts as a client recommendation. The checklist requires evidence of server-side limiting for external tool servers even when the approved use is public and read-only.
+- **Public endpoint pattern verified.** [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#protocol-requirements) makes transport authorization optional. [Microsoft Learn](https://learn.microsoft.com/en-us/training/support/mcp) documents an unauthenticated Streamable HTTP endpoint for public documentation. The Low and Medium self-service ceiling, public-only query boundary and evidence rules are proposed organizational policy. No live MCP service was tested.
+- **Page checks passed.** The section anchor and JavaScript syntax checks passed. The page has 111 unique IDs and 28 mandatory controls. Local links in the HTML and Markdown resolve, the index links to the page, and all four deployment counts match. Chromium checks between 320 and 1440 CSS pixels found no route-table text overlap, page overflow or console errors in the direct view or Assess dialog. The external and bridge filters reported the expected counts and reset correctly.
+
 ### Self-service catalog profiles, IDE write-tool boundaries and public read-only external endpoints, 8 December 2026
 
 No external sources were re-fetched and no live MCP deployment was tested.
