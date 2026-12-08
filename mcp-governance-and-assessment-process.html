@@ -210,8 +210,6 @@ h1{font-size:clamp(2.45rem,5vw,4.6rem)}
 .map-actions{flex:1;list-style:none;margin:0;padding:.4rem 0}
 .map-actions li{margin:0;padding:.42rem 0;font-size:.88rem;line-height:1.35}
 .map-actions li+li{border-top:1px solid var(--line)}
-.step-example{background:#f0f4ed;border-left:3px solid var(--green);padding:.65rem .8rem}
-.step-example strong{display:block;color:var(--green)}
 .pane-content summary{padding:.55rem .75rem}
 .map-route summary{
   list-style:none;position:relative;padding:.6rem 1rem .6rem 0;
@@ -395,7 +393,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </div>
     <div class="hero">
       <h1>MCP Governance and Assessment Process</h1>
-      <p class="hero-copy">Decide who may use a Model Context Protocol (MCP) server, what it may access and who approves it. In this example, a QA team can already use Playwright MCP to view a staging form. The team now wants to submit it.</p>
+      <p class="hero-copy">Decide who may use a Model Context Protocol (MCP) server, what it may access and who approves it.</p>
     </div>
   </header>
   <main id="main">
@@ -419,7 +417,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
                 <li>Specify access and owner</li>
               </ul>
               <a class="catalog-shortcut" href="#map-reuse">See catalog reuse routes</a>
-              <a class="map-outcome" href="#step-1-request" data-step>View example request</a>
+              <a class="map-outcome" href="#step-1-request" data-step>View request fields</a>
             </div>
           </li>
           <li class="map-card">
@@ -510,13 +508,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="pane-content">
           <p>Check the Approved MCP Catalog. If an <a href="#self-service-catalog-profiles">active self-service profile</a> covers the work, use it directly. Otherwise, submit a request.</p>
           <div class="table-scroll"><table>
-            <thead><tr><th scope="col">Request field</th><th scope="col">Playwright MCP example</th></tr></thead>
+            <thead><tr><th scope="col">Request field</th><th scope="col">What to include</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Server and client</th><td><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> in VS Code on QA workstations</td></tr>
-              <tr><th scope="row">Purpose</th><td>Check that a form works after each release.</td></tr>
-              <tr><th scope="row">Users and owner</th><td>QA team. The QA lead owns the request.</td></tr>
-              <tr><th scope="row">Access</th><td>Add permission to submit the form in both QA staging and shared staging.</td></tr>
-              <tr><th scope="row">Data</th><td>Synthetic test data only. No untrusted content.</td></tr>
+              <tr><th scope="row">Server and client</th><td>Server name, link to the server or package, client and runtime environment</td></tr>
+              <tr><th scope="row">Purpose</th><td>What the team needs to do and why</td></tr>
+              <tr><th scope="row">Users and owner</th><td>Who needs access and who owns the request</td></tr>
+              <tr><th scope="row">Access</th><td>Target systems, environments and required permissions</td></tr>
+              <tr><th scope="row">Data</th><td>Data classification and any untrusted content the tools may encounter</td></tr>
             </tbody>
           </table></div>
           </div>
@@ -542,7 +540,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </tbody>
           </table></div>
           <p>If unsure, assess at the highest plausible level. Keep access off until verified.</p>
-          <p class="step-example"><strong>Playwright MCP example · risk level</strong> Submitting a form creates a record. Treat this as Medium only if the sandbox and test account confine execution and writes to low-impact staging tests.</p>
           <details><summary>Deployment models and connection methods</summary><div class="details-content">
           <p>Record where the server runs, who operates it and how the client reaches it. Two servers on the same workstation can need different connection checks.</p>
           <div class="table-scroll"><table>
@@ -582,7 +579,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </tbody>
           </table></div>
           <p>Self-service requires a read-only Low or Medium profile covering the users, client, target environments, tools and data classification.</p>
-          <p class="step-example"><strong>Playwright MCP example · approved server, new use</strong> QA has read-only access to a staging form. Submission creates a record, so the assessor checks which environments the test account and sandbox allow.</p>
           <details><summary>Self-service requirements and exclusions</summary><div class="details-content">
           <h4 id="self-service-catalog-profiles"><a class="sec-link" href="#self-service-catalog-profiles">Self-service catalog profiles</a></h4>
           <ul>
@@ -630,18 +626,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </table></div>
           <p>Approve as requested or with tested, enforceable restrictions. Every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> must pass for production.</p>
           <p>Keep access off while evidence is pending. At decision time, reject and record the reason if risk is unacceptable, a required control fails or evidence is still missing.</p>
-          <p class="step-example"><strong>Playwright MCP example · restricted approval</strong> QA requested form submission in two environments. To protect other teams’ tests, approve only QA staging after verifying that the sandbox blocks shared staging.</p>
-          <details><summary>Write access and the restricted approval record</summary><div class="details-content">
+          <details id="github-issue-creation-with-restricted-approval"><summary id="playwright-mcp-restricted-approval">When to approve write access</summary><div class="details-content">
           <p>For multi-tool servers in interactive clients such as VS Code, prefer approving a technically enforced read-only catalog profile first. Approve write tools only when credentials, server settings, network rules or the target environment technically bound the impact (for example, a non-production test environment without public publishing); if write tools can reach production data or publish freely externally without an enforceable boundary, reject the write scope for that client and offer the read-only profile instead.</p>
-          <div class="table-scroll" id="github-issue-creation-with-restricted-approval"><table id="playwright-mcp-restricted-approval">
-            <caption>Example handoff for restricted Playwright MCP use</caption>
-            <thead><tr><th scope="col">Record field</th><th scope="col">Example entry</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Request</th><td>Extend the existing view-only approval to allow form submission in QA staging and shared staging.</td></tr>
-              <tr><th scope="row">Test evidence</th><td>With the restricted sandbox policy and dedicated test identity, the tester viewed the form and confirmed that submission created one test record in QA staging. The sandbox blocked access to shared staging, and the tester verified that no test record was created there.</td></tr>
-              <tr><th scope="row">Assessment and decision</th><td>To protect other teams’ tests, the assessor recommended excluding shared staging and recorded PASS for the tested restriction. Once all applicable controls passed, the approver authorized the QA team to view and submit the test form with synthetic data in QA staging only.</td></tr>
-            </tbody>
-          </table></div>
           </div></details>
           <details><summary>Evidence and decision records</summary><div class="details-content">
           <p>Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
@@ -668,7 +654,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <tr><th scope="row">Approval revoked</th><td>Disable access and update the catalog.</td></tr>
             </tbody>
           </table></div>
-          <p class="step-example"><strong>Playwright MCP example · monitoring the restriction</strong> Register form submission for QA staging only. If the browser gains access to shared staging, suspend the integration and reassess it.</p>
           <details><summary>Release checks and monitoring responsibilities</summary><div class="details-content">
           <h4 id="release-checks"><a class="sec-link" href="#release-checks">Release checks</a></h4>
           <ul>
