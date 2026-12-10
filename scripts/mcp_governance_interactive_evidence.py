@@ -301,7 +301,7 @@ _DECEMBER = [
     ("log-body-product", "apim-mcp-products", "Don't access context.Response.Body from policies attached to product with bound MCP servers."),
     ("log-appi", "apim-mcp-monitor", "An Application Insights resource linked to your API Management instance."),
     ("log-requests", "apim-mcp-monitor", "For every MCP request, API Management writes an Application Insights requests row with MCP-specific dimensions and sets the standard duration field."),
-    ("log-trace", "apim-mcp-monitor", "To capture data that's not in the built-in schema"),
+    ("log-trace", "apim-mcp-monitor", "To capture data that's not in the built-in schema - for example, a custom x-agent-id header, a JWT claim, or a correlation ID - use the trace policy at the scope of the MCP server"),
     ("aig-key-wide", "aig-con", "Runtime API keys grant gateway-wide access."),
     ("def-auto-onboard", "def-rt", "Automatic tenant-level onboarding begins rolling out in public preview on November 22, 2026, for supported Copilot Studio agents in tenants with Security for AI agents enabled."),
     ("def-exempt", "def-rt", "To exempt specific agents from the rule, choose the agents to exclude."),
