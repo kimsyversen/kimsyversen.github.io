@@ -38,11 +38,21 @@ Logical zones (not proof of effective security boundaries):
   TB7 Monitoring: DS3
 
 P4 shows either API Management or standalone Azure AI Gateway. See D12 for
-the proposed path using released API Management networking and the preview alternative.
-OAuth exchanges, downstream APIs and
-stores, package distribution, external detector boundaries and non-gateway audit
-feeds need more detailed models. A gateway does not inspect local stdio traffic. The direct Agent 365 BYO route is
-excluded from this private backend; a gateway-fronted BYO composition is untested.
-Hosted-agent egress rules are generally available. See I15 for preview exceptions and toolbox scope.
-ACP must retain mixed mode where classic policies protect custom/HTTP connectors.
-Preview tool threat protection excludes discovery and session-management operations.
+the proposed path using released API Management networking and the preview
+alternative.
+Not modeled as flows: all unnumbered arrows (pull request, on merge, policy
+delivery, developer and user input, log export, P3 to P6; end-element threats
+apply). Not modeled:
+gateway-to-Defender inspection, external detection provider boundaries, OAuth
+exchanges, tool discovery, MCP prompts and resources, downstream APIs and
+stores, package distribution and audit feeds outside the gateway. A gateway
+does not inspect local stdio traffic.
+The direct Agent 365 bring-your-own (BYO) server route is excluded from this
+private backend. Validate any gateway-fronted version separately.
+Hosted-agent network egress controls are generally available. Transform rules,
+secret-backed header values and Azure Policy governance remain in preview
+(V229, V231). See I15 for toolbox scope.
+Advanced connector policies (ACP) must keep mixed mode where classic policies
+protect custom and HTTP connectors.
+Preview tool threat protection excludes discovery and session-management
+operations.

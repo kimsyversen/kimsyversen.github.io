@@ -153,7 +153,7 @@ def dfd_page(rows):
           "text;fontSize=22;fontStyle=1;align=left;fontColor=#1F2937;")
     p.box(20, 40, 1300, 22,
           f"{len(rows)} threats: {counts['High']} High, {counts['Medium']} Medium, {counts['Low']} Low by DREAD (AI estimates). "
-          f"{public} match a public record.",
+          f"{public} have a public record for a matching failure class.",
           "text;fontSize=12;align=left;fontColor=#5A626E;")
 
     bnd = ("rounded=1;arcSize=2;dashed=1;dashPattern=6 4;fillColor=#FBFBFC;strokeColor=#D9534F;strokeWidth=1.5;"
@@ -188,8 +188,8 @@ def dfd_page(rows):
     node("EE1", 40, 420, 150, 110, "Developer", "ext")
     node("P2", 220, 400, 180, 150, "Managed client (VS Code, Windows device)", "proc")
     node("EE2", 465, 420, 115, 110, "M365 Copilot user", "ext")
-    node("P3", 620, 395, 190, 120, "Cloud agents", "proc")
-    node("P6", 620, 530, 190, 100, "Runtime detection", "proc")
+    node("P3", 620, 385, 190, 120, "Cloud agents", "proc")
+    node("P6", 620, 535, 190, 100, "Runtime detection", "proc")
     node("P4", 880, 410, 215, 130, "Gateway (API Management or AI Gateway)", "proc")
     node("P5", 1275, 410, 245, 130, "Company MCP server", "proc")
     node("EE4", 60, 790, 320, 70, "Unapproved or malicious MCP server", "ext")
@@ -229,8 +229,8 @@ def dfd_page(rows):
     fl("P2", "EE4", "F5", "unapproved server", bad + anc(0.1, 1, 0.5, 0), show=False)
 
     legend = ("<div style='font-size:12px;font-weight:bold;color:#1F2937;margin-bottom:4px;'>How to read it</div>"
-              f"<div style='line-height:19px;'>{chip('E4', 'High', False)} High {chip('S1', 'Medium', False)} Medium {chip('R2', 'Low', False)} Low: DREAD rating<br>"
-              f"{chip('S8', 'Medium', True)} solid chip: matches a public record<br>"
+              f"<div style='line-height:19px;'>{chip('E4', 'High', False)} High {chip('S1', 'Medium', False)} Medium {chip('T12', 'Low', False)} Low: DREAD rating<br>"
+              f"{chip('S8', 'Medium', True)} solid chip: public record for a matching failure class (interpretation by AI)<br>"
               "Ids: S spoofing, T tampering, R repudiation, I information disclosure, D denial of service, E elevation of privilege<br>"
               "<span style='color:#B03A36;'>Red dashed box</span>: trust boundary. "
               "<span style='color:#B03A36;'>Red dashed line</span>: bypass flow</div>")
@@ -276,7 +276,7 @@ def evidence_cell(tid):
     lv = level_of(tid)
     refs = OBSERVED.get(tid, [])
     if not refs:
-        return "theoretical (interpretation by AI)"
+        return "theoretical"
     return f"<b>{lv}</b><br>" + "<br>".join(f"{esc(t)}<br><font style='font-size:9px'>{esc(u)}</font>" for _, t, u in refs)
 
 
@@ -290,7 +290,7 @@ def register_page(rows):
         out.append({"cells": [chip(tid, rt, level_of(tid) != "theoretical"), f"<b>{el}</b> {esc(ELEMENTS[el][1])}", esc(STRIDE[cat]), esc(text),
                               esc(" ".join(c for c in ctrls)), *map(str, dr), f"<b>{s}</b>", rt, evidence_cell(tid)],
                     "bg": {11: RCOL[rt][0], 12: EVCOL[level_of(tid)]}})
-    hdr = ["ID", "Element", "STRIDE", "Threat (interpretation by AI)", "Page control ids", "D", "R", "E", "A", "Di", "Score", "Rating", "Evidence"]
+    hdr = ["ID", "Element", "STRIDE", "Threat (interpretation by AI)", "Page control ids", "D", "R", "E", "A", "Di", "Score", "Rating", "Evidence (failure-class match is interpretation by AI)"]
     return table_page("2 DREAD register", hdr, out, [48, 170, 90, 400, 150, 22, 22, 22, 22, 24, 40, 58, 360],
                       "DREAD register, highest first (scores are AI estimates)")
 
@@ -353,14 +353,24 @@ Logical zones (not proof of effective security boundaries):
   TB7 Monitoring: DS3
 
 P4 shows either API Management or standalone Azure AI Gateway. See D12 for
-the proposed path using released API Management networking and the preview alternative.
-OAuth exchanges, downstream APIs and
-stores, package distribution, external detector boundaries and non-gateway audit
-feeds need more detailed models. A gateway does not inspect local stdio traffic. The direct Agent 365 BYO route is
-excluded from this private backend; a gateway-fronted BYO composition is untested.
-Hosted-agent egress rules are generally available. See I15 for preview exceptions and toolbox scope.
-ACP must retain mixed mode where classic policies protect custom/HTTP connectors.
-Preview tool threat protection excludes discovery and session-management operations.
+the proposed path using released API Management networking and the preview
+alternative.
+Not modeled as flows: all unnumbered arrows (pull request, on merge, policy
+delivery, developer and user input, log export, P3 to P6; end-element threats
+apply). Not modeled:
+gateway-to-Defender inspection, external detection provider boundaries, OAuth
+exchanges, tool discovery, MCP prompts and resources, downstream APIs and
+stores, package distribution and audit feeds outside the gateway. A gateway
+does not inspect local stdio traffic.
+The direct Agent 365 bring-your-own (BYO) server route is excluded from this
+private backend. Validate any gateway-fronted version separately.
+Hosted-agent network egress controls are generally available. Transform rules,
+secret-backed header values and Azure Policy governance remain in preview
+(V229, V231). See I15 for toolbox scope.
+Advanced connector policies (ACP) must keep mixed mode where classic policies
+protect custom and HTTP connectors.
+Preview tool threat protection excludes discovery and session-management
+operations.
 """
 
 

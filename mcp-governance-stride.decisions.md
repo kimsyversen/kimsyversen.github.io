@@ -6,7 +6,7 @@
 4. Trust boundaries TB0 to TB7 follow the page's zones. F5 (bypass) is drawn as a red dashed edge because blocking it is the page's central control.
 5. DREAD: 1 to 10 per factor, mean of five, one decimal. Bands: High 6 or above, Medium 4 or above, Low below 4. Reason: the first bands (7 and 4) gave 1 High, which hid differences. Bands changed once, before reading results by hand.
 6. Scores are AI estimates, not observed. Every threat is `[inference]`. Reason: AGENTS.md evidence rules.
-7. SC-500: mapped to skill names in the official study guide (page last updated 2026-05-13, read 2026-11-12; an earlier note said 2026-07-31, which the live page does not show), mostly skill 3.1 (AI security). Threats whose fix is a GitHub, VS Code, Intune or Power Platform setting are flagged `outside SC-500` (7 threats).
+7. SC-500: mapped to skill names in the official study guide (page last updated 2026-05-13, read 2026-11-12; an earlier note said 2026-07-31, which the live page does not show), mostly skill 3.1 (AI security). Threats whose fix is a GitHub, VS Code, Intune or Power Platform setting are flagged `outside SC-500` (14 threats on 2026-12-09; an earlier undated note said 7).
 8. Output format: .drawio for the diagram, .tsv for the register, .dfd.xml for a single-page import. Reason: tsv opens in a spreadsheet; drawio is what the user asked for.
 9. Superseded by the web-page request below: originally not indexed. The page is now index entry 12. Publishing from `master` remains the owner's separate action.
 
@@ -35,6 +35,7 @@ Chose a height computed from the text in each row over a fixed 30 px per row, be
 - Decision: filters (STRIDE letter, rating, public record, element) apply to the diagram, the score dots and the register at once. Reason: one question, one answer in every view.
 - Superseded by the verification review below: raised DREAD scores originally showed as hatched cells. Automatic lifts and their UI were removed.
 - Decision: the diagram scrolls sideways below 1080 px and the register stacks into cards below 760 px, hiding the five factor columns there. Reason: the diagram is unreadable when shrunk; the factors stay in the detail panel.
+- Decision (2026-12-08): public-record titles are paraphrased record summaries, not quotes. They sit in the register and the detail panel, not on the flow diagram, and the fact check's public-record ledger records each check. (Corrected 2026-12-09: the web register shows only the evidence level and record count; titles sit in the detail panel, the TSV and the drawio register.) Reason: the diagram shows only the chip style for "has a public record".
 - Decision: V numbers in a threat's basis link to the design page's fact check, and gap or ctrl ids link to the design page. Reason: each claim reaches its quote in one click.
 - Decision: selecting a box or flow name opens the detail panel on that element: its threats as cards sorted by score, a STRIDE count that marks letters not checked for its kind as n/a, and a link back from any threat opened there. It also filters the diagram and register to that element until the panel closes. Reason: owner request; the panel was the only place that showed a whole threat, and the old element click only filtered.
 - Decision: in the element view the arrow buttons step through elements, and `#el-<id>` links open it. Reason: same controls and shareable links as the threat view.
@@ -43,10 +44,10 @@ Chose a height computed from the text in each row over a fixed 30 px per row, be
 
 - Preserve all 74 threat IDs, element IDs and public anchors; revise scenarios and preconditions in place. Each row now states a plausible STRIDE consequence rather than treating legitimate administration, a control gap or public reachability alone as an exploit.
 - Keep DREAD values as uncalibrated scenario estimates and separate them from public-record evidence. The old automatic lifts and the original threshold-selection rationale do not establish risk calibration. Keep the existing 6/4 bands as explicitly local choices, with no claim of a standard or empirical threshold.
-- Supersede the earlier public-record mapping where it conflicts with the fact check: 14 threat IDs retain evidence (2 exploited-class and 12 disclosed-class). Exclude mismatched or insufficient associations, move three read-exposure records to I5, and add separately labeled Asana news reporting, IONIX researcher evidence and Pillar Security campaign research. In particular the exploited LiteLLM command-execution flaw does not establish E5 shared-connection exploitation.
+- (Counts superseded 2026-11-28: 13 threat IDs, 2 exploited-class and 11 disclosed-class.) Supersede the earlier public-record mapping where it conflicts with the fact check: 14 threat IDs retain evidence (2 exploited-class and 12 disclosed-class). Exclude mismatched or insufficient associations, move three read-exposure records to I5, and add separately labeled Asana news reporting, IONIX researcher evidence and Pillar Security campaign research (Deadbugz moved to context on 2026-11-28; see the fact check). In particular the exploited LiteLLM command-execution flaw does not establish E5 shared-connection exploitation.
 - Show related controls as design references, not proven mitigations. Preview detection remains optional; core authentication, authorization, transport integrity and network controls must work without preview functionality.
-- Label the figure as a logical, aggregated model. Remove the untested `direct call: blocked` claim, identify omitted routes and boundaries, and keep an ASCII companion with the flow description. Expand the implementation model separately before claiming completeness.
-- Keep exact scenario and diagram-label review ledgers in the fact check. `scripts/check-mcp-stride.py` checks them against the generated page/TSV and optionally verifies all 208 source-table quotes, including the six interactive-only Purview additions.
+- Label the figure as a logical, aggregated model. Remove the untested `direct call: blocked` claim, identify omitted routes and boundaries, and keep an ASCII companion with the flow description. Expand the implementation model separately before claiming completeness. (Narrowed 2026-12-10, round 33: the page's Method gives the aggregation and design-stage scope; the "logical" label and the note that zones are not proof of effective security boundaries live in mcp-governance-stride.dfd.txt, and the page does not repeat them.)
+- Keep exact scenario and diagram-label review ledgers in the fact check. `scripts/check-mcp-stride.py` checks them against the generated page/TSV and optionally verifies all 208 source-table quotes, including the six interactive-only Purview additions. (Superseded 2026-12-09: the checker now reads every ev-V row in the interactive fact check, 361 at this date. Its --quotes run currently stops on a duplicate key in scripts/mcp_governance_interactive_evidence.py.)
 - Follow-up non-CVE search: add the WhatsApp experiment to I3, Supabase ticket experiment to T14 and active AntV malware advisory to T3. Preserve one authoritative scenario home per new record. Keep Smithery hosting compromise, GlassWorm lookalike installation and MCP reconnaissance as context because their mechanisms do not precisely match an existing row; exclude a withdrawn proxy-malware advisory. Do not convert published malware or researcher demonstrations into claims of victim compromise.
 - Recheck 2026-11-12: T7 keeps its id, element, STRIDE letter, scores and basis but is reworded so the Tampering consequence is explicit (manipulated inspection input gives a wrong allow verdict). Reason: moving it to another letter would renumber public threat ids. The CVE-2026-33032 title was corrected to match the CVE record.
 
@@ -62,3 +63,145 @@ Preserve all threat and element IDs, scenarios and scores. Correct related contr
 - Completion pass: retain T9/T14 scenarios and scores while linking the actual Power Platform mixed-mode requirement and preview tool-evaluation scope. Discovery metadata is excluded from tool-invocation evaluation; no new attack coverage is claimed.
 
 - 2026-11-13: I3 basis changed from V125 to V142 with V125. **Why:** V125 covers email to an unsafe domain, V142 covers secret exfiltration, which is what the row models.
+
+## Statement review (2026-12-08)
+
+- Threat ids come from element order, so no row is removed or moved to another letter. Overlaps are fixed by narrowing text and pointing to the row that owns the case: S8 to S2 (source IP), R7 to R13 (joining records), T4 to T14 (tool results), D3 to D4 and D5 (gateway quota and backend capacity) (D5 part superseded 2026-12-09: D5 covers only a directly reachable backend; overload of the private backend through the gateway has no row, and D3's basis says so.).
+- D14 stays as the flow view of D5 and copies D5's scores. Reason: removing it would drop the public anchor `#t-D14`. Method already says related rows' scores are not additive.
+- F4 Tampering (T14) holds injected instructions in genuine response content. That stretches flow tampering, and the letter is kept to preserve ids, as with T7.
+- T15 keeps its letter. Its root cause is missing backend authorization (E5, S9); the unauthorized write is the tampering consequence. (Superseded 2026-12-09: the root cause is missing backend action authorization; S9 and E5 are related views.)
+- D8 now names an actor. The designed block of all MCP servers is the price of `gap-github-builtin`, not a threat by itself.
+- T5, I6 and E6 name design gaps in their basis: no control covers Azure role assignments that can write gateway policy, or backend outbound destinations. A real control needs a new id on the design page first. (T5 part superseded 2026-12-09: ctrl-a365-consent covers the Agent 365 grant; the gap is other role assignments.)
+- Unnumbered arrows (pull request, on merge, policy delivery, developer and user input, log export, P3 to P6) are not modeled as flows; threats on their end elements still apply. Scope limits states this for all of them, and the DFD text names them, along with gateway-to-Defender inspection and external detection provider boundaries. The STRIDE per element entry no longer repeats it (AGENTS.md section 5).
+- P3 and P6 moved 10 and 5 px so the P3 to P6 label "checked" fits. The svg's accessible name no longer explains the chips.
+
+## Statement review, round 2 (2026-12-09)
+
+- Rescored T2 (6,8,7,6,7 to 6,5,5,6,5) and E2 and E3 (to 7,5,3,4,4 and 7,6,5,4,5). Reason: T2 needs repository write access like T1 and T8 and its basis says the attack is not proven for GitHub or VS Code; E2 and E3 end in the same local code execution at user privilege. T2 and E3 move from High to Medium, so the register read 6 High, 62 Medium, 6 Low. Superseded by round 7: R2 moved to Medium, giving 6 High, 63 Medium, 5 Low.
+- Bases that state a gap now say "No design control ..." and carry the inference label: T2, T5, D3, D8, I8, I9, I6, E6. Overlapping rows point to the row that owns the case: R8 and R9 to R13, E7 to E5, I5 and S9 to each other, I6 and E6 to each other.
+- T14 links ctrl-gateway and ctrl-ai-publish, the released controls that bound what an injected call can do, and no longer links the Foundry tool guardrails, which do not take effect for MCP tools (V105, V132).
+- Preview status is stated where a basis or the Method names a preview feature: S10, I7, I3, T7, R6, R10, D6 and tool threat protection.
+
+## Statement review, round 7 (2026-12-09)
+
+- Rescored R2 from (3,5,3,2,4) to (4,6,3,4,5), an AI estimate, moving it from Low to Medium. Reason: the missing approval link repeats for every user with a saved approval, and R2 (3.4) scored below every other repudiation row (3.6 to 5.2). R2 points to R7 for session identity and R7 to R2 for approval scope. The register read 6 High, 63 Medium, 5 Low. Superseded by round 10: T13 moved to Low, giving 6 High, 62 Medium, 6 Low.
+- E6 is narrowed to server-side request forgery, which all four attached records show; other server-side authorization flaws are T6 and I5.
+- The masthead kicker stays: the "type · scope · subject" kicker is a site convention. The drawer's failure-class tag stays because the drawer is where the match is claimed and `#t-` links open it directly.
+- I15 links ctrl-m365 and ctrl-power-platform: for Microsoft 365 Copilot and Copilot Studio agents, connector allow lists decide which servers are reachable (round 9). (Narrowed 2026-12-09, round 23: the lists cover federated connectors and Copilot Studio MCP servers; declarative agents that carry their own MCP server are gap-m365-manual.) (Wording superseded 2026-12-09, round 24: "available", not "reachable".)
+- "Threats and scores" stays before the register's inference tag: it names what the tag covers and keeps the tag off the evidence records (round 9).
+
+## Statement review, round 10 (2026-12-09)
+
+- Rescored T13 from (7,3,3,6,3) to (7,2,2,6,2), an AI estimate, moving it from Medium to Low. Reason: T11, T12 and T13 share the same compromised-intermediary or TLS precondition, and tampering scores below disclosure on the same flow (T11 against I11). F3 is the gateway-only private path, so on-path access is no easier than on F1. The register read 6 High, 62 Medium, 6 Low. Superseded by round 12: D7 moved to Medium, giving 6 High, 63 Medium, 5 Low.
+- I3 is narrowed to tools on approved servers; calls to an unapproved server are I15. The scores stay.
+- "Architecture updated 19 Nov 2026" stays: it dates the design architecture the model reflects, which has not changed since. Newer evidence cited in bases (V374, V255) is recorded in the fact check.
+- Element-view card names carry id, category, score, rating, text and evidence level, not the five DREAD factor values: the factors produce the score already in the name, and listing them would make every card name long (verified in round 9, raised again in round 11).
+- Corrected or superseded notes in the fact check keep the old wording and add a dated mark after it; they are not rewritten, so the history stays readable (round 11).
+
+## Statement review, round 12 (2026-12-09)
+
+- Rescored D7 from (4,3,3,5,3) to (4,5,3,5,5), an AI estimate, moving it from Low to Medium. Reason: D7 ends in the same outcome as D1 (automated sync stops, manual paths remain); only the lower damage from easy restoring is kept. The register reads 6 High, 63 Medium, 5 Low.
+- T10 and D9 point to each other: T10 deletes or forges chosen records, D9 makes records unavailable through ingestion or retention. I12 and S1 point to each other for developer token reuse.
+- The Method no longer says one record can inform more than one scenario: each record has one threat.
+- S3 and T9 point to each other (round 13): approving in the Microsoft 365 admin center with a stolen account is S3's cause and T9's manual edit. S3 also points to T8 for skipped branch protection.
+
+## Statement review, round 14 and overlap sweep (2026-12-09)
+
+- A pairwise sweep of all 74 rows, checked by a second reviewer, added mutual basis pointers for every case one event could fit twice (the requirement wording is superseded 2026-12-09 by the round 16 rule; the pointers it added stay): D13 with D3 and D4; T14 with I3 and E2; T2 with E2; S6 with T3; I5 with I14; T1 with E1; S7 with S9; D1 with D10; T8 with R11. Threat text, letters and scores are unchanged.
+- T15's basis no longer names E5 as the root cause: the gateway is not on the bypass route. It now reads missing backend action authorization, with S9 for unauthenticated callers and E5 for the same check at the gateway. This supersedes "missing backend authorization (E5, S9)" in the round 2 notes.
+- The SC-500 study guide still shows "Last updated on 2026-05-13" (checked 2026-12-09); its newer metadata timestamp is not the displayed date, so the drawio header stays.
+
+## Statement review, round 15 (2026-12-09)
+
+- R5, E1 and T8 bases now carry the interpretation by AI label and name what ctrl-pipeline or ctrl-inventory requires. check-mcp-stride.py now fails a basis with no V number, gap id or label.
+- R12's pointer names only Microsoft 365 connector-access changes, which is all R3 covers.
+- E2 and E3 point to each other: a server-supplied value that runs a command without approval fits both wordings (theoretical overlap, not observed as a misfiling).
+
+## Statement review, round 16 (2026-12-09)
+
+- Pointer rule: a mutual basis pointer is required when one event fits both rows' threat text with the same outcome at the same place, meaning one element, or a flow and the element its text names. Different elements, different outcomes along one attack chain, or rows whose text excludes each other's case do not require one; STRIDE per element expects one row per element. Pointers already in the data between such related rows (for example S1/I12, S3/T9, S7/S9, I5/I14 and T14/I3) stay as related-view links, and a one-way pointer that marks a scope boundary, such as T4 to T14, needs no reply.
+- Under that rule E7/T14, T7/I3, E4/E5 and S10/I7 need no pointer and get none: each pair is one chain with different elements or different harms.
+
+## Statement review, round 17 (2026-12-09)
+
+- The round 16 rule now says when a pointer is required; existing related-view pointers stay, which removes the conflict between the notes and the data.
+- R12 links gap-m365-by-hand, which its basis already cites, matching R3 and T9.
+- D5 points back to D14, its bypass-flow view.
+
+## Statement review, round 18 (2026-12-09)
+
+- The drawio subtitle, legend and register Evidence header now say a record matches the failure class and label that match as interpretation by AI, as the page does. The page's element view uses the same failure-class wording. (Narrowed 2026-12-10, round 31: the drawio page 1 subtitle no longer carries "(interpretation by AI)"; the legend on the same page gives it.)
+
+## Statement review, round 19 (2026-12-09)
+
+- S5 points back to E1: a shared credential taken from a compromised runner fits both on P1, so E1's in-pipeline versus outside-pipeline line now shows from both rows.
+- D7's basis names the "urgent company-gateway block" in the design workflow's later-deny step, which a reviewer missed; the claim was kept.
+- The drawio register's theoretical cells read plain "theoretical": the Evidence header already labels failure-class matching as interpretation by AI, as the web register does.
+
+## Statement review, round 20 (2026-12-09)
+
+- R12's basis no longer says no design control requires recording manual Power Platform changes: the design's approve-and-merge step requires administrators to record the remaining manual policy changes, and the denial acceptance test expects recorded administrator changes. The threat now rests on edits made outside that workflow or left unrecorded; text and scores are unchanged.
+
+## Statement review, round 21 (2026-12-09)
+
+- T2's basis now states the other half of V20: the managed lists do apply to repository settings, so a changed repository configuration on a client with the managed allowlist can only select an allowlisted or wildcard-matched server (S4). Clients or environments without that allowlist (V22) are not limited. Text, letter and scores are unchanged. (Corrected 2026-12-10, round 27: V22 only says coverage varies; that some environments lack the allowlist is now labelled interpretation by AI.)
+
+## Statement review, round 22 (2026-12-09)
+
+- T5's basis no longer says no design control covers gateway policy role assignments: ctrl-a365-consent requires an approver, a policy-change reviewer and a withdrawal path for the Agent 365 grant. The gap is other Azure role assignments that can write gateway policy.
+
+## Statement review, round 23 (2026-12-09)
+
+- I15's basis no longer presents the connector allow lists as covering every Microsoft 365 Copilot path: declarative agents that carry their own MCP server were not checked, so I15 now links gap-m365-manual. The Copilot Studio half rests on V27. Text, letter and scores are unchanged.
+
+## Statement review, round 24 (2026-12-09)
+
+- I15's basis now names each path's control separately, so V27 attaches only to Copilot Studio; Microsoft 365 federated connectors rest on V163 and V272. It says "available", as the sources do, rather than "reachable", which reads as network reachability (ctrl-m365-network).
+- The two notes that described the quote check as covering 208 quotes carry a dated superseded mark with the current 361 and the known --quotes blocker.
+
+## Statement review, round 25 (2026-12-09)
+
+- D3 no longer points backend saturation to D5, whose text covers only a directly reachable backend. Its basis now labels the gap: no row covers calls within gateway limits that overload the private backend.
+- Old notes on I15 wording, public-record title placement and two undated superseded marks now carry dated marks.
+
+## Statement review, round 26 (2026-12-10)
+
+- The fact check gains "Statement review evidence (2026-12-10)", a dated verdict for every source or design claim added to a basis in the 2026-12-08 and 2026-12-09 rounds. The three older I15 notes and the I15 ledger row point to it.
+
+## Statement review, round 28 (2026-12-10)
+
+- The fact check's D3 ledger verdict gains a dated mark: its claim that D5 models backend harm was superseded on 2026-12-09.
+- I3 cites V124, V258 and V123 for the blocking-rule requirement and drops "Block mode", which names the gateway tool threat protection mode. (Corrected 2026-12-10, round 29: V258 applies only after the Copilot Studio onboarding retires on 23 December 2026, so I3 now cites V124 for the custom rule and V256 with V258 for the retirement.)
+- T15's stale-URL route and I15's Foundry URL bypass are labelled interpretation by AI; V308 and V309 do not state them.
+
+## Statement review, round 29 (2026-12-10)
+
+- I3 states the custom-rule requirement from V124 and dates the Copilot Studio onboarding retirement with V256 and V258, so it is not presented as true before 23 December 2026.
+- The 2026-11-19 T15 and I15 fact check rows and the evidence section intro carry dated corrections.
+
+## Statement review, round 30 (2026-12-10)
+
+- R6 attributes the prerelease notice to the one overview article V148 quotes, with its page date, instead of "its Learn articles".
+- I14's pointer to I4 is a one-way scope boundary: I14 hands the cache case to I4, and its text names the agent session, not the gateway. I4 needs no reply.
+- T14's V260 to V262 had no verdict in the fact check; the evidence section now records one. A scripted comparison found no other cited id above V208 without a verdict (V1 to V208 are covered by the 2026-11-12 quote check).
+
+## Statement review, round 31 (2026-12-10)
+
+- Drawio page 1 subtitle drops "(interpretation by AI)": the legend on the same page gives it (AGENTS.md section 5). Narrows round 18.
+- The register's hidden caption stays: it is the table's accessible name, not repeated reader text.
+- T14 links ctrl-g-defender-real-time-protection and ctrl-g-defender-on-the-agent-365-path, which evaluate tool responses on Foundry (preview) and Agent 365 tool servers (GA). The basis says customer MCP tools onboarded to Agent 365 are named for invocations only, Copilot Studio evaluates invocations only, and detection of injected instructions is not stated. (Corrected 2026-12-10, round 33: the basis cites V143, which says detected evasion techniques are blocked, and no longer says detection is not stated. The live evasion definition and tool-response scope have no V row yet.)
+- S10 and I7 use D6's "provider page is prerelease (V112)"; I12 cites V6 for Entra tokens beside V51 for AI Gateway keys; R7 scopes V208 to Foundry after the Purview setup (V212); T7 attaches GA status to Defender real-time protection, not to the email scenario.
+
+## Statement review, round 32 (2026-12-10)
+
+- T4 links ctrl-g-defender-real-time-protection and ctrl-g-defender-rules-and-scope, I3 adds the Agent 365 path, and R1 links ctrl-inventory for Defender discovery. Each basis says what the control does not establish (detection of a steered call, attribution of who added a server).
+- T14 names API Management content safety in its basis but does not link it: its policy page documents no indirect prompt injection check, so a link would suggest coverage that is not there.
+- D4 names the product behind each citation; I2 uses VS Code's "Allow all".
+- Fact check notes from rounds 30 and 31 were corrected: the preview-status row, the evidence section intro and the round 18 subtitle note.
+
+## Statement review, round 33 (2026-12-10)
+
+- Control mapping was settled in one sweep of every design control against every row, instead of one row per round. The bar: link a control when its requirement or quoted documentation acts on the call, response, credential, record or configuration the threat names; name it without a link when the design says it does not cover the case (round 32). Each new link carries a basis clause, and "not stated" where detection is not documented. The fact check lists every change.
+- I6 and E6 link only ctrl-gateway, which enforces tool arguments at the server; no design control validates outbound destinations. D14 drops ctrl-gateway because the direct flood skips the gateway.
+- GitHub Copilot cloud agent sessions are outside the modelled elements; Scope limits says so and links gap-github-cloud-agent.
+- T14 cites V143 for blocking detected evasion techniques and labels Copilot Studio protection preview (V119).

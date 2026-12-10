@@ -93,8 +93,9 @@ def check(cache=None):
         assert web["rating"] == tsv["rating"] == rating(score), f"{tid}: rating drift"
         assert f'id="t-{tid}"' in page, f"{tid}: public anchor missing"
         assert web["ctrls"] == tsv["page_controls"].split() == controls, f"{tid}: controls differ"
-        assert web["basis"] == basis.replace("AI inference", "interpretation by AI") and tsv["basis"] == basis, f"{tid}: basis drift"
+        assert web["basis"] == tsv["basis"] == basis and "AI inference" not in basis, f"{tid}: basis drift"
         assert set(re.findall(r"\bV\d+\b", basis)) <= quote_ids, f"{tid}: missing architecture evidence"
+        assert re.search(r"\bV\d+\b|gap-|interpretation by AI", basis), f"{tid}: basis has no evidence label"
         records = OBSERVED.get(tid, [])
         assert web["refs"] == [list(r) for r in records], f"{tid}: page evidence drift"
         assert tsv["evidence_refs"] == " | ".join(f"{title} <{url}>" for _, title, url in records), f"{tid}: TSV evidence drift"

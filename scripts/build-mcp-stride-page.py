@@ -129,7 +129,7 @@ def threats():
         out.append({"id": tid, "el": el, "cat": cat, "text": text, "ctrls": ctrls, "dr": list(dr),
                     "score": s, "rating": rating(s), "level": level_of(tid),
                     "refs": [list(r) for r in OBSERVED.get(tid, [])],
-                    "basis": basis.replace("AI inference", "interpretation by AI")})
+                    "basis": basis})
     return out
 
 
@@ -229,7 +229,7 @@ def node_svg(eid, n, ts):
     need = (ty + 17 * (len(lines) - 1) + 10 + ch_h) - (y + h)
     if need > -4:
         print(f"warning: {eid} content overflows its box by {need + 4:.0f}px")
-    label = f"{eid} {ELEMENTS[eid][1]}: {KIND[kind].lower()} with {len(ts)} threats. Show only these threats"
+    label = f"{eid} {SHORT[eid]}, {KIND[kind].lower()} with {len(ts)} threats"
     return (f'<g class="node k-{kind}" data-el="{eid}">'
             f'<g class="el-hit" data-el="{eid}" role="button" tabindex="0" aria-pressed="false" aria-label="{esc(label)}">'
             f'{shape}<text class="nm" y="{ty}">{tspans}</text></g>{chips}</g>')
@@ -251,7 +251,7 @@ def flow_label_svg(e, path, ts_by_el, frac):
     bh = 22 + (CHIP_H + 6 if ts else 0)
     top = cy - bh / 2
     chips, _ = chips_flow(ts, cx - cw / 2, top + 24, cw + 1)
-    name = f"{fid} {ELEMENTS[fid][1]}: data flow with {len(ts_by_el.get(fid, []))} threats. Show only these threats"
+    name = f"{title}, data flow with {len(ts_by_el.get(fid, []))} threats"
     return (f'<g class="flab" data-el="{fid}"><rect class="flab-bg" x="{cx - bw / 2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4"/>'
             f'<g class="el-hit" data-el="{fid}" role="button" tabindex="0" aria-pressed="false" aria-label="{esc(name)}">'
             f'<rect class="hit" x="{cx - tw / 2:.1f}" y="{top + 2:.1f}" width="{tw:.1f}" height="19"/>'
@@ -259,7 +259,7 @@ def flow_label_svg(e, path, ts_by_el, frac):
 
 
 # label position along the edge, where the midpoint would sit on another line or box
-LABEL_AT = {("P2", "EE4"): 0.5, ("P3", "P6"): None, ("EE2", "P3"): None}
+LABEL_AT = {("P2", "EE4"): 0.5, ("EE2", "P3"): None}
 
 
 def diagram(ts):
@@ -288,8 +288,7 @@ def diagram(ts):
     defs = "".join(
         f'<marker id="m-{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
         f'<path class="mk-{k}" d="{"M1 1L9 5L1 9" if k == "thin" else "M0 0L10 5L0 10z"}"/></marker>' for k in ("flow", "bad", "thin"))
-    return (f'<svg class="dfd" viewBox="{" ".join(f"{v:g}" for v in vb)}" role="group" aria-label="Data flow diagram with trust boundaries. '
-            f'Each threat id is a button." xmlns="http://www.w3.org/2000/svg"><defs>{defs}</defs>'
+    return (f'<svg class="dfd" viewBox="{" ".join(f"{v:g}" for v in vb)}" role="group" xmlns="http://www.w3.org/2000/svg"><defs>{defs}</defs>'
             + "".join(parts) + "".join(lines) + "".join(node_svgs) + "".join(labels) + "</svg>"), len(bounds), edges
 
 
@@ -340,8 +339,8 @@ def register_rows(ts):
             ev += f'<span class="nref">{nrefs} record{"s" if nrefs > 1 else ""}</span>'
         rows.append(
             f'<tr id="t-{t["id"]}" data-t="{t["id"]}">'
-            f'<td class="cid"><button type="button" class="chip-b r-{t["rating"].lower()}{pub}" data-t="{t["id"]}" '
-            f'aria-label="Open {t["id"]}">{t["id"]}</button></td>'
+            f'<td class="cid"><button type="button" class="chip-b r-{t["rating"].lower()}{pub}" data-t="{t["id"]}">'
+            f'{t["id"]}</button></td>'
             f'<td class="tx"><p>{esc(t["text"])}</p><p class="sub"><b>{t["el"]}</b> {esc(SHORT.get(t["el"], ELEMENTS[t["el"]][1]))}'
             f' <span aria-hidden="true">·</span> {STRIDE[t["cat"]]}</p></td>'
             f'{bars}<td class="sc"><b>{t["score"]:.1f}</b><span class="rt rt-{t["rating"].lower()}">{t["rating"]}</span></td>'
