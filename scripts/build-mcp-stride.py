@@ -87,7 +87,7 @@ def write_tsv(rows):
 
 # ---------- draw.io ----------
 FILL = {"ext": ("#F2F4F7", "#B8C0CC"), "proc": ("#EEF4FF", "#9DB8F2"), "store": ("#F3EEFF", "#B9A6F0")}
-RCOL = {"High": ("#FDECEC", "#C9302C"), "Medium": ("#FFF6E0", "#B7791F"), "Low": ("#E7F6EC", "#1E7F3E")}
+RCOL = {"High": ("#FDECEC", "#C9302C"), "Medium": ("#FFF6E0", "#9B661A"), "Low": ("#E7F6EC", "#1E7F3E")}
 
 
 def esc(s):
@@ -361,7 +361,8 @@ apply). Not modeled:
 gateway-to-Defender inspection, external detection provider boundaries, OAuth
 exchanges, tool discovery, MCP prompts and resources, downstream APIs and
 stores, package distribution and audit feeds outside the gateway. A gateway
-does not inspect local stdio traffic.
+does not inspect local stdio traffic. GitHub Copilot cloud agent sessions are
+not modeled; see the design's gap-github-cloud-agent.
 The direct Agent 365 bring-your-own (BYO) server route is excluded from this
 private backend. Validate any gateway-fronted version separately.
 Hosted-agent network egress controls are generally available. Transform rules,

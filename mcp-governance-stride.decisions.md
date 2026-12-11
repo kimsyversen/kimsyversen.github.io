@@ -203,5 +203,53 @@ Preserve all threat and element IDs, scenarios and scores. Correct related contr
 
 - Control mapping was settled in one sweep of every design control against every row, instead of one row per round. The bar: link a control when its requirement or quoted documentation acts on the call, response, credential, record or configuration the threat names; name it without a link when the design says it does not cover the case (round 32). Each new link carries a basis clause, and "not stated" where detection is not documented. The fact check lists every change.
 - I6 and E6 link only ctrl-gateway, which enforces tool arguments at the server; no design control validates outbound destinations. D14 drops ctrl-gateway because the direct flood skips the gateway.
-- GitHub Copilot cloud agent sessions are outside the modelled elements; Scope limits says so and links gap-github-cloud-agent.
+- GitHub Copilot cloud agent sessions are outside the modelled elements; Scope limits and the DFD text's Not modeled list say so, and Scope limits links gap-github-cloud-agent (DFD text added in round 34, 2026-12-10).
 - T14 cites V143 for blocking detected evasion techniques and labels Copilot Studio protection preview (V119).
+
+## Statement review, round 34 (2026-12-10)
+
+- The DFD text's Not modeled list names GitHub Copilot cloud agent sessions, matching Scope limits.
+- I3 and T14 keep GA for Defender protection on Agent 365 tool servers and add that the BYO and gateway routes that onboard a company server are labelled preview (V43, V180, V305) while Azure calls the integration GA (V304). A pointer to T5 was rejected: T5 does not cite V43 or V180 and covers a different element.
+- I2 and E2 give endpoint runtime protection's status (GA on Windows announced, V325; support matrix labels Windows preview, V149).
+- I3 labels "not for sensitive data" interpretation by AI; R13 scopes Foundry auditing to after the Purview setup (V212), as R7 does.
+- T2 no longer says V158 prompts "only" for servers from other sources; D4 ties V301's region count to general availability.
+
+## Statement review, round 35 (2026-12-10)
+
+- T14 says an enabled custom rule blocks matching actions (V124), without "only": older Copilot Studio blocking lasts until 23 December 2026 (I3 owns the date).
+- T4 and T7 add the Agent 365 onboarding status, as I3 and T14 do. P6's R row keeps V255 without it: it does not link the Agent 365 path and is about rule administration, not a call to the company server.
+- I2 and E2 say GA on Windows (V325). The round 34 fact check row no longer says V122 gives GA.
+
+## Statement review, round 36 (2026-12-10)
+
+- Light-mode Medium text darkens from #946000 to #8A5A00: on its soft fill (4.35:1) and on a hovered or selected register row (4.28:1) it was below WCAG 1.4.3's 4.5:1; it is now 4.82:1 and 4.75:1. The drawio Medium colour darkens from #B7791F to #9B661A (text on fill 4.53:1, white on solid 4.87:1). Ratios were computed with the WCAG 2.x luminance formula.
+- E7 states Defender real-time protection status and the onboarding status, as T4 and T7 do: it names Defender's rules and its scenario is a call to the company server.
+- T2 cites V19 beside V20 for "only": V20 says where the lists apply, V19 that unmatched servers are blocked. V14 is a separate VS Code policy and is not cited.
+
+## Statement review, round 37 (2026-12-10)
+
+- T14 names content safety's optional user attack check (V342) without saying it runs on response text, which no source states.
+- Filtered-out chips leave the tab order and the accessibility tree (tabindex -1, aria-hidden, no pointer events): any dimming of chip text falls below 4.5:1. Quiet elements stay operable, since opening an element lists all its threats, and fade to 0.7 instead of 0.38 so their text and focus ring keep at least 6:1 and 3:1. Checked in Chromium with Playwright.
+- A selected chip already shows the red focus outline from the `[tabindex]:focus-visible` rule, so no extra focus rule was added.
+
+## Statement review, round 38 (2026-12-10)
+
+- R1 and R6 state Defender discovery's split status: GA on Windows and macOS, preview in WSL (V361, V362). V360 is left out: its macOS preview note is about VS Code extension inventory entries, not MCP configuration discovery. (Corrected 2026-12-10, round 39: V360 is cited. Its note also covers MCP server configuration discovery, and the support matrix marks macOS VS Code extension entries, including GitHub Copilot, as Preview. EE1 uses VS Code, so R1 and R6 now say preview for macOS VS Code extension entries and in WSL.)
+- "Link copied" is also written to a hidden status region, so screen readers announce it (WCAG 4.1.3).
+- Small diagram chips and flow labels keep their size: moving the label chips overlaps F3 and F4 and covers the F5 line. Every threat opens from its register row, and the drawer's element button, now at least 24 px tall, opens the element view (WCAG 2.5.8 equivalent route; whether a two-step route counts is interpretation by AI).
+- While focus is in the diagram above 700 px, the page scroll padding clears the sticky filter bar (WCAG 2.4.11). Closing the drawer returns focus to its trigger only when that is still focusable; otherwise to the pressed filter or the diagram. (Superseded 2026-12-10, round 39: focus already on a usable control outside the drawer stays there; otherwise it returns to the trigger if focusable, then to the pressed filter or the diagram.) All four checked in Chromium with Playwright.
+
+## Statement review, round 39 (2026-12-10)
+
+- T6 names the VS Code agent hook and its preview status (V326); V326 does not cover GitHub Copilot command hooks.
+- I15 states hosted-agent egress status: GA, with Transform rules, secret-backed headers, Azure Policy governance and the Copilot harness for prompt agents in preview (V229 to V231). The 2026-12-08 removal of the preview exceptions had no recorded reason and conflicted with round 2.
+- R1 and R6 cite V360: macOS VS Code extension entries are preview (see the round 38 correction).
+- Closing the drawer leaves focus on a usable control outside the drawer instead of pulling it back to the trigger: at 400 px the drawer covers the page, so Escape was the only way to reveal a covered focused control (WCAG 2.4.11). Clear filters and the element pill's close button move focus to a remaining filter control instead of dropping it to the page body (WCAG 2.4.3). Checked in Chromium with Playwright. The sticky filter bar does not reach the register, so the register needs no scroll padding.
+
+## Statement review, round 40 (2026-12-10)
+
+- I3 and T6 keep "harm categories and blocklists" without the user attack check: no source says that check runs on tool-call arguments (V342 gives no direction), and naming it would not change either row's point. T14 and the design page name it.
+- The round 38 focus note carries a dated superseded mark for the round 39 change.
+- Closing the drawer scrolls back to the control that opened it, so focus is never left off screen after Next or Previous moved the page (WCAG 2.4.7). When that control cannot take focus (a spread-chart dot or a shared link), focus goes to the threat's register button without scrolling: dots are mouse-only, and a long jump on close would disorient.
+- The drawer header wraps at 320 px; ten I and R threats had pushed the close button out of view (WCAG 1.4.10).
+- The diagram's scroll padding also covers the figure caption links, which the sticky filter bar could hide (WCAG 2.4.11). All three checked in Chromium with Playwright.

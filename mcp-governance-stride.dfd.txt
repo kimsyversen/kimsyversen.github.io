@@ -46,7 +46,8 @@ apply). Not modeled:
 gateway-to-Defender inspection, external detection provider boundaries, OAuth
 exchanges, tool discovery, MCP prompts and resources, downstream APIs and
 stores, package distribution and audit feeds outside the gateway. A gateway
-does not inspect local stdio traffic.
+does not inspect local stdio traffic. GitHub Copilot cloud agent sessions are
+not modeled; see the design's gap-github-cloud-agent.
 The direct Agent 365 bring-your-own (BYO) server route is excluded from this
 private backend. Validate any gateway-fronted version separately.
 Hosted-agent network egress controls are generally available. Transform rules,
