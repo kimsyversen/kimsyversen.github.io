@@ -1,0 +1,9 @@
+# Verification of the 11 December 2026 draft update
+
+| Claim checked | Verdict and basis |
+|---|---|
+| OVHcloud initial access | Confirmed. The [root-cause finding](https://github.com/ovh/ovhcloud-cli/security/advisories/GHSA-862f-55f5-vmvw#root-cause) identifies the extension, version, personal device, installation date, and later use of stolen keys. |
+| GitHub and Red Hat | Confirmed. [GitHub’s completed review](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) identifies a second affected device. [Red Hat’s bulletin](https://access.redhat.com/security/vulnerabilities/RHSB-2026-006) dates the use of the compromised account to 29 May. |
+| Solidity wallet theft | Corrected. [Kaspersky’s disk analysis](https://securelist.com/open-source-package-for-cursor-ai-turned-into-a-crypto-heist/116908/) identifies the installed package and payloads. The wallet loss was reported by the developer. |
+| GlassWorm scale | Corrected. [CrowdStrike](https://www.crowdstrike.com/en-us/blog/inside-crowdstrike-takedown-of-a-developer-targeting-botnet/) ties more than 300 poisoned GitHub repositories to credentials stolen in earlier infections. [Koi](https://www.paloaltonetworks.com/blog/security-operations/glassworm-evolution/) separately documents victim records. Neither establishes the initial vector for every affected account. |
+| Additional campaigns | Malicious distribution confirmed by [Datadog](https://securitylabs.datadoghq.com/articles/mut-9332-malicious-solidity-vscode-extensions/), [SlowMist](https://slowmist.medium.com/threat-intelligence-on-chain-backdoor-in-a-malicious-trae-extension-0d913cbf1f56), and [Cursor](https://cursor.com/blog/security-incident-update). [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/) analyzed the Cursor payload. None gives a verified downstream victim count. |
