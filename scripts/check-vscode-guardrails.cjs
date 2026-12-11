@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '../vscode-guardrails.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '../wip/vscode-guardrails.html'), 'utf8');
 const rules = html.match(/<script>\s*\(function\(\)\{([\s\S]+?)var gatesEl=/)[1];
 const { st, evaluate, verdict, Q, ACTS, OPTS } =
   vm.runInNewContext(rules + '\n({ st, evaluate, verdict, Q, ACTS, OPTS })');
