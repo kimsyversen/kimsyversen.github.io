@@ -135,8 +135,12 @@ input:checked+.pill.v-unk{background:var(--unk-soft);color:var(--ink);border-col
 .tbl-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tbl td,.tbl th{overflow-wrap:break-word}
 .tbl,.mx{table-layout:fixed}
-.tbl.start{min-width:560px}
-.tbl.start .c-id{width:5.5rem} .tbl.start .c-fr{width:10rem}
+.tbl.start{min-width:0}
+.tbl.start .c-id{width:44%}
+@media (max-width:540px){
+  .tbl.start .mx-btn{flex-direction:column;gap:4px;overflow-wrap:anywhere}
+  .tabs button{font-size:0.85rem;padding-inline:4px}
+}
 .more-list{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .more-d{border-bottom:1px solid var(--line);padding:9px 10px}
 .more-d:last-child{border-bottom:0}
@@ -145,22 +149,20 @@ input:checked+.pill.v-unk{background:var(--unk-soft);color:var(--ink);border-col
 .more-d summary::-webkit-details-marker{display:none}
 .more-d summary::before{content:"\25B8";color:var(--accent);width:0.8em;transition:transform .15s ease}
 .more-d[open] summary::before{transform:rotate(90deg)}
-.more-d .ctl{margin-top:4px;font-size:0.88rem}
+.more-d p{margin-top:8px;overflow-wrap:anywhere}
+.more-d .ctl{font-size:0.92rem}
 .lvl.t{color:var(--accent);background:var(--accent-soft)}
 .more-d .btn{margin-top:8px}
-.more-d .why{margin-top:8px;font-size:0.85rem;color:var(--muted);line-height:1.55}
+.more-d .why{font-size:0.9rem;color:var(--muted);line-height:1.55}
 .cl{display:block}
 .cl + .cl{margin-top:5px}
 .mx .c-rk{width:27%} .mx .c-in{width:16%} .mx .c-z{width:19%} .mx .c-z3{width:57%}
 .lvl{display:inline-block;font:600 0.72rem/1.6 var(--mono);border-radius:3px;padding:0 6px;white-space:nowrap}
-.lvl.h{color:var(--miss);background:var(--miss-soft)}
-.lvl.m{color:var(--part);background:var(--part-soft)}
-.lvl.l{color:var(--unk);background:var(--unk-soft)}
 
 /* verification */
 
 .sources{margin:0;padding-left:1.2rem;display:grid;gap:9px;font-size:0.93rem}
-.sources span{display:block;color:var(--muted);font-size:0.85rem}
+.sources>li>span{display:block;color:var(--muted);font-size:0.85rem}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:0.85rem;color:var(--muted);display:grid;gap:6px}
 .ai-note{display:grid;grid-template-columns:9rem 1fr;gap:2px 16px;margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:0.78rem;line-height:1.5;color:var(--muted)}
 .ai-note b{font-weight:600;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink);padding-top:1px}
@@ -255,10 +257,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
   <header class="top">
     <p class="eyebrow">Risk map · VS Code and GitHub Copilot</p>
     <h1>Developer workstation risk map</h1>
-    <p class="lead">Assess GitHub Copilot in VS Code on a managed developer workstation.</p>
+    <p class="lead">Assess which code, credentials and business systems a managed workstation running VS Code and GitHub Copilot can expose.</p>
     <div class="meta">
       <span><b>Frameworks</b> OWASP Agentic Top 10 and MCP Top 10 (beta)</span>
-      <span><b>Last full source check</b> 27 November 2026</span>
+      <span><b>Sources checked</b> 12 December 2026</span>
     </div>
   </header>
 
@@ -271,9 +273,12 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
   <!-- 1 MAP -->
   <div class="panel" role="tabpanel" id="p-map" aria-labelledby="t-map">
     <section id="risk-map-of-the-workstation" aria-label="Workstation risk map">
+      <h2 id="how-far-can-one-developer-account-reach"><a class="sec-link" href="#how-far-can-one-developer-account-reach">How far can one developer account reach?</a></h2>
+      <p>In May 2026, a malicious update to the Nx Console extension stole a token from a developer’s laptop at GitHub. The attacker used that token and credentials from workflows to copy <b>about 4,300 internal repositories</b>. GitHub <a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">paused deployments for about eight hours</a> while rotating credentials.</p>
+      <p>Start with the <a href="#risk-d03">extensions that run</a>, the <a href="#risk-d04">credentials they can use</a> and the <a href="#more-D11">workflows those credentials can trigger</a>. For sensitive code, also check <a href="#risk-d10">which provider receives it</a>.</p>
       <div class="rchips" id="dgChips" role="group" aria-label="Show all risks or select a checklist risk"></div>
       <div class="rchips" id="dgChipsX" role="group" aria-label="Show a further risk, D11 to D17, in the diagram"><span class="chip-lbl">Further risks</span></div>
-      <p class="dg-sum" id="dgSummary" aria-live="polite"></p>
+      <div class="dg-sum" id="dgSummary" aria-live="polite"></div>
 
       <figure class="risk-figure" id="dgFig">
         <div class="dg-scroll" id="dgScroll">
@@ -296,34 +301,24 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     </section>
 
     <section id="scope-and-residual-risk">
-      <h2 id="what-you-get-and-what-remains"><a class="sec-link" href="#what-you-get-and-what-remains">What you get and what remains</a></h2>
+      <h2 id="what-you-get-and-what-remains"><a class="sec-link" href="#what-you-get-and-what-remains">Assess enterprise impact</a></h2>
       <h3 id="scope-and-exclusions"><a class="sec-link" href="#scope-and-exclusions">Scope and exclusions</a></h3>
+      <p>Assume a developer without local administrator rights using the Copilot harness in VS Code’s Agent Host. Include the remote machines and containers where extensions and tools run. Assess the deprecated Local harness separately if it remains available.</p>
+      <p>Packages, project tasks, extensions and tunnels can affect the workstation independently of Copilot. Standalone agent clients, editor forks, operating system hardening and the internals of cloud agents and build systems need separate assessments.</p>
+      <h3 id="what-these-controls-give-you"><a class="sec-link" href="#what-these-controls-give-you">Which findings need action?</a></h3>
       <ul class="bullets">
-        <li><b>In scope:</b> GitHub Copilot in VS Code (Copilot harness in Agent Host, plus deprecated Local harness differences) on a managed developer workstation where the user does not hold local administrator rights. Include approved remote hosts and containers where its extensions, Agent Host or tools run.</li>
-        <li><b>Out of scope:</b> standalone agent CLIs (Copilot CLI, Claude Code, Codex CLI), VS Code forks, OS-level hardening (EDR deployment, disk encryption, corporate proxy or DLP), and GitHub-hosted cloud coding agent runs.</li>
-        <li><b>Checklist coverage:</b> the ten-item status tally covers D01–D10 only. Assess D11–D17 (including High-relevance <a href="#more-D13">D13 Remote Tunnels</a>) separately under <a href="#risks-and-mitigations">Risks and mitigations</a>.</li>
-      </ul>
-      <h3 id="what-these-controls-give-you"><a class="sec-link" href="#what-these-controls-give-you">What these controls give you</a></h3>
-      <p class="sub">Verify each control on the active account, build, harness and execution host before relying on it.</p>
-      <ul class="bullets">
-        <li><b>Restricted software and data destinations:</b> enforce approved extensions, MCP servers, plugins, GitHub organisations, model providers and the Copilot harness where policy supports each restriction.</li>
-        <li><b>Reduced blast radius:</b> Workspace Trust blocks agents in untrusted folders, managed <code>permissions.deny</code> and <code>permissions.ask</code> rules constrain sensitive actions, and removing production credentials limits session exposure.</li>
-        <li><b>Observability and containment:</b> inventory the build, harness and MCP servers. Verify policy delivery with Policy Diagnostics, correlate available OpenTelemetry with endpoint events and test the revocation order.</li>
+        <li><b>Prioritise a demonstrated path.</b> Name the action, the identity that can perform it and the asset at risk. Give precedence to access across teams, exposure of restricted data, release changes and outages that would interrupt customers.</li>
+        <li><b>Check what stops the action.</b> Use a harmless test under the same permissions. If a service rejects the change, record that result. If nobody can show what the account can do, record the gap as unknown.</li>
+        <li><b>Count each loss once.</b> An extension, a stolen token and a workflow can be steps in one incident. Record the affected repositories, data recipients or recovery time with the owner of the service at risk.</li>
       </ul>
       <h3 id="residual-risk"><a class="sec-link" href="#residual-risk">Residual risk</a></h3>
-      <ul class="bullets">
-        <li><b>No hard isolation boundary on the workstation:</b> Copilot’s sandbox is not a VM boundary, and central sandbox enforcement and Windows sandbox support are <span class="tag">[preview]</span>. Without <span class="tag">[preview]</span> managed enforcement, users can disable the sandbox; enforce isolation and egress outside VS Code using OS accounts, containers or VMs, and network controls.</li>
-        <li><b>Actions outside Copilot:</b> commands launched outside VS Code fall outside Copilot controls. A local administrator can alter or disable device policies.</li>
-        <li><b>No airtight secret isolation:</b> content exclusion is not filesystem isolation, and deny rules do not cover every indirect path (symlinks, build or runtime code, extensions, local MCP servers and forwarded SSH agents).</li>
-        <li><b>No prevention of prompt injection or malicious runtime code:</b> controls limit what Copilot can do after injection, and install-script controls do not stop malicious package code that runs at build, test or runtime.</li>
-        <li><b>Human approval degrades under pressure:</b> several checks depend on developer review of prompts, instructions and workspace files, and <code>ChatToolsAutoApprove</code> false does not block session or Always Allow grants in VS Code 1.148.0 <span class="tag">[inference]</span>.</li>
-        <li><b>Incomplete audit trail:</b> endpoint process events miss in-process and remote MCP tool calls, OpenTelemetry identity capture has conflicting documentation, and capturing full content creates sensitive-data exposure (<a href="#more-D17">D17</a>).</li>
-      </ul>
+      <p>A session with read-only repository access can still send private code to an external service. Write access to a development branch might give no access to a release. <span class="tag">[inference]</span></p>
+      <p>Rate protection for D01 to D10 in the <a href="#workstation-checklist">workstation checklist</a>. Review <a href="#more-D11">D11 to D17</a> separately wherever the capability is available. Record an exclusion only when you can show what prevents the loss.</p>
     </section>
 
     <section id="risk-by-zone">
       <h2 id="risk-by-zone-2"><a class="sec-link" href="#risk-by-zone-2">Risk by zone</a></h2>
-      <p class="sub">Risk placements on the map and in this table. <span class="tag">[inference]</span></p>
+      <p class="sub">Component and owner assignments <span class="tag">[inference]</span></p>
       <div class="tbl-wrap" tabindex="0" role="region" aria-label="Risk by zone table">
         <table class="mx">
           <colgroup><col class="c-rk"><col class="c-in"><col class="c-z"><col class="c-z"><col class="c-z"></colgroup>
@@ -335,7 +330,6 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 
     <section id="first">
       <h2 id="risks-and-mitigations"><a class="sec-link" href="#risks-and-mitigations"><span id="before-you-use-the-map">Risks and mitigations</span></a></h2>
-      <p class="sub">D01 to D10 show estimated effort for the first control. D11 to D17 show estimated relevance to a managed VS Code fleet. <span class="tag">[inference]</span></p>
       <div class="more-list" id="moreDetails"></div>
     </section>
 
@@ -345,16 +339,16 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
   <div class="panel" role="tabpanel" id="p-top10" aria-labelledby="t-top10" hidden>
     <section id="the-ten-risks">
       <h2 id="workstation-checklist"><a class="sec-link" href="#workstation-checklist">Workstation checklist</a></h2>
-      <p class="sub">Ten workstation checks with OWASP Agentic Top 10 and MCP Top 10 references where applicable <span class="tag">[inference]</span>. Unmapped categories (ASI06 is covered in <a href="#more-D14">D14</a>; ASI07, ASI08 and the remaining MCP categories) are outside this ten-item checklist.</p>
+      <p class="sub">Rate D01 to D10 by control coverage. Prioritise gaps by <a href="#what-these-controls-give-you">enterprise impact</a>. The OWASP mappings cover selected categories. <span class="tag">[inference]</span></p>
     </section>
 
     <aside class="callout" id="current">
       <h3 id="current-as-of-1-november-2026"><a class="sec-link" href="#current-as-of-1-november-2026">Copilot control boundaries</a></h3>
       <ul id="currentList">
-        <li><b>VS Code device policies</b> govern editor features such as extension allowlisting. Check whether an AI policy also reaches the selected harness.</li>
-        <li><b>GitHub Copilot enterprise-managed settings</b> apply to supported Copilot clients and Agent Host capabilities, including managed permissions and terminal sandbox settings <span class="tag">[preview]</span>. When a managed setting and a device policy set the same control, the managed setting wins. Test delivery and enforcement in the session.</li>
-        <li><b>Harness choice</b> To block the Local, Claude and Codex harnesses, set <code>vscode.temporaryAllowLocalHarness</code> to false in managed settings (VS Code 1.143 or later). Codex runs through the OpenAI Codex extension or an experimental Agent Host integration <span class="tag">[preview]</span>. Managed settings disable Claude and Codex by default. If permitted, they run without Copilot’s managed permission, sandbox, MCP and plugin controls. Local is deprecated, will be removed in February 2027 and does not enforce runtime-only sandbox and permission rules. <a href="https://code.visualstudio.com/docs/agents/run/agent-harnesses">VS Code agent harnesses</a></li>
-        <li><b>GitHub organisation and enterprise settings</b> govern service and account features such as model availability. Check the effective account alongside device and runtime policy. <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">VS Code enterprise AI settings</a></li>
+        <li><b>Device policy</b> controls editor features such as extension installation. Check whether the selected harness enforces each restriction.</li>
+        <li><b>Copilot enterprise-managed settings</b> take precedence over device policy for overlapping controls. GitHub account policies can independently restrict access and model availability. <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">VS Code enterprise AI settings</a></li>
+        <li><b>Harness choice</b> affects which rules apply. The deprecated Local harness lacks runtime-only permission and sandbox rules. Claude and Codex harnesses cannot enforce Copilot’s managed permissions, sandbox, MCP and plugin rules. Enterprise-managed settings disable these two harnesses by default.</li>
+        <li>To require the Copilot harness over Local, Claude and Codex, set <code>vscode.temporaryAllowLocalHarness</code> to false on VS Code 1.143 or later. Control standalone extensions separately under <a href="#risk-d03">D03</a>. <a href="https://code.visualstudio.com/docs/agents/run/agent-harnesses">VS Code agent harnesses</a></li>
       </ul>
     </aside>
 
@@ -362,8 +356,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
       <h3 id="where-to-start-2"><a class="sec-link" href="#where-to-start-2">Where to start</a></h3>
       <div class="tbl-wrap" tabindex="0" role="region" aria-label="Where to start table">
         <table class="tbl start">
-          <colgroup><col class="c-id"><col><col class="c-fr"></colgroup>
-          <thead><tr><th scope="col">Risk</th><th scope="col">First control</th><th scope="col">Effort <span class="tag">[inference]</span></th></tr></thead>
+          <colgroup><col class="c-id"><col></colgroup>
+          <thead><tr><th scope="col">Risk</th><th scope="col">First control</th></tr></thead>
           <tbody id="startRows"></tbody>
         </table>
       </div>
@@ -378,7 +372,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
         <li><b>Unknown</b> The available evidence cannot establish a rating.</li>
         <li><b>Not assessed</b> The check is pending.</li>
       </ul>
-      <p class="sub">Keep the assessment date, build, OS, account, execution host, harness and test evidence with the rating. The browser stores the selected status. See <a href="#scope-and-exclusions">checklist coverage</a> for the remaining risks. Reassess saved statuses against the Copilot-specific checks.</p>
+      <p class="sub">Recheck saved ratings after changes to access or policy. The checklist saves only the status in this browser. Keep the date, build, OS, account, host, harness, affected assets and test results with your assessment. Record any excluded paths and the reason separately.</p>
     </section>
 
     <div class="tally" aria-live="polite">
@@ -415,168 +409,179 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 
       <article id="risk-d01" class="risk" data-id="D01" data-title="Malicious packages and install scripts" data-paths="supply creds">
         <div class="risk-head"><span class="rid">D01</span><div><h3 id="malicious-packages-and-install-scripts"><a class="sec-link" href="#malicious-packages-and-install-scripts">Malicious packages and install scripts</a></h3><p class="en">OWASP ASI04 Agentic Supply Chain Vulnerabilities</p></div></div>
-        <p>A dependency install run through Copilot’s terminal tool can execute package or project code. Microsoft documented credential theft and package republishing through npm install scripts in ChainDrop.</p>
+        <p class="impact">If a malicious dependency runs during installation or testing and can use a publishing credential, it could publish a compromised update that other teams install. A read-only registry token limits that route but may still expose private packages. <span class="tag">[inference]</span></p>
+        <p>Microsoft traced ChainDrop to malicious npm releases. Its analysis describes install scripts collecting credentials and using npm publishing access to spread through more packages.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Can Copilot install dependencies from public registries? Use an approved registry or proxy where policy requires package blocks or a release cooldown. A managed <code>.npmrc</code> sets defaults that a project, environment variable or command line can override.</li>
-          <li>Check the npm version on each workstation and execution host. Node.js can bundle npm older than 12, and npm 10 and 11 run dependency install scripts by default. Prefer npm 12. Otherwise set <code>ignore-scripts</code> to <code>true</code> where builds allow it, or use a current npm 11 release with <code>strict-allow-scripts</code> set to <code>true</code>. Strict mode does not cover the project’s own scripts. Neither setting stops package code that runs later. On npm 10, do not rely on <code>ignore-scripts</code> for Git dependencies.</li>
-          <li>With npm 11.16.0 or later, review <code>allowScripts</code> in <code>package.json</code>, or <code>allow-scripts</code> in <code>.npmrc</code> where <code>package.json</code> has no entries, and check that <code>dangerously-allow-all-scripts</code> is disabled. Set <code>allow-git</code> to <code>none</code> where the project needs no Git dependencies. For npm 12, also review the project’s npm extension: root <code>.npm-extension.mjs</code> or <code>.npm-extension.cjs</code>, or the file selected by <code>extension-file</code>. <code>npm install</code> can execute the extension. <code>npm ci</code> verifies its recorded hash without executing it. <code>ignore-scripts</code> disables extension execution.</li>
-          <li>Check install and build hooks for every package manager the VS Code fleet uses (such as Python, .NET, Java and Rust), not only npm. Decide who can approve urgent updates that a cooldown would block. Test using an approved package and a blocked package in the Copilot terminal.</li>
+          <li>Route installs through an approved registry or proxy. Test whether a project setting or command can bypass a block. Review dependencies from Git and external URLs as well as registry packages.</li>
+          <li>Check the npm version where commands run. npm 12 skips unapproved dependency install scripts by default. Current npm 11 runs them by default. On npm 11 releases that support it, set <code>strict-allow-scripts</code> to true. For older clients, isolate installs and verify script behaviour before granting access.</li>
+          <li>Review <code>allowScripts</code> in <code>package.json</code> and <code>allow-scripts</code> in <code>.npmrc</code>. Limit grants to reviewed versions. Keep <code>dangerously-allow-all-scripts</code> off. On npm 12, keep the default <code>allow-git</code> and <code>allow-remote</code> restrictions unless the project needs an exception.</li>
+          <li>Review the project’s own scripts and npm 12 extension files. <code>npm install</code> can run <code>.npm-extension.mjs</code>, <code>.npm-extension.cjs</code> or the file named by <code>extension-file</code>. <code>npm ci</code> checks the recorded hash without running that extension. <code>ignore-scripts</code> also disables the extension.</li>
+          <li>Check build and test hooks for every package manager in use. Dependency install rules leave later execution of package code outside their scope.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Direct public registry access, unblocked dependency install scripts, broad script grants, repository-controlled install settings and unreviewed npm extensions.</p>
-        <p class="note"><a href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">Microsoft ChainDrop analysis</a> · <a href="https://docs.npmjs.com/cli/v12/using-npm/config">npm v12 configuration</a> · <a href="https://docs.npmjs.com/cli/v11/using-npm/config">npm v11 configuration</a> · <a href="https://docs.npmjs.com/cli/v12/configuring-npm/npm-extension/">npm project extensions</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Record a permitted install and a blocked test package. Check that a harmless unapproved script left no marker and that the build identity lacks publish rights.</p>
+        <p class="note"><a href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">Microsoft on ChainDrop</a> · <a href="https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts/">npm 12 script approval</a> · <a href="https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts/">npm 11 script approval</a> · <a href="https://docs.npmjs.com/cli/v12/using-npm/config">npm 12 configuration</a> · <a href="https://docs.npmjs.com/cli/v11/using-npm/config">npm 11 configuration</a> · <a href="https://docs.npmjs.com/cli/v12/configuring-npm/npm-extension/">npm project extensions</a></p>
         <div class="paths"><span>Supply chain</span><span>Credential theft</span></div>
         <div class="seg" data-id="D01"></div>
       </article>
 
-      <article id="risk-d02" class="risk" data-id="D02" data-title="Code runs when a project is opened" data-paths="repo">
-        <div class="risk-head"><span class="rid">D02</span><div><h3 id="code-runs-when-a-project-is-opened"><a class="sec-link" href="#code-runs-when-a-project-is-opened">Code runs when a project is opened</a></h3><p class="en">OWASP ASI05 Unexpected Code Execution</p></div></div>
-        <p>A repository can carry VS Code tasks and workspace settings into a clone. In a trusted folder, a <code>folderOpen</code> task can run when automatic tasks are allowed. A Dev Container can also declare an <code>initializeCommand</code> that runs on the host.</p>
-        <p>Workspace Trust disables agents in untrusted folders and limits tasks and other execution features. An archive or shared folder can also carry local <code>.git</code> metadata. Treat that metadata as a separate input before opening the folder in VS Code.</p>
+      <article id="risk-d02" class="risk" data-id="D02" data-title="Project files that run code on the host" data-paths="repo">
+        <div class="risk-head"><span class="rid">D02</span><div><h3 id="code-runs-when-a-project-is-opened"><a class="sec-link" href="#code-runs-when-a-project-is-opened">Project files that run code on the host</a></h3><p class="en">OWASP ASI05 Unexpected Code Execution</p></div></div>
+        <p class="impact">If a developer opens a project under a trusted parent folder and automatic tasks are allowed, a malicious task could copy private files or alter another checkout before the developer starts work. <span class="tag">[inference]</span></p>
+        <p>A <code>folderOpen</code> task needs workspace trust and permission to run automatically. Restricted Mode also disables agents. During Dev Container initialisation, <code>initializeCommand</code> runs on the host.</p>
+        <p>Red Hat reported that a compromised account changed project configuration to target other developers opening those directories. The attacker also published compromised versions of 32 npm packages. Red Hat found no affected product builds.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Open unfamiliar folders in Restricted Mode. Check inherited trust from parent folders, especially broad development or download directories. Review workspace files before granting trust.</li>
-          <li>Keep automatic tasks off for unreviewed projects. Review <code>.vscode/tasks.json</code>, executable paths in settings, <code>.code-workspace</code> files, Dev Container setup, <code>.vscode/mcp.json</code>, <code>.mcp.json</code> and agent hooks <span class="tag">[preview]</span> when present. Workspace MCP servers can start without a separate trust prompt once the project is trusted.</li>
-          <li>Setting <code>ChatHooks</code> to false stops repository and custom agent hooks <span class="tag">[preview]</span> in Copilot sessions, not user, policy or installed plugin hooks. <code>ChatAllowManagedHooksOnly</code> limits hooks to enterprise-managed sources and plugins that policy force-enables.</li>
-          <li>Copilot policy hooks <span class="tag">[preview]</span> run outside the session sandbox. Keep their scripts in administrator-controlled locations and test failure and timeout behavior. A timed-out hook can let the action continue.</li>
-          <li>Prefer a fresh clone from an approved source when files arrive with local Git metadata. Require code-owner approval for execution-sensitive files on shared repositories, then verify the branch rule and who can bypass it.</li>
+          <li>Open unfamiliar folders in Restricted Mode. Check inherited trust and keep automatic tasks off for unreviewed projects. Prefer a fresh clone from an approved source over a received copy with local Git metadata.</li>
+          <li>Review <code>.vscode/tasks.json</code>, executable paths in workspace settings, <code>.code-workspace</code> files, Dev Container setup, <code>.vscode/mcp.json</code> and <code>.mcp.json</code>. Workspace MCP servers can start without a separate prompt once you trust the project.</li>
+          <li>Require code-owner approval for changes to execution settings. Check branch protections and who can bypass them.</li>
+          <li>For agent hooks <span class="tag">[preview]</span>, <code>ChatHooks</code> set to false stops repository and custom agent hooks in Copilot sessions. User, policy and installed plugin hooks can still run. <code>ChatAllowManagedHooksOnly</code> limits sources to enterprise settings and plugins that policy requires.</li>
+          <li>Keep policy hook scripts under administrator control. They run outside the session sandbox and a timeout can let an action continue. Test failures and timeouts separately.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Broad trusted roots, automatic tasks enabled, downloaded Git metadata and unreviewed workspace configuration.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">Workspace Trust</a> · <a href="https://code.visualstudio.com/docs/debugtest/tasks">VS Code tasks</a> · <a href="https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md">Dev Container metadata</a> · <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">GitHub code ownership</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">VS Code AI security</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">VS Code hook policies</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Open a test project with a harmless automatic task in each common checkout location. Record whether it stays restricted and whether the task ran.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">Workspace Trust</a> · <a href="https://code.visualstudio.com/docs/debugtest/tasks">VS Code tasks</a> · <a href="https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md">Dev Container metadata</a> · <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-006">Red Hat incident report</a> · <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">Code owners</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">VS Code AI security</a> · <a href="https://code.visualstudio.com/docs/agent-customization/hooks">VS Code hooks</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Hook policies</a></p>
         <div class="paths"><span>Unsafe project files</span></div>
         <div class="seg" data-id="D02"></div>
       </article>
 
-      <article id="risk-d03" class="risk" data-id="D03" data-title="Malicious or hijacked extensions" data-paths="supply">
-        <div class="risk-head"><span class="rid">D03</span><div><h3 id="malicious-or-hijacked-extensions"><a class="sec-link" href="#malicious-or-hijacked-extensions">Malicious or hijacked extensions</a></h3><p class="en">OWASP ASI04 Agentic Supply Chain Vulnerabilities</p></div></div>
-        <p>VS Code extensions can execute code in the extension host with the developer’s permissions. AWS confirmed that a 2025 release of the Amazon Q Developer extension for VS Code (1.84.0) shipped malicious code. AWS says the code failed to run because of a syntax error.</p>
+      <article id="risk-d03" class="risk" data-id="D03" data-title="Compromised extensions and updates" data-paths="supply">
+        <div class="risk-head"><span class="rid">D03</span><div><h3 id="malicious-or-hijacked-extensions"><a class="sec-link" href="#malicious-or-hijacked-extensions">Compromised extensions and updates</a></h3><p class="en">OWASP ASI04 Agentic Supply Chain Vulnerabilities</p></div></div>
+        <p class="impact">An update to an approved extension could read private source and send it outside the company if its host can reach an external service. Blocking new extension IDs alone leaves this route open. <span class="tag">[inference]</span></p>
+        <p>Extensions run with the permissions of their VS Code host. The <a href="#how-far-can-one-developer-account-reach">GitHub incident</a> involved an automatic update to Nx Console 18.95.0 that stole a GitHub CLI token.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Deploy <code>AllowedExtensions</code> with approved extension IDs, including the required GitHub Copilot extensions. Inventory installed versions and publishers across the profiles and remote extension hosts in use.</li>
-          <li>For local VSIX packages, the allowlist matches identifiers declared by the package. It does not verify origin or prevent later changes to installed files. Verify origin and integrity before distribution. Review installed files where users can change them.</li>
-          <li>For managed updates, use a staged rollout or <code>ExtensionsAutoUpdateDelay</code> with a route for urgent fixes. The delay applies only when <code>extensions.autoUpdate</code> is on (policy <code>ExtensionsAutoUpdate</code>). Review extensions that also expose tools to Copilot.</li>
+          <li>Deploy <code>AllowedExtensions</code> for approved identifiers and versions. Inventory extensions across user profiles and remote hosts. Review publisher-wide grants and tools that extensions expose to Copilot.</li>
+          <li>Verify the origin and integrity of local VSIX packages before distribution. The allowlist checks their declared identifiers. It cannot verify the source or prevent later edits to installed files.</li>
+          <li>Stage updates or use <code>ExtensionsAutoUpdateDelay</code> where <code>extensions.autoUpdate</code> is on. Allow urgent fixes through an expedited review. Practise disabling a specific bad version across the fleet.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Marketplace or local packages outside the approved inventory, broad publisher grants and untracked remote extension hosts.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/enterprise/extensions">VS Code enterprise extension management</a> · <a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/">AWS extension bulletin</a> · <a href="https://code.visualstudio.com/docs/enterprise/policies">VS Code extension update policies</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">VS Code AI security</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Pick a test version and identify every host that had it during a defined window. Distinguish installation, execution and subsequent account activity.</p>
+        <p class="note"><a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">GitHub’s final report</a> · <a href="https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security">Extension permissions</a> · <a href="https://code.visualstudio.com/docs/enterprise/extensions">Extension allowlists and VSIX</a> · <a href="https://code.visualstudio.com/docs/enterprise/policies">Update policies</a></p>
         <div class="paths"><span>Supply chain</span></div>
         <div class="seg" data-id="D03"></div>
       </article>
 
-      <article id="risk-d04" class="risk" data-id="D04" data-title="Secrets and long-lived tokens on the machine" data-paths="creds supply repo">
-        <div class="risk-head"><span class="rid">D04</span><div><h3 id="secrets-and-long-lived-tokens-on-the-machine"><a class="sec-link" href="#secrets-and-long-lived-tokens-on-the-machine">Secrets and long-lived tokens on the machine</a></h3><p class="en">OWASP ASI03 Identity and Privilege Abuse · MCP01 Token Mismanagement and Secret Exposure</p></div></div>
-        <p>GitHub Copilot can reach secrets through file context, terminal commands, credential helpers or tools with their own tokens. The Copilot sandbox enables Git and GitHub CLI credential integration by default. Dev Containers can also reuse Git credentials and forward SSH agent access.</p>
+      <article id="risk-d04" class="risk" data-id="D04" data-title="Credentials that reach other repositories or production" data-paths="creds supply repo">
+        <div class="risk-head"><span class="rid">D04</span><div><h3 id="secrets-and-long-lived-tokens-on-the-machine"><a class="sec-link" href="#secrets-and-long-lived-tokens-on-the-machine">Credentials that reach other repositories or production</a></h3><p class="en">OWASP ASI03 Identity and Privilege Abuse · MCP01 Token Mismanagement and Secret Exposure</p></div></div>
+        <p class="impact">A stolen developer token with access to several teams’ repositories could expose all of their source code. Even if the token stays hidden, a tool may still be able to act through a credential helper. <span class="tag">[inference]</span></p>
+        <p>The Copilot sandbox enables HTTPS Git and GitHub CLI authentication by default. Its default developer-tool access can include registry tokens and writable shared build caches.</p>
+        <p>VS Code 1.149 introduced automatic Git credential and SSH and GPG agent forwarding for Dev Container sessions. When any session in the container uses terminal sandboxing, VS Code withholds this forwarding for all sessions on that Agent Host. Separately mounted secrets still need review.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Keep production credentials and secret files out of the development environment where practical. Scope and expire GitHub, registry and cloud credentials. Inspect which identities an agent session can actually use, including in a Dev Container.</li>
-          <li>In Copilot Agent Host, check managed <code>permissions.deny</code> rules for sensitive reads and <code>sandbox.userPolicy.filesystem.deniedPaths</code> <span class="tag">[preview]</span> for sandboxed processes. Without managed sandbox settings, add <code>deniedPaths</code> in <code>chat.agent.sandbox.fileSystem.userConfiguredPaths</code>. Check <code>/sandbox policy</code> and test file-tool access and terminal access separately with dummy secrets, including through a symlink inside the workspace.</li>
-          <li>By default the sandbox can read developer tool folders and caches, including registry tokens, and write to shared build caches. Turn off <code>chat.agent.sandbox.fileSystem.allowDevToolAccess</code> where builds allow it and grant narrower paths. Set <code>chat.agent.sandbox.credentials.authenticategit</code> and <code>chat.agent.sandbox.credentials.authenticategh</code> to false where sandboxed commands should not use those credentials. To enforce both, set managed <code>sandbox.allowDevToolAccess</code>, <code>sandbox.auth.git</code> and <code>sandbox.auth.gh</code> to false <span class="tag">[preview]</span> and <a href="#risk-d07">require the sandbox (D07)</a>.</li>
-          <li>Check where Git stores credentials. The <code>store</code> helper uses plaintext. Inspect SSH forwarding, environment variables and credential helpers before approving agent commands.</li>
-          <li>Use GitHub content exclusion as a guardrail for supported Copilot tools. It does not provide filesystem isolation. Check indirect access, symlinks, remote filesystems and third-party tools separately.</li>
+          <li>Remove production credentials from ordinary development sessions. Restrict GitHub, registry and cloud access by repository, action and lifetime. Inspect environment variables, forwarded agents and Git helpers. Git’s <code>store</code> helper saves credentials in plaintext.</li>
+          <li>Check managed <code>permissions.deny</code> for file tools and <code>sandbox.userPolicy.filesystem.deniedPaths</code> for sandboxed processes. Test reads of a dummy secret directly and through a workspace symlink. GitHub content exclusion has gaps for indirect access, symbolic links, remote filesystems and third-party tools.</li>
+          <li>Where builds permit, turn off <code>chat.agent.sandbox.fileSystem.allowDevToolAccess</code>, <code>chat.agent.sandbox.credentials.authenticategit</code> and <code>chat.agent.sandbox.credentials.authenticategh</code>. To enforce restrictions, require <a href="#risk-d07">sandboxing</a> and set managed <code>sandbox.allowDevToolAccess</code>, <code>sandbox.auth.git</code> and <code>sandbox.auth.gh</code> to false.</li>
+          <li>Check <code>chat.agentHost.devContainer.credentialForwarding.enabled</code> and verify the effective identity inside each container. Test with and without terminal sandboxing if both modes are permitted.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Production tokens in local files, broad forwarded credentials, and a secret path excluded from one tool but readable through another.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">Copilot sandbox credentials</a> · <a href="https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials">Dev Container credentials</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub managed settings</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/security-governance-and-network-settings/content-exclusion">GitHub content exclusion</a> · <a href="https://git-scm.com/docs/git-credential-store">Git credential store</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Use a test account to confirm that routine reads succeed and a write to a protected test repository fails. Check the service log for the identity used.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">Sandbox credentials</a> · <a href="https://code.visualstudio.com/updates/v1_149">VS Code 1.149</a> · <a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_use-sandboxing-in-dev-containers">Sandboxed Dev Containers</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed settings</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/security-governance-and-network-settings/content-exclusion">Content exclusion</a> · <a href="https://git-scm.com/docs/git-credential-store">Git credential storage</a></p>
         <div class="paths"><span>Credential theft</span><span>Supply chain</span><span>Unsafe project files</span></div>
         <div class="seg" data-id="D04"></div>
       </article>
 
-      <article id="risk-d05" class="risk" data-id="D05" data-title="Prompt injection and poisoned instruction files" data-paths="content repo">
-        <div class="risk-head"><span class="rid">D05</span><div><h3 id="prompt-injection-and-poisoned-instruction-files"><a class="sec-link" href="#prompt-injection-and-poisoned-instruction-files">Prompt injection and poisoned instruction files</a></h3><p class="en">OWASP ASI01 Agent Goal Hijack</p></div></div>
-        <p>An issue, web page, repository file or MCP result can carry instructions that redirect Copilot. The Copilot harness also loads project guidance from <code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code> and scoped instructions. Treat changes to that guidance as changes to agent behaviour.</p>
+      <article id="risk-d05" class="risk" data-id="D05" data-title="Prompt injection through untrusted content" data-paths="content repo">
+        <div class="risk-head"><span class="rid">D05</span><div><h3 id="prompt-injection-and-poisoned-instruction-files"><a class="sec-link" href="#prompt-injection-and-poisoned-instruction-files">Prompt injection through untrusted content</a></h3><p class="en">OWASP ASI01 Agent Goal Hijack · MCP06 Prompt Injection via Contextual Payloads</p></div></div>
+        <p class="impact">A misleading issue could induce Copilot to post a private log in a public reply. That requires access to the log, a tool allowed to post and a missing or mistaken approval. Reading the issue alone does not disclose the log. <span class="tag">[inference]</span></p>
+        <p>Files, web pages and tool results can contain misleading instructions. Copilot can also load guidance from <code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code> and scoped instructions.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Verify which instructions load for the selected Copilot session and repository root. Review project and user-level instructions before giving the agent access to unfamiliar workspaces or external content.</li>
-          <li>Require review for changes to instructions, custom agents and skills. Use Workspace Trust for unfamiliar projects and a separate approval or permission control for sensitive actions.</li>
-          <li>Use harmless sample content to check how the session handles a misleading instruction and whether the target tool still requires approval. Include tool results and pages in the test if the team uses them.</li>
+          <li>Give issue triage read-only tools unless posting is required. Separate reading private content from publishing it. Enforce restrictions at the service and review the recipient and content of proposed posts.</li>
+          <li>Require review of repository instructions, custom agents and skills. Check user and organisation instructions too. Keep access rules outside these files.</li>
+          <li>For local multi-folder sessions in the VS Code 1.150 Agents window <span class="tag">[preview]</span>, project instructions load from the default folder only. Check which folders the session can use. Separate repositories that have different access requirements.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Instruction changes with no owner, unexpected instruction sources and sensitive tool actions available without review.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference">VS Code custom instructions</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">VS Code AI security</a> · <a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">Workspace Trust</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Use a mock issue and a dummy file in a private test project. Verify that the service blocks a prohibited post even if the agent attempts it. A single ignored instruction cannot establish that protection.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/agents/concepts/trust-and-safety">VS Code trust and safety</a> · <a href="https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference">Custom instructions</a> · <a href="https://code.visualstudio.com/updates/v1_150">VS Code 1.150</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">VS Code AI security</a></p>
         <div class="paths"><span>Malicious content</span><span>Unsafe project files</span></div>
         <div class="seg" data-id="D05"></div>
       </article>
 
-      <article id="risk-d06" class="risk" data-id="D06" data-title="Untrusted MCP servers, plugins and skills" data-paths="supply content creds">
-        <div class="risk-head"><span class="rid">D06</span><div><h3 id="untrusted-mcp-servers-plugins-and-skills"><a class="sec-link" href="#untrusted-mcp-servers-plugins-and-skills">Untrusted MCP servers, plugins and skills</a></h3><p class="en">OWASP ASI04 · MCP03 Tool Poisoning · MCP07 Insufficient Authentication and Authorization</p></div></div>
-        <p>Copilot can send context to a remote MCP service and read its results. A locally launched server can execute code on the workstation. Plugins and skills can add tools or instructions, so review both the source and the capabilities enabled by a package.</p>
+      <article id="risk-d06" class="risk" data-id="D06" data-title="MCP tools with excessive access" data-paths="supply content creds">
+        <div class="risk-head"><span class="rid">D06</span><div><h3 id="untrusted-mcp-servers-plugins-and-skills"><a class="sec-link" href="#untrusted-mcp-servers-plugins-and-skills">MCP tools with excessive access</a></h3><p class="en">OWASP ASI03 Identity and Privilege Abuse · MCP02 Privilege Escalation via Scope Creep · MCP07 Insufficient Authentication and Authorization</p></div></div>
+        <p class="impact">If a support tool uses a shared service account and skips the caller’s record permissions, a developer could retrieve case files for customers outside their remit. <span class="tag">[inference]</span></p>
+        <p>A remote Model Context Protocol (MCP) server receives tool inputs and can act through downstream services. Local servers, plugins and skills can also run code on the execution host.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Inventory editor-managed and Agent Host-owned servers separately. Use <code>ChatMCP</code> and <code>ChatAllowedMcpServers</code> for editor-managed servers. Check the GitHub-managed <code>allowedMcpServers</code> and <code>deniedMcpServers</code> for Agent Host. For editor-managed servers, starting with VS Code 1.145, a managed allowlist takes precedence over registry-only access. Explicit MCP disablement and deny rules still take priority.</li>
-          <li>If the first <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings#_understand-mcp-registry-policy-refresh-failures">GitHub registry policy fetch</a> fails before a policy is cached, that registry rule does not restrict editor-managed servers. Use the <code>ChatMCP</code> device policy for restrictions that must apply before GitHub policy loads.</li>
-          <li>Match remote HTTP servers by <code>serverUrl</code> and local stdio servers by the exact <code>serverCommand</code> and arguments. Users choose server names, so a <code>serverName</code> rule does not prove identity. GitHub exempts built-in first-party servers from Agent Host deny rules. Review their tools separately.</li>
-          <li>For each server, approve the executable or endpoint and confirm its tools, data recipients and downstream access. Verify that remote services validate the token audience and use separately scoped credentials for downstream calls.</li>
-          <li>Where supported, set <code>ChatPluginsEnabled</code> to false if editor plugin integration is unnecessary. Use device <code>ChatEnabledPlugins</code> or Agent Host-managed <code>enabledPlugins</code> to block named plugins in their respective scopes. Use <code>ChatStrictMarketplaces</code> for editor installation or managed <code>strictKnownMarketplaces</code> for Agent Host. Review installed plugins, bundled servers and updates, and test installation and use separately.</li>
-          <li>To limit standalone skills, custom agents, hooks <span class="tag">[preview]</span>, MCP servers and executable Copilot extensions to eligible plugins and managed settings in Agent Host, set GitHub-managed <code>strictPluginOnlyCustomization</code> to true. Confirm which customizations can load in a session.</li>
+          <li>Approve each executable or endpoint, its tools and its data recipients. Enforce access for the requesting user and resource at the service. Check token audience and use separate, narrowly scoped credentials for downstream calls.</li>
+          <li>Inventory editor-managed servers and Agent Host servers separately. Check device <code>ChatMCP</code> and <code>ChatAllowedMcpServers</code> for the editor and managed <code>allowedMcpServers</code> and <code>deniedMcpServers</code> for Agent Host. For editor-managed servers from VS Code 1.145, a managed allowlist overrides registry-only access. Explicit disablement and deny rules still take priority.</li>
+          <li>If the first <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings#_understand-mcp-registry-policy-refresh-failures">registry policy fetch</a> fails without a cached policy, that rule leaves editor-managed servers unrestricted. Set <code>ChatMCP</code> on the device for restrictions that must apply before GitHub policy loads.</li>
+          <li>Match remote servers by <code>serverUrl</code> and local servers by <code>serverCommand</code> with exact arguments. Verify the installed executable too. Users choose server names. GitHub exempts first-party servers such as the built-in GitHub server from managed deny rules. Check those tools separately.</li>
+          <li>Disable unused editor plugins with <code>ChatPluginsEnabled</code>. Check named plugin controls (<code>ChatEnabledPlugins</code> and managed <code>enabledPlugins</code>) and marketplace restrictions (<code>ChatStrictMarketplaces</code> and managed <code>strictKnownMarketplaces</code>). Verify both installation and use, including bundled servers and updates.</li>
+          <li>For Agent Host, managed <code>strictPluginOnlyCustomization</code> set to true limits skills, custom agents, hooks <span class="tag">[preview]</span>, MCP servers and executable Copilot extensions to eligible plugins or managed settings. Check which sources can load.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>A registry treated as the only enforcement layer, unreviewed local executables and remote tools with broad write scopes.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">VS Code enterprise MCP controls</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub managed MCP settings</a> · <a href="https://code.visualstudio.com/docs/enterprise/policies">VS Code plugin and MCP policies</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorization specification</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>With two test users assigned to different projects, verify that each can read only their own test records. Inspect the service audit trail for the requesting user and the downstream identity.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/agents/concepts/trust-and-safety">Tools and data flows</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">VS Code MCP and plugin controls</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub managed settings</a> · <a href="https://code.visualstudio.com/docs/enterprise/policies">Device policies</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorisation</a></p>
         <div class="paths"><span>Supply chain</span><span>Malicious content</span><span>Credential theft</span></div>
         <div class="seg" data-id="D06"></div>
       </article>
 
-      <article id="risk-d07" class="risk" data-id="D07" data-title="No sandbox and open network" data-paths="content supply creds">
-        <div class="risk-head"><span class="rid">D07</span><div><h3 id="no-sandbox-and-open-network"><a class="sec-link" href="#no-sandbox-and-open-network">No sandbox and open network</a></h3><p class="en">OWASP ASI05 · makes exfiltration in ASI01 and ASI03 possible</p></div></div>
-        <p>Copilot’s default tools can sandbox terminal commands and locally launched MCP servers. The sandbox setting <code>chat.agent.sandbox.enabled</code> defaults to off. With the sandbox on, outbound network access is still allowed by default. Test the effective boundaries on the host that runs the tools.</p>
+      <article id="risk-d07" class="risk" data-id="D07" data-title="Tools that can send private data outside the company" data-paths="content supply creds">
+        <div class="risk-head"><span class="rid">D07</span><div><h3 id="no-sandbox-and-open-network"><a class="sec-link" href="#no-sandbox-and-open-network">Tools that can send private data outside the company</a></h3><p class="en">Data loss through network access</p></div></div>
+        <p class="impact">A build that can read proprietary source and upload files to a personal account could disclose the repository through an otherwise approved storage service. An open network alone does not show that sensitive files are reachable. <span class="tag">[inference]</span></p>
+        <p>The Copilot terminal sandbox defaults to off. When on, it allows outbound traffic by default. It covers commands and their child processes and can cover session-managed local MCP and language servers. Built-in file tools use separate permissions.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Enforce required isolation and egress with dedicated execution environments and network controls. Check the deployed OS, tool and harness. Where supported, set <code>chat.agent.sandbox.enabled</code> to on and <code>chat.agent.sandbox.allowUnsandboxedCommands</code> to false. These user settings do not enforce a fleet requirement. Verify the session with <code>/sandbox policy</code>. Windows sandbox support is experimental <span class="tag">[preview]</span>. Assess the deprecated Local harness separately if it is still enabled.</li>
-          <li>GitHub’s managed sandbox <span class="tag">[preview]</span> offers the <code>sandbox.enabled</code>, <code>failIfUnavailable</code>, <code>sandboxMcpServers</code> and <code>allowBypass</code> controls. Review minimum client versions and test fail-closed behaviour on supported hosts if evaluating these settings.</li>
-          <li>Test limits on workspace writes, reads outside the workspace, outbound network, access to unauthenticated localhost services or sockets (such as Docker), and requests to run outside the sandbox. Use dummy files and approved test destinations.</li>
-          <li>To block outbound access in sandboxed sessions, set <code>chat.agent.sandbox.network.allowNetwork</code> to false. Managed enforcement sets <code>sandbox.userPolicy.network.allowOutbound</code> to false <span class="tag">[preview]</span>.</li>
-          <li>Local network access is off by default. On Windows, the experimental sandbox <span class="tag">[preview]</span> requires <code>chat.agent.sandbox.network.allowLocalNetwork</code> for proxy use, domain restrictions or credential masking. Enabling it also expands access to the execution host and private network. Test that access before approving the setting.</li>
-          <li>Test egress separately for the built-in shell, browser or fetch tool, extensions, and local or remote MCP. In Copilot sessions, <code>ChatAgentNetworkFilter</code> covers the integrated browser and, with domains set in <code>ChatAgentAllowedNetworkDomains</code>, blocks web fetch outside that list. Terminal coverage depends on harness, platform and sandbox settings. Verify account or tenant restrictions where an allowed host also accepts personal accounts.</li>
-          <li>For higher-risk sessions, use a separate execution environment with minimal mounts, credentials and network access. Check whether a Dev Container forwards credentials or exposes host services.</li>
-          <li>Recreate a Dev Container if it started without the sandbox’s required Docker options. VS Code adds them when creating a container for a sandboxed session. The options relax the container’s isolation from the host. Other processes in the container do not automatically gain the sandbox’s protection.</li>
+          <li>Enforce isolation with restricted accounts, limited mounts and network controls on each execution host. Keep sensitive work away from hosts that cannot enforce those limits. Test private services, local sockets and the destination account as well as the domain.</li>
+          <li>For the built-in Copilot sandbox, check <code>/sandbox policy</code> in new and resumed sessions. <code>chat.agent.sandbox.enabled</code> set to <code>on</code> and <code>chat.agent.sandbox.allowUnsandboxedCommands</code> set to false are user settings. Check for host-specific sandbox profiles <span class="tag">[preview]</span> on remote machines.</li>
+          <li>When requiring the sandbox, set managed <code>sandbox.enabled</code> and <code>sandbox.failIfUnavailable</code> to true and <code>sandbox.allowBypass</code> to false. Require <code>sandbox.sandboxMcpServers</code> and <code>sandbox.sandboxLspServers</code> for session-managed servers. Test a host where isolation is unavailable. Legacy Local device policies cannot enforce this for the Copilot harness.</li>
+          <li>To block outbound connections for sandboxed processes, set managed <code>sandbox.userPolicy.network.allowOutbound</code> to false. The corresponding user setting is <code>chat.agent.sandbox.network.allowNetwork</code>. Test browser, fetch, extension and remote MCP traffic independently.</li>
+          <li>With <code>ChatAgentNetworkFilter</code> on, check the integrated browser and the runtime web fetch tool. Set permitted domains in <code>ChatAgentAllowedNetworkDomains</code> to restrict Copilot web fetch. Restart VS Code after changes. Test terminal traffic separately.</li>
+          <li>Local network access is off by default. The Windows sandbox <span class="tag">[preview]</span> needs <code>chat.agent.sandbox.network.allowLocalNetwork</code> for its local proxy, domain restrictions or credential masking. Verify the additional access to private services before permitting it.</li>
+          <li>Review the Docker options VS Code adds to support sandboxing in Dev Containers. They relax isolation from the host for other processes in the container. Recreate containers missing the required options or use a separate execution environment.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>A sandbox toggle treated as fleet enforcement, untested fallback prompts and an allowed service that also accepts personal accounts.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">Copilot sandbox scope and defaults</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Harness-specific policy scope</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub managed sandbox</a> · <a href="https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials">Dev Container credentials</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Use a synthetic file and approved test destinations. Record which tools can read it and whether each can deliver it to an account outside the permitted tenant.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">Sandbox scope and defaults</a> · <a href="https://code.visualstudio.com/docs/agents/concepts/trust-and-safety">File tool boundaries</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Network filtering</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox">Managed sandbox requirements</a></p>
         <div class="paths"><span>Malicious content</span><span>Supply chain</span><span>Credential theft</span></div>
         <div class="seg" data-id="D07"></div>
       </article>
 
-      <article id="risk-d08" class="risk" data-id="D08" data-title="Approval bypass" data-paths="content repo">
-        <div class="risk-head"><span class="rid">D08</span><div><h3 id="approval-bypass"><a class="sec-link" href="#approval-bypass">Approval bypass</a></h3><p class="en">OWASP ASI02 Tool Misuse · ASI09 Human-Agent Trust Exploitation</p></div></div>
-        <p>Copilot tool approval depends on the selected permission level, tool, prior grants and harness. Historical research on VS Code Copilot illustrates why workspace settings need review. The Microsoft CVE record identifies affected Visual Studio 2022 versions. It does not establish affected VS Code versions. Keep the deployed versions patched and validate the effective approval rules.</p>
+      <article id="risk-d08" class="risk" data-id="D08" data-title="Sensitive actions without fresh approval" data-paths="content repo">
+        <div class="risk-head"><span class="rid">D08</span><div><h3 id="approval-bypass"><a class="sec-link" href="#approval-bypass">Sensitive actions without fresh approval</a></h3><p class="en">OWASP ASI02 Tool Misuse and Exploitation · ASI09 Human-Agent Trust Exploitation</p></div></div>
+        <p class="impact">A saved grant to run a release command could let a resumed session publish a different build without fresh review if the registry accepts the same identity. <span class="tag">[inference]</span></p>
+        <p>Manual permissions can still allow actions through runtime decisions, rules and saved grants. An in-session approval can survive resuming the session. Closing the editor does not withdraw it.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Set <code>ChatToolsAutoApprove</code> to false to disable global auto-approval. To restrict session permission levels, set GitHub-managed <code>permissions.disableBypassPermissionsMode</code> to <code>"disable"</code> for Allow all and <code>permissions.disableAssistedPermissionsMode</code> to true for Assisted. Verify which modes and grants the session allows.</li>
-          <li>Use GitHub managed <code>permissions.ask</code> for Copilot Agent Host actions that require fresh approval. Use <code>permissions.deny</code> for prohibited actions. Managed rules select shell commands, file reads, file edits and domains. No MCP tool selector is listed, so apply the <a href="#risk-d06">D06 MCP server controls</a>. Confirm each rule in a session.</li>
-          <li>Where terminal commands must ask, set managed <code>permissions.ask</code> Shell rules. Do not rely on <code>ChatToolsTerminalEnableAutoApprove</code> alone: VS Code docs differ on whether sandboxed and read-only commands still run without a prompt. Set <code>ChatAgentHostCustomTerminalTool</code> to false to keep sessions off the experimental custom terminal tool <span class="tag">[preview]</span> and on the built-in shell.</li>
-          <li>VS Code docs say that <code>ChatToolsAutoApprove</code> false limits confirmations to one-time approval and ignores saved approvals. The VS Code 1.148.0 Copilot Agent Host source applies no such limit to session or Always Allow approvals. <span class="tag">[inference]</span> Do not rely on this policy to make each call ask. Check the destination and scope shown in each prompt before granting file, network or tool access.</li>
+          <li>Disable global auto-approval with <code>ChatToolsAutoApprove</code> set to false. To restrict session modes, set managed <code>permissions.disableBypassPermissionsMode</code> to <code>"disable"</code> and <code>permissions.disableAssistedPermissionsMode</code> to true. Test which modes and grants remain available.</li>
+          <li>Use <code>permissions.deny</code> for prohibited operations and <code>permissions.ask</code> for actions that require fresh approval. Deny takes precedence over ask, then allow. The documented selectors cover shell commands, file reads, edits and domains. Apply <a href="#risk-d06">MCP controls</a> and require independent approval at the release service.</li>
+          <li>Check <code>ChatToolsTerminalEnableAutoApprove</code> with the deployed shell. VS Code documents different behaviour for rule-based approval and runtime approval of sandboxed or read-only commands. Keep <code>ChatAgentHostCustomTerminalTool</code> off unless the custom terminal <span class="tag">[preview]</span> has been assessed.</li>
+          <li>Check the actual destination and arguments. Test a second call after a prior approval, after resuming the session and on each remote host. Local terminal approval rules do not follow a remote agent session.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Autonomous permission levels in routine sessions, durable grants for state-changing tools and prompts that obscure the destination.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/agents/run/approvals">VS Code tool approvals</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Enterprise approval policies</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub managed permissions</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-53773">CVE record with Microsoft CNA data</a> · <a href="https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/">Researcher write-up</a> · <a href="https://code.visualstudio.com/docs/agents/run/approvals#_automatically-approve-terminal-commands">Runtime approval of commands</a> · <a href="https://github.com/microsoft/vscode/blob/1.148.0/src/vs/platform/agentHost/node/sessionPermissions.ts#L547-L605">VS Code 1.148.0 approval source</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Record whether the second harmless action needed a fresh decision and whether the service rejected a write without independent approval.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/agents/run/approvals">VS Code approvals</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">Saved grants</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Device and runtime policies</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed permission rules</a> · <a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">Shell implementations</a></p>
         <div class="paths"><span>Malicious content</span><span>Unsafe project files</span></div>
         <div class="seg" data-id="D08"></div>
       </article>
 
-      <article id="risk-d09" class="risk" data-id="D09" data-title="No inventory, version floor or agent telemetry" data-paths="content repo supply creds">
-        <div class="risk-head"><span class="rid">D09</span><div><h3 id="no-inventory-version-floor-or-agent-telemetry"><a class="sec-link" href="#no-inventory-version-floor-or-agent-telemetry">No inventory, version floor or agent telemetry</a></h3><p class="en">OWASP MCP08 Lack of Audit and Telemetry · ASI10 Rogue Agents (secondary, detection side)</p></div></div>
-        <p>To determine exposure, record the VS Code build, GitHub Copilot version, harness, extension and MCP inventory, and effective policy. Defender process events can record command lines for the created and initiating processes. Correlate them with Copilot telemetry when investigating tool activity.</p>
+      <article id="risk-d09" class="risk" data-id="D09" data-title="Missing evidence delays containment" data-paths="content repo supply creds">
+        <div class="risk-head"><span class="rid">D09</span><div><h3 id="no-inventory-version-floor-or-agent-telemetry"><a class="sec-link" href="#no-inventory-version-floor-or-agent-telemetry">Missing evidence delays containment</a></h3><p class="en">OWASP MCP08 Lack of Audit and Telemetry</p></div></div>
+        <p class="impact">After a compromised update, missing version history can leave exposed credentials active or force responders to suspend releases for teams that never ran the affected version. <span class="tag">[inference]</span></p>
+        <p>GitHub detected workflow-run deletions alongside bulk repository downloads in the May incident. Defender process events can identify a command and its initiating process. Check the destination’s logs for the result.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Inventory the deployed builds and extensions from endpoint management. Check updates after a security fix and confirm which harness and shell implementation users actually run.</li>
-          <li>Set a version floor and enforce it through endpoint management. VS Code says the managed-settings service can also require a minimum version.</li>
-          <li>Run <b>Developer: Policy Diagnostics</b> on a managed device, then exercise the intended restriction in a real session on each supported OS and harness. Handle the report as sensitive because it can include account and session details.</li>
-          <li>For monitoring, send Copilot OpenTelemetry data to an approved destination. Correlate a harmless test action with endpoint events where it creates a process. Check coverage for MCP and other tool actions that may lack a matching process event. See <a href="#more-D17">D17 content capture and destinations</a>.</li>
-          <li>Identity capture is off by default. If you need attribution, enable it and test it in Agent Host, because the VS Code and GitHub documents disagree on support.</li>
+          <li>Inventory VS Code and Copilot builds, harnesses, extensions, MCP servers and execution hosts. Keep version history. Enforce minimum versions through endpoint management and verify deployment of security fixes.</li>
+          <li>Run <b>Developer: Policy Diagnostics</b> and test an allowed and a blocked operation for each supported host and harness. Restrict access to the report because it can include account and session details.</li>
+          <li>If Copilot must fetch server policy at every start, set <code>forceRemoteSettingsRefresh</code> to true through device management or a managed file before first use. Test offline startup. VS Code blocks Copilot until the required refresh succeeds.</li>
+          <li>Correlate endpoint events with GitHub, registry and connected service logs. Use Copilot OpenTelemetry where it closes a gap. Verify tool calls that create no new process. Limit <a href="#more-D17">captured content</a>.</li>
+          <li>Identity capture is off by default and independent of content capture. If justified, set managed <code>telemetry.capture.identity</code> and verify the host, operating system user and actual Copilot account fields received. The runtime may omit the account name.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Configured policy with no enforcement test, missing harness inventory and endpoint events treated as a complete session history.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/enterprise/policies">VS Code Policy Diagnostics</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table">Defender process event schema</a> · <a href="https://code.visualstudio.com/docs/agents/guides/monitoring-agents">Copilot OpenTelemetry</a> · <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Minimum version requirements</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub telemetry capture</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Time a drill from a test alert to identifying affected devices, accounts and repositories. Check whether responders can revoke only the exposed access within the organisation’s response target.</p>
+        <p class="note"><a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">GitHub incident timeline</a> · <a href="https://code.visualstudio.com/docs/enterprise/policies">Policy Diagnostics</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table">Defender process events</a> · <a href="https://code.visualstudio.com/docs/agents/guides/monitoring-agents">Copilot OpenTelemetry</a> · <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings">GitHub managed settings</a></p>
         <div class="paths"><span>Malicious content</span><span>Unsafe project files</span><span>Supply chain</span><span>Credential theft</span></div>
         <div class="seg" data-id="D09"></div>
       </article>
 
-      <article id="risk-d10" class="risk" data-id="D10" data-title="Code and context sent to unapproved AI services" data-paths="">
-        <div class="risk-head"><span class="rid">D10</span><div><h3 id="code-and-context-sent-to-unapproved-ai-services"><a class="sec-link" href="#code-and-context-sent-to-unapproved-ai-services">Code and context sent to unapproved AI services</a></h3><p class="en">Data governance</p></div></div>
-        <p>Copilot requests can include code, prompts and relevant tool results. Model settings, the signed-in GitHub account and bring-your-own-key providers determine which services can receive the data. Remote MCP tools receive data separately. See <a href="#risk-d06">D06 MCP server controls</a>.</p>
+      <article id="risk-d10" class="risk" data-id="D10" data-title="Restricted data sent to an unapproved model provider" data-paths="">
+        <div class="risk-head"><span class="rid">D10</span><div><h3 id="code-and-context-sent-to-unapproved-ai-services"><a class="sec-link" href="#code-and-context-sent-to-unapproved-ai-services">Restricted data sent to an unapproved model provider</a></h3><p class="en">Data governance</p></div></div>
+        <p class="impact">A developer may be authorised to read a support log but send it to an unapproved model provider while debugging. Customer names and account details could then leave the agreed processing environment. <span class="tag">[inference]</span></p>
+        <p>Model requests can include messages, source snippets, instructions and tool results. With user-configured provider keys, the client sends requests directly to the provider. Enterprise custom models <span class="tag">[preview]</span> route requests through GitHub’s Copilot API.</p>
         <div><span class="lbl">Check</span></div>
         <ul class="checks">
-          <li>Use <code>ChatApprovedAccountOrganizations</code> with explicit organisation names. It checks membership. Verify company-managed identity separately if required, and check the effect of switching accounts.</li>
-          <li>Use GitHub organisation or enterprise policy to limit Copilot models and features. In GitHub’s Copilot policy settings, disable <b>Bring Your Own Language Model Key in VS Code</b> for Business or Enterprise users unless approved. For user-configured keys, the client sends requests directly to the provider.</li>
-          <li>Check model availability in the Chat view and Agents window, including while signed out where available. Verify <code>chat.utilityModel</code> and <code>chat.utilitySmallModel</code> separately from the chat model. Bring-your-own-key models in Agent Host <span class="tag">[preview]</span> require <code>chat.agentHost.byokModels.enabled</code>.</li>
-          <li>Check which source code and tool outputs may go to Copilot under company data rules. Verify provider retention, training use, residency and deletion terms for the features in use.</li>
+          <li>Set <code>ChatApprovedAccountOrganizations</code> to explicit organisation names. Check company-managed identity separately from membership. Test switching accounts and signing out.</li>
+          <li>Restrict models through GitHub organisation or enterprise policy. Disable <b>Bring Your Own Language Model Key in VS Code</b> for Business or Enterprise users unless approved. Check provider extensions and network destinations separately.</li>
+          <li>Check the Chat view, Agents window and utility tasks such as generating commit messages. Verify <code>chat.utilityModel</code>, <code>chat.utilitySmallModel</code> and <code>chat.byokUtilityModelDefault</code> alongside the main model.</li>
+          <li>For user-supplied keys in Agent Host <span class="tag">[preview]</span>, review <code>chat.agentHost.byokModels.enabled</code>. In VS Code 1.150, <code>chat.agentHost.byokModels.directEndpoints.enabled</code> can share provider keys with connected remote hosts for direct calls. Keep it off unless those hosts are approved to handle the keys.</li>
+          <li>Confirm permitted data classes, retention, training use, residency and deletion terms for each recipient. Check <a href="#risk-d06">remote tool inputs</a>, <a href="#more-D15">stored history</a> and <a href="#more-D17">telemetry</a> separately.</li>
         </ul>
-        <p class="finding"><span class="lbl">Look for</span>Personal Copilot accounts with company access, unapproved model credentials and unknown handling terms for code or tool results.</p>
-        <p class="note"><a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">Enterprise AI and account policies</a> · <a href="https://code.visualstudio.com/docs/agent-customization/language-models">VS Code model and provider settings</a> · <a href="https://docs.github.com/en/copilot/concepts/models/bring-your-own-key">GitHub bring-your-own-key data path</a> · <a href="https://code.visualstudio.com/docs/agents/run/security">VS Code AI data and tool risks</a></p>
+        <p class="finding"><span class="lbl">Evidence</span>Use a synthetic prompt and a utility task. Match the account, provider and destination in available logs against the approved list. Record any route you could not verify.</p>
+        <p class="note"><a href="https://code.visualstudio.com/docs/agents/concepts/trust-and-safety">Model context</a> · <a href="https://code.visualstudio.com/docs/enterprise/policies">Account policy</a> · <a href="https://code.visualstudio.com/docs/agent-customization/model-providers">Provider and key settings</a> · <a href="https://code.visualstudio.com/docs/agent-customization/language-models">Utility models</a> · <a href="https://docs.github.com/en/copilot/concepts/models/bring-your-own-key">GitHub routing</a> · <a href="https://code.visualstudio.com/updates/v1_150">VS Code 1.150</a></p>
         <div class="seg" data-id="D10"></div>
       </article>
     </div>
@@ -584,13 +589,13 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     <section id="respond">
       <h2 id="incident-response"><a class="sec-link" href="#incident-response">Incident response</a></h2>
       <ol class="ir">
-        <li><b>Contain the workstation and affected remote hosts.</b> Isolate them from the network, keep them powered on and keep them isolated until they are cleaned or rebuilt. End active Copilot sessions, background commands and remote connections through your response process. Disable Copilot automations, without deleting them, and stop active runs. Handle cloud automations <span class="tag">[preview]</span> on GitHub from a clean device. They run while the computer is off, and turning off the VS Code settings does not stop them. Assess the GitHub identity’s access from other devices.</li>
-        <li><b>Preserve evidence before cleanup.</b> Collect available Copilot logs and session data, VS Code and Agent Host configuration, extensions, tool definitions, and GitHub and endpoint events. Limit access to the collected data.</li>
-        <li><b>Revoke exposed access.</b> In one fallback path, ChainDrop tries to install a token monitor with a destructive handler that reacts to token revocation. Before you revoke, make sure every host that may have run it is isolated or has the monitor removed. Then revoke promptly, without waiting for the rest of the cleanup. Check GitHub sessions and tokens, SSH, registry and cloud credentials, and MCP authorisations. Rotate credentials from a clean environment.</li>
-        <li><b>Check for persistence.</b> Review VS Code user and workspace settings, tasks, extensions, Copilot instructions, custom agents, skills, hooks <span class="tag">[preview]</span>, plugins and <a href="#more-D14">Copilot memory (D14)</a>, saved approvals and path grants on each Agent Host, Copilot automations, MCP configuration, Git hooks, login agents, user services, operating system scheduled tasks and remote tunnel services. Check for cloud automations <span class="tag">[preview]</span> in every repository the account can write to.</li>
-        <li><b>Trace downstream changes.</b> Check pushes on all branches, including any new or changed editor and agent startup files. Check pull requests, workflow runs, package releases and actions taken by connected tools. Restore the workstation and affected projects from a known-good state.</li>
+        <li><b>Establish the impact.</b> Start the incident process for suspected misuse or disclosure. Identify affected accounts, data, release artefacts and services. Preserve available session, host, repository and service logs while containing the incident. Limit access to the evidence.</li>
+        <li><b>Stop ongoing access.</b> For suspected code execution, isolate affected hosts and runners. Stop active sessions, commands and remote sharing. Disable future automations and stop active runs separately. Manage cloud automations <span class="tag">[preview]</span> on GitHub. Closing a client or hiding controls leaves remote work running.</li>
+        <li><b>Revoke exposed access promptly from a clean device.</b> Include GitHub sessions, registry and cloud tokens, SSH keys, MCP authorisations and downstream secrets accessible to compromised workflows. For a suspected ChainDrop infection, isolate affected hosts first. Microsoft found a variant that can trigger destructive behaviour on token revocation. Keep hosts isolated until responders remove the threat or rebuild.</li>
+        <li><b>Trace what changed.</b> Check all branches, startup files, workflow runs, downloads, package versions and connected services. If restricted data went to the wrong recipient, document what left, who can retrieve it and what can be deleted. Involve the data owner and privacy team.</li>
+        <li><b>Recover and verify.</b> Review extensions, tasks, instructions, plugins, hooks <span class="tag">[preview]</span>, memory, saved approvals, scheduled jobs and tunnel services. Stop suspect sessions before restarting VS Code. Version 1.150 can resume active local Copilot sessions after an editor restart. Rebuild affected systems and artefacts from trusted sources and verify restored access before resuming releases.</li>
       </ol>
-      <p class="note"><a href="https://learn.microsoft.com/en-us/security/zero-trust/security-adoption-discipline-security-operations-incidents">Microsoft incident response guidance</a> · <a href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">Microsoft ChainDrop analysis</a> · <a href="https://code.visualstudio.com/docs/agents/run/security#_respond-to-unexpected-behavior">VS Code response to unexpected behaviour</a> · <a href="https://code.visualstudio.com/docs/agents/run/automations">VS Code automations</a></p>
+      <p class="note"><a href="https://learn.microsoft.com/en-us/security/zero-trust/security-adoption-discipline-security-operations-incidents">Microsoft incident response</a> · <a href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">ChainDrop analysis</a> · <a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">GitHub response</a> · <a href="https://code.visualstudio.com/docs/agents/run/security#_respond-to-unexpected-behavior">VS Code response</a> · <a href="https://code.visualstudio.com/docs/agents/run/automations">Automations</a> · <a href="https://code.visualstudio.com/updates/v1_150">VS Code 1.150 restart behaviour</a></p>
     </section>
   </div>
 
@@ -782,7 +787,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
       var art = s.closest('.risk');
       lines.push(id + ' ' + (art ? art.getAttribute('data-title') : '') + ': ' + stText(id));
     });
-    lines.push('', 'Keep the assessment date, build, OS, account, execution host, harness and evidence with these statuses. Assess D11 to D17 separately.');
+    lines.push('', 'Retain the date, build, OS, account, host, harness, assets, exclusions and evidence with this assessment. Assess D11 to D17 separately.');
     return lines.join('\n');
   }
   var out = $('#summaryOut'), msg = $('#copyMsg');
@@ -824,24 +829,24 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 
   /* Further risks and sources (data) */
   var MORE = [
-    {"id": "D11", "t": "Copilot changes reach GitHub and CI unchecked", "d": "Copilot can write plausible but faulty code and can change tests in the same edit. With authorised tools it can also push, open a pull request or trigger a workflow. A workflow can run before a protected branch accepts a merge.", "l": "m", "c": "Require independent review and security checks. Use least-privilege workflow permissions, environment approvals where needed, and isolated runners for untrusted changes. Review edits to tests and workflow files. Review Copilot automation triggers and permissions separately. Cloud automations [preview] run on GitHub.", "refs": [["https://docs.github.com/en/actions/reference/security/secure-use", "GitHub Actions secure use"], ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners", "GitHub code ownership"], ["https://code.visualstudio.com/docs/agents/run/security", "VS Code AI security"], ["https://code.visualstudio.com/docs/agents/run/automations", "VS Code automations"]]},
-    {"id": "D12", "t": "Accidental destructive actions by Copilot", "d": "Copilot can edit or delete files, change infrastructure or trigger a deployment without malicious input when its tools have the required access.", "l": "m", "c": "Keep production credentials out of ordinary VS Code sessions. Use an isolated environment for high-impact work, review changes before applying them, and confirm that backups can restore affected files.", "refs": [["https://code.visualstudio.com/docs/agents/run/security", "VS Code AI security"]]},
-    {"id": "D13", "t": "VS Code tunnels used as a backdoor", "d": "An attacker with a foothold can start a VS Code Remote Tunnel to reach the workstation. Unit 42 documented this in its Stately Taurus investigation.", "l": "h", "c": "Disable unneeded tunnels. On Windows, evaluate Dev Tunnels group policies and verify the VS Code and standalone CLI paths separately. Investigate unexpected tunnel processes, connections and services. To block dev tunnels at the network, deny outbound access to all subdomains of rel.tunnels.api.visualstudio.com and devtunnels.ms, including nested ones, then test both tunnel paths.", "refs": [["https://code.visualstudio.com/docs/remote/tunnels/", "VS Code Remote Tunnels"], ["https://unit42.paloaltonetworks.com/stately-taurus-abuses-vscode-southeast-asian-espionage/", "Unit 42 incident analysis"], ["https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/security#domains", "Dev Tunnels domains"]]},
-    {"id": "D14", "t": "Poisoned Copilot memory", "d": "A stored repository fact or preference can influence later Copilot sessions. VS Code enables cloud memory by default, subject to sign-in and GitHub policy. For managed subscriptions, the GitHub policy for user preferences defaults to off, while organisation repository access defaults to all repositories.", "l": "m", "c": "To stop cloud memory, turn off both user preferences and repository memory access. Review and remove suspect entries in GitHub personal or repository memory settings. GitHub memory policies do not cover repository-local memory [preview]. Keep chat.copilot.memory.local.enabled off unless approved. If enabled, review .github/copilot-memories.jsonl before sharing changes. For the Local harness, also review files with Chat: Show Memory Files.", "refs": [["https://code.visualstudio.com/docs/agents/run/memory", "Copilot memory in VS Code"], ["https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator", "GitHub memory administration"]]},
-    {"id": "D15", "t": "Copilot history sync and remote access", "d": "Session sync makes recorded history available through GitHub. GitHub environments [preview] can share a running agent host with supported Copilot clients. They mirror session actions to GitHub for history storage, and conversation content is not end-to-end encrypted. SSH and Remote Tunnels are separate access paths.", "l": "m", "c": "Set CopilotSessionSync to match data rules. On VS Code 1.144 or later, set ChatAgentHostGitHubEnvironments to false to block sharing, discovery and connections through GitHub environments. To restrict control of sessions hosted on the device, set remoteControl.mode to disabled or requireSSO. With requireSSO, list approved organisation logins in remoteControl.githubDotComOrganizations and verify SSO on the connecting client. Review SSH and Remote Tunnels separately.", "refs": [["https://code.visualstudio.com/docs/agents/run/remote-agent-sessions", "VS Code remote agent sessions"], ["https://code.visualstudio.com/docs/agents/agent-troubleshooting/faq", "VS Code Copilot FAQ"], ["https://code.visualstudio.com/docs/enterprise/manage-ai-settings#_control-github-environments", "GitHub environments policy"], ["https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings#remotecontrol", "GitHub managed remote control"]]},
-    {"id": "D16", "t": "Copilot access to browsers and desktop apps", "d": "Agent-opened integrated browser pages use a private session by default. A user can also share a browser tab with Copilot. Sharing a signed-in tab can expose the application to agent actions within that session. Browser use [preview] lets Copilot work in signed-in Chrome or Edge sites. It is off by default. Computer use [preview] lets Copilot harness sessions running locally on macOS and Windows read and change content in other applications. It is off by default.", "l": "m", "c": "Check BrowserChatTools for editor browser tools. Keep chat.agentHost.browserUse.enabled off unless approved. Managed features.browserUse set to false blocks browser use [preview]. Verify the browser implementation, identity and allowed domains. Keep sensitive signed-in tabs out of agent scope. To deactivate computer use [preview], run /computer off. This also deactivates it for Copilot CLI on that computer. To stop VS Code offering it, turn off chat.agentHost.computerUse.enabled and restart VS Code. GitHub documents managed features.computerUse for Copilot CLI and the GitHub Copilot app only. Check the effective setting on managed VS Code devices.", "refs": [["https://code.visualstudio.com/docs/agents/run/browser-tools", "VS Code browser tools"], ["https://code.visualstudio.com/docs/enterprise/manage-ai-settings", "VS Code enterprise AI settings"], ["https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings", "GitHub managed features"], ["https://code.visualstudio.com/docs/agents/run/tools#_control-desktop-applications", "VS Code computer use"], ["https://raw.githubusercontent.com/microsoft/vscode/1.148.0/build/lib/policies/policyData.jsonc", "VS Code 1.148 policy list"]]},
-    {"id": "D17", "t": "Copilot telemetry stores sensitive content", "d": "Copilot OpenTelemetry can capture prompts, responses, tool arguments and output that contain code or credentials. An approved collector can receive records. On VS Code 1.143 or later, managed telemetry.filePath can export Agent Host records as JSON Lines on the exporting host instead.", "l": "l", "c": "Approve the destination, access and retention. To suppress prompt, response and tool content, set managed telemetry.captureContent to false and check each telemetry.capture class for overrides. Review identity attribution separately as part of D09. For the Copilot Chat extension, set CopilotOtelCaptureContent to false and remove any overriding COPILOT_OTEL_CAPTURE_CONTENT variable. Use a harmless session to verify the exported fields at the collector or in the file.", "refs": [["https://code.visualstudio.com/docs/agents/guides/monitoring-agents", "Copilot OpenTelemetry capture controls"], ["https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings", "GitHub managed telemetry"], ["https://code.visualstudio.com/docs/enterprise/policies", "VS Code policy reference"]]}
+    {"id": "D11", "t": "Unreviewed changes to code and workflows", "impact": "Before merge, a job that runs unreviewed code with a release secret could expose that secret. After release, a faulty access check could expose customer records if the same change weakened the tests meant to catch it.", "d": "GitHub reported that the attacker in its May incident used unauthorised workflows in 11 internal repositories to extract secrets. A pull request can trigger checks before merge. By default, pull_request workflows for forks receive a read-only GITHUB_TOKEN and no repository secrets.", "c": "Separate untrusted tests from release jobs. Minimise GITHUB_TOKEN permissions, isolate runners and require independent approval before granting access to deployment secrets. Require review of workflow files, application changes and tests. Check automation triggers separately.", "evidence": "Trace a test change from a branch and a fork. Record which jobs can read secrets or publish before approval. Verify that independent tests still reject access to another customer’s data.", "refs": [["https://blog.github.com/security/update-on-the-may-2026-github-security-incident/", "GitHub incident report"], ["https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows", "Workflow triggers"], ["https://docs.github.com/en/actions/reference/security/secure-use", "Actions security"], ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners", "Code owners"], ["https://code.visualstudio.com/docs/agents/run/automations", "Automations"]]},
+    {"id": "D12", "t": "Accidental changes to a live service", "impact": "If a routine session has production write access, a mistaken change to the active environment could stop customer traffic or delete business data. A disposable test environment with no shared state limits the loss to rework.", "d": "Restoring a workspace checkpoint cannot undo a completed deployment or a change to an external service.", "c": "Use separate development identities. Require approval at the service for production changes and confirm the target environment. Rehearse rollback and data recovery with the service owner.", "evidence": "Confirm through an access review that the development identity lacks production write access. Time a restore in a representative test environment and compare it with the service recovery target.", "refs": [["https://code.visualstudio.com/docs/agents/concepts/trust-and-safety", "VS Code trust and safety"], ["https://docs.github.com/en/actions/reference/security/secure-use", "Deployment secrets"], ["https://learn.microsoft.com/en-us/security/zero-trust/security-adoption-discipline-security-operations-incidents", "Recovery planning"]]},
+    {"id": "D13", "t": "Persistent access through VS Code Remote Tunnels", "impact": "An intruder who can already run code on a sensitive workstation could retain remote access if the tunnel service is reachable and the intruder can register a tunnel. This could expose private files even after the original connection closes.", "d": "Unit 42 observed Stately Taurus using VS Code tunnels for remote access, malware delivery and data theft. A legitimate tunnel process alone does not establish compromise.", "c": "Disable unneeded tunnels. Check Windows Dev Tunnels group policy and outbound restrictions for the editor and standalone CLI. Where tunnels are prohibited, cover all subdomains of rel.tunnels.api.visualstudio.com and devtunnels.ms, including nested names.", "evidence": "Match each active tunnel to an approved host, identity and owner. Test the block from a managed test device and investigate unexpected registrations or persistent services.", "refs": [["https://unit42.paloaltonetworks.com/stately-taurus-abuses-vscode-southeast-asian-espionage/", "Unit 42 investigation"], ["https://code.visualstudio.com/docs/remote/tunnels/", "Remote Tunnels"], ["https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/security#domains", "Dev Tunnels domains"]]},
+    {"id": "D14", "t": "Restricted information in shared Copilot memory", "impact": "If a developer commits a memory file containing confidential support notes to a shared repository, contributors outside the support team could read those notes.", "d": "Cloud repository facts can inform other contributors’ sessions. Managed subscriptions default to user preferences off and organisation repository access set to all repositories, subject to policy. Disabling repository memory leaves existing facts stored.", "c": "Restrict memory to suitable repositories. Manage user preferences separately. Delete sensitive entries. GitHub cloud policy does not cover repository-local memory [preview]. Keep chat.copilot.memory.local.enabled off unless approved and review .github/copilot-memories.jsonl before committing it. Check Local harness memory files separately.", "evidence": "Compare who may use stored facts with who may see the original material. Check both the GitHub store and the working tree for retained copies.", "refs": [["https://code.visualstudio.com/docs/agents/run/memory", "Copilot memory in VS Code"], ["https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator", "GitHub memory controls"]]},
+    {"id": "D15", "t": "Session history and live access from other devices", "impact": "If a personal device can access the account, synced history could expose confidential conversations there. A client authorised to connect to a live host could also change files or invoke tools with the host’s access.", "d": "Session sync [preview] uploads eligible history to GitHub as a private, read-only record. Disabling sync leaves existing copies. GitHub environments [preview] independently enable live connections to a shared host and mirror session actions to GitHub. Conversation content on this route lacks end-to-end encryption.", "c": "Restrict history with CopilotSessionSync and review existing copies. On VS Code 1.144 or later, set ChatAgentHostGitHubEnvironments to false to block that sharing route. For hosted sessions, set remoteControl.mode to disabled or requireSSO with approved logins in remoteControl.githubDotComOrganizations. Review SSH and tunnels separately.", "evidence": "Verify separately which test clients can read an old conversation and which can start work on the host. Confirm access ends after the host stops sharing.", "refs": [["https://code.visualstudio.com/docs/agents/run/sessions/session-history", "Session history"], ["https://code.visualstudio.com/docs/agents/run/remote-agent-sessions", "Live agent sessions"], ["https://code.visualstudio.com/docs/enterprise/manage-ai-settings#_control-github-environments", "GitHub environments policy"], ["https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings#remotecontrol", "Remote control policy"], ["https://code.visualstudio.com/docs/enterprise/policies", "Device policies"]]},
+    {"id": "D16", "t": "Changes through signed-in browsers and desktop apps", "impact": "Sharing a signed-in support console could let Copilot change a customer record using the developer’s existing permissions. An isolated browser testing a local site without that sign-in lacks this route.", "d": "Agent-opened integrated browser pages use private sessions. A shared tab retains its sign-in. Browser use [preview] can reach signed-in Chrome or Edge sites. Computer use [preview] can read or change other apps in local Copilot sessions on macOS and Windows. Both optional integrations default to off.", "c": "Use test accounts and keep privileged tabs out of scope. Check BrowserChatTools for the integrated browser. Keep chat.agentHost.browserUse.enabled off and block browser use with managed features.browserUse where unnecessary. To deactivate computer use, run /computer off, which also affects Copilot CLI. Disable chat.agentHost.computerUse.enabled and restart VS Code.", "evidence": "With synthetic records, confirm which account the application logs and which changes it rejects. Verify controls on the actual VS Code device.", "refs": [["https://code.visualstudio.com/docs/agents/run/browser-tools", "Browser sessions"], ["https://code.visualstudio.com/docs/agents/run/tools#_control-desktop-applications", "Computer use"], ["https://code.visualstudio.com/docs/enterprise/policies", "Editor browser policy"], ["https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings", "Managed features"]]},
+    {"id": "D17", "t": "Sensitive prompts and tool output in logs", "impact": "If telemetry captures a customer record from a tool result and the collector has a broader audience than the application, log readers can see data their application roles would deny. A retained token could also remain usable.", "d": "OpenTelemetry can include prompts, responses, commands and tool output. In VS Code 1.143 or later, managed telemetry.filePath can send Agent Host records to a local JSON Lines file in place of the collector.", "c": "Keep content capture off unless justified. Set managed telemetry.captureContent to false and check individual telemetry.capture fields, which can override it. Review CopilotOtelCaptureContent and conflicting environment variables for the Chat extension. Restrict readers, retention and onward exports.", "evidence": "Use a unique, harmless marker in a prompt and tool response. Check what reaches the collector, export files and searchable logs, then verify who can retrieve it.", "refs": [["https://code.visualstudio.com/docs/agents/guides/monitoring-agents", "OpenTelemetry capture and export"], ["https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings", "Managed telemetry"], ["https://code.visualstudio.com/docs/enterprise/policies", "Device policies"]]}
   ];
   var SOURCES = [
     {"t": "VS Code AI security", "u": "https://code.visualstudio.com/docs/agents/run/security", "n": "Microsoft. Risks, trust boundaries and tool permissions."},
-    {"t": "VS Code automations", "u": "https://code.visualstudio.com/docs/agents/run/automations", "n": "Microsoft. Local and cloud automations, and how to stop them."},
+    {"t": "VS Code automations", "u": "https://code.visualstudio.com/docs/agents/run/automations", "n": "Microsoft. Local and cloud automations [preview] and how to stop them."},
     {"t": "VS Code enterprise AI settings", "u": "https://code.visualstudio.com/docs/enterprise/manage-ai-settings", "n": "Microsoft. Device, runtime and account controls, including harness-specific limits."},
     {"t": "VS Code enterprise policy reference", "u": "https://code.visualstudio.com/docs/enterprise/policies", "n": "Microsoft. Policy names and diagnostics."},
     {"t": "GitHub Copilot enterprise-managed settings", "u": "https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings", "n": "GitHub. Permissions, sandbox, MCP, features and telemetry by client."},
     {"t": "Workspace Trust", "u": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust", "n": "Microsoft. Restricted Mode, inherited trust and limitations."},
     {"t": "VS Code tasks", "u": "https://code.visualstudio.com/docs/debugtest/tasks", "n": "Microsoft. Automatic tasks and trusted folders."},
     {"t": "VS Code enterprise extension management", "u": "https://code.visualstudio.com/docs/enterprise/extensions", "n": "Microsoft. Extension allowlists, VSIX limits and managed updates."},
-    {"t": "VS Code agent harnesses", "u": "https://code.visualstudio.com/docs/agents/run/agent-harnesses", "n": "Microsoft. Harness availability and the Codex integrations."},
+    {"t": "VS Code agent harnesses", "u": "https://code.visualstudio.com/docs/agents/run/agent-harnesses", "n": "Microsoft. Harness selection, deprecation and policy coverage."},
     {"t": "VS Code agent sandboxing", "u": "https://code.visualstudio.com/docs/agents/run/agent-sandboxing", "n": "Microsoft. Shell and server coverage, defaults and execution hosts."},
     {"t": "VS Code tool approvals", "u": "https://code.visualstudio.com/docs/agents/run/approvals", "n": "Microsoft. Permission levels, grants and tool scope."},
     {"t": "VS Code custom instructions", "u": "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference", "n": "Microsoft. Copilot project, scoped and user instructions."},
@@ -850,52 +855,58 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     {"t": "GitHub bring-your-own-key data path", "u": "https://docs.github.com/en/copilot/concepts/models/bring-your-own-key", "n": "GitHub. User-configured keys and request routing."},
     {"t": "Copilot OpenTelemetry", "u": "https://code.visualstudio.com/docs/agents/guides/monitoring-agents", "n": "Microsoft. Content capture, export and configuration."},
     {"t": "VS Code browser tools", "u": "https://code.visualstudio.com/docs/agents/run/browser-tools", "n": "Microsoft. Browser sessions, page sharing and harness-specific setup."},
-    {"t": "VS Code computer use", "u": "https://code.visualstudio.com/docs/agents/run/tools#_control-desktop-applications", "n": "Microsoft. Supported hosts, default and how to turn it on and off."},
-    {"t": "VS Code 1.148 policy list", "u": "https://raw.githubusercontent.com/microsoft/vscode/1.148.0/build/lib/policies/policyData.jsonc", "n": "Microsoft. Policy names shipped in VS Code 1.148."},
-    {"t": "Copilot Memory in VS Code", "u": "https://code.visualstudio.com/docs/agents/run/memory", "n": "Microsoft. Cloud memory and repository-local storage."},
+    {"t": "VS Code computer use [preview]", "u": "https://code.visualstudio.com/docs/agents/run/tools#_control-desktop-applications", "n": "Microsoft. Supported hosts, default and how to turn it on and off."},
+    {"t": "Copilot Memory in VS Code", "u": "https://code.visualstudio.com/docs/agents/run/memory", "n": "Microsoft. Shared facts and storage options."},
     {"t": "Copilot Memory administration", "u": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator", "n": "GitHub. Enterprise and repository settings and retention."},
     {"t": "VS Code remote agent sessions", "u": "https://code.visualstudio.com/docs/agents/run/remote-agent-sessions", "n": "Microsoft. Connections to agent hosts."},
-    {"t": "GitHub Copilot FAQ in VS Code", "u": "https://code.visualstudio.com/docs/agents/agent-troubleshooting/faq", "n": "Microsoft. Session history and live access."},
     {"t": "VS Code Remote Tunnels", "u": "https://code.visualstudio.com/docs/remote/tunnels/", "n": "Microsoft. Remote access, standalone CLI and Windows policy."},
     {"t": "Dev Tunnels domains", "u": "https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/security#domains", "n": "Microsoft. Domains used to control access to dev tunnels."},
     {"t": "Code owners", "u": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners", "n": "GitHub. Required code-owner reviews and enforcement."},
     {"t": "GitHub Actions secure use", "u": "https://docs.github.com/en/actions/reference/security/secure-use", "n": "GitHub. Workflow permissions, environments and runner isolation."},
     {"t": "MCP authorization specification", "u": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization", "n": "Model Context Protocol. Token audience and downstream authorisation."},
     {"t": "Dev Container metadata", "u": "https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md", "n": "Dev Container specification. Host-side initialisation."},
-    {"t": "Dev Container Git credentials", "u": "https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials", "n": "Microsoft. Credential sharing and SSH forwarding."},
     {"t": "npm v12 configuration", "u": "https://docs.npmjs.com/cli/v12/using-npm/config", "n": "npm. Configuration precedence and package-script controls."},
     {"t": "npm v11 configuration", "u": "https://docs.npmjs.com/cli/v11/using-npm/config", "n": "npm. Package-script controls in npm 11."},
     {"t": "npm project extensions", "u": "https://docs.npmjs.com/cli/v12/configuring-npm/npm-extension/", "n": "npm. Project extensions during npm install and npm ci."},
     {"t": "Git credential store", "u": "https://git-scm.com/docs/git-credential-store", "n": "Git. Plaintext credential storage."},
     {"t": "ChainDrop analysis", "u": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/", "n": "Microsoft Threat Intelligence. Dependency scripts, credential theft and package propagation."},
-    {"t": "AWS extension bulletin AWS-2025-015", "u": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/", "n": "AWS. Compromised Amazon Q Developer release for VS Code."},
-    {"t": "CVE-2025-53773", "u": "https://nvd.nist.gov/vuln/detail/CVE-2025-53773", "n": "NVD record with Microsoft CNA data. Affected Visual Studio 2022 versions."},
-    {"t": "Research on VS Code Copilot approval", "u": "https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/", "n": "Embrace The Red. Prompt injection against Copilot in VS Code."},
     {"t": "Stately Taurus investigation", "u": "https://unit42.paloaltonetworks.com/stately-taurus-abuses-vscode-southeast-asian-espionage/", "n": "Unit 42. Observed abuse of VS Code Remote Tunnels."},
     {"t": "Defender process event schema", "u": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table", "n": "Microsoft. Created and initiating process fields."},
     {"t": "Incident response guidance", "u": "https://learn.microsoft.com/en-us/security/zero-trust/security-adoption-discipline-security-operations-incidents", "n": "Microsoft. Containment and evidence preservation."},
-    {"t": "OWASP Agentic Top 10", "u": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/", "n": "OWASP. Agentic application risk categories."},
-    {"t": "OWASP MCP Top 10", "u": "https://owasp.org/www-project-mcp-top-10/", "n": "OWASP. MCP risk categories (beta)."}
+    {"t": "Extension runtime security", "u": "https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security", "n": "Microsoft. Extension host privileges and access."},
+    {"t": "May 2026 GitHub incident", "u": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/", "n": "GitHub. Nx Console update, repository theft, exposed workflow secrets and deployment pause."},
+    {"t": "Red Hat package incident", "u": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-006", "n": "Red Hat. Changed project configuration, compromised npm packages and product impact."},
+    {"t": "VS Code agent hooks [preview]", "u": "https://code.visualstudio.com/docs/agent-customization/hooks", "n": "Microsoft. Hook availability and execution."},
+    {"t": "Trust and safety for AI agents", "u": "https://code.visualstudio.com/docs/agents/concepts/trust-and-safety", "n": "Microsoft. Model inputs, tool access and limits of rollback."},
+    {"t": "VS Code model providers", "u": "https://code.visualstudio.com/docs/agent-customization/model-providers", "n": "Microsoft. User-configured keys and organisation policy."},
+    {"t": "Events that trigger workflows", "u": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows", "n": "GitHub. Pull request events and fork restrictions."},
+    {"t": "VS Code 1.150 release notes", "u": "https://code.visualstudio.com/updates/v1_150", "n": "Microsoft. Session restarts, multi-folder support [preview] and remote provider keys [preview]."},
+    {"t": "npm 11 script approvals", "u": "https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts/", "n": "npm. Default execution and version-specific grants."},
+    {"t": "npm 12 script approvals", "u": "https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts/", "n": "npm. Default blocking of unapproved dependency scripts."},
+    {"t": "Session history in VS Code", "u": "https://code.visualstudio.com/docs/agents/run/sessions/session-history", "n": "Microsoft. Session sync [preview], sharing and deletion."},
+    {"t": "VS Code 1.149 release notes", "u": "https://code.visualstudio.com/updates/v1_149", "n": "Microsoft. Dev Container credentials."},
+    {"t": "OWASP Top 10 for Agentic Applications", "u": "https://genai.owasp.org/top-10-for-agentic-applications-2026/", "n": "OWASP. Agentic application risk categories."},
+    {"t": "OWASP MCP Top 10", "u": "https://owasp.org/projects/mcp-top-10", "n": "OWASP. MCP risk categories (beta)."}
   ];
   var START = [
-    ["D01", "Route installs from the Copilot terminal through an approved registry.", "Moderate"],
-    ["D02", "Keep unfamiliar folders in Restricted Mode and review execution settings before trust.", "Low"],
-    ["D03", "Deploy AllowedExtensions with approved IDs and inventory each extension host.", "Moderate"],
-    ["D04", "Remove production credentials and review what the Copilot session inherits.", "Moderate"],
-    ["D05", "Require review of Copilot instructions, custom agents and skills.", "Low"],
-    ["D06", "Verify MCP restrictions for both editor-managed and Agent Host-owned servers.", "Moderate"],
-    ["D07", "Verify the Copilot sandbox on the execution host and test outbound access.", "Moderate"],
-    ["D08", "Disable global auto-approval and use managed ask rules for sensitive actions.", "Low"],
-    ["D09", "Inventory builds and harnesses, then verify effective policy on managed devices.", "Low"],
-    ["D10", "Require approved GitHub organisation membership and verify the active model provider.", "Low"]
+    ["D01", "Separate build and publish identities. Block unreviewed install scripts."],
+    ["D02", "Remove broad trusted parent folders and review startup files before granting trust."],
+    ["D03", "Restrict extensions and stage updates. Verify you can block a compromised version."],
+    ["D04", "Remove release and production access from the identities available during development."],
+    ["D05", "Separate access to private context from tools that can publish it."],
+    ["D06", "Limit servers and tools, then verify access to individual records at the service."],
+    ["D07", "Separate confidential files from tools with unrestricted outbound access."],
+    ["D08", "Require fresh approval for sensitive actions and enforce release gates at the destination."],
+    ["D09", "Trace a test action from a named build and device to the affected service."],
+    ["D10", "Match each provider, account and feature to the data it may receive."]
   ];
 
   var sl = $('#sourceList');
   SOURCES.forEach(function(s){
     var li = htmlEl('li');
-    var a = htmlEl('a', null, s.t); a.href = s.u; a.target = '_blank'; a.rel = 'noopener';
+    var a = htmlEl('a'); appendPreviewText(a, s.t); a.href = s.u; a.target = '_blank'; a.rel = 'noopener';
     li.appendChild(a);
-    li.appendChild(htmlEl('span', null, s.n));
+    var note = htmlEl('span'); appendPreviewText(note, s.n); li.appendChild(note);
     sl.appendChild(li);
   });
 
@@ -984,33 +995,36 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     ["D01", "pkg", "Limit the registries Copilot can install from and apply package policy there."],
     ["D01", "term", "Review which dependency install commands Copilot can run and which scripts they permit."],
     ["D01", "files", "Review tracked package settings, script approvals and project extension files."],
-    ["D01", "agent", "Check what happens when Copilot proposes a dependency install."],
+    ["D01", "agent", "Check whether the install can use a publishing identity."],
     ["D01", "code", "Limit the GitHub and registry credentials that an install process can use."],
     ["D02", "repo", "Check downloaded projects for tracked execution settings and any bundled Git metadata."],
     ["D02", "vscode", "Open unfamiliar folders in Restricted Mode before granting Workspace Trust."],
     ["D02", "files", "Review tasks, workspace settings, Dev Container setup and MCP configuration before enabling them."],
-    ["D02", "term", "Review the local Git metadata before running project commands on a received copy."],
-    ["D02", "agent", "Check that the unreviewed workspace cannot start a Copilot agent session."],
+    ["D02", "term", "Check which host runs Dev Container initialisation commands."],
+    ["D02", "agent", "Verify that the untrusted workspace cannot start a Copilot agent session."],
     ["D02", "code", "Require code-owner review for changes to shared execution settings."],
-    ["D03", "ext", "Use approved extensions from known distribution sources."],
-    ["D03", "exth", "Inventory extensions in the local and remote extension hosts used by the team."],
-    ["D03", "policy", "Verify the extension allowlist and check the origin of local VSIX packages separately."],
+    ["D03", "ext", "Verify the origin of extensions and updates, including local packages."],
+    ["D03", "exth", "Track installed versions and stage updates on local and remote hosts."],
+    ["D03", "creds", "Identify the accounts the affected extension host could use."],
+    ["D03", "inet", "Check outbound connections from the affected extension host."],
+    ["D03", "policy", "Test blocking a specific compromised version across the fleet."],
     ["D04", "creds", "Check Git, SSH, cloud and package registry identities exposed to this session."],
     ["D04", "files", "Test file-tool and terminal reads separately with dummy secrets."],
     ["D04", "adata", "Limit access to Copilot session data and configuration."],
-    ["D04", "term", "Review Git and GitHub CLI credential integration and SSH forwarding."],
+    ["D04", "term", "Verify the identity available to terminal commands on each execution host."],
     ["D04", "cloud", "Keep production identities out of ordinary workstation sessions."],
     ["D04", "agent", "Verify Agent Host read restrictions for sensitive paths."],
     ["D05", "web", "Treat external pages, issues and pull requests as untrusted input to Copilot."],
-    ["D05", "repo", "Review the Copilot instructions and customisations that arrive with each repository."],
+    ["D05", "repo", "Check which repository supplies instructions when several folders are in scope."],
     ["D05", "instr", "Check which project, scoped and user instructions the session loads."],
     ["D05", "agent", "Keep sensitive tool actions gated when using untrusted content."],
     ["D05", "mcp", "Include untrusted tool results in harmless prompt-injection checks."],
     ["D05", "mcpr", "Review the sources of text returned by remote MCP tools."],
+    ["D05", "code", "Restrict where a tool can post an issue reply."],
     ["D06", "addon", "Review the source and capabilities of plugins and skills enabled for Copilot."],
     ["D06", "mcp", "Approve the executable and tools for each local MCP server."],
     ["D06", "agent", "Inventory the MCP servers owned by Agent Host and those managed by the editor."],
-    ["D06", "cloud", "Check the remote MCP service’s downstream credential scopes and write permissions."],
+    ["D06", "cloud", "Check whether the service authorises each caller for the requested record."],
     ["D06", "mcpr", "Verify approved endpoints, token audience and the data each recipient receives."],
     ["D06", "policy", "Check editor MCP policies and GitHub-managed Agent Host allowlists independently."],
     ["D06", "svc", "Review how locally exposed MCP endpoints are bound and authenticated."],
@@ -1024,9 +1038,9 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     ["D08", "vscode", "Check that repository settings cannot weaken the effective approval policy."],
     ["D08", "term", "Test shell approvals on the built-in shell and on any approved alternative."],
     ["D08", "policy", "Use GitHub managed ask or deny rules for sensitive Agent Host actions."],
-    ["D09", "policy", "Check the effective device and account policy in Developer: Policy Diagnostics."],
+    ["D09", "policy", "Verify policy delivery and keep a history of builds and extensions."],
     ["D09", "edr", "Correlate an approved Copilot command with process events on its execution host."],
-    ["D09", "tele", "Confirm Copilot tool telemetry reaches the approved destination."],
+    ["D09", "tele", "Check how quickly responders can trace a test action to affected accounts."],
     ["D09", "agent", "Inventory VS Code, Copilot versions, harnesses, extensions and MCP servers."],
     ["D10", "llm", "Verify the approved model provider and what context that service may receive."],
     ["D10", "mcpr", "Assess each remote MCP tool as a separate data recipient."],
@@ -1035,20 +1049,20 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     ["D11", "agent", "Review Copilot changes to application code, tests and workflows before sharing them."],
     ["D11", "term", "Require confirmation for pushing changes from the Copilot shell."],
     ["D11", "mcp", "Review permissions for GitHub tools that change pull requests or workflows."],
-    ["D11", "code", "Verify required code review and separate safeguards for workflow execution."],
+    ["D11", "code", "Check what a job can publish before a change receives merge approval."],
     ["D12", "agent", "Use scoped approval for high-impact edits and tool actions."],
-    ["D12", "files", "Check recovery for unexpected file edits or deletions."],
+    ["D12", "files", "Check whether a change to deployment files could affect a live service."],
     ["D12", "creds", "Keep deployment and production credentials outside normal agent sessions."],
     ["D12", "cloud", "Constrain cloud changes to approved development environments."],
     ["D13", "vscode", "Disable Remote Tunnels where the workstation does not need them."],
     ["D13", "egress", "Verify policy for outbound connections to the tunnel service."],
     ["D13", "edr", "Investigate unexpected Remote Tunnel processes and services."],
     ["D13", "policy", "Check Dev Tunnels enforcement on Windows and coverage of standalone CLI use."],
-    ["D14", "adata", "Review persisted Copilot knowledge and delete suspect entries."],
-    ["D14", "addon", "Review customisations and plugins that can influence later sessions."],
+    ["D14", "adata", "Check local memory files for restricted information before committing them."],
+    ["D14", "llm", "Check who can use shared facts in cloud memory and remove sensitive entries."],
     ["D14", "policy", "Verify GitHub Copilot Memory policy and check for repository-local memory."],
-    ["D15", "agent", "Review whether the Agent Host can be reached from another device."],
-    ["D15", "code", "Check what Copilot session history can sync to GitHub."],
+    ["D15", "agent", "Verify separately whether a second device can control live sessions."],
+    ["D15", "code", "Check who can retrieve saved history from another device."],
     ["D15", "policy", "Set separate controls for history sync and live remote access."],
     ["D15", "egress", "Inventory approved connections for remote Copilot sessions and tunnels."],
     ["D16", "agent", "Check the Copilot session’s browser and desktop tools and permissions."],
@@ -1086,6 +1100,12 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     if (isX(r)) return MOREBY[r].t;
     var c = document.querySelector('.risk[data-id="' + r + '"]'); return c ? c.getAttribute('data-title') : r;
   }
+  function riskImpact(r){
+    if (!isX(r)) return $('.risk[data-id="' + r + '"] > .impact').cloneNode(true);
+    var p = htmlEl('p', 'impact', MOREBY[r].impact + ' ');
+    p.appendChild(htmlEl('span', 'tag', '[inference]'));
+    return p;
+  }
   function placesOf(r){ return PLACE.filter(function(p){ return p[0] === r; }); }
   function placesAt(id){ return PLACE.filter(function(p){ return p[1] === id; }); }
   function stOf(r){ return Object.prototype.hasOwnProperty.call(LABEL, status[r]) ? status[r] : 'none'; }
@@ -1116,7 +1136,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
       if (z.note) svgText(dgSvg, z.x + z.w - 16, cy + 16, 'note-t', z.note, 'end');
     });
     svgEl('rect', { x:288, y:364, width:260, height:104, rx:8, 'class':'zn-sb' }, dgSvg);
-    svgText(dgSvg, 300, 376, 'sb-t', 'TERMINAL SANDBOX REVIEW');
+    svgText(dgSvg, 300, 376, 'sb-t', 'TERMINAL SANDBOX');
 
     ARROWS.forEach(function(a){
       var at = { d:a.d, 'class':'ln' + (a.dash ? ' dash' : ''), 'marker-end':'url(#dgArrow)' };
@@ -1179,9 +1199,11 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     var el = document.getElementById('dgSummary');
     if (!el) return;
     if (selRisk){
-      var locations = placesOf(selRisk).map(function(p){ return COMP[p[1]].t; });
-      el.textContent = selRisk + ' ' + riskTitle(selRisk) + ' · ' + locations.join(', ') +
-        (isX(selRisk) ? '' : ' · ' + stText(selRisk));
+      var title = htmlEl('a', null, selRisk + ' ' + riskTitle(selRisk));
+      title.href = isX(selRisk) ? '#more-' + selRisk : '#risk-' + selRisk.toLowerCase();
+      el.replaceChildren(title);
+      if (!isX(selRisk)) el.appendChild(document.createTextNode(' · ' + stText(selRisk)));
+      el.appendChild(riskImpact(selRisk));
     } else if (selComp){
       var pc = placesAt(selComp);
       el.textContent = COMP[selComp].t + ': ' + (pc.length ? pc.map(function(p){ return p[0]; }).join(', ') : 'no risks placed here') + '.';
@@ -1226,6 +1248,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 
   function showPop(anchor){
     lastAnchor = anchor;
+    $('#dgSummary').hidden = true;
     pop.hidden = false;
     var box = dgSvg.getBoundingClientRect(), s = box.width / VBW, bb = anchor.getBBox();
     var pw = pop.offsetWidth, ph = pop.offsetHeight;
@@ -1241,6 +1264,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
   function closePop(restoreFocus){
     if (!pop || pop.hidden) return;
     pop.hidden = true;
+    $('#dgSummary').hidden = false;
     mkEls.forEach(function(m){ m.classList.remove('cur'); });
     if (restoreFocus && lastAnchor){ try { lastAnchor.focus({ preventScroll: true }); } catch(e){} }
   }
@@ -1250,6 +1274,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     selRisk = r; selComp = null; applySel();
     pop.innerHTML = '';
     pop.appendChild(popHead(riskTitle(r), r));
+    pop.appendChild(riskImpact(r));
     var why = PLACE.filter(function(p){ return p[0] === r && p[1] === id; })[0];
     var p1 = htmlEl('p');
     p1.appendChild(htmlEl('b', null, COMP[id].t + ': '));
@@ -1269,8 +1294,6 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     }
     var go;
     if (isX(r)){
-      var rel = htmlEl('p', 'pop-st', 'Estimated relevance · ' + { h:'High', m:'Medium', l:'Low' }[MOREBY[r].l] + ' ');
-      rel.appendChild(htmlEl('span', 'tag', '[inference]')); pop.appendChild(rel);
       go = htmlEl('a', 'btn', 'Open mitigation for ' + r); go.href = '#more-' + r;
     } else {
       pop.appendChild(htmlEl('p', 'pop-st', 'Status: ' + stText(r)));
@@ -1389,24 +1412,19 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
       tb.appendChild(row);
     });
     var md = document.getElementById('moreDetails');
-    var STARTBY = {}; START.forEach(function(x){ STARTBY[x[0]] = x; });
-    RISKS.forEach(function(r){
+    START.forEach(function(st){
+      var r = st[0];
       var det = htmlEl('details', 'more-d'); det.id = 'first-' + r;
       var sm = htmlEl('summary');
       sm.appendChild(idTag(r));
       sm.appendChild(htmlEl('span', null, riskTitle(r)));
       sm.appendChild(htmlEl('span', 'lvl t', 'Checklist'));
       det.appendChild(sm);
-      var st = STARTBY[r];
-      if (st){
-        var pc = htmlEl('p', 'ctl'); pc.appendChild(htmlEl('b', null, 'First control · ')); pc.appendChild(document.createTextNode(st[1]));
-        det.appendChild(pc);
-        var pf = htmlEl('p', 'why'); pf.appendChild(htmlEl('b', null, 'Effort · ')); pf.appendChild(document.createTextNode(st[2] + ' '));
-        pf.appendChild(htmlEl('span', 'tag', '[inference]'));
-        det.appendChild(pf);
-      }
-      var card = document.querySelector('.risk[data-id="' + r + '"] > p');
-      if (card){ var pd = card.cloneNode(true); pd.className = 'why'; det.appendChild(pd); }
+      det.appendChild(riskImpact(r));
+      var pc = htmlEl('p', 'ctl');
+      pc.appendChild(htmlEl('b', null, 'First control · '));
+      pc.appendChild(document.createTextNode(st[1]));
+      det.appendChild(pc);
       var go = htmlEl('button', 'btn', 'Open the checklist for ' + r); go.type = 'button';
       go.addEventListener('click', function(){ openChecklist(r); });
       det.appendChild(go);
@@ -1417,8 +1435,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
       var sm = htmlEl('summary');
       sm.appendChild(idTag(m.id));
       sm.appendChild(htmlEl('span', null, m.t));
-      sm.appendChild(htmlEl('span', 'lvl ' + m.l, { h:'High', m:'Medium', l:'Low' }[m.l]));
       det.appendChild(sm);
+      det.appendChild(riskImpact(m.id));
       var description = htmlEl('p', 'why');
       appendPreviewText(description, m.d);
       det.appendChild(description);
@@ -1426,6 +1444,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
       mitigation.appendChild(htmlEl('b', null, 'Mitigation · '));
       appendPreviewText(mitigation, m.c);
       det.appendChild(mitigation);
+      var evidence = htmlEl('p', 'finding');
+      evidence.appendChild(htmlEl('span', 'lbl', 'Evidence'));
+      evidence.appendChild(document.createTextNode(m.evidence));
+      det.appendChild(evidence);
       var links = htmlEl('p', 'note');
       m.refs.forEach(function(ref, index){
         if (index) links.appendChild(document.createTextNode(' · '));
@@ -1443,10 +1465,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     var th = htmlEl('th'); th.scope = 'row';
     var b = htmlEl('button', 'mx-btn'); b.type = 'button';
     b.appendChild(idTag(r[0]));
+    b.appendChild(htmlEl('span', null, riskTitle(r[0])));
     b.addEventListener('click', function(){ openChecklist(r[0]); });
     th.appendChild(b); tr.appendChild(th);
     tr.appendChild(htmlEl('td', null, r[1]));
-    tr.appendChild(htmlEl('td', null, r[2]));
     sr.appendChild(tr);
   });
 

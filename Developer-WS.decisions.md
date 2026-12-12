@@ -184,3 +184,10 @@ The notes above use different names for the same passes. In Developer-WS.factche
 - Strengthened non-preview guidance in D07 (and `Residual risk`): without `[preview]` managed sandbox enforcement, and on Windows, enforce isolation and egress outside VS Code using OS accounts, containers or VMs, and network controls.
 - Added concrete checks for non-npm install/build hooks (D01), workspace symlinks during dummy-secret tests (D04), and unauthenticated localhost services or sockets such as Docker (D07).
 - Kept `Sources checked 27 November 2026` on the page because this was a focused clarity and completeness pass built on already-verified sources, not a full recheck of all 38 sources. Updated the `index.html` entry `n2` date to 2 December 2026.
+
+## 12 December 2026, enterprise impact
+
+- A finding should name an exposed asset, an action the identity can perform and an operational consequence. Prioritise paths that can cross team boundaries, expose restricted records, change releases or interrupt service. Count a chain of contributing weaknesses once per loss.
+- Supersedes the generic effort and relevance ratings from earlier reviews. The page has no local permissions, incident frequency or recovery targets to support a universal ranking. Each scenario now has an evidence check. The ten saved statuses continue to measure control coverage only.
+- Keep the public D01 to D17 IDs and deep links. Reuse each conditional impact in the checklist or further risk, the map selection and the marker popover. Keep the GitHub, Red Hat, ChainDrop and tunnel evidence separate from the illustrative consequences. No incident is attributed to Copilot without evidence.
+- Supersedes the earlier D08 implementation snapshot, identity capture disagreement and managed sandbox preview wording. The fact check records the current scope and remaining test gaps.
