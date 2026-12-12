@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dependency management process</title>
-<meta name="description" content="Interactive four-stage process for managing code dependencies and developer extensions with automated Green/Yellow/Red guardrails, continuous scanning, and rapid response.">
+<meta name="description" content="How to choose, verify, update and retire software dependencies and developer tools, and recover from a compromised release.">
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,7 +181,7 @@ section{padding:clamp(28px,4.5vw,48px) 0;border-bottom:1px solid var(--line)}
 .sec-head{margin-bottom:20px}
 .sec-head .lbl{margin-bottom:6px}
 
-/* Filter & scenario controls — flat editorial underline tabs */
+/* Track and scenario controls */
 .controls{
   border-top:1px solid var(--rule);
   border-bottom:1px solid var(--line);
@@ -219,15 +219,15 @@ section{padding:clamp(28px,4.5vw,48px) 0;border-bottom:1px solid var(--line)}
 .swatch.blue{background:var(--ink)}
 
 .scenario-banner{
-  display:none;
+  display:flex;
   padding:12px 14px;
   border-top:1px solid var(--line);
   border-left:3px solid var(--rule);
   background:var(--surface);
   font-size:.88rem;line-height:1.48;
-  align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:14px;
 }
-.scenario-banner.visible{display:flex}
+#scenarioText{flex:1}
 .scenario-banner.tone-green{border-left-color:var(--green);background:var(--green-wash)}
 .scenario-banner.tone-yellow{border-left-color:var(--yellow);background:var(--yellow-wash)}
 .scenario-banner.tone-red{border-left-color:var(--red);background:var(--red-wash)}
@@ -248,277 +248,106 @@ section{padding:clamp(28px,4.5vw,48px) 0;border-bottom:1px solid var(--line)}
   align-items:start;
 }
 
-/* Flow diagram */
-.flow{display:flex;flex-direction:column}
-
-/* Connectors */
-.conn{
-  display:flex;justify-content:center;align-items:center;
-  height:26px;color:var(--muted);
-  transition:opacity .2s,color .2s;
-}
-.conn svg{width:18px;height:26px;overflow:visible}
-.conn path{
-  stroke:currentColor;stroke-width:1.4;fill:none;
-  stroke-linecap:square;stroke-linejoin:miter;
-}
-.conn.active{color:var(--ink)}
-.conn.active path{stroke-width:2}
-.conn.active.tone-green{color:var(--green)}
-.conn.active.tone-yellow{color:var(--yellow)}
-.conn.active.tone-red{color:var(--red)}
-.conn.dim{opacity:.22}
-
-/* Interactive architectural nodes — flat, sharp, hairline borders */
-.node{
-  appearance:none;text-align:left;width:100%;
-  background:var(--surface);color:var(--ink);
-  border:1px solid var(--line);
-  padding:14px 16px;cursor:pointer;
-  font:inherit;
-  transition:border-color .14s,background .14s,opacity .2s;
-}
-.node:hover{border-color:var(--rule);background:var(--hover)}
-.node.selected{
-  border-color:var(--rule);
-  outline:2px solid var(--rule);
-  outline-offset:-2px;
-}
-.node.on-path{border-color:var(--rule)}
-.node.dim{opacity:.3}
-.node.dim:hover{opacity:.78}
-
-.node-kicker{
-  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
-  font:600 .68rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:5px;
-}
-.node-title{
-  font:700 1rem/1.22 var(--display);color:var(--ink);
-}
-.node-sub{
-  margin-top:4px;font-size:.85rem;color:var(--muted);line-height:1.44;
-}
-.node-list{
-  margin:10px 0 0;padding:0;list-style:none;
-  display:grid;gap:4px;font-size:.84rem;line-height:1.42;
-}
-.node-list li{
-  padding-left:13px;position:relative;color:var(--ink);
-}
-.node-list li::before{
-  content:"—";position:absolute;left:0;color:var(--muted);
-}
-
-/* Tracks inside top node */
-.tracks-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;
-  margin-top:10px;border-top:1px solid var(--line);
-}
-.track-chip{
-  padding:9px 12px 2px 0;font-size:.84rem;
-  transition:opacity .2s;
-}
-.track-chip + .track-chip{
-  padding-left:14px;padding-right:0;
-  border-left:1px solid var(--line);
-}
-.track-chip strong{display:block;font-size:.84rem;margin-bottom:2px}
-.track-chip span{color:var(--muted);font-size:.8rem}
-.track-chip.highlight strong{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.track-chip.muted{opacity:.32}
-
-/* Stage sections — ruled architectural bands, no thick colored top borders */
-.stage{
-  border-top:1px solid var(--rule);
-  padding:14px 0 6px;
-}
+/* The two routes share intake, maintenance and incident response. */
+[hidden]{display:none!important}
+.flow{display:flex;flex-direction:column;min-width:0}
+.stage{border-top:1px solid var(--rule);margin-top:20px;padding-top:14px}
 .stage-bar{
   display:flex;align-items:baseline;justify-content:space-between;
   gap:8px 16px;flex-wrap:wrap;margin-bottom:12px;
 }
-.stage-title-wrap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.stage-num{
-  font:600 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);
+.stage-name{font:750 1.05rem/1.15 var(--display);letter-spacing:-.01em}
+.stage-when{font:400 .76rem/1.3 var(--mono);color:var(--muted)}
+.node{
+  appearance:none;text-align:left;width:100%;display:block;
+  background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);padding:14px 16px;
+  cursor:pointer;font:inherit;scroll-margin-top:12px;
 }
-.stage-name{
-  font:750 1.05rem/1.15 var(--display);letter-spacing:-0.01em;
+.node:hover{border-color:var(--rule);background:var(--hover)}
+.node-kicker{
+  display:block;font:600 .7rem/1.35 var(--mono);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:5px;
 }
-.stage-when{
-  font:400 .76rem/1.3 var(--mono);color:var(--muted);
+.node-title{display:block;font:700 1rem/1.22 var(--display)}
+.node-sub,.track-chip span{
+  display:block;margin-top:4px;font-size:.86rem;color:var(--muted);line-height:1.45;
 }
-
-/* Trigger label */
+.tracks-grid,.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flow:not([data-selection="all"]) :is(.tracks-grid,.routes){grid-template-columns:1fr}
+.tracks-grid{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.track-chip strong{display:block;font-size:.88rem}
+.gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gate-green{--accent:var(--green);--wash:var(--green-wash)}
+.gate-yellow{--accent:var(--yellow);--wash:var(--yellow-wash)}
+.gate-red,.exception-node,.stage4-wrap{--accent:var(--red);--wash:var(--red-wash)}
+.gate-grid .node,.stage4-wrap .node{border-left:3px solid var(--accent,var(--line))}
+.gate-grid .node-kicker,.stage4-wrap .node-kicker{color:var(--accent,var(--muted))}
+.exception-node{border:1px dashed var(--red)}
+.stage4-wrap{border-top-color:var(--red)}
+.node.on-path,.trigger-node.on-path{
+  border-color:var(--accent,var(--blue));background:var(--wash,var(--blue-wash));
+  box-shadow:inset 3px 0 var(--accent,var(--blue));
+}
+.node.selected{outline:2px solid var(--accent,var(--rule));outline-offset:-2px}
+.node:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.conn{text-align:center;color:var(--muted);font:1.2rem/1.4 var(--mono)}
+.conn::before{content:"↓"}
+.conn.on-path{color:var(--blue);font-weight:600}
 .trigger-node{
-  display:block;width:fit-content;margin:0 auto;
-  padding:5px 12px;
-  border:1px dashed var(--line);
-  font:500 .76rem/1.2 var(--mono);color:var(--muted);
-  transition:border-color .2s,color .2s,opacity .2s;
+  text-align:center;padding:7px 10px;border:1px dashed var(--muted);
+  font:500 .78rem/1.4 var(--mono);
 }
-.trigger-node.on-path{
-  border-style:solid;border-color:var(--rule);color:var(--ink);
-}
-.trigger-node.dim{opacity:.3}
+.branch-svg{display:block;width:100%;height:32px;overflow:visible}
+.branch-svg path{fill:none;stroke:var(--muted);stroke-width:1.3}
+.branch-svg path.on-path{stroke:var(--blue);stroke-width:2.5}
+.branch-svg [data-for="green"].on-path{stroke:var(--green)}
+.branch-svg [data-for="yellow"].on-path{stroke:var(--yellow)}
+.branch-svg [data-for="red"].on-path{stroke:var(--red)}
 
-/* Branching SVG connectors */
-.branch-svg{
-  display:block;width:100%;height:32px;color:var(--line);overflow:visible;
-}
-.branch-svg path{
-  fill:none;stroke:currentColor;stroke-width:1.4;
-  stroke-linecap:square;stroke-linejoin:miter;
-  transition:stroke .2s,opacity .2s;
-}
-.branch-svg path.active-green{stroke:var(--green);stroke-width:2}
-.branch-svg path.active-yellow{stroke:var(--yellow);stroke-width:2}
-.branch-svg path.active-red{stroke:var(--red);stroke-width:2}
-.branch-svg path.active-blue{stroke:var(--ink);stroke-width:2}
-.branch-svg path.dim{opacity:.22}
-
-/* Gate 3-column grid */
-.gate-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  align-items:start;
-}
-.gate-col{display:flex;flex-direction:column}
-
-.node.gate-green{border-left:3px solid var(--green)}
-.node.gate-green .node-kicker{color:var(--green)}
-.node.gate-green.selected,.node.gate-green.on-path{
-  background:var(--green-wash);border-color:var(--green);outline-color:var(--green);
-}
-
-.node.gate-yellow{border-left:3px solid var(--yellow)}
-.node.gate-yellow .node-kicker{color:var(--yellow)}
-.node.gate-yellow.selected,.node.gate-yellow.on-path{
-  background:var(--yellow-wash);border-color:var(--yellow);outline-color:var(--yellow);
-}
-
-.node.gate-red{border-left:3px solid var(--red)}
-.node.gate-red .node-kicker{color:var(--red)}
-.node.gate-red.selected,.node.gate-red.on-path{
-  background:var(--red-wash);border-color:var(--red);outline-color:var(--red);
-}
-
-.node.exception-node{
-  border-style:dashed;border-color:var(--red);
-  padding:12px 14px;
-}
-.node.exception-node .node-kicker{color:var(--red)}
-.node.exception-node.selected,.node.exception-node.on-path{
-  border-style:solid;background:var(--red-wash);outline-color:var(--red);
-}
-
-/* Stage 3 split */
-.split-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
-  gap:12px;
-  align-items:start;
-}
-.node.routine-node{border-left:3px solid var(--rule)}
-.node.routine-node.selected,.node.routine-node.on-path{
-  background:var(--hover);border-color:var(--rule);outline-color:var(--rule);
-}
-.loop-tag{
-  display:inline-block;margin-top:9px;
-  font:500 .73rem/1.3 var(--mono);color:var(--muted);
-}
-
-.stage4-wrap{
-  border-top:1px solid var(--red);
-  padding-top:10px;
-}
-.stage4-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
-  margin-bottom:8px;
-}
-.stage4-head .stage-num{color:var(--red)}
-.stage4-wrap .node{border-left:3px solid var(--red)}
-.stage4-wrap .node .node-kicker{color:var(--red)}
-.stage4-wrap .node.selected,.stage4-wrap .node.on-path{
-  background:var(--red-wash);border-color:var(--red);outline-color:var(--red);
-}
-
-/* Sticky Inspector — editorial specification sheet */
+/* Step details */
 .inspector{
-  position:sticky;top:20px;
-  border-top:3px solid var(--rule);
-  border-bottom:1px solid var(--rule);
-  padding:16px 0 18px;
+  position:sticky;top:20px;min-width:0;
+  border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:16px 0 18px;font-size:.9rem;line-height:1.5;
 }
 .ins-top{
-  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
   flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);
 }
-.ins-badge{
-  font:600 .7rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink);
-}
-.ins-badge.tone-green{color:var(--green)}
-.ins-badge.tone-yellow{color:var(--yellow)}
-.ins-badge.tone-red{color:var(--red)}
-.ins-friction{
-  font:500 .72rem/1.2 var(--mono);color:var(--muted);
-}
-.ins-title{
-  margin-top:14px;
-  font:800 1.45rem/1.12 var(--display);letter-spacing:-0.015em;
-}
-.ins-summary{
-  margin-top:8px;font-size:.92rem;color:var(--muted);line-height:1.55;
-}
-.ins-block{
-  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
-}
-.ins-block h4{
-  font:600 .7rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:8px;
-}
-.ins-list{
-  margin:0;padding:0;list-style:none;display:grid;gap:7px;
-  font-size:.88rem;line-height:1.48;
-}
-.ins-list li{padding-left:14px;position:relative}
-.ins-list li::before{content:"—";position:absolute;left:0;color:var(--muted)}
-.ins-tracks{display:grid;gap:10px}
-.ins-track-row{font-size:.86rem;line-height:1.48}
-.ins-track-row strong{
+.ins-badge,.ins-owner{font:500 .74rem/1.35 var(--mono)}
+.ins-badge{text-transform:uppercase;letter-spacing:.06em}
+.ins-owner,.ins-summary{color:var(--muted)}
+.ins-title{margin-top:14px;font:800 1.4rem/1.14 var(--display);letter-spacing:-.015em}
+.ins-summary{margin-top:8px}
+.ins-list{margin:12px 0 0;padding-left:1.2rem}
+.ins-list li+li{margin-top:6px}
+.ins-block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ins-block strong{
   display:block;font:600 .72rem/1.3 var(--mono);text-transform:uppercase;
-  letter-spacing:.06em;color:var(--muted);margin-bottom:2px;
+  letter-spacing:.06em;color:var(--muted);margin-bottom:3px;
 }
-.ins-tools{display:flex;flex-wrap:wrap;gap:6px}
-.tool-tag{
-  font:500 .74rem/1.3 var(--mono);
-  padding:2px 7px;border:1px solid var(--line);color:var(--ink);
-}
+.ins-tracks{display:grid;gap:10px}
 .scope-note{
   margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
   font-size:.88rem;color:var(--muted);line-height:1.55;
 }
-.scope-note strong{color:var(--ink);font-weight:600}
 
-/* Matrix table — clean hairline table matching vscode-guardrails */
-.tbl-wrap{overflow-x:auto;border-top:1px solid var(--rule)}
+/* Risk matrix */
+.tbl-wrap{border-top:1px solid var(--rule)}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{
-  text-align:left;vertical-align:top;
-  padding:12px 18px 12px 0;border-bottom:1px solid var(--line);
-}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}
 th:last-child,td:last-child{padding-right:0}
-th{
+thead th,td::before{
   font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);border-bottom-color:var(--rule);
 }
-.friction-val{
-  font:600 .76rem/1.3 var(--mono);color:var(--green);white-space:nowrap;
-}
-
-/* Three-phase rollout — ruled editorial columns, numbered 01/02/03 */
+tbody th{width:22%}
+td{width:39%}
+.examples{margin-top:18px;font-size:.92rem}
+.examples summary{font-weight:600;cursor:pointer}
+.examples li+li{margin-top:8px}
+/* Rollout */
 .rollout{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   border-top:1px solid var(--rule);
@@ -547,24 +376,37 @@ footer{
 /* Responsive */
 @media (max-width:980px){
   .workspace{grid-template-columns:1fr}
-  .inspector{position:static}
+  .inspector{position:static;margin:10px 0 18px;padding:14px;background:var(--surface)}
+  .node + .inspector :is(.ins-badge,.ins-title){display:none}
+  .gate-grid,.routes{grid-template-columns:1fr;gap:10px;margin-top:10px}
+  .branch-svg{display:none}
 }
 @media (max-width:740px){
-  .tier-strip,.gate-grid,.split-grid,.rollout,.tracks-grid,footer{
+  .tier-strip,.rollout,.tracks-grid,footer{
     grid-template-columns:1fr;
   }
-  .tier-item,.phase-card,.track-chip + .track-chip{
+  .tier-item,.phase-card,.track-chip:not([hidden]) + .track-chip{
     border-left:0;padding-left:0;border-top:1px solid var(--line);
   }
   .tier-item:first-child,.phase-card:first-child{border-top:0}
-  .track-chip + .track-chip{padding-top:9px;margin-top:8px}
+  .track-chip:not([hidden]) + .track-chip{padding-top:9px}
   .ctrl-row{grid-template-columns:1fr;gap:4px}
-  .branch-svg{display:none}
-  .gate-grid,.split-grid{margin-top:10px}
+  .scenario-banner{align-items:flex-start}
+  .opt{padding:6px 0}
+  table,tbody,tr,tbody th,td{display:block;width:100%}
+  thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  tbody tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  tbody th,td{padding:0;border:0}
+  td{margin-top:9px}
+  td::before{display:block;margin-bottom:3px}
+  td:first-of-type::before{content:"Prevent"}
+  td:last-of-type::before{content:"Detect and respond"}
 }
 @media print{
   .controls,.theme-btn,.skip{display:none}
   .workspace{grid-template-columns:1fr}
+  .inspector{position:static}
+  .node,tbody tr{break-inside:avoid}
 }
 /* section links */
 h2 a.sec-link,h3 a.sec-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
@@ -590,22 +432,22 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </nav>
 
   <header class="hero">
-    <p class="lbl">Supply chain guardrails · Proactive &amp; reactive</p>
+    <p class="lbl">Secure software development</p>
     <h1>Dependency management process</h1>
-    <p class="lede">Automated guardrails for code dependencies and developer extensions: high developer freedom by default, with security involved only on rare hard-block exceptions or active incidents.</p>
+    <p class="lede">Give each dependency an owner. Check every version before use, track where it runs and remove it when the team no longer needs it.</p>
 
     <div class="tier-strip" aria-label="Three-tier gate model">
       <div class="tier-item green">
-        <div class="tier-head"><span>Green · Auto-allow</span><span>~90–95%</span></div>
-        <p>Clean packages and verified extensions pass immediately with zero friction.</p>
+        <div class="tier-head">Green · Allow</div>
+        <p>Allow the version automatically when all required checks pass and there are no warnings.</p>
       </div>
       <div class="tier-item yellow">
-        <div class="tier-head"><span>Yellow · Warn &amp; proceed</span><span>Dev owns call</span></div>
-        <p>Soft risk signals (low maintenance, single maintainer, missing provenance) surface in the PR or proxy without blocking.</p>
+        <div class="tier-head">Yellow · Warn</div>
+        <p>If required checks pass but concerns remain, such as declining maintenance, let the owner decide whether to proceed.</p>
       </div>
       <div class="tier-item red">
-        <div class="tier-head"><span>Red · Hard block</span><span>Rare exception</span></div>
-        <p>Known malware, typosquatting, leaked secrets, or unverified extensions stop automatically; only overrides go to security.</p>
+        <div class="tier-head">Red · Block</div>
+        <p>Stop on any failed requirement, even if other checks pass. Record the reason and prevent installation or release.</p>
       </div>
     </div>
   </header>
@@ -613,7 +455,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <main>
     <section id="process-flow" aria-labelledby="process-flow-heading">
       <div class="sec-head">
-        <p class="lbl">01 / Interactive diagram</p>
+        <p class="lbl">01 / Decisions</p>
         <h2 id="process-flow-heading"><a class="sec-link" href="#process-flow-heading">Process flow</a></h2>
       </div>
 
@@ -622,8 +464,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <span class="ctrl-label">Track</span>
           <div class="opt-group" role="group" aria-label="Filter by track">
             <button type="button" class="opt" data-track="all" aria-pressed="true">Both tracks</button>
-            <button type="button" class="opt" data-track="code" aria-pressed="false">A · Code dependencies</button>
-            <button type="button" class="opt" data-track="ext" aria-pressed="false">B · Dev extensions</button>
+            <button type="button" class="opt" data-track="code" aria-pressed="false">A · Code and builds</button>
+            <button type="button" class="opt" data-track="ext" aria-pressed="false">B · Developer tools</button>
           </div>
         </div>
 
@@ -631,334 +473,292 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <span class="ctrl-label">Scenario</span>
           <div class="opt-group" role="group" aria-label="Trace a scenario">
             <button type="button" class="opt" data-scenario="overview" aria-pressed="true"><span class="swatch blue"></span>Full process</button>
-            <button type="button" class="opt" data-scenario="clean" aria-pressed="false"><span class="swatch green"></span>Clean package install</button>
-            <button type="button" class="opt" data-scenario="low-maint" aria-pressed="false"><span class="swatch yellow"></span>Low-maintenance library</button>
-            <button type="button" class="opt" data-scenario="typosquat" aria-pressed="false"><span class="swatch red"></span>Typosquatted package</button>
-            <button type="button" class="opt" data-scenario="unverified-ext" aria-pressed="false"><span class="swatch red"></span>Unverified IDE extension</button>
-            <button type="button" class="opt" data-scenario="secret" aria-pressed="false"><span class="swatch red"></span>Secret in dependency</button>
-            <button type="button" class="opt" data-scenario="compromised" aria-pressed="false"><span class="swatch red"></span>Compromised ext / KEV</button>
+            <button type="button" class="opt" data-scenario="clean" aria-pressed="false"><span class="swatch green"></span>Package install</button>
+            <button type="button" class="opt" data-scenario="tool" aria-pressed="false"><span class="swatch green"></span>Extension install</button>
+            <button type="button" class="opt" data-scenario="low-maint" aria-pressed="false"><span class="swatch yellow"></span>Maintenance warning</button>
+            <button type="button" class="opt" data-scenario="typosquat" aria-pressed="false"><span class="swatch red"></span>Lookalike package</button>
+            <button type="button" class="opt" data-scenario="unverified-ext" aria-pressed="false"><span class="swatch red"></span>Unlisted extension</button>
+            <button type="button" class="opt" data-scenario="secret" aria-pressed="false"><span class="swatch red"></span>Secret before merge</button>
+            <button type="button" class="opt" data-scenario="update" aria-pressed="false">Routine update</button>
+            <button type="button" class="opt" data-scenario="advisory" aria-pressed="false">Known exploitation</button>
+            <button type="button" class="opt" data-scenario="retired" aria-pressed="false">Retirement</button>
+            <button type="button" class="opt" data-scenario="leaked" aria-pressed="false"><span class="swatch red"></span>Secret after release</button>
+            <button type="button" class="opt" data-scenario="compromised" aria-pressed="false"><span class="swatch red"></span>Compromised extension</button>
           </div>
         </div>
 
-        <div class="scenario-banner" id="scenarioBanner" role="status" aria-live="polite">
+        <div class="scenario-banner" id="scenarioBanner" role="status" hidden>
           <div id="scenarioText"></div>
           <button type="button" class="clear-btn" id="resetScenario">Reset</button>
         </div>
       </div>
 
       <div class="workspace">
-        <!-- Interactive Flowchart -->
         <div class="flow" id="flowCanvas">
-
-          <!-- TOP: Two Tracks, One Guardrail Model -->
           <button type="button" class="node" data-node="tracks" aria-pressed="true">
-            <div class="node-kicker"><span>Scope</span><span>Tracks A &amp; B</span></div>
-            <div class="node-title">Two Tracks, One Guardrail Model</div>
-            <div class="tracks-grid">
-              <div class="track-chip" data-track-chip="code">
-                <strong>A. Code &amp; build dependencies</strong>
-                <span>Packages, containers, CI Actions, IaC &amp; ML models</span>
-              </div>
-              <div class="track-chip" data-track-chip="ext">
-                <strong>B. Dev extensions</strong>
-                <span>VS Code / forks (Open VSX), JetBrains &amp; CLI tools</span>
-              </div>
-            </div>
+            <span class="node-kicker">Scope</span>
+            <span class="node-title">Where will it run?</span>
+            <span class="tracks-grid">
+              <span class="track-chip" data-route="code">
+                <strong>A. Code and builds</strong>
+                <span>Libraries, build tools, workflows, images, infrastructure modules and models.</span>
+              </span>
+              <span class="track-chip" data-route="ext">
+                <strong>B. Developer tools</strong>
+                <span>Editor and browser extensions, plugins and local command-line tools.</span>
+              </span>
+            </span>
           </button>
 
-          <div class="conn" data-conn="tracks-s1" aria-hidden="true">
-            <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-          </div>
-
-          <!-- STAGE 1 -->
           <div class="stage" data-stage="s1">
             <div class="stage-bar">
-              <div class="stage-title-wrap">
-                <span class="stage-num">01 · Proactive</span>
-                <span class="stage-name">Discover &amp; Install</span>
-              </div>
-              <span class="stage-when">At the edge — before code runs on a dev machine</span>
+              <span class="stage-name">1. Select and acquire</span>
+              <span class="stage-when">Before first use and every update</span>
             </div>
-
-            <div class="trigger-node" data-trigger="t1">Dev adds package or extension</div>
-
-            <div class="conn" data-conn="t1-gw" aria-hidden="true">
-              <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-            </div>
-
             <button type="button" class="node" data-node="gateway" aria-pressed="false">
-              <div class="node-kicker"><span>Automated edge gate</span><span>Proxy + Marketplace</span></div>
-              <div class="node-title">Managed Gateway / Curated Marketplace</div>
-              <ul class="node-list">
-                <li data-item-track="code">Code &amp; build deps: Private proxy, verified base images, Action &amp; IaC allowlists</li>
-                <li data-item-track="code">Cooldown / quarantine (3–7 days for new versions; bypass for CVE patches)</li>
-                <li data-item-track="ext">Extensions: Verified publishers &amp; org allowlist (incl. Open VSX forks)</li>
-                <li>Automated checks: malware, typosquatting, starjacking, untrusted pickle, install scripts</li>
-              </ul>
+              <span class="node-kicker">New or changed version</span>
+              <span class="node-title">Check the source and contents</span>
+              <span class="node-sub">Confirm the need, owner and intended source. Check the exact version and everything it pulls in before running code.</span>
+              <span class="node-sub">If a required check fails, block the version. Otherwise wait for all checks and any waiting period to finish.</span>
             </button>
 
             <svg class="branch-svg" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
-              <path data-branch="gw-green" d="M300 0V14H100V30M95 24L100 30L105 24"/>
-              <path data-branch="gw-yellow" d="M300 0V30M295 24L300 30L305 24"/>
-              <path data-branch="gw-red" d="M300 0V14H500V30M495 24L500 30L505 24"/>
+              <path data-for="green" d="M300 0V14H100V30M95 24L100 30L105 24"/>
+              <path data-for="yellow" d="M300 0V30M295 24L300 30L305 24"/>
+              <path data-for="red" d="M300 0V14H500V30M495 24L500 30L505 24"/>
             </svg>
 
             <div class="gate-grid">
               <div class="gate-col">
                 <button type="button" class="node gate-green" data-node="green" aria-pressed="false">
-                  <div class="node-kicker"><span>Green · Clean</span><span>~90–95%</span></div>
-                  <div class="node-title">Auto-allowed</div>
-                  <div class="node-sub">Passes all checks; installs immediately with zero friction.</div>
+                  <span class="node-kicker">Green</span>
+                  <span class="node-title">Allow this version</span>
+                  <span class="node-sub">Continue to stage 2.</span>
                 </button>
               </div>
-
               <div class="gate-col">
                 <button type="button" class="node gate-yellow" data-node="yellow" aria-pressed="false">
-                  <div class="node-kicker"><span>Yellow · Soft risk</span><span>Dev decides</span></div>
-                  <div class="node-title">Allowed w/ warning</div>
-                  <div class="node-sub">Dev sees provenance &amp; maintenance health; proceeds or swaps.</div>
+                  <span class="node-kicker">Yellow</span>
+                  <span class="node-title">Review the warning</span>
+                  <span class="node-sub">Proceed to stage 2 or choose an alternative and restart.</span>
                 </button>
               </div>
-
               <div class="gate-col">
                 <button type="button" class="node gate-red" data-node="red" aria-pressed="false">
-                  <div class="node-kicker"><span>Red · High-conf bad</span><span>Blocked</span></div>
-                  <div class="node-title">Blocked automatically</div>
-                  <div class="node-sub">Malware, typosquatting, or unverified extension stopped at edge.</div>
+                  <span class="node-kicker">Red</span>
+                  <span class="node-title">Stop here</span>
+                  <span class="node-sub">Correct the problem or try another version. Restart at stage 1.</span>
                 </button>
-
-                <div class="conn" data-conn="red-exc" aria-hidden="true">
-                  <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-                </div>
-
+                <div class="conn" data-for="exception" aria-hidden="true"></div>
                 <button type="button" class="node exception-node" data-node="exception" aria-pressed="false">
-                  <div class="node-kicker"><span>Need exception?</span><span>Rare path</span></div>
-                  <div class="node-title">Security review</div>
-                  <div class="node-sub">Time-boxed allowlist override; only place security approves.</div>
+                  <span class="node-kicker">Policy exceptions only</span>
+                  <span class="node-title">Security review</span>
+                  <span class="node-sub">If approved, repeat the checks with a limited exception.</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="conn" data-conn="s1-s2" aria-hidden="true">
-            <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-          </div>
-
-          <!-- STAGE 2 -->
           <div class="stage" data-stage="s2">
             <div class="stage-bar">
-              <div class="stage-title-wrap">
-                <span class="stage-num">02 · Proactive</span>
-                <span class="stage-name">Commit &amp; CI/CD</span>
+              <span class="stage-name">2. Build or install</span>
+              <span class="stage-when">Allowed versions only</span>
+            </div>
+            <div class="routes">
+              <div data-route="code">
+                <button type="button" class="node" data-node="ci" aria-pressed="false">
+                  <span class="node-kicker">A · Code and builds</span>
+                  <span class="node-title">Test the change in an isolated build</span>
+                  <span class="node-sub">Enforce locked inputs. Scan for vulnerabilities and secrets. Stop the merge on failed checks or tests.</span>
+                </button>
+                <div class="conn" data-for="deploy" aria-hidden="true"></div>
+                <div class="trigger-node" data-trigger="deploy">Verify and deploy the tested artifact</div>
               </div>
-              <span class="stage-when">Before merge / release</span>
+              <div data-route="ext">
+                <button type="button" class="node" data-node="endpoint" aria-pressed="false">
+                  <span class="node-kicker">B · Developer tools</span>
+                  <span class="node-title">Enforce device policy</span>
+                  <span class="node-sub">Check the source, tool ID, version and permissions on the device. Block unapproved installs and updates.</span>
+                </button>
+                <div class="conn" data-for="install" aria-hidden="true"></div>
+                <div class="trigger-node" data-trigger="install">Install and record the device and version</div>
+              </div>
             </div>
-
-            <div class="trigger-node" data-trigger="t2">Pull Request / Build</div>
-
-            <div class="conn" data-conn="t2-ci" aria-hidden="true">
-              <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-            </div>
-
-            <button type="button" class="node" data-node="ci" aria-pressed="false">
-              <div class="node-kicker"><span>Pipeline guardrails</span><span>Every PR &amp; build</span></div>
-              <div class="node-title">Automated PR &amp; Build Checks</div>
-              <ul class="node-list">
-                <li>Exact pinning: lockfiles, container <code>@sha256</code> digests, full Action SHAs; disable postinstall</li>
-                <li>Workflow &amp; runtime guardrails: least-privilege permissions, OIDC, Zizmor, CI egress policy</li>
-                <li>Provenance &amp; health badge (repo ownership, SLSA/Sigstore, Cosign, activity)</li>
-                <li>Secret scanning (repo, vendored deps, container layers) + generate &amp; store SBOM</li>
-              </ul>
-            </button>
-
-            <div class="conn" data-conn="ci-deploy" aria-hidden="true">
-              <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-            </div>
-
-            <div class="trigger-node" data-trigger="t-deploy">Merge &amp; Deploy</div>
           </div>
 
-          <div class="conn" data-conn="s2-s3" aria-hidden="true">
-            <svg viewBox="0 0 18 26"><path d="M9 0V23M4.5 18.5L9 23.5L13.5 18.5"/></svg>
-          </div>
-
-          <!-- STAGE 3 & 4 -->
           <div class="stage" data-stage="s3">
             <div class="stage-bar">
-              <div class="stage-title-wrap">
-                <span class="stage-num">03 · Reactive</span>
-                <span class="stage-name">Continuous Monitoring</span>
-              </div>
-              <span class="stage-when">Always on — even when nobody is pushing code</span>
+              <span class="stage-name">3. Monitor and maintain</span>
+              <span class="stage-when">Throughout use</span>
             </div>
-
             <button type="button" class="node" data-node="monitor" aria-pressed="false">
-              <div class="node-kicker"><span>Always-on detection</span><span>SBOM + CI + endpoints</span></div>
-              <div class="node-title">Continuous Scanning &amp; Telemetry</div>
-              <ul class="node-list">
-                <li data-item-track="code">SBOM, lockfiles &amp; container registries scanned daily for CVEs, KEV, &amp; malware</li>
-                <li data-item-track="code">CI runner runtime telemetry &amp; anomaly alerts (egress, processes, file integrity)</li>
-                <li data-item-track="code">Secret scanning on cached packages &amp; built artifacts</li>
-                <li data-item-track="ext">IDE extension inventory on dev endpoints (Marketplace &amp; Open VSX)</li>
-                <li data-item-track="code">Automated update PRs (Renovate/Dependabot) w/ cooldown &amp; digest bumps</li>
-              </ul>
+              <span class="node-kicker">Ongoing checks</span>
+              <span class="node-title">Match new findings to actual use</span>
+              <span class="node-sub">Check advisories, support status and behaviour against build records, deployed releases and installed tools. Send findings to the owner.</span>
             </button>
 
             <svg class="branch-svg" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
-              <path data-branch="mon-routine" d="M300 0V14H140V30M135 24L140 30L145 24"/>
-              <path data-branch="mon-incident" d="M300 0V14H445V30M440 24L445 30L450 24"/>
+              <path data-for="routine" d="M300 0V14H100V30M95 24L100 30L105 24"/>
+              <path data-for="urgent" d="M300 0V30M295 24L300 30L305 24"/>
+              <path data-for="retire" d="M300 0V14H500V30M495 24L500 30L505 24"/>
             </svg>
-
-            <div class="split-grid">
+            <div class="gate-grid">
               <div>
-                <button type="button" class="node routine-node" data-node="routine" aria-pressed="false">
-                  <div class="node-kicker"><span>Routine CVE / stale dep</span><span>Self-service</span></div>
-                  <div class="node-title">Auto-PR to dev team</div>
-                  <div class="node-sub">Prioritized by reachability &amp; exploitability (KEV / EPSS) instead of raw CVE volume.</div>
-                  <span class="loop-tag">↺ Feeds back into Stage 2 (PR / Build)</span>
+                <button type="button" class="node" data-node="routine" aria-pressed="false">
+                  <span class="node-kicker">Routine change</span>
+                  <span class="node-title">Schedule an update</span>
+                  <span class="node-sub">Set a due date. Send the new version to stage 1.</span>
                 </button>
               </div>
-
-              <div class="stage4-wrap" data-stage="s4">
-                <div class="stage4-head">
-                  <span class="stage-num">04 · Reactive</span>
-                  <span class="stage-name">Rapid Response</span>
-                </div>
-                <button type="button" class="node" data-node="response" aria-pressed="false">
-                  <div class="node-kicker"><span>Compromised dep / ext or KEV</span><span>Incident path</span></div>
-                  <div class="node-title">Contain &amp; Eradicate</div>
-                  <ul class="node-list">
-                    <li>Block version in proxy / revoke extension</li>
-                    <li>Query SBOMs to find all affected apps &amp; devs</li>
-                    <li>Fail CI on revoked version + rotate CI &amp; workstation secrets</li>
-                  </ul>
+              <div>
+                <button type="button" class="node" data-node="urgent" aria-pressed="false">
+                  <span class="node-kicker">Known exploitation or high exposure</span>
+                  <span class="node-title">Act now</span>
+                  <span class="node-sub">Check exposure and limit harm now. Send any patch to stage 1.</span>
+                </button>
+              </div>
+              <div>
+                <button type="button" class="node" data-node="retire" aria-pressed="false">
+                  <span class="node-kicker">Unused or unsupported</span>
+                  <span class="node-title">Retire or replace</span>
+                  <span class="node-sub">Check replacements at stage 1. Verify removal before closing.</span>
                 </button>
               </div>
             </div>
           </div>
 
+          <div class="stage stage4-wrap" data-stage="s4">
+            <div class="stage-bar">
+              <span class="stage-name">4. Respond and recover</span>
+              <span class="stage-when">From any stage</span>
+            </div>
+            <button type="button" class="node" data-node="response" aria-pressed="false">
+              <span class="node-kicker">Suspected compromise or credential exposure</span>
+              <span class="node-title">Contain the incident and restore trusted versions</span>
+              <span class="node-sub">Block further use, isolate affected systems and investigate. Revoke exposed credentials. Restore from trusted inputs, verify recovery and return to stage 3.</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Sticky Inspector -->
         <aside class="inspector" id="inspector" aria-live="polite" aria-label="Selected step details">
           <div class="ins-top">
-            <span class="ins-badge" id="insBadge">Scope</span>
-            <span class="ins-friction" id="insFriction">Model: Self-service default</span>
+            <span class="ins-badge" id="insBadge"></span>
+            <span class="ins-owner" id="insFriction"></span>
           </div>
-          <div class="ins-title" id="insTitle">Two Tracks, One Guardrail Model</div>
+          <div class="ins-title" id="insTitle"></div>
           <p class="ins-summary" id="insSummary"></p>
-
+          <ul class="ins-list" id="insPoints"></ul>
+          <div class="ins-block ins-tracks" id="insTracks"></div>
           <div class="ins-block">
-            <h4>What this step ensures</h4>
-            <ul class="ins-list" id="insPoints"></ul>
-          </div>
-
-          <div class="ins-block">
-            <h4>How it applies per track</h4>
-            <div class="ins-tracks" id="insTracks"></div>
-          </div>
-
-          <div class="ins-block">
-            <h4>Typical controls &amp; signals</h4>
-            <div class="ins-tools" id="insTools"></div>
+            <strong class="lbl">Record</strong>
+            <p id="insTools"></p>
           </div>
         </aside>
       </div>
 
-      <p class="scope-note"><strong>Scope boundary (MCP servers):</strong> Local MCP server packages and extensions follow Tracks A and B (avoiding unpinned <code>npx</code>/<code>uvx</code> <code>@latest</code> execution). Remote MCP endpoints, OAuth scopes, tool-poisoning controls, and runtime agent guardrails are covered in the <a href="mcp-governance-and-assessment-process.html">MCP governance and assessment process</a> and <a href="MCP-Risk-Map.html">MCP risk map</a>.</p>
+      <p class="scope-note">Apply both tracks to a tool used on workstations and in builds. Check local MCP server packages and extensions here. For remote servers, access rights and agent behaviour, use the <a href="mcp-governance-and-assessment-process.html">MCP assessment process</a> and <a href="MCP-Risk-Map.html">MCP risk map</a>.</p>
     </section>
-
     <section id="risk-coverage" aria-labelledby="risk-coverage-heading">
       <div class="sec-head">
-        <p class="lbl">02 / Controls by risk</p>
-        <h2 id="risk-coverage-heading"><a class="sec-link" href="#risk-coverage-heading">Risk coverage matrix</a></h2>
+        <p class="lbl">02 / Technical controls</p>
+        <h2 id="risk-coverage-heading"><a class="sec-link" href="#risk-coverage-heading">Controls by risk</a></h2>
       </div>
       <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th>Risk area</th>
-              <th>Proactive control (prevent)</th>
-              <th>Reactive control (detect &amp; respond)</th>
-              <th>Dev friction</th>
+              <th scope="col">Risk</th>
+              <th scope="col">Prevent</th>
+              <th scope="col">Detect and respond</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Malicious, compromised, or typosquatted extensions</strong></td>
-              <td>Enforce verified publishers and a curated extension policy across VS Code Marketplace and Open VSX forks (<code>extensions.allowed</code>, JetBrains Enterprise); ship standardized VS Code Profiles and prefer short-lived workstation credentials or Dev Containers.</td>
-              <td>Maintain an endpoint inventory of installed extensions plus EDR telemetry; revoke or remove a newly compromised extension centrally and rotate workstation secrets.</td>
-              <td><span class="friction-val">Low</span></td>
+              <th scope="row">Wrong package or source</th>
+              <td>Check names against the project's own documentation, including names suggested by AI. Map private names to internal sources only. Block public fallback and direct downloads that bypass policy.</td>
+              <td>Flag lookalike names and conflicting public packages. Check the source used for every direct and transitive dependency. Reject unexpected origins.</td>
             </tr>
             <tr>
-              <td><strong>Malware, typosquatting, hijacked packages</strong></td>
-              <td>Route installs through a private proxy (blocks dependency confusion), enforce a 3–7 day version cooldown (with a CVE fast-track), run behavioral malware checks, and disable install scripts by default.</td>
-              <td>Block the version in the proxy, monitor build-time egress, fail CI on revoked versions, and query stored SBOMs to locate every affected application immediately.</td>
-              <td><span class="friction-val">Very low</span></td>
+              <th scope="row">Hijacked publisher or malicious update</th>
+              <td>Verify the publisher and scan the release for malware. Compare ownership, contents, permissions and install scripts with the last approved version.</td>
+              <td>Hold unexplained changes for review. Quarantine malicious releases and block their hashes in caches, builds and devices. Investigate any prior use.</td>
             </tr>
             <tr>
-              <td><strong>CI/CD Actions &amp; build pipelines</strong></td>
-              <td>Pin all Actions to full commit SHAs, enable an org Action allowlist, set explicit least-privilege <code>permissions:</code>, use OIDC instead of long-lived cloud secrets, require <code>CODEOWNERS</code> on <code>.github/workflows/</code>, lint with Zizmor, and block untrusted issue/PR input to privileged AI pipeline tools.</td>
-              <td>Monitor CI runner network egress and filesystem activity (for example StepSecurity Harden-Runner / eBPF sensors) to detect secret exfiltration from compromised or transitive Actions.</td>
-              <td><span class="friction-val">Low</span></td>
+              <th scope="row">Altered dependency list or lockfile</th>
+              <td>Review changes to the full dependency tree, source URLs and integrity hashes. Pin versions and hashes for libraries, build steps, base images and infrastructure providers.</td>
+              <td>Fail if the manifest and lockfile disagree, a hash changes unexpectedly or the build fetches undeclared inputs. Check changes introduced by update bots too.</td>
             </tr>
             <tr>
-              <td><strong>Container images, IaC modules &amp; ML models</strong></td>
-              <td>Pin base images by <code>@sha256:</code> digest and use verified minimal non-root bases signed with Cosign; pin Terraform modules/providers to exact versions from verified/private registries and restrict <code>local-exec</code> to audited CI runners; hard-block untrusted <code>pickle</code> models and require SafeTensors/ONNX from verified orgs + ModelScan.</td>
-              <td>Scan container registries continuously (not just at build time), enforce admission control (Kyverno) against unsigned or revoked images, and reconcile IaC drift.</td>
-              <td><span class="friction-val">Low</span></td>
+              <th scope="row">Code execution during install or loading</th>
+              <td>Disable install scripts by default. Run approved scripts and infrastructure hooks in isolation with restricted network access and no release credentials. Reject models that require untrusted code to load.</td>
+              <td>Watch for unexpected processes, file changes and outbound connections. Stop the job or isolate the device and preserve logs for investigation.</td>
             </tr>
             <tr>
-              <td><strong>Provenance &amp; maintenance health</strong></td>
-              <td>Surface publisher identity, verified source-repo ownership (catches starjacking), build provenance (npm provenance, Sigstore/SLSA), and maintenance signals (OpenSSF Scorecard, deps.dev) as a non-blocking Yellow PR summary.</td>
-              <td>Generate periodic hygiene reports for archived or abandoned dependencies so teams can schedule replacements.</td>
-              <td><span class="friction-val">None</span></td>
+              <th scope="row">Poisoned build or shared cache</th>
+              <td>Use disposable build environments. Keep untrusted changes and inputs out of privileged jobs and release caches. Require review of workflow changes. Grant short-lived credentials only to the jobs that need them.</td>
+              <td>Verify cached inputs before reuse. Quarantine suspect outputs, invalidate affected caches and rebuild on clean workers.</td>
             </tr>
             <tr>
-              <td><strong>Continuous dependency scanning</strong></td>
-              <td>Enforce lockfiles, hash/digest pinning, and generate a CycloneDX or SPDX SBOM on every build.</td>
-              <td>Scan SBOMs, lockfiles, and container registries continuously against OSV, GHSA, and CISA KEV; open automated update PRs (including digest/SHA bumps) prioritized by reachability and exploitability.</td>
-              <td><span class="friction-val">Low</span></td>
+              <th scope="row">Substituted artifact or false build history</th>
+              <td>Check the artifact digest against the approved build. For <a href="https://slsa.dev/spec/v1.2/verifying-artifacts#how-to-verify">build provenance</a>, verify the signature, digest, builder and expected source.</td>
+              <td>Block an invalid signature, mismatched identity or missing required evidence. Refuse deployment if the artifact differs from the one tested.</td>
             </tr>
             <tr>
-              <td><strong>Sensitive info in dependencies</strong></td>
-              <td>Run secret scanning in CI across first-party code, vendored dependencies, and container layers; inspect cached packages for embedded credentials.</td>
-              <td>Quarantine any package containing secrets, rotate leaked internal credentials immediately, and notify upstream if third-party secrets were exposed.</td>
-              <td><span class="friction-val">None</span></td>
+              <th scope="row">Vulnerable version</th>
+              <td>Scan before merge and release. Block unmitigated, reachable vulnerabilities with known exploitation and other risks above the team's limit. Investigate unknown reachability.</td>
+              <td>CISA's KEV catalogue lists vulnerabilities exploited in the wild. <a href="https://www.first.org/epss/faq#How-is-EPSS-different-from-CISA-KEV">EPSS estimates the chance of exploitation</a> in the next 30 days. Check local exposure and investigate signs of compromise separately.</td>
+            </tr>
+            <tr>
+              <th scope="row">Unapproved extension or local tool</th>
+              <td>Enforce allowed sources, IDs and versions on managed devices. Apply the same checks to automatic updates and manual installs. Deny packages whose origin cannot be verified.</td>
+              <td>Compare installed versions with policy. Disable prohibited versions, remove them and confirm the result on each device, including devices that reconnect later.</td>
+            </tr>
+            <tr>
+              <th scope="row">Exposed credentials</th>
+              <td>Scan source, bundled dependencies, caches, image layers and release files. Stop distribution while investigating a suspected secret.</td>
+              <td>For a real leak, <a href="https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret#step-4-revoke-the-secret">revoke the credential</a>, check for misuse and replace it where needed. Report third-party leaks privately to the owner.</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <details class="examples">
+        <summary>Implementation examples</summary>
+        <ul>
+          <li>Use <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.html">package origin controls</a> on a shared registry or <a href="https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping">source mapping</a> in the package manager to prevent dependency confusion.</li>
+          <li>Pin <a href="https://docs.github.com/en/actions/reference/security/secure-use">GitHub Actions to full commit hashes</a> and container images to digests. Keep untrusted changes out of privileged workflows.</li>
+          <li><a href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-">Dependabot's cooldown</a> applies to version updates. Security updates skip it. Enforce any required waiting period at the point of installation too.</li>
+          <li>In VS Code, a <a href="https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security#_determine-extension-reliability">verified publisher</a> has proved domain ownership. The <a href="https://code.visualstudio.com/docs/enterprise/extensions#_configure-allowed-extensions">extension policy</a> checks locally supplied packages by their declared IDs. Verify their origin separately.</li>
+        </ul>
+      </details>
     </section>
 
     <section id="rollout" aria-labelledby="rollout-heading">
       <div class="sec-head">
         <p class="lbl">03 / Adoption</p>
-        <h2 id="rollout-heading"><a class="sec-link" href="#rollout-heading">Suggested three-phase rollout</a></h2>
+        <h2 id="rollout-heading"><a class="sec-link" href="#rollout-heading">Suggested rollout</a></h2>
       </div>
       <div class="rollout">
         <article class="phase-card" id="phase-1-visibility">
-          <div class="phase-num">01 · Zero blocking</div>
-          <h3 id="visibility-first"><a class="sec-link" href="#visibility-first">Visibility first</a></h3>
-          <p>Turn on SBOM generation, continuous SCA and secret scanning, and IDE extension inventory. Start posting non-blocking Yellow provenance and health summaries on pull requests.</p>
+          <div class="phase-num">01</div>
+          <h3 id="visibility-first"><a class="sec-link" href="#visibility-first">Find what is in use</a></h3>
+          <p>Start with one service and its developers. Link each deployed version and installed tool to an owner. Check what the inventory misses and act on known threats immediately.</p>
         </article>
         <article class="phase-card" id="phase-2-guardrails">
-          <div class="phase-num">02 · High-ROI blocks</div>
-          <h3 id="high-roi-guardrails"><a class="sec-link" href="#high-roi-guardrails">High-ROI guardrails</a></h3>
-          <p>Route packages through a private proxy with a 3–7 day version cooldown and automated malware/typosquatting blocking. Restrict IDE extensions to verified publishers and an org allowlist.</p>
+          <div class="phase-num">02</div>
+          <h3 id="high-roi-guardrails"><a class="sec-link" href="#high-roi-guardrails">Test the rules</a></h3>
+          <p>Use harmless test packages to confirm that an unexpected source, a changed hash and an expired exception all stop installation. Check both manual and automated updates.</p>
         </article>
         <article class="phase-card" id="phase-3-close-loop">
-          <div class="phase-num">03 · Fast response</div>
-          <h3 id="close-the-loop"><a class="sec-link" href="#close-the-loop">Close the loop</a></h3>
-          <p>Enable automated update PRs filtered by reachability and KEV, and run one tabletop drill to verify how fast a newly compromised package or extension can be found and removed.</p>
+          <div class="phase-num">03</div>
+          <h3 id="close-the-loop"><a class="sec-link" href="#close-the-loop">Rehearse recovery</a></h3>
+          <p>Trace a sample version from download to deployment or device. Practise blocking it, restoring a trusted version and <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=42">verifying recovery</a> before expanding the rollout.</p>
         </article>
       </div>
     </section>
   </main>
-
   <footer>
     <div class="footer-meta">
-      <p>Updated <time datetime="2026-12-02">2 Dec 2026</time></p>
+      <p>Updated <time datetime="2026-12-12">12 Dec 2026</time></p>
       <a href="#top">Back to top ↑</a>
     </div>
     <p class="ai-note"><strong>Made with AI</strong>, guided by human expertise, critical thinking and a healthy dose of skepticism.</p>
@@ -980,387 +780,302 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       themeBtn.textContent = 'Theme';
     }
   }
-  const savedTheme = localStorage.getItem(STORAGE_KEY);
-  if(savedTheme) applyTheme(savedTheme);
+  try {
+    applyTheme(localStorage.getItem(STORAGE_KEY));
+  } catch { /* Storage can be disabled. Keep the system theme. */ }
 
   themeBtn.addEventListener('click', () => {
     const isDark = root.getAttribute('data-theme') === 'dark' ||
       (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
     const next = isDark ? 'light' : 'dark';
-    localStorage.setItem(STORAGE_KEY, next);
     applyTheme(next);
+    try { localStorage.setItem(STORAGE_KEY, next); } catch { /* Use the theme for this visit. */ }
   });
 
   const NODES = {
     tracks: {
-      badge: 'Scope · Tracks A & B',
-      tone: '',
-      friction: 'Model: Self-service default',
-      title: 'Two Tracks, One Guardrail Model',
-      summary: 'Code libraries and developer IDE extensions share the same supply chain attack patterns — typosquatting, hijacked maintainer accounts, and malicious updates — so both run through the same automated Green / Yellow / Red decision model.',
+      owner: 'Owning team',
+      summary: 'Choose the track by where the dependency runs. Include indirect dependencies, copied code and tools used only during a build.',
       points: [
-        'Developers keep full autonomy for ~90–95% of packages and extensions.',
-        'Security sets automated policy guardrails instead of reviewing individual requests.',
-        'Consistent risk vocabulary across code registries, CI pipelines, and developer workstations.'
+        'Name the team responsible for updates and removal. Check whether an existing component already meets the need.'
       ],
-      code: 'Covers npm, PyPI, Maven, NuGet, Go modules, container base images, GitHub Actions, Terraform/IaC modules, and open-source ML models (if used).',
-      ext: 'Covers VS Code Marketplace, Open VSX (Cursor / VSCodium forks), JetBrains Marketplace, browser dev tools, and local CLI binaries.',
-      tools: ['Private Proxy', 'Curated Marketplace', 'Action & IaC Allowlists', 'Green / Yellow / Red Policy']
+      code: 'Include third-party steps that can change a build, even if they never ship with the application.',
+      ext: 'Include tools installed outside the editor and on remote development machines.',
+      record: 'The intended use, owner and affected services or devices.'
     },
     gateway: {
-      badge: 'Stage 01 · Proactive Edge Gate',
-      tone: '',
-      friction: 'Friction: Transparent',
-      title: 'Managed Gateway / Curated Marketplace',
-      summary: 'Evaluates every package, base image, Action, IaC module, ML model, or extension before it runs. Stops high-confidence supply chain attacks automatically while letting clean releases pass untouched.',
+      owner: 'Platform and device teams',
+      summary: 'Enforce the same checks for developers, automated updates and build workers.',
       points: [
-        'Private package proxy prevents dependency confusion; org allowlists restrict GitHub Actions, verified container base images, and Terraform/IaC registries.',
-        '3–7 day release cooldown quarantines brand-new versions (with an automated bypass for urgent CVE patches), catching most hijacked releases before anyone installs them.',
-        'Behavioral and integrity checks catch malware, typosquatting, starjacking (fake GitHub repo links), malicious install scripts, and untrusted pickle ML files.'
+        'Resolve the full dependency tree from approved sources. Check identity, integrity, malware reports, vulnerabilities and revocations before execution.',
+        'If you set a waiting period, try 3 to 7 days for new releases. For an urgent fix, document the exact version and waive only the wait.',
+        'If a required check cannot run, keep the version on hold. Block a release that lacks required evidence, such as a mandatory signature.'
       ],
-      code: 'Registry config points to the org proxy (Artifactory, Nexus, Cloudsmith, Socket Firewall); container, Action, IaC, and Hugging Face org allowlists apply at the same edge.',
-      ext: 'IDE enforces verified publishers and an org allowlist (VS Code extensions.allowed, Open VSX policy for forks, JetBrains Enterprise) plus standardized VS Code Profiles.',
-      tools: ['Private Proxy', '3–7d Cooldown', 'Socket / GuardDog / ModelScan', 'VS Code extensions.allowed', 'Open VSX Policy']
+      code: 'Check registry packages, direct downloads, source references and cached copies.',
+      ext: 'Apply policy to each marketplace, local installer and automatic update.',
+      record: 'Source, identifier, version, digest, check results and any reason for skipping the wait.'
     },
     green: {
-      badge: 'Gate · Green (Auto-allow)',
-      tone: 'green',
-      friction: 'Friction: Zero',
-      title: 'Auto-allowed (~90–95%)',
-      summary: 'Packages and extensions that pass malware, typosquatting, cooldown, and publisher checks are delivered immediately with no human gate.',
+      owner: 'Automated policy',
+      summary: 'Limit the decision to the version and source just checked.',
       points: [
-        'Zero tickets, zero waiting, and zero security bottlenecks for day-to-day work.',
-        'Install still flows into Stage 2 CI/CD checks (lockfiles, SBOM, secret scanning) when committed.'
+        'Recheck the decision if the content, source, intended use or policy changes. Apply revocations to cached copies too.'
       ],
-      code: 'Cached in the private proxy and installed at normal speed.',
-      ext: 'Verified publisher extension installs directly in the IDE.',
-      tools: ['Verified Publisher', 'Clean Reputation', 'Passed Cooldown']
+      record: 'The approved digest and the policy used to check it.'
     },
     yellow: {
-      badge: 'Gate · Yellow (Warn & proceed)',
-      tone: 'yellow',
-      friction: 'Friction: Informational',
-      title: 'Allowed with Warning (Dev Decides)',
-      summary: 'Soft risk signals should inform the developer rather than block delivery. The developer sees a concise health summary and chooses whether to proceed or pick a healthier alternative.',
+      owner: 'Owning team',
+      summary: 'Warn when maintenance declines or optional build provenance is missing.',
       points: [
-        'Flags low maintenance activity, single-maintainer bus factor, missing build provenance, or medium CVEs without known exploits.',
-        'No security approval ticket is required — ownership stays with the engineering team.'
+        'Consider what the component can access, how exposed it is and whether the team can maintain or replace it.',
+        'Record the decision if you continue. Set a review date for concerns that remain open.'
       ],
-      code: 'Warning appears in proxy output or as a non-blocking PR comment with OpenSSF Scorecard / deps.dev signals.',
-      ext: 'Allows lesser-known extensions from verified publishers while noting low install count or broad permissions.',
-      tools: ['OpenSSF Scorecard', 'deps.dev', 'npm Provenance / SLSA']
+      code: 'For example, review a library with one active maintainer and no optional build history.',
+      ext: 'Review an approved tool whose publisher has stopped responding to support requests.',
+      record: 'The warning, decision and follow-up date.'
     },
     red: {
-      badge: 'Gate · Red (Hard block)',
-      tone: 'red',
-      friction: 'Friction: Block bad only',
-      title: 'Blocked Automatically',
-      summary: 'Reserved strictly for high-confidence threats so developers trust blocks when they happen.',
+      owner: 'Platform and device teams',
+      summary: 'Block known malware, revoked releases, prohibited origins, failed integrity checks and unacceptable vulnerability exposure.',
       points: [
-        'Stops known malware, typosquatting, dependency confusion, and credential-stealing install scripts.',
-        'Blocks unverified or untrusted IDE extensions outside the curated policy.',
-        'Returns a clear reason and a link to request an exception only if truly needed.'
+        'Give the owner the failed check and a safe alternative when available. Correct false positives and rerun the checks.',
+        'If a suspect version already ran or a credential may have leaked, start stage 4 immediately.'
       ],
-      code: 'Proxy returns 403 with the specific finding (for example, typosquat match or malicious postinstall script).',
-      ext: 'IDE blocks installation of the unverified or denylisted extension.',
-      tools: ['Malware Feeds', 'Typosquatting Detector', 'Org Denylist']
+      record: 'The blocked version, reason and any evidence of earlier use.'
     },
     exception: {
-      badge: 'Stage 01 · Rare Escalation',
-      tone: 'red',
-      friction: 'Friction: Rare (~1–2%)',
-      title: 'Security Review (Exception Only)',
-      summary: 'The only manual approval step in the entire process. Triggered only when a developer genuinely needs an override on a Red block (such as a niche unverified IDE extension or a false positive).',
+      owner: 'Security team',
+      summary: 'Consider only rules that explicitly permit an exception, such as a new tool awaiting inclusion on the approved list.',
       points: [
-        'Review focuses on publisher identity, source inspection, permissions, and safer alternatives.',
-        'Approvals are time-boxed and pinned to a specific version or publisher in the allowlist.'
+        'Keep confirmed malware, revoked releases and integrity failures blocked. Never approve a whole publisher to resolve one request.',
+        'Limit approval to one source, version, digest, owner and use. Set an expiry date and record compensating controls.',
+        'Keep denied requests blocked. On expiry, withdraw access and reassess existing installations.'
       ],
-      code: 'Temporary allowlist entry for a specific package@version if a heuristic misfired.',
-      ext: 'Adds a vetted extension ID to the org allowlist after inspecting its source and permissions.',
-      tools: ['Time-boxed Allowlist', 'Version Pinning', 'Lightweight Review']
+      record: 'The reason, approver, scope, safeguards and expiry date.'
     },
     ci: {
-      badge: 'Stage 02 · Proactive CI/CD',
-      tone: '',
-      friction: 'Friction: Automated in PR',
-      title: 'Automated PR & Build Checks',
-      summary: 'Before code merges or ships, CI enforces immutable pinning, hardens workflow execution, surfaces provenance and maintenance health, scans for embedded secrets, and records an SBOM.',
+      owner: 'Service and build teams',
+      summary: 'Use the reviewed dependency list for the build and verify the result before deployment.',
       points: [
-        'Enforces lockfiles, container @sha256 digest pinning, exact IaC versions, full GitHub Action commit SHAs, and disabled lifecycle scripts (ignore-scripts).',
-        'Hardens CI/CD workflows with explicit least-privilege permissions, OIDC (no long-lived cloud keys), CODEOWNERS on .github/workflows/, Zizmor linting, no untrusted input to AI pipeline tools, and CI egress allowlist enforcement (Harden-Runner block mode).',
-        'Posts a non-blocking provenance and health badge (verified source-repo ownership to catch starjacking, SLSA/Sigstore, Cosign image signatures, release cadence).',
-        'Runs secret scanning across repo code, vendored deps, and container layers; generates and stores a CycloneDX/SPDX SBOM on every build.'
+        'Check new and changed dependencies before merge. Test the release artifact and verify its digest and required signatures before deployment.',
+        'Generate a software bill of materials (SBOM) for the release. Keep build-only dependencies in the build record.',
+        'Link the SBOM and build record to the artifact digest, deployment environment and owner.'
       ],
-      code: 'Runs automatically on every PR and build; fails only on Red conditions (leaked secret, tampered hash/digest, untrusted pickle model, revoked version, or unsafe workflow trigger).',
-      ext: 'Repo-recommended extensions (.vscode/extensions.json) and VS Code Profiles are checked against the org allowlist in CI.',
-      tools: ['Lockfiles & @sha256 Digests', 'Zizmor & OIDC', 'Harden-Runner (eBPF)', 'Sigstore / Cosign', 'TruffleHog / Gitleaks', 'CycloneDX SBOM']
+      record: 'The tested digest, build inputs, test results and deployment history.'
+    },
+    endpoint: {
+      owner: 'Device team',
+      summary: 'Check the package on the target device before enabling it. Limit access to files, credentials and network destinations.',
+      points: [
+        'Verify the supplied package even if the publisher is on the approved list. Keep unverified manual installs blocked.',
+        'Record the version actually installed and whether it is enabled. Recheck after updates and when a device reconnects.'
+      ],
+      record: 'Device, source, package ID, installed version, status and last check.'
     },
     monitor: {
-      badge: 'Stage 03 · Reactive Monitoring',
-      tone: '',
-      friction: 'Friction: Zero until action needed',
-      title: 'Continuous Scanning & Telemetry',
-      summary: 'Supply chain risk changes after deployment and during builds. Continuous monitoring watches stored SBOMs, container registries, CI runner runtime behavior, cached packages, and dev endpoints.',
+      owner: 'Owning team',
+      summary: 'Rescan inventories daily and when urgent advisories arrive. Investigate unexpected behaviour as it happens.',
       points: [
-        'Scans SBOMs, lockfiles, and container registries daily against OSV, GHSA, CISA KEV, and newly reported malware advisories.',
-        'Collects CI runner runtime telemetry and anomaly alerts (Harden-Runner / eBPF: unexpected outbound domains, processes, or source-file tampering) and routes anomalies to Stage 4.',
-        'Scans newly cached packages and built artifacts for leaked tokens or hardcoded credentials.',
-        'Tracks installed IDE extensions across developer endpoints (Marketplace and Open VSX) so newly compromised extensions are spotted immediately.',
-        'Opens automated update PRs (Renovate / Dependabot) respecting the version cooldown and updating container digests and Action SHAs.'
+        'Match affected versions to the systems that used them. Identify unreported devices and missing build records.',
+        'Send suspected compromise to stage 4. Otherwise address urgent exposure first, then retire unused or unsupported components or schedule routine updates.'
       ],
-      code: 'SBOM-driven SCA + continuous registry scanning + CI runner anomaly telemetry (Harden-Runner) + artifact secret scanning + automated update PRs.',
-      ext: 'Endpoint inventory + EDR telemetry watching for malicious extension updates or unexpected child processes.',
-      tools: ['OSV / GHSA / KEV', 'Harden-Runner (eBPF)', 'SBOM & Registry Scan', 'Renovate / Dependabot', 'Endpoint Extension Inventory']
+      code: 'Match SBOMs to deployment and build history. Include build workers, cached packages, stored images and downstream releases.',
+      ext: 'Correlate device inventories with installation times, process activity and network logs.',
+      record: 'Affected systems, gaps in coverage, owner and next action.'
     },
     routine: {
-      badge: 'Stage 03 · Routine Path',
-      tone: '',
-      friction: 'Friction: Low (automated PR)',
-      title: 'Auto-PR to Dev Team',
-      summary: 'Routine vulnerabilities and stale dependencies flow directly to the owning team as automated pull requests, filtered to cut alert fatigue.',
+      owner: 'Owning team',
+      summary: 'Prioritise fixes by reachability, impact and exposure. Track the due date until the fix is verified.',
       points: [
-        'Prioritizes reachable and actively exploitable issues (KEV / EPSS) over raw CVE counts.',
-        'Safe minor and patch bumps can auto-merge once CI passes.',
-        'Loops straight back into Stage 2 (PR & Build checks) without security ticket overhead.'
+        'Send each candidate through stages 1 and 2, including changes to indirect dependencies. Check the installed or deployed version afterwards.'
       ],
-      code: 'Grouped Renovate or Dependabot PRs with changelog, reachability note, and passing CI.',
-      ext: 'Periodic nudge when a pinned or recommended extension has a routine security update.',
-      tools: ['Reachability Analysis', 'EPSS / KEV', 'Auto-merge Rules']
+      code: 'Automate update requests. Allow automatic merges only after the required checks, reviews and tests pass.',
+      ext: 'Roll out the approved update through device management. Follow up on devices still running the older version.',
+      record: 'The change, due date and evidence of rollout.'
+    },
+    urgent: {
+      owner: 'Owning team',
+      summary: 'Check whether the affected version is present, reachable and exposed. Look for signs of exploitation in local logs.',
+      points: [
+        'If affected, restrict access or disable the feature until a fix is available. Send the fix through stages 1 and 2 and verify it in use.',
+        'If exposure is uncertain, keep investigating. Document the evidence if unaffected. Start stage 4 on signs of compromise.'
+      ],
+      record: 'The exposure assessment, mitigation, deadline and verification result.'
+    },
+    retire: {
+      owner: 'Owning team',
+      summary: 'Choose a supported replacement if the capability is still needed. Run it through stages 1 and 2 before switching.',
+      points: [
+        'Remove obsolete permissions, update rules and exceptions. Check for remaining use before closing the work.'
+      ],
+      code: 'Remove references, regenerate the lockfile and redeploy. Check the resolved tree and deployed SBOM for indirect copies.',
+      ext: 'Remove the tool from device profiles and managed devices. Confirm removal in the inventory, including offline devices when they reconnect.',
+      record: 'What was removed, when and how the owner verified removal.'
     },
     response: {
-      badge: 'Stage 04 · Reactive Incident',
-      tone: 'red',
-      friction: 'Friction: Emergency only',
-      title: 'Rapid Response (Contain & Eradicate)',
-      summary: 'When a dependency or IDE extension is actively compromised (account takeover, malware release, leaked internal secret, or active KEV exploit), contain first and pinpoint blast radius in minutes.',
+      owner: 'Incident lead and owners',
+      summary: 'Act on credible signs of compromise or leaked credentials, including findings before deployment.',
       points: [
-        'Block the compromised package version in the private proxy or revoke the extension centrally via endpoint policy.',
-        'Query central SBOMs and endpoint inventories to list every affected service and developer workstation.',
-        'Fail CI builds referencing the revoked version and rotate any credentials that may have been exposed.'
+        'Stop distribution and preserve evidence. Trace the affected versions and time window through build, deployment and device records.',
+        'Revoke exposed tokens and sessions. Check for misuse and issue replacements from a trusted system.',
+        'Remove the cause. Recheck replacement inputs and repeat stage 2. Verify integrity, normal operation and absence of further suspicious activity before closing.'
       ],
-      code: 'Proxy denylist + SBOM blast-radius query + CI gate failure + secret rotation.',
-      ext: 'Force-uninstall / block extension ID via MDM or IDE policy + check EDR logs for token exfiltration.',
-      tools: ['Proxy Revocation', 'Central SBOM Query', 'MDM / IDE Force-Remove', 'Secret Rotation']
+      code: 'Isolate suspect workers, invalidate affected caches and replace deployed artifacts with clean builds or verified earlier releases.',
+      ext: 'Disable and remove the tool. Inspect affected devices and rebuild them if their integrity is uncertain.',
+      record: 'The incident timeline, affected systems, actions taken and recovery checks.'
     }
   };
 
   const SCENARIOS = {
-    overview: null,
     clean: {
-      tone: 'green',
-      text: '<strong>Clean package install:</strong> Developer adds a well-maintained package. The proxy checks reputation and cooldown, marks it <strong>Green</strong>, and auto-allows it. CI pins hashes, generates an SBOM, and hands off to continuous monitoring.',
-      nodes: ['tracks','gateway','green','ci','monitor','routine'],
-      triggers: ['t1','t2','t-deploy'],
-      conns: ['tracks-s1','t1-gw','s1-s2','t2-ci','ci-deploy','s2-s3'],
-      branches: {'gw-green':'active-green','mon-routine':'active-blue'},
-      focus: 'green',
-      track: 'code'
+      track: 'code', tone: 'green', focus: 'green',
+      text: 'A new library and its dependencies pass the checks. The team tests and deploys the approved build, then monitors it.',
+      path: ['tracks', 'gateway', 'green', 'ci', 'deploy', 'monitor']
+    },
+    tool: {
+      track: 'ext', tone: 'green', focus: 'endpoint',
+      text: 'An approved extension passes the source and version checks. Device policy allows installation and records the version for monitoring.',
+      path: ['tracks', 'gateway', 'green', 'endpoint', 'install', 'monitor']
     },
     'low-maint': {
-      tone: 'yellow',
-      text: '<strong>Low-maintenance library:</strong> No malware is found, but the package has a single maintainer and no SLSA provenance. Marked <strong>Yellow</strong>: allowed with a health warning in the PR so the developer makes an informed call.',
-      nodes: ['tracks','gateway','yellow','ci','monitor','routine'],
-      triggers: ['t1','t2','t-deploy'],
-      conns: ['tracks-s1','t1-gw','s1-s2','t2-ci','ci-deploy','s2-s3'],
-      branches: {'gw-yellow':'active-yellow','mon-routine':'active-blue'},
-      focus: 'yellow',
-      track: 'code'
+      track: 'code', tone: 'yellow', focus: 'yellow',
+      text: 'A library has one active maintainer. The owner decides to proceed and schedules a review. The build still has to pass every required check.',
+      path: ['tracks', 'gateway', 'yellow', 'ci', 'deploy', 'monitor']
     },
     typosquat: {
-      tone: 'red',
-      text: '<strong>Typosquatted package:</strong> Developer mistypes a package name. The private proxy flags a typosquatting + malicious install-script match and stops it at <strong>Red</strong> before any code executes on the workstation.',
-      nodes: ['tracks','gateway','red'],
-      triggers: ['t1'],
-      conns: ['tracks-s1','t1-gw'],
-      branches: {'gw-red':'active-red'},
-      focus: 'red',
-      track: 'code'
+      track: 'code', tone: 'red', focus: 'red',
+      text: 'A lookalike package contains known malware. Block it before execution and check whether any earlier builds or devices used it.',
+      path: ['tracks', 'gateway', 'red']
     },
     'unverified-ext': {
-      tone: 'red',
-      text: '<strong>Unverified IDE extension:</strong> Developer tries to install an extension from an unverified publisher. Blocked at <strong>Red</strong> by the curated marketplace policy; if truly needed, a lightweight <strong>Security review</strong> can grant a pinned exception.',
-      nodes: ['tracks','gateway','red','exception'],
-      triggers: ['t1'],
-      conns: ['tracks-s1','t1-gw','red-exc'],
-      branches: {'gw-red':'active-red'},
-      focus: 'exception',
-      track: 'ext'
+      track: 'ext', tone: 'red', focus: 'exception',
+      text: 'A developer requests an extension outside the approved list. Keep it blocked during review. If security grants an exception, repeat stage 1 for that exact version.',
+      path: ['tracks', 'gateway', 'red', 'exception']
     },
     secret: {
-      tone: 'red',
-      text: '<strong>Sensitive info in dependency:</strong> Secret scanning in Stage 2 CI (or Stage 3 cached-package scanning) detects an embedded credential in a dependency. Merge stops, the package is quarantined, and Stage 4 rotates any exposed internal secrets.',
-      nodes: ['tracks','gateway','green','ci','monitor','response'],
-      triggers: ['t1','t2'],
-      conns: ['tracks-s1','t1-gw','s1-s2','t2-ci','s2-s3'],
-      branches: {'gw-green':'active-green','mon-incident':'active-red'},
-      focus: 'ci',
-      track: 'code'
+      track: 'code', tone: 'red', focus: 'ci',
+      text: 'A build scan finds a possible credential in a bundled dependency. Stop the merge and quarantine the file. Start stage 4 if exposure is suspected.',
+      path: ['tracks', 'gateway', 'green', 'ci']
+    },
+    update: {
+      focus: 'routine',
+      text: 'An update is available. The owner sets a due date and sends the candidate back through stage 1. Automatic updates follow the same rules.',
+      path: ['monitor', 'routine', 'gateway']
+    },
+    advisory: {
+      focus: 'urgent',
+      text: 'A version in use has a vulnerability listed in CISA KEV. Check exposure, apply a mitigation and send the fix through stage 1. Escalate if there are signs of compromise.',
+      path: ['monitor', 'urgent', 'gateway']
+    },
+    retired: {
+      focus: 'retire',
+      text: 'The team no longer needs a dependency. Remove it and its permissions, then confirm that no active installation still uses it.',
+      path: ['monitor', 'retire']
+    },
+    leaked: {
+      track: 'code', tone: 'red', focus: 'response',
+      text: 'A published release contains a live credential. Stop distribution, revoke the credential, check for misuse and replace affected releases. Verify recovery.',
+      path: ['monitor', 'response']
     },
     compromised: {
-      tone: 'red',
-      text: '<strong>Compromised extension / active KEV:</strong> A previously clean package or extension is hijacked after install. Stage 3 telemetry and SBOM scanning catch it and trigger <strong>Stage 4 Rapid Response</strong>: revoke in proxy/MDM, query SBOMs, fail CI, and rotate secrets.',
-      nodes: ['tracks','monitor','response'],
-      triggers: [],
-      conns: [],
-      branches: {'mon-incident':'active-red'},
-      focus: 'response',
-      track: 'all'
+      track: 'ext', tone: 'red', focus: 'response',
+      text: 'An installed extension sends data to an unexpected destination. Isolate affected devices, disable the extension and investigate. Restore and verify the devices before returning them to use.',
+      path: ['monitor', 'response']
     }
   };
 
-  let currentTrack = 'all';
-  let currentScenario = 'overview';
-  let selectedNode = 'tracks';
-
-  const nodeEls = Array.from(document.querySelectorAll('[data-node]'));
-  const connEls = Array.from(document.querySelectorAll('[data-conn]'));
-  const branchEls = Array.from(document.querySelectorAll('[data-branch]'));
-  const triggerEls = Array.from(document.querySelectorAll('[data-trigger]'));
-  const trackBtns = Array.from(document.querySelectorAll('[data-track]'));
-  const scenarioBtns = Array.from(document.querySelectorAll('[data-scenario]'));
+  const nodes = Array.from(document.querySelectorAll('[data-node]'));
+  const tracks = document.querySelectorAll('[data-track]');
+  const scenarios = document.querySelectorAll('[data-scenario]');
+  const flow = document.getElementById('flowCanvas');
+  const inspector = document.getElementById('inspector');
+  const controls = document.querySelector('.controls');
   const banner = document.getElementById('scenarioBanner');
-  const bannerText = document.getElementById('scenarioText');
+  const narrow = window.matchMedia('(max-width: 980px)');
+  let currentTrack = 'all';
+  let detailTarget;
 
-  function escapeHtml(s){
-    return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function placeInspector(){
+    const target = narrow.matches ? detailTarget : flow;
+    if (target.nextElementSibling !== inspector) target.after(inspector);
   }
 
-  function renderInspector(id){
-    const d = NODES[id];
-    if(!d) return;
-    selectedNode = id;
-    nodeEls.forEach(el => {
-      const isSel = el.dataset.node === id;
-      el.classList.toggle('selected', isSel);
-      el.setAttribute('aria-pressed', String(isSel));
-    });
+  function selectNode(id, fromScenario = false){
+    const node = nodes.find(el => el.dataset.node === id);
+    const detail = NODES[id];
+    for (const el of nodes) {
+      el.classList.toggle('selected', el === node);
+      el.setAttribute('aria-pressed', String(el === node));
+    }
 
-    const badge = document.getElementById('insBadge');
-    badge.textContent = d.badge;
-    badge.className = 'ins-badge' + (d.tone ? ' tone-' + d.tone : '');
-
-    document.getElementById('insFriction').textContent = d.friction;
-    document.getElementById('insTitle').textContent = d.title;
-    document.getElementById('insSummary').textContent = d.summary;
-
-    const pts = document.getElementById('insPoints');
-    pts.innerHTML = '';
-    d.points.forEach(p => {
+    document.getElementById('insBadge').textContent = node.querySelector('.node-kicker').textContent;
+    document.getElementById('insFriction').textContent = detail.owner;
+    document.getElementById('insTitle').textContent = node.querySelector('.node-title').textContent;
+    document.getElementById('insSummary').textContent = detail.summary;
+    document.getElementById('insTools').textContent = detail.record;
+    document.getElementById('insPoints').replaceChildren(...detail.points.map(text => {
       const li = document.createElement('li');
-      li.textContent = p;
-      pts.appendChild(li);
-    });
+      li.textContent = text;
+      return li;
+    }));
 
-    const tr = document.getElementById('insTracks');
-    tr.innerHTML = '';
-    const showCode = currentTrack === 'all' || currentTrack === 'code';
-    const showExt = currentTrack === 'all' || currentTrack === 'ext';
-    if(showCode){
-      const c = document.createElement('div');
-      c.className = 'ins-track-row';
-      c.innerHTML = '<strong>Track A · Code dependencies</strong>' + escapeHtml(d.code);
-      tr.appendChild(c);
+    const rows = document.getElementById('insTracks');
+    rows.replaceChildren();
+    for (const track of tracks) {
+      const key = track.dataset.track;
+      if (!detail[key] || (currentTrack !== 'all' && currentTrack !== key)) continue;
+      const row = document.createElement('p');
+      const name = document.createElement('strong');
+      name.textContent = track.textContent;
+      row.append(name, detail[key]);
+      rows.append(row);
     }
-    if(showExt){
-      const e = document.createElement('div');
-      e.className = 'ins-track-row';
-      e.innerHTML = '<strong>Track B · Dev extensions</strong>' + escapeHtml(d.ext);
-      tr.appendChild(e);
-    }
-
-    const tls = document.getElementById('insTools');
-    tls.innerHTML = '';
-    d.tools.forEach(t => {
-      const span = document.createElement('span');
-      span.className = 'tool-tag';
-      span.textContent = t;
-      tls.appendChild(span);
-    });
+    rows.hidden = !rows.childElementCount;
+    detailTarget = fromScenario ? controls : node;
+    placeInspector();
   }
 
-  function applyTrack(track){
-    currentTrack = track;
-    trackBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.track === track)));
-
-    document.querySelectorAll('[data-track-chip]').forEach(ch => {
-      const t = ch.dataset.trackChip;
-      ch.classList.toggle('highlight', track !== 'all' && t === track);
-      ch.classList.toggle('muted', track !== 'all' && t !== track);
-    });
-
-    document.querySelectorAll('[data-item-track]').forEach(li => {
-      const t = li.dataset.itemTrack;
-      li.style.opacity = (track === 'all' || t === track) ? '1' : '0.3';
-    });
-
-    renderInspector(selectedNode);
-  }
-
-  function applyScenario(key){
-    currentScenario = key;
-    scenarioBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scenario === key)));
-
-    const sc = SCENARIOS[key];
-    if(!sc){
-      banner.className = 'scenario-banner';
-      nodeEls.forEach(el => el.classList.remove('on-path','dim'));
-      triggerEls.forEach(el => el.classList.remove('on-path','dim'));
-      connEls.forEach(el => el.classList.remove('active','dim','tone-green','tone-yellow','tone-red'));
-      branchEls.forEach(el => el.setAttribute('class',''));
-      return;
+  function showView(key, track){
+    const scenario = SCENARIOS[key];
+    currentTrack = scenario?.track || track;
+    flow.dataset.selection = currentTrack;
+    for (const el of tracks) el.setAttribute('aria-pressed', String(el.dataset.track === currentTrack));
+    for (const el of scenarios) el.setAttribute('aria-pressed', String(el.dataset.scenario === key));
+    for (const el of flow.querySelectorAll('[data-route]')) {
+      el.hidden = currentTrack !== 'all' && el.dataset.route !== currentTrack;
     }
 
-    bannerText.innerHTML = sc.text;
-    banner.className = 'scenario-banner visible tone-' + sc.tone;
-
-    nodeEls.forEach(el => {
-      const hit = sc.nodes.includes(el.dataset.node);
-      el.classList.toggle('on-path', hit);
-      el.classList.toggle('dim', !hit);
-    });
-
-    triggerEls.forEach(el => {
-      const hit = sc.triggers.includes(el.dataset.trigger);
-      el.classList.toggle('on-path', hit);
-      el.classList.toggle('dim', !hit);
-    });
-
-    connEls.forEach(el => {
-      const hit = sc.conns.includes(el.dataset.conn);
-      el.classList.remove('tone-green','tone-yellow','tone-red');
-      el.classList.toggle('active', hit);
-      el.classList.toggle('dim', !hit);
-      if(hit && sc.tone) el.classList.add('tone-' + sc.tone);
-    });
-
-    branchEls.forEach(el => {
-      const cls = sc.branches[el.dataset.branch];
-      el.setAttribute('class', cls ? cls : 'dim');
-    });
-
-    if(sc.track) applyTrack(sc.track);
-    if(sc.focus) renderInspector(sc.focus);
+    banner.hidden = !scenario;
+    banner.className = 'scenario-banner tone-' + (scenario?.tone || 'blue');
+    document.getElementById('scenarioText').textContent = scenario?.text || '';
+    for (const el of flow.querySelectorAll('[data-node], [data-trigger], [data-for]')) {
+      const step = el.dataset.node || el.dataset.trigger || el.dataset.for;
+      el.classList.toggle('on-path', Boolean(scenario?.path.includes(step)));
+    }
+    selectNode(scenario?.focus || 'tracks', Boolean(scenario));
   }
 
-  nodeEls.forEach(el => {
-    el.addEventListener('click', () => renderInspector(el.dataset.node));
-  });
-
-  trackBtns.forEach(b => {
-    b.addEventListener('click', () => applyTrack(b.dataset.track));
-  });
-
-  scenarioBtns.forEach(b => {
-    b.addEventListener('click', () => applyScenario(b.dataset.scenario));
-  });
-
+  for (const node of nodes) {
+    node.addEventListener('click', () => {
+      selectNode(node.dataset.node);
+      if (narrow.matches) node.scrollIntoView({block: 'start', behavior: 'instant'});
+    });
+  }
+  for (const button of tracks) {
+    button.addEventListener('click', () => showView('overview', button.dataset.track));
+  }
+  for (const button of scenarios) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.scenario;
+      showView(key, key === 'overview' ? 'all' : currentTrack);
+    });
+  }
   document.getElementById('resetScenario').addEventListener('click', () => {
-    applyTrack('all');
-    applyScenario('overview');
-    renderInspector('tracks');
+    showView('overview', 'all');
+    document.querySelector('[data-scenario="overview"]').focus({preventScroll: true});
   });
-
-  renderInspector('tracks');
+  narrow.addEventListener('change', placeInspector);
+  showView('overview', 'all');
 })();
 </script>
 </body>

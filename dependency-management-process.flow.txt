@@ -1,83 +1,91 @@
-Dependency management process — proactive and reactive supply chain flow
+Dependency management process
+=============================
 
-Summary of flow:
-Two tracks (code/build dependencies and developer extensions) pass through one four-stage
-guardrail model. Stage 1 evaluates installs at a managed gateway or curated marketplace
-and routes them into Green (auto-allow), Yellow (allow with warning), or Red (hard block
-with a rare security exception path). Stage 2 runs automated PR and build checks
-(exact pinning of lockfiles, container digests, and Action SHAs; least-privilege workflows,
-OIDC, and CI egress monitoring; provenance badge; secret scanning; SBOM generation) before
-merge and deploy. Stage 3 continuously monitors SBOMs, lockfiles, container registries,
-cached packages, and endpoint extension inventories (including Open VSX), routing routine
-CVEs to automated update PRs (looping back to Stage 2) and active exploits or compromises
-to Stage 4 rapid response (block/revoke, SBOM lookup, CI fail, CI & workstation secret rotation).
+Give every dependency an owner. Check each new version before it runs,
+including indirect dependencies and automatic updates. Follow both routes
+for tools used on developer devices and in builds.
 
-                    +-------------------------------------------------------------+
-                    |   TWO TRACKS, ONE GUARDRAIL MODEL                           |
-                    |   A. Code & build deps (pkgs, containers, Actions, IaC, ML) |
-                    |   B. Dev extensions (VS Code/Open VSX, JetBrains, CLIs)     |
-                    +-----------------------------+-------------------------------+
-                                                  |
-                                                  v
-  =======================================================================================
-  1. PROACTIVE: DISCOVER & INSTALL (At the edge — before code runs on a dev machine)
-  =======================================================================================
-    [Dev adds package or extension]
-                |
-                v
-    +-------------------------------------------------------------------+
-    |  Managed Gateway / Curated Marketplace                            |
-    |  - Code & build: Private proxy, verified bases, Action/IaC lists  |
-    |  - Cooldown / quarantine (3–7 days for new versions; bypass CVE)  |
-    |  - Extensions: Verified publishers & allowlist (incl. Open VSX)   |
-    |  - Checks: malware, typosquatting, starjacking, pickle, scripts   |
-    +-------------------+-----------------------+-----------------------+
-                        |                       |                       |
-                 [GREEN: Clean]          [YELLOW: Soft risk]     [RED: High-conf bad]
-                        |                       |                       |
-                        v                       v                       v
-                  Auto-allowed           Allowed w/ warning       Blocked automatically
-                                         (dev sees health info)         |
-                                                                  Need exception?
-                                                                  -> Security review
-                                                                     (rare path)
+1. SELECT AND ACQUIRE
 
-  =======================================================================================
-  2. PROACTIVE: COMMIT & CI/CD (Before merge / release)
-  =======================================================================================
-    [Pull Request / Build]
-                |
-                v
-    +-------------------------------------------------------------------+
-    |  Automated PR & Build Checks                                      |
-    |  - Pin lockfiles, container @sha256, Action SHAs; ignore-scripts  |
-    |  - Workflow guardrails: least-priv perms, OIDC, Zizmor, egress    |
-    |  - Provenance & health badge (repo ownership, SLSA, Cosign)       |
-    |  - Secret scanning (repo, deps, layers) + generate & store SBOM   |
-    +-----------------------------------+-------------------------------+
-                                        |
-                                        v
-                               [Merge & Deploy]
+    New dependency, update or replacement
+                    |
+                    v
+    Confirm need, owner, name and approved source.
+    Check the full dependency tree, integrity, malware,
+    vulnerability exposure and revoked versions.
+                    |
+                    +-- Failed requirement? --> RED. Block use.
+                    |                           Fix or replace, then retry.
+                    |
+                    +-- Checks or wait pending? --> Hold and recheck.
+                    |
+                    +-- Warnings only? --> YELLOW. Owner decides.
+                    |                       |             |
+                    |                    Proceed       Choose another
+                    |                       |          and repeat 1
+                    v                       |
+    GREEN. Allow this version.              |
+                    |                       |
+                    +-----------------------+
+                    |
+                    v
+              Continue to 2
 
-  =======================================================================================
-  3. REACTIVE: CONTINUOUS MONITORING (Always on — even when nobody is pushing code)
-  =======================================================================================
-    +-------------------------------------------------------------------+
-    |  Continuous Scanning & Telemetry                                  |
-    |  - SBOM, lockfiles & container registries scanned daily           |
-    |  - CI runner runtime telemetry & anomaly alerts (Harden-Runner)   |
-    |  - Secret scanning on cached packages & built artifacts           |
-    |  - IDE extension inventory on dev endpoints (Marketplace/OpenVSX) |
-    |  - Automated update PRs (Renovate/Dependabot) w/ cooldown/digests |
-    +-----------------------------------+-------------------------------+
-                                        |
-                    +-------------------+-------------------+
-                    |                                       |
-         [Routine CVE / Stale dep]               [Compromised dep / extension
-                    |                             or active exploit (KEV)]
-                    v                                       |
-         Auto-PR to dev team                                v
-         (prioritized by reachability)       4. REACTIVE: RAPID RESPONSE
-         [loops back to Stage 2]             - Block version in proxy / revoke extension
-                                             - Query SBOMs to find all affected apps/devs
-                                             - Fail CI on revoked version + rotate secrets
+    For an urgent fix, document any waiver of the waiting period.
+    Keep every other check. Ask security for an exception only when
+    policy permits one. Limit approval to the owner, use, source,
+    version, digest and expiry date. Repeat 1 after approval. Keep
+    malware, revoked releases and integrity failures blocked.
+
+2. BUILD OR INSTALL
+
+    A. Code and builds                  B. Developer tools
+    ------------------                  ------------------
+    Lock and verify inputs.             Enforce device policy for the
+    Build in isolation. Scan for        source, tool ID, version and
+    vulnerabilities and secrets.        permissions. Include manual
+    Test before release.                installs and automatic updates.
+              |                                   |
+              v                                   v
+    Verify and deploy the tested        Install and record the device,
+    artifact. Link its digest,          version and enabled status.
+    software bill of materials                    |
+    (SBOM) and build record to                    |
+    each deployment.                              |
+              |                                   |
+              +-----------------+-----------------+
+                                v
+                           Monitor in 3
+
+    Stop on failed checks. Correct the failure before proceeding.
+    Send changed inputs back to 1. If a secret may have leaked, go to 4.
+
+3. MONITOR AND MAINTAIN
+
+    Match advisories, support status and suspicious activity to build
+    history, deployed releases and device inventories. Check for gaps.
+          |
+          +-- Routine change --> Set a due date. Update through 1 and 2.
+          |
+          +-- Known exploitation or high exposure --> Assess urgently.
+          |   If affected, mitigate now. Check patches in 1 and 2.
+          |   Verify the fix. Go to 4 on signs of compromise.
+          |
+          +-- Unused or unsupported --> Replace through 1 and 2 if needed.
+              Remove old copies, access and exceptions. Verify removal
+              from active builds, deployments and devices before closing.
+
+4. RESPOND AND RECOVER (FROM ANY STAGE)
+
+    Suspected compromise or credential exposure
+                    |
+                    v
+    Stop distribution, isolate affected systems and preserve evidence.
+    Trace prior use. Revoke exposed credentials and check for misuse.
+                    |
+                    v
+    Remove the cause. Invalidate suspect caches. Restore trusted versions
+    through 1 and 2. Verify integrity and normal operation with the owner.
+                    |
+                    v
+    Record the outcome and resume monitoring in 3.
