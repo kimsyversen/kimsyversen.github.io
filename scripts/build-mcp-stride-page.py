@@ -5,6 +5,7 @@
 
 Boundary and element geometry and edge routes come from page 1 of mcp-governance-stride.drawio.
 Threats, scores and evidence come from scripts/mcp_stride_data.py. Never hand edit the html.
+Rebuild after changing threat links or risk titles in MCP-Risk-Map.html.
 """
 
 import html
@@ -131,6 +132,23 @@ def threats():
                     "refs": [list(r) for r in OBSERVED.get(tid, [])],
                     "basis": basis})
     return out
+
+
+def related_risks(ts):
+    """Reverse the links on the Microsoft risk cards for the threat detail panel."""
+    page = (ROOT / "MCP-Risk-Map.html").read_text()
+    targets = {t["id"] for t in ts}
+    links = {}
+    for card in re.findall(r'<article\b.*?</article>', page, re.S):
+        risk = re.search(r'data-id="(M\d+)" data-title="([^"]+)"', card)
+        if not risk:
+            continue
+        rid, title = risk.groups()
+        for tid in re.findall(r'href="mcp-governance-stride\.html#t-([^"]+)"', card):
+            if tid not in targets:
+                sys.exit(f"{rid} links to unknown threat {tid}")
+            links.setdefault(tid, {})[rid] = html.unescape(title)
+    return links
 
 
 def control_labels(ids):
@@ -366,6 +384,7 @@ def main():
     els = {k: [e for e, v in ELEMENTS.items() if v[0] == k] for k in KIND}
     data = {
         "threats": ts,
+        "risks": related_risks(ts),
         "elements": {k: [v[0], v[1], SHORT.get(k, v[1])] for k, v in ELEMENTS.items()},
         "stride": STRIDE, "kind": KIND, "factors": FACTORS, "ctrl": labels, "design": DESIGN, "applies": APPLIES,
         "fc": REPO + "mcp-governance-microsoft-interactive.factcheck.md#ev-",

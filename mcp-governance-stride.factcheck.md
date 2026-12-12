@@ -2,6 +2,14 @@
 
 Checked 2026-11-12. This review supersedes the earlier same-day verification narrative.
 
+## Risk checklist links, 12 December 2026
+
+The [Microsoft risk cards](MCP-Risk-Map.html#risks&s=ms&f=all) supply the links and titles for the threat panel. See the [link review](MCP-Risk-Map.factcheck.md#microsoft-risk-and-threat-links-12-december-2026) for the mapping and browser checks. The rebuild preserved all existing model data. The register and diagram checks passed for 74 scenarios and 34 labels.
+
+Twelve scenarios have no direct checklist match under the selected boundaries. This grouping is interpretation by AI. T4 starts outside a tool result. T5, S10 and T7 concern policy or detector integrity. D1, D2, D6, D7, D8, D10, D11 and D12 concern availability or configuration failures outside the M11 resource limits.
+
+The optional quote checker stopped at a duplicate `cs-apim-ga` key in the design evidence module. Comparing the [design quote table](mcp-governance-microsoft-interactive.factcheck.md) directly with fresh source text matched 349 of 361 quotes. V248 timed out twice. V35, V36, V100, V180, V198, V201, V207, V225, V311, V368 and V383 did not match. Only V180 occurs in this model, in the existing basis for T4, I3, T7, E7 and T14.
+
 ## Statement review evidence (2026-12-10)
 
 Evidence added to bases during the statement review rounds of 2026-12-08, 2026-12-09 and 2026-12-10, checked 2026-12-10 against the quotes in the [governance fact check](mcp-governance-microsoft-interactive.factcheck.md) and the design page. Live sources were not refetched, except the Defender real-time protection page for I3, T4 and T14, the Copilot Studio external threat detection page for S10 and I7, the VS Code trust and safety and GitHub enterprise MCP allowlist pages for T2, the Defender for Endpoint What's new, local AI agent discovery and AI agent support matrix pages for R1 and R6, and the VS Code hooks and Foundry guardrails overview pages for T6 and I15: the `--quotes` run stops on a duplicate key in `scripts/mcp_governance_interactive_evidence.py`. "No design control" claims were checked by searching the design page text, which shows absence, not proof. Threat scenarios remain interpretation by AI.

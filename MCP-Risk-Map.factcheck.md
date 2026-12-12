@@ -1,3 +1,11 @@
+# Microsoft risk and threat links, 12 December 2026
+
+Compared the [risk definitions](MCP-Risk-Map.html#classification-boundaries) with the [74 scenarios](mcp-governance-stride.threats.tsv). The 75 links from 13 checklists to 62 threats are interpretation by AI. A scenario can involve several controls. For example, E3 covers both command parsing (M03) and local HTTP exposure (M07). M13 links to the [scope limits](mcp-governance-stride.html#scope-limits) because the model excludes tool discovery. T14 concerns returned text.
+
+Verified both directions of every link in Chromium at 1440 and 375 pixels. The diagram and zone table shortcuts, framework filters, keyboard focus, shared links, saved ratings and General view passed. No sideways page scroll or console errors. The index entries point to the same 14 cards and 74 scenarios.
+
+The label check passed for 134 texts. The live quote check matched 216 of 218 quotes. The [Agent 365 gateway overview](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-tools-gateway) no longer contains the recorded wording for gw1 and gw3. Both failed before this change. The link review leaves the product evidence and its date unchanged.
+
 # 14 November 2026: full statement recheck
 
 This review supersedes earlier rows for the texts listed under "Changed". Every source in the page's source list was retrieved again on 14 November 2026, and the VS Code documentation pages behind the VS Code tab were read again (page dates 11 November 2026). Each page statement was compared with its quote and the surrounding passage: static prose, 14 cards, both mappings, General and Microsoft placements, start rows, product rows and callouts. A second full pass found one more error (the tool approval row, listed under "Changed"). A third full pass after that fix found nothing further.
@@ -1110,6 +1118,22 @@ label	Risk map · MCP servers and AI agents · Microsoft ecosystem
 requirement	Where the main risks sit when developers connect AI agents to MCP servers through Microsoft products: VS Code, Visual Studio, GitHub Copilot, Copilot Studio, Windows, Azure and Microsoft Entra. Third-party servers used inside these clients still apply. The detail is kept low on purpose. Exceptions exist.
 label	Vendor sources Microsoft Learn, VS Code, GitHub Docs, MCP specification, CVE records, Invariant Labs
 label	Facts checked 14 Nov 2026
+label	Microsoft governance Reference design · STRIDE threat model
+label	M01 · Related STRIDE threats
+label	M02 · Related STRIDE threats
+label	M03 · Related STRIDE threats
+label	M04 · Related STRIDE threat
+label	M05 · Related STRIDE threats
+label	M06 · Related STRIDE threats
+label	M07 · Related STRIDE threats
+label	M08 · Related STRIDE threats
+label	M09 · Related STRIDE threats
+label	M10 · Related STRIDE threats
+label	M11 · Related STRIDE threats
+label	M12 · Related STRIDE threats
+label	M14 · Related STRIDE threats
+label	[inference]
+label	Tool discovery falls outside the STRIDE model’s scope.
 label	View
 label	General
 label	Microsoft ecosystem

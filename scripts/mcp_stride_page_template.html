@@ -309,6 +309,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <dt>Threats by evidence level</dt><dd>{{EXPL}} exploited, {{DISC}} disclosed, {{THEO}} theoretical</dd>
         <dt>Elements</dt><dd>{{NEXT}} external entities, {{NPROC}} processes, {{NSTORE}} data stores, {{NFLOW}} data flows</dd>
         <dt>Trust boundaries</dt><dd>{{NTB}}</dd>
+        <dt>Risk checklists</dt><dd><a href="MCP-Risk-Map.html#map&amp;s=ms">MCP risk map for Microsoft</a></dd>
         <dt>Source files</dt><dd><a href="mcp-governance-stride.drawio">draw.io diagram</a>, <a href="mcp-governance-stride.dfd.txt">text flow description</a>, <a href="mcp-governance-stride.threats.tsv">register as TSV</a></dd>
       </dl>
     </div>
@@ -388,7 +389,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <dt>DREAD</dt><dd>Damage, Reproducibility, Exploitability, Affected users and Discoverability, each 1 to 10. The score is the mean of the five. High is 6 or above, Medium 4 to 5.9, Low below 4. These bands are local choices. Scores are uncalibrated AI estimates for the stated scenarios, not measured likelihood, CVSS or residual risk.</dd>
         <dt>Evidence</dt><dd><b>Exploited</b>: a CISA Known Exploited Vulnerabilities entry or a vendor-confirmed incident documents use of the linked failure class in attacks. <b>Disclosed</b>: the sources document a failure through a CVE, advisory, incident report or research, with no confirmed exploitation in the sources checked. <b>Theoretical</b>: no matching public record is attached. Failure-class matching <span class="tg i">inference</span>. Evidence levels leave scores unchanged. Applicability to the proposed deployment requires separate validation.</dd>
         <dt>Related controls</dt><dd>Control links locate relevant design choices. Validate server-side input checks, per-caller tool authorization, TLS validation and local process isolation for the chosen implementation. The proposed API Management path needs backend tool authorization. Microsoft lists Agent 365 tool-level blocking and tool threat protection (both preview) as unavailable on <a href="https://learn.microsoft.com/en-us/azure/api-management/agent-365#supported-capabilities">API Management v2 tiers</a>. Treat preview detection as supplemental to authentication, authorization and network restrictions.</dd>
-        <dt>Scope limits</dt><dd>Tool discovery, MCP prompts and resources, downstream APIs and stores, package distribution, audit feeds outside the gateway, gateway-to-Defender inspection and external detection provider boundaries require separate modeling, as do all unnumbered arrows as data flows: the pull request, the merge trigger, policy delivery to devices and agents, developer and user input, log export to the audit store and the P3 to P6 check. Threats on the elements at each end still apply. See <a href="#t-I15">I15</a> for Foundry egress coverage. The private backend excludes the direct Agent 365 bring-your-own server route. Validate any gateway-fronted version separately. Review consent exchanges, token passthrough and protocol-version-specific state using the <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">MCP security guidance</a>. Local stdio calls require local controls. GitHub Copilot cloud agent sessions are not modeled; see the design's <a href="{{DESIGN}}#gap-github-cloud-agent">cloud agent gap</a>.</dd>
+        <dt id="scope-limits">Scope limits</dt><dd>Tool discovery (see <a href="MCP-Risk-Map.html#risk-m13&amp;s=ms&amp;f=all">M13 on tool definitions</a>), MCP prompts and resources, downstream APIs and stores, package distribution, audit feeds outside the gateway, gateway-to-Defender inspection and external detection provider boundaries require separate modeling, as do all unnumbered arrows as data flows: the pull request, the merge trigger, policy delivery to devices and agents, developer and user input, log export to the audit store and the P3 to P6 check. Threats on the elements at each end still apply. See <a href="#t-I15">I15</a> for Foundry egress coverage. The private backend excludes the direct Agent 365 bring-your-own server route. Validate any gateway-fronted version separately. Review consent exchanges, token passthrough and protocol-version-specific state using the <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">MCP security guidance</a>. Local stdio calls require local controls. GitHub Copilot cloud agent sessions are not modeled; see the design's <a href="{{DESIGN}}#gap-github-cloud-agent">cloud agent gap</a>.</dd>
         <dt>Basis and verification</dt><dd>V numbers point to quoted claims in the design page's <a href="{{REPO}}mcp-governance-microsoft-interactive.factcheck.md">fact check</a>. Ids starting with ctrl- or gap- link to that design. The <a href="{{REPO}}mcp-governance-stride.factcheck.md#row-by-row-review-2026-11-12">row-by-row review</a> records corrections, evidence exclusions and unresolved validation work.</dd>
       </dl>
     </section>
@@ -423,6 +424,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     <p id="d-lift" hidden></p>
     <div class="d-block"><p class="lbl">Evidence</p><div id="d-ev"></div></div>
     <div class="d-block"><p class="lbl">Controls on the design page</p><ul id="d-ctrl"></ul></div>
+    <div class="d-block" id="d-risk-block" hidden>
+      <p><span class="lbl">Related risk checklists</span> <span class="tg i">inference</span></p>
+      <ul id="d-risks"></ul>
+    </div>
     <div class="d-block"><p class="lbl">Basis</p><p id="d-basis"></p></div>
     <div class="d-block"><p class="lbl" id="d-sib-l"></p><div class="d-sib" id="d-sib"></div></div>
   </div>
@@ -610,6 +615,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         t.refs.map(r => '<li><a href="' + esc(r[2]) + '" rel="noopener">' + esc(r[1]) + '</a>' + (r[0] !== t.level ? ' <span class="lv lv-' + r[0] + '">' + r[0] + '</span>' : '') + '</li>').join('') + '</ul><p>Failure-class match <span class="tg i">inference</span></p>'
       : '<p><span class="lv lv-theoretical">theoretical</span></p>';
     $('#d-ctrl').innerHTML = t.ctrls.map(c => '<li><a href="' + D.design + '#' + c + '">' + esc(D.ctrl[c] || c) + '</a></li>').join('');
+    const risks = Object.entries(D.risks[id] || {});
+    $('#d-risk-block').hidden = !risks.length;
+    $('#d-risks').innerHTML = risks.map(([rid, title]) =>
+      '<li><a href="MCP-Risk-Map.html#risk-' + rid.toLowerCase() + '&amp;s=ms&amp;f=all">' + rid + ' ' + esc(title) + '</a></li>'
+    ).join('');
     const basis = esc(t.basis.charAt(0).toUpperCase() + t.basis.slice(1));
     $('#d-basis').innerHTML = basis
       .replace(/\b[STRIDE]\d+\b/g, tid => T[tid] ? '<a href="#t-' + tid + '">' + tid + '</a>' : tid)

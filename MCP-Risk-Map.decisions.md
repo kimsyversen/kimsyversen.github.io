@@ -222,3 +222,7 @@ Working notes.
 - **Check additions.** Added check questions for lockfiles/hashes/install scripts (`M02`), server sampling/elicitation (`M04`), non-Claude client config integrity (`M05`), and cross-server tool shadowing (`M13`).
 - **AGENTS.md cleanups.** Removed repeated "interpretation by AI" phrasing next to standalone `[inference]` tags, rendered `[inference]` and `[unverified]` in JS-generated text as `.tag` badges, removed two control-explaining sentences, and added `"cl": "Also check"` to `MSCARD.M06` and `MSCARD.M09`.
 - **Preserved decisions.** Kept `#t-risks` hidden per the 9 November owner request, and kept "Current as of 14 November 2026" unchanged because primary sources were not refetched.
+
+## Microsoft risk and threat links, 12 December 2026
+
+Keep the assessment separate from the threat model. A checklist status records a reader's controls. A DREAD score estimates one scenario in the proposed design. Only the Microsoft view links the two. Maintain the links on the risk cards and run `python3 -I scripts/build-mcp-stride-page.py` to regenerate the reverse links. A return link opens all frameworks for that visit so a saved OWASP filter cannot hide the target.

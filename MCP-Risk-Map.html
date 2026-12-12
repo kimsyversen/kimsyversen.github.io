@@ -124,6 +124,12 @@ textarea.out-text{width:100%;min-height:10rem;font:0.8rem/1.5 var(--mono);backgr
 .checks{margin:0;padding-left:1.1rem;display:grid;gap:6px}
 .checks li{min-width:0}
 .finding{font-size:0.92rem}
+.risk [id^="stride-"]{scroll-margin-top:64px}
+.stride-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));justify-items:start;gap:4px 16px;font-size:0.9rem}
+.stride-links>div{grid-column:1/-1}
+.stride-links a{min-height:24px}
+.stride-jump{display:block;width:fit-content;min-height:24px}
+.mx .stride-jump{margin-top:6px;font-size:0.74rem}
 .paths{display:flex;flex-wrap:wrap;gap:4px}
 .paths span{font:0.72rem/1.6 var(--mono);color:var(--muted);background:var(--bg);border-radius:3px;padding:0 6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
@@ -315,6 +321,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
       <span class="sc-m"><b>Vendor sources</b> Microsoft Learn, VS Code, GitHub Docs, MCP specification, CVE records, Invariant Labs</span>
       <span class="sc-m"><b>Facts checked</b> 14 Nov 2026</span>
       <span><b>Wider page</b> <a href="Developer-WS.html">Developer workstation risk map</a></span>
+      <span class="sc-m"><b>Microsoft governance</b> <a href="mcp-governance-microsoft-interactive.html">Reference design</a> · <a href="mcp-governance-stride.html">STRIDE threat model</a></span>
     </div>
     <div class="scope" role="group" aria-label="View of the risk map"><span class="chip-lbl">View</span><button type="button" class="chip" data-scope="g" aria-pressed="true">General</button><button type="button" class="chip" data-scope="ms" aria-pressed="false">Microsoft ecosystem</button></div>
     <div class="scope" role="group" aria-label="Risk list to show"><span class="chip-lbl">Risk list</span><button type="button" class="chip" data-fw="all" aria-pressed="true">All</button><button type="button" class="chip" data-fw="owasp" aria-pressed="false">OWASP MCP Top 10</button><button type="button" class="chip" data-fw="cosai" aria-pressed="false">CoSAI</button></div>
@@ -471,6 +478,14 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M01"></div>
         <p class="finding" data-q="ccdefault o9central ghblock ccname"><span class="lbl">Look for</span>Unrestricted server configuration, required servers blocked because the allowlist misses them, user-assigned names used as identity checks.</p>
         <p class="finding"><span class="lbl">What remains</span>An allowlist governs which servers may register, not what an approved or built-in server does once allowed. Unmanaged clients, SDK servers or unreviewed repo profiles can still introduce unapproved servers. <span class="tag">[inference]</span></p>
+        <div id="stride-m01" class="sc-m stride-links">
+          <div><span class="lbl">M01 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-S4">S4 Broad allowlist wildcard</a>
+          <a href="mcp-governance-stride.html#t-T2">T2 Altered server configuration</a>
+          <a href="mcp-governance-stride.html#t-T8">T8 Unreviewed server list change</a>
+          <a href="mcp-governance-stride.html#t-T9">T9 Unapproved policy exception</a>
+          <a href="mcp-governance-stride.html#t-I15">I15 Call to an unapproved server</a>
+        </div>
         <div class="seg" data-id="M01"></div>
       </article>
 
@@ -489,6 +504,11 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M02"></div>
         <p class="finding" data-q="o4sign o4fetch o4float o4hash"><span class="lbl">Look for</span>Servers installed without signing or provenance checks, dependencies fetched automatically, floating versions.</p>
         <p class="finding"><span class="lbl">What remains</span>Pinning a top-level package reduces surprise updates, but does not stop compromised transitive dependencies, install scripts or malicious code inside an approved version without lockfile, hash and code review. <span class="tag">[inference]</span></p>
+        <div id="stride-m02" class="sc-m stride-links">
+          <div><span class="lbl">M02 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-S6">S6 Replaced local executable</a>
+          <a href="mcp-governance-stride.html#t-T3">T3 Backdoored server package</a>
+        </div>
         <div class="seg" data-id="M02"></div>
       </article>
 
@@ -507,6 +527,12 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M03"></div>
         <p class="finding" data-q="spconsent localcmd localsandbox o5sandbox"><span class="lbl">Look for</span>One-click setup that hides the command, servers started with no sandbox.</p>
         <p class="finding"><span class="lbl">What remains</span>Prompting and sandboxing limit local OS and file impact, not misuse of network access or API tokens the server still holds. Clients without a sandbox run local servers with the user's privileges. <span class="tag">[inference]</span></p>
+        <div id="stride-m03" class="sc-m stride-links">
+          <div><span class="lbl">M03 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-E2">E2 Command approval bypass</a>
+          <a href="mcp-governance-stride.html#t-E3">E3 Unsafe local command parsing</a>
+          <a href="mcp-governance-stride.html#t-T6">T6 Unchecked backend arguments</a>
+        </div>
         <div class="seg" data-id="M03"></div>
       </article>
 
@@ -525,6 +551,10 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M04"></div>
         <p class="finding" data-q="inv1 invpr"><span class="lbl">Look for</span>One agent holding both a reader of outside text and a server that can send or change things.</p>
         <p class="finding"><span class="lbl">What remains</span>No deterministic model-level filter stops indirect prompt injection. Any session that reads untrusted content and also holds a write, send or egress path remains exposed if the model follows hidden instructions. <span class="tag">[inference]</span></p>
+        <div id="stride-m04" class="sc-m stride-links">
+          <div><span class="lbl">M04 · Related STRIDE threat</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-T14">T14 Instructions in a tool result</a>
+        </div>
         <div class="seg" data-id="M04"></div>
       </article>
 
@@ -545,6 +575,16 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M05"></div>
         <p class="finding" data-q="mitmonitor o1audit o1life"><span class="lbl">Look for</span>No watch on MCP config files, overly long-lived credentials.</p>
         <p class="finding"><span class="lbl">What remains</span>Config monitoring and short-lived tokens limit how long a stolen credential works, not access already taken before detection or reuse by another process on a compromised endpoint. <span class="tag">[inference]</span></p>
+        <div id="stride-m05" class="sc-m stride-links">
+          <div><span class="lbl">M05 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-S1">S1 Stolen sign-in token</a>
+          <a href="mcp-governance-stride.html#t-S3">S3 Stolen approver account</a>
+          <a href="mcp-governance-stride.html#t-S5">S5 Leaked pipeline credential</a>
+          <a href="mcp-governance-stride.html#t-I1">I1 Credentials in pipeline logs</a>
+          <a href="mcp-governance-stride.html#t-I6">I6 Misdirected cloud credential</a>
+          <a href="mcp-governance-stride.html#t-I11">I11 Exposed deployment credentials</a>
+          <a href="mcp-governance-stride.html#t-I12">I12 Exposed bearer token</a>
+        </div>
         <div class="seg" data-id="M05"></div>
       </article>
 
@@ -562,6 +602,15 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M06"></div>
         <p class="finding" data-q="o1hard o2broad o2min"><span class="lbl">Look for</span>Broad personal tokens in MCP config, servers with more access than their job needs.</p>
         <p class="finding"><span class="lbl">What remains</span>Least-privilege scopes shrink the blast radius of misuse or theft, but an attacker or hijacked agent can still read or change anything within the permissions the task genuinely needs. <span class="tag">[inference]</span></p>
+        <div id="stride-m06" class="sc-m stride-links">
+          <div><span class="lbl">M06 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-E1">E1 Shared deployment credential</a>
+          <a href="mcp-governance-stride.html#t-E4">E4 Unintended write access</a>
+          <a href="mcp-governance-stride.html#t-I2">I2 Excessive server permissions</a>
+          <a href="mcp-governance-stride.html#t-I7">I7 Excessive detector access</a>
+          <a href="mcp-governance-stride.html#t-I8">I8 Broad inventory access</a>
+          <a href="mcp-governance-stride.html#t-I10">I10 Broad log access</a>
+        </div>
         <div class="seg" data-id="M06"></div>
       </article>
 
@@ -581,6 +630,13 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M07"></div>
         <p class="finding" data-q="splocal spauthconn csbind"><span class="lbl">Look for</span>Local HTTP without authentication, or a listener exposed beyond loopback.</p>
         <p class="finding"><span class="lbl">What remains</span>Localhost binding, Origin checks and SSRF filters limit browser and metadata-endpoint reach, not abuse of external endpoints the server is legitimately allowed to call. <span class="tag">[inference]</span></p>
+        <div id="stride-m07" class="sc-m stride-links">
+          <div><span class="lbl">M07 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-E3">E3 Local HTTP exposure</a>
+          <a href="mcp-governance-stride.html#t-E6">E6 Unchecked outbound URL</a>
+          <a href="mcp-governance-stride.html#t-I6">I6 Unvalidated destination</a>
+          <a href="mcp-governance-stride.html#t-I15">I15 Direct outbound connection</a>
+        </div>
         <div class="seg" data-id="M07"></div>
       </article>
 
@@ -598,6 +654,24 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M08"></div>
         <p class="finding" data-q="o9list o8capture"><span class="lbl">Look for</span>No inventory, no usage logs.</p>
         <p class="finding"><span class="lbl">What remains</span>Inventory and logs help detect and investigate misuse after the fact; they do not block unauthorized actions, and telemetry can miss local servers or unmonitored clients. <span class="tag">[inference]</span></p>
+        <div id="stride-m08" class="sc-m stride-links">
+          <div><span class="lbl">M08 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-R1">R1 Server configuration change</a>
+          <a href="mcp-governance-stride.html#t-R2">R2 Tool approval</a>
+          <a href="mcp-governance-stride.html#t-R3">R3 Connector changes</a>
+          <a href="mcp-governance-stride.html#t-R4">R4 Data transfer</a>
+          <a href="mcp-governance-stride.html#t-R5">R5 Policy deployment</a>
+          <a href="mcp-governance-stride.html#t-R6">R6 Local server launch</a>
+          <a href="mcp-governance-stride.html#t-R7">R7 Agent session owner</a>
+          <a href="mcp-governance-stride.html#t-R8">R8 Missing gateway log fields</a>
+          <a href="mcp-governance-stride.html#t-R9">R9 Shared gateway identity</a>
+          <a href="mcp-governance-stride.html#t-R10">R10 Blocking rule changes</a>
+          <a href="mcp-governance-stride.html#t-R11">R11 Rewritten approval history</a>
+          <a href="mcp-governance-stride.html#t-R12">R12 Manual policy changes</a>
+          <a href="mcp-governance-stride.html#t-R13">R13 Missing correlation fields</a>
+          <a href="mcp-governance-stride.html#t-T10">T10 Altered audit evidence</a>
+          <a href="mcp-governance-stride.html#t-D9">D9 Lost audit records</a>
+        </div>
         <div class="seg" data-id="M08"></div>
       </article>
 
@@ -615,6 +689,14 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M09"></div>
         <p class="finding" data-q="o5approve cs9 cs7 o5valid"><span class="lbl">Look for</span>Auto-approve switched on for tools that write or send. Tools that accept any input because the model is expected to behave.</p>
         <p class="finding"><span class="lbl">What remains</span>Human approval can miss subtle data exfiltration hidden in large or complex tool arguments, and does not apply to headless or automated agents that run without a person present. <span class="tag">[inference]</span></p>
+        <div id="stride-m09" class="sc-m stride-links">
+          <div><span class="lbl">M09 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-I2">I2 Automatic tool approval</a>
+          <a href="mcp-governance-stride.html#t-T1">T1 Unreviewed pipeline code</a>
+          <a href="mcp-governance-stride.html#t-T2">T2 Missing configuration review</a>
+          <a href="mcp-governance-stride.html#t-T8">T8 Bypassed change review</a>
+          <a href="mcp-governance-stride.html#t-T9">T9 Unreviewed policy edit</a>
+        </div>
         <div class="seg" data-id="M09"></div>
       </article>
 
@@ -633,6 +715,16 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M10"></div>
         <p class="finding" data-q="spinputs o10leak cs24"><span class="lbl">Look for</span>Unnecessary data sent to remote servers. Shared context or cache data exposed to another user. Missing controls on data modification.</p>
         <p class="finding"><span class="lbl">What remains</span>Data rules and tenant isolation reduce cross-user leakage, but any data intentionally sent to a remote server leaves your local boundary under that server's retention and access controls. <span class="tag">[inference]</span></p>
+        <div id="stride-m10" class="sc-m stride-links">
+          <div><span class="lbl">M10 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-I2">I2 Files sent without confirmation</a>
+          <a href="mcp-governance-stride.html#t-I3">I3 Sensitive tool arguments</a>
+          <a href="mcp-governance-stride.html#t-I4">I4 Cached result shared across users</a>
+          <a href="mcp-governance-stride.html#t-I7">I7 Data exposed during inspection</a>
+          <a href="mcp-governance-stride.html#t-I10">I10 Sensitive log content</a>
+          <a href="mcp-governance-stride.html#t-I14">I14 Result sent to the wrong session</a>
+          <a href="mcp-governance-stride.html#t-I15">I15 Data sent outside the gateway</a>
+        </div>
         <div class="seg" data-id="M10"></div>
       </article>
 
@@ -649,6 +741,14 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M11"></div>
         <p class="finding" data-q="csquota cstokens cspayload spt2"><span class="lbl">Look for</span>No spending cap on agent keys. No limit on payload size or call rate.</p>
         <p class="finding"><span class="lbl">What remains</span>Rate limits and spending caps bound maximum cost and load, not legitimate-looking loops or high-volume abuse that stays just under the configured threshold. <span class="tag">[inference]</span></p>
+        <div id="stride-m11" class="sc-m stride-links">
+          <div><span class="lbl">M11 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-D3">D3 Tool call loop</a>
+          <a href="mcp-governance-stride.html#t-D4">D4 Gateway overload</a>
+          <a href="mcp-governance-stride.html#t-D5">D5 Backend overload</a>
+          <a href="mcp-governance-stride.html#t-D13">D13 Oversized response</a>
+          <a href="mcp-governance-stride.html#t-D14">D14 Direct request flood</a>
+        </div>
         <div class="seg" data-id="M11"></div>
       </article>
 
@@ -665,6 +765,15 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M12"></div>
         <p class="finding" data-q="cstls cs12"><span class="lbl">Look for</span>Remote servers on plain HTTP. Certificate checks switched off.</p>
         <p class="finding"><span class="lbl">What remains</span>TLS protects traffic in transit against network interception, not a compromised endpoint, a malicious server, or tampering before encryption or after decryption. <span class="tag">[inference]</span></p>
+        <div id="stride-m12" class="sc-m stride-links">
+          <div><span class="lbl">M12 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-T11">T11 Altered policy in transit</a>
+          <a href="mcp-governance-stride.html#t-T12">T12 Altered tool call</a>
+          <a href="mcp-governance-stride.html#t-T13">T13 Altered backend request</a>
+          <a href="mcp-governance-stride.html#t-I11">I11 Intercepted policy update</a>
+          <a href="mcp-governance-stride.html#t-I12">I12 Intercepted tool call</a>
+          <a href="mcp-governance-stride.html#t-I13">I13 Intercepted backend request</a>
+        </div>
         <div class="seg" data-id="M12"></div>
       </article>
 
@@ -683,6 +792,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M13"></div>
         <p class="finding" data-q="o3review invrug cstamper"><span class="lbl">Look for</span>Tool descriptions never reviewed. Servers that can change their tools after approval.</p>
         <p class="finding"><span class="lbl">What remains</span>Initial description review does not catch remote servers that change tool metadata later or cross-server tool shadowing unless the client or gateway pins schemas and alerts on changes. <span class="tag">[inference]</span></p>
+        <p id="stride-m13" class="sc-m note">Tool discovery falls outside the <a href="mcp-governance-stride.html#scope-limits">STRIDE model’s scope</a>.</p>
         <div class="seg" data-id="M13"></div>
       </article>
 
@@ -702,6 +812,18 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
         <div class="msx sc-m" data-ms="M14"></div>
         <p class="finding" data-q="tokens o7valid cs18 o7static"><span class="lbl">Look for</span>Servers that forward whatever token they receive. Servers that accept calls without checking the caller. Servers that accept basic auth or a shared static API key as the only caller check.</p>
         <p class="finding"><span class="lbl">What remains</span>Caller verification and audience checks stop unauthenticated or cross-audience reuse, not authorized callers misusing their own valid access; for third-party remote servers, a gateway enforces its configured checks on routed calls. The supplier still controls authorization inside its service. <span class="tag">[inference]</span></p>
+        <div id="stride-m14" class="sc-m stride-links">
+          <div><span class="lbl">M14 · Related STRIDE threats</span><span class="tag">[inference]</span></div>
+          <a href="mcp-governance-stride.html#t-S2">S2 Caller impersonation</a>
+          <a href="mcp-governance-stride.html#t-S7">S7 Unverified agent identity</a>
+          <a href="mcp-governance-stride.html#t-S8">S8 Gateway authentication failure</a>
+          <a href="mcp-governance-stride.html#t-S9">S9 Backend token validation</a>
+          <a href="mcp-governance-stride.html#t-E5">E5 Missing tool authorization</a>
+          <a href="mcp-governance-stride.html#t-E7">E7 Missing pre-call authorization</a>
+          <a href="mcp-governance-stride.html#t-I5">I5 Unauthorized data access</a>
+          <a href="mcp-governance-stride.html#t-I9">I9 Unauthorized configuration access</a>
+          <a href="mcp-governance-stride.html#t-T15">T15 Direct write to the backend</a>
+        </div>
         <div class="seg" data-id="M14"></div>
       </article>
 
@@ -1332,6 +1454,18 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
     if (restoreFocus && lastAnchor){ try { lastAnchor.focus({ preventScroll: true }); } catch(e){} }
   }
 
+  function addStrideLink(parent, r){
+    if (scope !== 'ms') return;
+    var target = document.getElementById('stride-' + r.toLowerCase());
+    if (!target) return;
+    var n = target.querySelectorAll('a[href*="#t-"]').length;
+    var text = n ? n + ' STRIDE threat' + (n === 1 ? '' : 's') : 'STRIDE scope';
+    var link = htmlEl('a', 'stride-jump', text);
+    link.href = '#' + target.id + '&s=ms&f=' + fw;
+    link.setAttribute('aria-label', text + ' for ' + r + ' ' + riskTitle(r));
+    parent.appendChild(link);
+  }
+
   function openRisk(r, id, anchor){
     if (!anchor) return;
     selRisk = r; selComp = null; applySel();
@@ -1368,6 +1502,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
     go = htmlEl('button', 'btn', 'Open the checklist for ' + r); go.type = 'button';
     go.addEventListener('click', function(){ openChecklist(r); });
     pop.appendChild(go);
+    addStrideLink(pop, r);
     mkEls.forEach(function(m){ m.classList.toggle('cur', m === anchor); });
     showPop(anchor);
   }
@@ -1487,6 +1622,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
     link.href = '#risk-' + r.toLowerCase();
     link.setAttribute('aria-label', 'Open checks for ' + r + ' ' + riskTitle(r));
     checks.appendChild(link);
+    addStrideLink(checks, r);
     tr.appendChild(checks);
     return tr;
   }

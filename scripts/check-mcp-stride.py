@@ -63,6 +63,29 @@ class DiagramLabels(HTMLParser):
             self.in_dfd = False
 
 
+def check_risk_links(page, model):
+    risk_map = (ROOT / "MCP-Risk-Map.html").read_text()
+    cards = re.findall(r'<article id="risk-(m\d+)"[^>]*data-id="(M\d+)" data-title="([^"]+)">(.*?)</article>', risk_map, re.S)
+    assert len(cards) == 14, "risk map card count changed"
+    expected = {}
+    for anchor, rid, title, body in cards:
+        assert anchor == rid.lower(), f"{rid}: risk ID and anchor differ"
+        assert f'id="stride-{anchor}" class="sc-m ' in body, f"{rid}: missing Microsoft shortcut target"
+        ids = re.findall(r'href="mcp-governance-stride\.html#t-([^"]+)"', body)
+        if rid == "M13":
+            assert not ids and 'mcp-governance-stride.html#scope-limits' in body
+            assert 'id="scope-limits"' in page and 'MCP-Risk-Map.html#risk-m13&amp;s=ms&amp;f=all' in page
+            continue
+        assert ids and len(ids) == len(set(ids)), f"{rid}: missing or duplicate threat links"
+        assert 'class="sc-m stride-links"' in body, f"{rid}: missing Microsoft threat links"
+        for tid in ids:
+            assert f'id="t-{tid}"' in page, f"{rid}: broken link to {tid}"
+            assert f'#t-{tid}">{tid} ' in body, f"{rid}: incorrect link label for {tid}"
+            expected.setdefault(tid, {})[rid] = html.unescape(title)
+    assert model["risks"] == expected, "stale risk backlinks, rebuild the STRIDE page"
+    print(f"{sum(map(len, expected.values()))} risk links to {len(expected)} threats and one scope limit")
+
+
 def check(cache=None):
     spec = importlib.util.spec_from_file_location("stride_builder", HERE / "build-mcp-stride.py")
     build = importlib.util.module_from_spec(spec)
@@ -74,6 +97,7 @@ def check(cache=None):
     blob = re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)
     assert blob, "page model data not found"
     model = json.loads(blob[1])
+    check_risk_links(page, model)
     indexed = {t["id"]: t for t in model["threats"]}
     with (ROOT / "mcp-governance-stride.threats.tsv").open() as stream:
         exported = {t["id"]: t for t in csv.DictReader(stream, delimiter="\t")}
