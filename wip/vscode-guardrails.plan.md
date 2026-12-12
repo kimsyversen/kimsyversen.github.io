@@ -1,12 +1,12 @@
 # VS Code agent guardrails: plan
 
-Status on 28 November 2026: `vscode-guardrails.html` is entry 13 in the index. The platform, security and technical editing review is recorded in the fact check.
+As of 12 December 2026 the guide is in WIP, off the main index. The fact check covers VS Code 1.150.0 and the seven examples.
 
 ## Open work
 
 - Owner to review the content and the seven agent actions.
 - Decide whether Autopilot needs its own action in the simulator.
-- Decide whether the MCP action should also show the sandbox network setting and per-server MCP sandboxing.
+- Decide whether per-server MCP sandboxing needs a separate example. The current example covers the session sandbox and its outbound policy.
 - Decide whether the Local, Claude and Codex harnesses need a view. The page covers the Copilot harness only.
-- Recheck the pinned source code quotes and the source code readings in the fact check when the "Current as of" date moves. They are pinned to one commit, and the code can change without a docs update.
-- Run the fetch cases in VS Code with the sandbox on and network off. The outcome comes from the Copilot SDK and has not been observed.
+- Recheck the release, the SDK dependency and the quoted lines before advancing the date.
+- Check a benign fetch and a test MCP server with outbound access disabled in an isolated Copilot session. The exact fetch prompt sequence and the example server's external result are modeled.

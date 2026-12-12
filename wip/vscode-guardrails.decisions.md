@@ -1,5 +1,16 @@
 # VS Code agent guardrails: decisions
 
+## 12 December 2026
+
+- Keep the page in WIP. The owner moved it off the main index on 11 December. Existing heading and section links still work.
+- Start with deletion and network access, then explain trust, prompts and access separately. Put the recommended settings and policy check before the simulator. The link at `#baseline` replaces the second checklist from 2 December so readers have one set of steps.
+- Keep all seven actions. Show a persistent result, four immediate checks and expandable evidence. This supersedes the animated progression and always-visible quotations. On a phone the result used to be more than a screen below the action list.
+- Hide inapplicable fields and links. This supersedes the disabled, faded fields and comparison of alternative outputs. Each one-time approval starts unanswered, including when switching actions or presets. A retry always needs its own decision. The 28 November split between approvals remains.
+- The file editor uses its own permissions. The process sandbox step is inapplicable. For the local MCP example, assume the server must reach an external service directly. Show the outbound setting and distinguish invoking the tool from completing its request. This supersedes the startup-only scope. Per-server rules remain separate.
+- Keep the inference label at the check and on the persistent result whenever the result depends on modeled fetch or MCP network behavior. The SDK describes a possible retry. See the fact check for runtime gaps.
+
+## Earlier decisions
+
 15 November 2026.
 
 - Scope is the guardrails around AI agents in VS Code: Workspace Trust, permission levels, approvals, the sensitive-file rule, agent sandboxing and review. Reason: this is where VS Code uses the words guardrail and sandbox today. Extension and MCP trust appear only as short rows (superseded for MCP by the seventh action below).
