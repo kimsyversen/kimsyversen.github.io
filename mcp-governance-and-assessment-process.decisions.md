@@ -1,5 +1,13 @@
 # MCP Governance and Assessment Process decisions
 
+Recorded 12 December 2026.
+
+- Keep the five steps and three risk levels. Apply the approval gates to routine development, test, CI and production use. An isolated assessment is the only pre-approval route. The sensitivity of a target remains a separate classification input.
+- Supersede the 3 December placement of catalog routes in Assess and the 7 December nine-field form. Show eligibility before the workflow and group the intake into five fields. Self-service still requires the whole approved context, including other enabled tools. The requester can copy the fields into an existing ticket.
+- Supersede the optional scanning baseline below for organizations adopting these rules. Required evidence must be present or covered by an equivalent assessment with the same scope and period. Link each technique to a control. An evidence gap blocks that control. Require an owner and a renewal deadline, and suspend access if coverage lapses.
+- Separate user consent, delegation and owner-authorized workload scope. Unattended execution cannot bypass a human approval requirement. Treat controls on autonomous workloads as proposed enterprise policy.
+- Show one inline step at a time and retain the existing section addresses. Use URL parameters for the deployment and bridge choices. Export a blank worksheet with one result per applicable component and control. Keep the request, results, credentials and evidence in the organization's systems. The page stores no assessment data.
+
 Recorded 27 November 2026.
 
 - **Keep the reader-facing process to five steps.** Keep detailed evidence collection and testing in the separate security assessment methodology and checklist so requesters can follow the process and assessors can use repeatable checks.
