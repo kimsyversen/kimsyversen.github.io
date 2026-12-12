@@ -1,5 +1,13 @@
 # MCP Governance and Assessment Process decisions
 
+Recorded 12 December 2026 after the enterprise review.
+
+- Keep one assessment workflow. An exact, active approval covers repeat use, including a named job or High-risk use. Individual action approval and consent still apply. Supersede the 8 December rule that grouped every multi-tool endpoint with internal services. Self-service depends on data, operations and effective permissions. A public documentation endpoint can offer multiple read tools without receiving credentials.
+- Supersede the 7 December shortcut from network reachability to risk level. Review each reachable environment, including implicit network trust. Classify by effective permissions, data and combined actions. Include untrusted contributions in internal systems. Local containment is a mandatory outcome regardless of risk. The choice of isolation mechanism remains a recommendation.
+- Require a person to release destructive or irreversible operations, privilege elevation and external publication. Other production changes can use existing change authorization. Permit pre-authorized jobs only inside tested limits. Hold new or materially changed capabilities before the agent can use them.
+- Reuse platform, provider and deployment evidence by reference. Record the owner, validity, source assessment and baseline. Suspend dependent uses when coverage lapses. Agree a maximum time to block access and test sessions and pending work as applicable.
+- Preserve the 28 control IDs. Make token handling conditional for local stdio when it uses downstream credentials. Supersede the previous 17-row stdio checklist with 18 rows. Keep the original CSV columns in order and append the evidence fields. Open out-of-scope controls for reference without changing the selected deployment, export or printout.
+
 Recorded 12 December 2026.
 
 - Keep the five steps and three risk levels. Apply the approval gates to routine development, test, CI and production use. An isolated assessment is the only pre-approval route. The sensitivity of a target remains a separate classification input.

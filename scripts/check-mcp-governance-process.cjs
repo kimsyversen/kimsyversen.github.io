@@ -8,7 +8,56 @@ const { chromium } = require('playwright');
 const base = path.join(__dirname, '..', 'mcp-governance-and-assessment-process');
 const url = pathToFileURL(base + '.html').href;
 const markdown = fs.readFileSync(base + '.md', 'utf8');
-const counts = { 'local-stdio': [9, 8], 'local-http': [11, 14], internal: [11, 14], external: [10, 15] };
+const counts = { 'local-stdio': [9, 9], 'local-http': [11, 14], internal: [11, 14], external: [10, 15] };
+
+async function checkReferences(page) {
+  await page.goto(url + '?deploy=external#scanning-applicability-matrix');
+  const before = await page.evaluate(() => worksheetRows());
+  const reference = page.locator('#control-reference');
+  await page.locator('#scanning-applicability-matrix a[href="#ctrl-artifact-integrity"]').first().press('Enter');
+  assert.equal(page.url(), url + '?deploy=external#ctrl-artifact-integrity');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'control-reference');
+  assert.match(await reference.innerText(), /Artifact integrity/);
+  assert(await page.locator('#provider-scan-note').isVisible());
+  await page.reload();
+  assert(await reference.isVisible());
+  assert.equal(await page.locator('[data-deploy=external]').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(await page.evaluate(() => worksheetRows()), before);
+  assert.equal(before.length, 26);
+  assert(before.some(row => row[1] === 'Publisher or operator identity' && row[6].includes('vulnerability scanning (If available)')));
+  const download = page.waitForEvent('download');
+  await page.locator('#download-checklist').click();
+  const file = await download;
+  assert.equal(file.suggestedFilename(), 'mcp-assessment-external.csv');
+  const lines = fs.readFileSync(await file.path(), 'utf8').split('\r\n');
+  assert.equal(lines.length, 26);
+  assert(lines.slice(1).every(line => line.startsWith('"Externally hosted",')));
+  assert.equal(lines.filter(line => line.includes(',"Required",')).length, 10);
+  assert.equal(lines.filter(line => line.includes(',"Required if applicable",')).length, 15);
+  await page.emulateMedia({media: 'print'});
+  assert(await reference.isHidden());
+  assert.equal(await page.locator('.mandatory-controls tbody tr:visible').count(), 25);
+  await page.emulateMedia({media: 'screen'});
+  await page.locator('#provider-scan-note a').click();
+  assert(await reference.isHidden());
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ctrl-publisher-or-operator-identity');
+  await page.goBack();
+  await reference.waitFor();
+  await page.goForward();
+  await reference.waitFor({state: 'hidden'});
+  assert.deepEqual(await page.evaluate(() => worksheetRows()), before);
+
+  await page.goto(url + '?deploy=local-stdio#mandatory-controls-by-deployment');
+  await page.locator('.deployment-matrix a[href="#ctrl-oauth-discovery-destinations"]').click();
+  assert.deepEqual(await reference.locator('p:not(.evidence) > b').allTextContents(),
+    ['OAuth discovery destinations', 'OAuth authorization code protection', 'OAuth proxy consent']);
+  assert(await page.locator('#provider-scan-note').isHidden());
+  await page.locator('[data-deploy=local-http]').click();
+  assert(await reference.isHidden());
+  await page.goto(url + '?deploy=bridge&local=local-stdio&hosted=internal#ctrl-provider-custody-of-credentials');
+  assert(await reference.isVisible());
+  assert.equal(await page.evaluate(() => worksheetRows().length), 1 + 18 + 25);
+}
 
 async function check(page) {
   await page.goto(url);
@@ -55,9 +104,18 @@ async function check(page) {
     assert.equal(await controls.locator('.is-cond').count(), conditional);
     const expected = required + conditional;
     assert.equal(await page.locator('.mandatory-controls tbody tr:visible').count(), expected);
-    const rows = await page.evaluate(() => worksheetRows().slice(1));
+    const [headers, ...rows] = await page.evaluate(() => worksheetRows());
     assert.equal(rows.length, expected);
-    assert(rows.every(row => row[4] && row[5] && row[8] === 'UNKNOWN'));
+    assert(headers.includes('Evidence owner') && headers.includes('Evidence valid until'));
+    assert(headers.includes('Source assessment ID if inherited'));
+    assert(rows.every(row => row.length === headers.length && row[4] && row[5] && row[8] === 'UNKNOWN'));
+    const credentialTest = rows.find(row => row[1] === 'Token handling')[4];
+    assert(credentialTest.includes('protected storage'));
+    assert.equal(credentialTest.includes('MCP OAuth.'), key !== 'local-stdio');
+    const limits = rows.find(row => row[1] === 'Access limits')[4];
+    assert.equal(limits.includes('Local processes.'), key.startsWith('local-'));
+    const visibleLimits = await page.locator('#ctrl-access-limits').innerText();
+    assert.equal(visibleLimits.includes('Local processes.'), key.startsWith('local-'));
     assert(!rows.some(row => key !== 'local-stdio' && row[4].includes('Local stdio.')));
     if (key === 'local-stdio') {
       assert(rows.some(row => row[6].includes('vulnerability scanning (Required)')));
@@ -102,6 +160,7 @@ async function check(page) {
   await page.goto(url + '#bridge-checklist');
   assert.equal(await page.inputValue('#bridge-local'), 'local-stdio');
   assert.equal(await page.inputValue('#bridge-hosted'), 'external');
+  await checkReferences(page);
 
   for (const width of [320, 390, 701, 768, 1024, 1081, 1440]) {
     await page.setViewportSize({width, height: 844});

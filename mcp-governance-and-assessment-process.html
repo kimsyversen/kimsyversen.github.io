@@ -110,6 +110,8 @@ tbody tr:nth-child(even){background:#f3f6ef}
 .toolbar-actions .bulk-toggle{margin:0}
 .filter-summary{margin:.2rem 0 .55rem;color:var(--muted);font-size:.88rem}
 .filter-summary strong{color:var(--ink)}
+#control-reference{margin:.8rem 0;padding:.9rem 1rem;background:var(--paper);border-left:3px solid var(--green);overflow-wrap:anywhere}
+#control-reference p{margin:.35rem 0}
 [aria-labelledby="recommended-controls"]{--second-column:"Recommendation"}
 #scanning-applicability-matrix{--second-column:"Local (stdio or Streamable HTTP)";--third-column:"Internally hosted (remote)";--fourth-column:"Externally hosted (remote)"}
 .assessment-domain{--second-column:"Verification method";--third-column:"Automation"}
@@ -365,7 +367,7 @@ h1{font-size:clamp(2.15rem,4.4vw,4rem)}
   .panes[hidden]{display:block!important}
   .mast,.pane-nav,.workflow-map,.request-actions,.term-pop,.control-toolbar,.bulk-toggle,footer a{display:none!important}
   .term-btn{text-decoration:none}
-  .filtered #mandatory-controls-by-deployment{display:none}
+  .filtered #mandatory-controls-by-deployment,#control-reference{display:none}
   .table-scroll{overflow:visible}
   .mandatory-controls,.deployment-matrix{table-layout:fixed}
   .table-scroll.roomy table{width:100%;min-width:0}
@@ -425,19 +427,19 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     <section class="start" aria-labelledby="map-reuse">
       <h2 id="map-reuse"><a class="sec-link" href="#map-reuse">Check the Approved MCP Catalog</a></h2>
       <dl class="routes">
-        <div><dt>Active approval covers this exact use</dt><dd>Use the approved configuration without a new request. This includes a matching <a href="#self-service-catalog-profiles">self-service profile</a>.</dd></div>
+        <div><dt>Active approval covers this exact use</dt><dd>Reuse the approval, including for a named job or High-risk use. Enforce consent and <a href="#ctrl-human-approval-for-sensitive-actions">action approvals</a>.</dd></div>
         <div><dt>Approved server, new scope</dt><dd><a href="#step-1-request">Request the new use</a> and link the catalog entry. Reuse valid server evidence.</dd></div>
         <div><dt>New or unapproved server</dt><dd><a href="#step-1-request">Request assessment</a> of the server and its intended use together.</dd></div>
       </dl>
-      <p>If the match is uncertain, leave access off and submit a request.</p>
+      <p>For new users, check <a href="#self-service-catalog-profiles">self-service eligibility</a>. If the match is uncertain, leave access off and submit a request.</p>
       <details id="self-service-catalog-profiles"><summary>Self-service requirements and exclusions</summary>
         <div class="details-content">
-          <p>Self-service requires an active, read-only Low or Medium profile covering the users, client and runtime, server configuration, targets, permissions, data class, content sources and all tools available to the agent.</p>
+          <p>Use normal access management for an active Low or Medium read-only profile. Match the approved group, client, runtime, server configuration, targets, permissions, data, sources and combined tools. Block writes and command execution through enforced permissions or policy.</p>
           <ul>
-            <li><b>Public documentation.</b> Use a verified, read-only HTTPS endpoint for curated public sources. Send only public queries and no credentials. Never include a private stack trace in a query.</li>
-            <li><b>Enforced read-only access.</b> For internal or multi-tool servers, block writes and execution through the endpoint, server, token scope or gateway. Require individual sign-in and preserve each user’s downstream permissions. Exclude open external content.</li>
+            <li><b>Public documentation.</b> Use a verified HTTPS endpoint for curated public material. Send only public queries and no credentials, even when the endpoint offers several tools. The managed client may require sign-in.</li>
+            <li><b>Internal read-only.</b> Require individual sign-in and enforce each user’s downstream permissions. Limit access to approved, non-sensitive internal collections. Exclude content from untrusted contributors, including customer submissions copied into internal systems.</li>
           </ul>
-          <p>Request assessment for High-risk use, writes, execution, open external content or any change outside the profile, including a different local package or another enabled tool.</p>
+          <p>Automation requires its own approval for a named workload, owner, tools, targets and limits. Request assessment for any new use outside these profiles, including writes, execution, High-risk access or a change to the approved tools.</p>
         </div>
       </details>
     </section>
@@ -578,16 +580,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div>
           <div class="pane-content">
           <h4 id="risk-level"><a class="sec-link" href="#risk-level">Proposed risk levels</a></h4>
-          <p>Record deployment, operator, transport and protocol revision. Use the highest applicable risk across the running account, inherited credentials and all enabled tools. Treat data as sensitive according to your organization’s classification policy.</p>
+          <p>Record deployment, operator, transports and protocol revisions. Assign the highest applicable risk across the running account, inherited credentials and combined tools. Use your organization’s data classification policy.</p>
           <div class="table-scroll"><table class="risk-table">
             <thead><tr><th scope="col">Risk</th><th scope="col">Effective access</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Low</th><td>Read-only curated public data or no data access. Requires hosted HTTPS or a local sandbox.</td></tr>
-              <tr><th scope="row">Medium</th><td>Read-only access to non-sensitive internal data or open public content, or limited writes confined to low-impact non-production targets. Requires hosting or a local sandbox.</td></tr>
-              <tr><th scope="row">High</th><td>Sensitive data, privileged access, broad or production writes, public publishing, destructive actions, unrestricted local execution, or open untrusted external content with tools that can write or send data to other destinations. Include anything outside Low and Medium.</td></tr>
+              <tr><th scope="row">Low</th><td>Read-only access to curated public data, or no data access. Require hosted HTTPS or isolated local execution.</td></tr>
+              <tr><th scope="row">Medium</th><td>Read-only access to non-sensitive internal data or open public content, or bounded, low-impact writes to named non-production targets. Require hosting or isolated local execution.</td></tr>
+              <tr><th scope="row">High</th><td>Sensitive data, privileged access, broad or production writes, external publishing, destructive actions or unrestricted execution. Include untrusted content that could trigger writes or send data across a trust boundary through any enabled tool. Treat remaining cases outside Low and Medium as High.</td></tr>
             </tbody>
           </table></div>
-          <p>Treat a source as curated only if an accountable publisher reviews additions. Treat open submissions as untrusted. For limited writes, verify that credentials or policy confine changes to named, low-impact targets. If unsure, assess at the highest plausible level and keep access off until verified.</p>
+          <p>Check who can influence the content, even inside the organization. A customer ticket that can steer an agent to share internal files through another tool is High risk. Treat sources as curated only when an accountable publisher reviews additions. If uncertain, use the highest plausible risk until verified.</p>
           <details><summary>Deployment models and connection methods</summary><div class="details-content">
           <p>Record where the server runs, who operates it and how the client reaches it. Two servers on the same workstation can need different connection checks.</p>
           <div class="table-scroll"><table>
@@ -603,7 +605,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <details><summary>How to verify access and environment limits</summary><div class="details-content">
           <p class="risk-links"><a href="#self-service-catalog-profiles">Self-service catalog profiles</a> <a href="#hosted-evidence">Hosted evidence</a></p>
           <p>Include existing logins, keys and other credentials available to the running account.</p>
-          <p>Verify what technically limits the server to the requested target environments (for example, environment-scoped credentials, gateway routing policy or sandbox network rules). If the running account, credentials or network can reach a higher-sensitivity environment such as production without enforceable isolation, classify the use case at that highest reachable environment.</p>
+          <p>For each reachable environment, determine what the account can read or change, including through network trust alone. Verify denied operations with scoped credentials, target policy or network isolation. Classify production access by the data and operations available. Reject access that fails the <a href="#ctrl-access-limits">mandatory limits</a> at any risk level.</p>
           </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 2 navigation"><a id="action-pop-prev" href="#step-1-request" data-step>← Request</a> <a href="#workflow-map">All steps</a> <a href="#step-3-assess" data-step>Assess →</a></nav>
@@ -623,8 +625,14 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <li>Choose the <a href="#detailed-control-descriptions">deployment checklist</a> and collect the <a href="#scanning-applicability-matrix">required evidence</a>.</li>
             <li><a href="#4-evaluate-and-record-evidence">Record results</a> and send the confirmed risk, tested configuration and any restrictions to the <a href="#approval-authority">approver</a>.</li>
           </ol>
-          <details><summary>When to reuse server checks</summary><div class="details-content">
-          <p id="assess-new-use">Reuse checks only while the catalog approval and evidence remain valid for the deployed server. Repeat affected checks if the operator, software, authentication or connection changes. Verify the new users, client, targets, permissions, data flows and combined tools.</p>
+          <details><summary>Who assesses what and when to reuse evidence</summary><div class="details-content">
+          <ul id="assess-new-use">
+            <li><b>Platform team.</b> Assess a managed client, identity configuration and enforcement policy once per approved version and configuration.</li>
+            <li><b>Security assessor.</b> Link the server build or provider review to the platform evidence. Verify the actual deployment, including local overrides and network restrictions.</li>
+            <li><b>Accountable owner and assessor.</b> Test the permissions, targets, data flows and combined tools for the intended users or workload. Repeat only the checks affected by a change.</li>
+            <li><b>Access administrator.</b> Grant and remove memberships through the existing identity system. For example, 500 developers can share one public documentation assessment if each uses the same enforced profile.</li>
+          </ul>
+          <p>Reuse only current, matching <a href="#2-scanning-techniques-and-applicability">evidence</a> from an active approval. Record the source of each inherited result. Verify each team’s access to its targets separately.</p>
           </div></details>
           <details><summary>Four assessment domains and evidence for approval</summary><div class="details-content">
           <p>Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
@@ -662,12 +670,13 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </table></div>
           <p>Approve only when every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> passes and the <a href="#scanning-applicability-matrix">required evidence</a> is complete. Test any restrictions before conditional approval.</p>
           <p>Keep access off while gathering evidence. Reject and record the reason at decision time if risk is unacceptable, a required control fails or required evidence is still missing.</p>
-          <details id="github-issue-creation-with-restricted-approval"><summary id="playwright-mcp-restricted-approval">When to approve write access</summary><div class="details-content">
-          <p>For interactive clients such as VS Code, prefer an enforced read-only profile. Approve writes only where credentials, server settings, network rules or target permissions limit their impact. For example, permit submissions to one test system and verify that publishing and production writes fail. Reject any write scope you cannot contain.</p>
+          <details id="github-issue-creation-with-restricted-approval"><summary id="playwright-mcp-restricted-approval">When an action needs human approval</summary><div class="details-content">
+          <p>Prefer read-only access for interactive clients. Reject writes that cannot be confined to the approved targets and operations. For example, allow submissions to one test system and verify that publishing and production changes fail.</p>
+          <p>Record who can release a sensitive action and any limits on unattended runs. Apply the <a href="#ctrl-human-approval-for-sensitive-actions">action approval rules</a> even when the integration already has approval.</p>
           </div></details>
           <details><summary>Evidence and decision records</summary><div class="details-content">
           <p>Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
-          <p>Record the decision, date, approvers and reasons. For each approval, name an accountable owner and a review deadline. Bind it to the server version or endpoint, approved users or workloads, client, target environments, data class, combined tools, permissions and restrictions. Apply the same rules to self-service profiles.</p>
+          <p>Record the decision, date, approvers and reasons. Bind every approval, including a self-service profile, to its owner, tested configuration, users or workloads, targets, data class, combined tools, permissions and restrictions. Link the evidence and set a review deadline based on risk. Approval expires at the review deadline or when any required evidence expires, whichever comes first.</p>
           </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#step-3-assess" data-step>← Assess</a> <a href="#workflow-map">All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
@@ -694,11 +703,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <h4 id="release-checks"><a class="sec-link" href="#release-checks">Release checks</a></h4>
           <ul>
             <li>Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.</li>
-            <li>Record the review deadline, which events to monitor, the monitoring owner (for example, the owning development team or environment administrator) and when to escalate to the environment administrator or security assessor. Send a test event through the normal channel and confirm the monitoring owner receives it.</li>
+            <li>Link the deployed configuration to its approval and shared assessments. Record the effective expiry, monitoring owner, alerts and escalation path. Confirm a test alert reaches the owner.</li>
+            <li>Name the administrator who can suspend access. Record how to disable each affected deployment. Confirm the <a href="#ctrl-revocation">revocation test</a> met the agreed time limit and covered all dependent uses.</li>
             <li>Once all checks pass, register or update the integration in the Approved MCP Catalog, enable access and mark it active.</li>
           </ul>
           <h4>Monitoring and reassessment</h4>
-          <p>The monitoring owner and environment administrator watch for <a href="#mcp-client-configuration-scanning">configuration drift</a> (unapproved changes to live settings), notices from the publisher or operator, and new security risks. They escalate to the environment administrator or security assessor when needed. Reassess any material change to:</p>
+          <p>The monitoring owner and environment administrator track <a href="#mcp-client-configuration-scanning">configuration drift</a>, approaching expiry and provider notices. Automate comparisons and alerts where possible. <a href="#ctrl-enforcement-of-restrictions">Block new or changed capabilities</a> until approved. Reassess material changes to any of the following.</p>
           <ul>
             <li>The software version or artifact, server operator or hosting environment.</li>
             <li>Client configuration, authentication, accessible credentials, permissions or enforcement controls.</li>
@@ -712,9 +722,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tbody>
             <tr><th scope="row">Planned material change</th><td>Revisit <a href="#step-2-classify">classification</a> if deployment or risk has changed. Repeat the affected checks, obtain <a href="#step-4-approve">a new approval decision</a> and complete the <a href="#release-checks">release checks</a> before enabling the change.</td></tr>
             <tr><th scope="row">Scheduled review due</th><td>The owner supplies current evidence for the server, users, client, targets and restrictions. Reassess changes. The designated approver renews with a new deadline or revokes approval.</td></tr>
-            <tr><th scope="row">Overdue review, expired evidence or unexpected change that puts approval in doubt</th><td>The environment administrator suspends affected access and marks the catalog entry inactive. Refresh evidence, revisit risk and repeat affected checks. Require a new decision and successful release checks before restoring access.</td></tr>
-            <tr><th scope="row">Suspected compromise or credential exposure</th><td>The environment administrator suspends affected access immediately, updates the catalog and alerts the security assessor or incident process. Credential owners revoke any credentials that may be exposed. After containment and reassessment, the designated approver authorizes restoration and the environment administrator repeats the release checks.</td></tr>
-            <tr><th scope="row">Approval revoked</th><td>The designated approver may revoke approval at any time and records the decision and reason. The environment administrator disables the integration, removes its access and updates the catalog.</td></tr>
+            <tr><th scope="row">Overdue review, expired evidence or unexpected change that puts approval in doubt</th><td>The administrator suspends every dependent use and marks affected entries inactive. Keep independently verified uses running. Refresh the evidence, reassess affected controls and obtain a new decision before repeating release checks.</td></tr>
+            <tr><th scope="row">Suspected compromise or credential exposure</th><td>The administrator immediately blocks affected access, stops pending work, updates the catalog and activates incident response. Credential owners revoke exposed or suspect credentials. Check for completed or ongoing effects. Restore only after containment, reassessment, a new decision and release checks.</td></tr>
+            <tr><th scope="row">Approval revoked</th><td>The designated approver records the decision and reason. The administrator disables the affected uses, removes access, checks outstanding work and updates the catalog.</td></tr>
           </tbody>
         </table></div>
           </div></details>
@@ -757,7 +767,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <tr><th scope="row">Software distribution</th><td>Configure deployments to install approved MCP server packages and dependencies only from a controlled internal registry.</td></tr>
               <tr><th scope="row">Version pinning and dependency locking</th><td>Pin each server package to its approved version and install dependencies from a reviewed lockfile. Lock direct and transitive versions to reduce the risk of automatically installing a compromised release through a version range.</td></tr>
               <tr><th scope="row">Supply chain security</th><td>Automate provenance checks (mandatory gates: <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a> and <a href="#ctrl-artifact-integrity">Artifact integrity</a>) and scan the server and its direct and transitive dependencies for known vulnerabilities and malware. Route scanner findings for investigation before approval.</td></tr>
-              <tr><th scope="row">Execution isolation</th><td>Run local servers in a restricted container, sandbox or VM. Without isolation, package code can read local credentials available to its process.</td></tr>
+              <tr><th scope="row">Execution isolation</th><td>Choose a restricted account, isolated runner, sandbox, container or VM that enforces the <a href="#ctrl-access-limits">access limits</a>. Verify the effective policy for the process and its children. <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices#local-mcp-server-compromise">Local server guidance</a></td></tr>
               <tr><th scope="row">Network security</th><td>Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use.</td></tr>
               <tr><th scope="row">Identity</th><td>Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. Where a server acts on behalf of a user, configure user-scoped delegation rather than a shared service identity (mandatory gate: <a href="#ctrl-downstream-user-access">Downstream user access</a>).</td></tr>
               <tr><th scope="row">Tool approval and permissions</th><td>Scan server instructions, tool descriptions and prompts for signs of prompt injection, then review them manually. Check that sensitive tools behave as described. When approving servers and tools, <a href="#permissions-and-tool-surface">review their combined permissions</a> because a malicious description can steer the model into misusing another server’s tool.</td></tr>
@@ -793,20 +803,25 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </div>
           </div>
           <p class="filter-summary" id="mandatory-filter-summary" aria-live="polite" hidden></p>
+          <aside id="control-reference" aria-label="Outside the selected checklist" tabindex="-1" hidden>
+            <strong>Reference only. These checks fall outside the selected deployment.</strong>
+            <p id="provider-scan-note" hidden>Attach available provider scans to <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a>.</p>
+            <div></div>
+          </aside>
           <details class="mandatory-group" id="mandatory-identity-and-authentication"><summary>Identity and authentication (11 controls)</summary><div class="details-content">
         <div class="table-scroll" tabindex="0" role="region" aria-label="Identity and authentication mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
         <tbody>
-          <tr id="ctrl-caller-access" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Caller access</th><td>All integrations</td><td><ul class="check-list"><li>Verify who can discover capabilities and invoke operations, including any approved anonymous access. For unattended jobs, check the workload identity, owner and authorized scope.</li><li data-for="local-stdio"><b>Local stdio.</b> Check which workspaces and agents can invoke the process. Confirm it opens no network listener.</li><li data-for="local-http"><b>Local HTTP.</b> Require authentication even on loopback.</li><li><b>Private caches.</b> Verify user-specific discovery and list results stay private. Repeat with a different access token and confirm private results are never reused across authorization contexts. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching#cache-scope-field">MCP caching</a></li></ul><p class="evidence"><b>Keep</b> the caller policy and allowed and denied test results.</p></td></tr>
+          <tr id="ctrl-caller-access" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Caller access</th><td>All integrations</td><td><ul class="check-list"><li>Verify who can discover capabilities and invoke operations, including any approved anonymous access. For unattended jobs, check the workload identity, owner and authorized scope.</li><li data-for="local-stdio"><b>Local stdio.</b> Check which workspaces and agents can invoke the process. Confirm it opens no network listener.</li><li data-for="local-http"><b>Local HTTP.</b> Require authentication even on loopback.</li><li><b>Private caches.</b> If discovery or list results are private, repeat the request with another token or identity and verify cached results cannot cross authorization contexts. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching#cache-scope-field">MCP caching</a></li></ul><p class="evidence"><b>Keep</b> the caller policy and allowed and denied test results.</p></td></tr>
           <tr id="ctrl-network-transport" data-local-stdio="no" data-local-http="cond" data-internal="req" data-external="req"><th scope="row">Network transport</th><td>Internally hosted and externally hosted integrations, and local (Streamable HTTP) services where policy requires transport encryption</td><td>Verify the endpoint’s identity and require encrypted connections (HTTPS for HTTP). Check that the client validates the server certificate.<p class="evidence"><b>Keep</b> endpoint and certificate validation results.</p></td></tr>
           <tr id="ctrl-local-process-launch" data-local-stdio="req" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Local process launch</th><td>Local processes on workstations and CI runners</td><td>Verify who controls startup, which account runs the server and what credentials and environment variables it inherits. <a href="https://nhimg.org/local-mcp-server-security-guide">Local hardening guide</a><p class="evidence"><b>Keep</b> the launch configuration and a redacted inventory of inherited access.</p></td></tr>
           <tr id="ctrl-workstation-http-listener" data-local-stdio="no" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Workstation HTTP listener</th><td>Local (Streamable HTTP) services intended only for use on the same device</td><td><ul class="check-list"><li>Verify the local service binds only to loopback (<code>127.0.0.1</code> or <code>::1</code>, the IPv6 loopback address defined by <a href="https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3">RFC 4291 §2.5.3</a>) so other network hosts cannot reach it (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security-&amp;-endpoint">MCP transport guidance</a>).</li><li><b>Shared multi-user hosts:</b> isolate the listener by user (OS-ACL IPC, a separate network namespace or mutual TLS (mTLS) with a user-private client key).</li></ul><p class="evidence"><b>Keep</b> the listener address and a per-user isolation test on shared devices.</p></td></tr>
           <tr id="ctrl-http-origin-validation" data-local-stdio="no" data-local-http="req" data-internal="req" data-external="req"><th scope="row">HTTP origin validation</th><td>Local (Streamable HTTP), internally hosted and externally hosted HTTP servers (Streamable HTTP and legacy HTTP+SSE)</td><td>Verify that the server validates the <code>Origin</code> header on incoming connections and rejects a present, invalid <code>Origin</code> header (with HTTP 403 for Streamable HTTP).<p class="evidence"><b>Keep</b> the origin policy and responses for valid and invalid origins.</p></td></tr>
           <tr id="ctrl-http-header-consistency" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">HTTP header consistency</th><td>Streamable HTTP clients and servers using MCP 2026-07-28</td><td><ul class="check-list"><li>Check that clients exclude tools with invalid <code>x-mcp-header</code> annotations. Trace mirrored arguments through gateways and logs. Exclude secrets and restrict exposure to approved recipients. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#schema-extension">Header rules</a></li><li>For servers processing the body, verify missing or malformed required headers and mismatched values return HTTP 400 with JSON-RPC <code>-32020</code> (<code>HeaderMismatch</code>). Use requests for this revision and account for <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#protocol-version-header">legacy fallback</a>. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation">Server validation</a></li></ul><p class="evidence"><b>Keep</b> a redacted header comparison, rejection results and log sample.</p></td></tr>
           <tr id="ctrl-oauth-discovery-destinations" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth discovery destinations</th><td>Clients that fetch OAuth discovery metadata (HTTP transports)</td><td><ul class="check-list"><li>Verify the client restricts metadata and endpoint requests to approved destinations.</li><li>Verify resolved addresses and each redirect against the same network policy.</li></ul><p class="evidence"><b>Keep</b> the destination policy and redacted discovery trace.</p></td></tr>
-          <tr id="ctrl-oauth-authorization-code-protection" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow (HTTP transports)</td><td><ul class="check-list"><li>Verify Proof Key for Code Exchange (PKCE) with <code>S256</code> when technically capable. Stop before authorization if metadata omits usable challenge methods. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#authorization-code-protection">PKCE requirements</a></li><li>Bind the validated issuer to the request. Before exchanging a code, reject a mismatched <code>iss</code> or a missing <code>iss</code> when the issuer advertised support. Verify exact matching, including on error responses. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#authorization-response-validation">Response validation</a></li></ul><p class="evidence"><b>Keep</b> metadata and redacted traces of accepted and rejected responses.</p></td></tr>
+          <tr id="ctrl-oauth-authorization-code-protection" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow (HTTP transports)</td><td><ul class="check-list"><li>Verify that the authorization server accepts only exact registered redirect URIs. Require HTTPS except for localhost redirects. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#open-redirection">Redirect protection</a></li><li>Verify Proof Key for Code Exchange (PKCE) with <code>S256</code> when technically capable. Stop before authorization if metadata omits usable challenge methods. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#authorization-code-protection">PKCE requirements</a></li><li>Bind the validated issuer to the request. Before exchanging a code, reject a mismatched <code>iss</code> or a missing <code>iss</code> when the issuer advertised support. Verify exact matching, including on error responses. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#authorization-response-validation">Response validation</a></li></ul><p class="evidence"><b>Keep</b> registration settings, metadata and redacted redirect and response tests.</p></td></tr>
           <tr id="ctrl-oauth-proxy-consent" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth proxy consent</th><td>MCP proxies using a static upstream client ID for multiple or dynamically registered MCP clients (HTTP transports)</td><td>Approve one client for a test user, then verify the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server.<p class="evidence"><b>Keep</b> the consent records for both clients.</p></td></tr>
-          <tr id="ctrl-token-handling" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Token handling</th><td>HTTP integrations using OAuth, API keys or other credentials</td><td><ul class="check-list"><li><b>MCP OAuth.</b> Verify the canonical server URI as <code>resource</code> in both authorization and token requests, including requests made by workloads on their own behalf. Send access tokens only in the authorization header. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#resource-parameter-implementation">Resource indicators</a></li><li><b>Stored client credentials.</b> Key them by issuer. On an issuer change, register with the new server and verify there is no reuse across issuers. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration#authorization-server-binding">Issuer binding</a></li><li>Verify rejection of invalid or expired credentials, wrong token audiences, untrusted issuers and operations outside the granted scope.</li><li><b>Downstream calls.</b> Verify the server never forwards the inbound MCP credential. Where authentication is needed, require a separate scoped credential. Obtain operator evidence for unobservable external calls.</li></ul><p class="evidence"><b>Keep</b> redacted request metadata, scope tests and any operator evidence.</p></td></tr>
+          <tr id="ctrl-token-handling" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Token handling</th><td>Integrations using tokens, API keys or other credentials, including downstream access</td><td><ul class="check-list"><li><b>All credentials.</b> Verify protected storage on clients and servers, including downstream credentials. Check access to the secret store and exclude secrets from logs. Test denial of invalid or expired credentials and out-of-scope actions.</li><li data-for="local-stdio"><b>Local stdio.</b> Check the process’s downstream credentials. Apply MCP HTTP authorization tests only to HTTP connections.</li><li data-for="local-http internal external"><b>MCP OAuth.</b> Require HTTPS for all authorization server endpoints. Verify the canonical server URI as <code>resource</code> in every authorization and token request the flow makes. Send access tokens only in the Authorization header. Reject tokens for another audience or from an untrusted issuer. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#resource-parameter-implementation">Resource indicators</a></li><li data-for="local-http internal external"><b>OAuth credentials.</b> Key pre-registered or dynamically issued client credentials by issuer. If the issuer changes, require a matching registration and prevent reuse across issuers. For public clients issued refresh tokens, verify rotation on use. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration#authorization-server-binding">Issuer binding</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#token-theft">Storage and rotation</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#communication-security">HTTPS</a></li><li><b>API keys.</b> Use key restrictions and denial tests to verify the permitted service, account and operations. Apply issuer and audience tests only to OAuth tokens.</li><li><b>Downstream calls.</b> Never forward an inbound MCP credential. Use a separate, scoped credential for authenticated calls.</li><li data-for="external"><b>Externally hosted.</b> Obtain operator evidence for downstream credential use that you cannot observe.</li></ul><p class="evidence"><b>Keep</b> redacted storage and scope checks, applicable OAuth traces and operator evidence.</p></td></tr>
           <tr id="ctrl-provider-custody-of-credentials" data-local-stdio="no" data-local-http="no" data-internal="no" data-external="cond" data-external-op="1"><th scope="row">Provider custody of credentials</th><td>Externally hosted services that hold downstream credentials</td><td>Obtain evidence of how the provider protects and revokes the credentials it holds. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a><p class="evidence"><b>Keep</b> the operator’s credential protection and revocation records.</p></td></tr>
         </tbody>
       </table></div>
@@ -816,17 +831,17 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="table-scroll" tabindex="0" role="region" aria-label="Permissions and tool surface mandatory controls"><table class="mandatory-controls stack-table">
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
         <tbody>
-          <tr id="ctrl-access-limits" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Access limits</th><td>All integrations</td><td><ul class="check-list"><li>Record and test the system, filesystem and outbound network limits on components you control in an isolated environment with deployment-equivalent settings. At release, verify live settings match the tested baseline.</li><li data-for="external"><b>Externally hosted:</b> obtain operator evidence when approval depends on server-side access limits.</li></ul><p class="evidence"><b>Keep</b> the tested access policy and a trace of blocked access.</p></td></tr>
+          <tr id="ctrl-access-limits" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Access limits</th><td>All integrations</td><td><ul class="check-list"><li>In isolation, test system, file and network limits on the client and components you operate under deployment-equivalent policy. Verify the approved task succeeds. Match deployed settings to tested policy at release.</li><li data-for="local-stdio local-http"><b>Local processes.</b> Confine the server and its children to approved privileges, filesystem paths and network destinations, including necessary runtime dependencies. Use synthetic credentials and test files to verify unrelated secrets, paths, destinations and privileged operations are inaccessible. Any successful out-of-scope access fails this control.</li><li data-for="external"><b>Externally hosted.</b> Obtain operator evidence when approval depends on server-side access limits.</li></ul><p class="evidence"><b>Keep</b> the enforced boundaries and traces of allowed and denied access.</p></td></tr>
           <tr id="ctrl-downstream-user-access" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Downstream user access</th><td>Integrations acting on behalf of users</td><td><ul class="check-list"><li>Use two accounts with different permissions. Verify each can act on allowed objects and cannot act on restricted objects. For shared read-only collections, verify the permitted collection boundary and deny an out-of-scope operation.</li><li>For local deployments, use separate accounts with the planned credential setup. Rule out a shared overprivileged credential.</li></ul><p class="evidence"><b>Keep</b> the access matrix and both users’ test outcomes.</p></td></tr>
           <tr id="ctrl-tenant-isolation" data-local-stdio="no" data-local-http="no" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Tenant isolation</th><td>Internally or externally hosted integrations shared by multiple tenants</td><td><ul class="check-list"><li data-for="internal"><b>Internally hosted:</b> test identities from two tenants (or workload identities for unattended integrations) to confirm own-tenant access succeeds and cross-tenant reads and writes are denied.</li><li data-for="external"><b>Externally hosted:</b> obtain operator evidence separating tenant data and state, and run the two-tenant test when two authorized test tenants or workspaces are available. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></li></ul><p class="evidence"><b>Keep</b> the tenant boundary test or scoped operator evidence and any test limitations.</p></td></tr>
           <tr id="ctrl-resource-read-authorization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Resource read authorization</th><td>Servers exposing protected MCP resources</td><td><ul class="check-list"><li>Request a protected resource with and without permission. Verify only the authorized read succeeds. Include templates and links returned by tools.</li><li>Where reads are cached, verify protected results are private and repeat the unauthorized read after the authorized one. Confirm no private data is returned.</li></ul><p class="evidence"><b>Keep</b> resource identifiers, identity scopes and redacted read results.</p></td></tr>
-          <tr id="ctrl-permitted-data-use" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="req" data-external-op="1"><th scope="row">Permitted data use</th><td>All externally hosted integrations, and local or internally hosted integrations that access or transmit data (including into a cloud-hosted host or model)</td><td><ul class="check-list"><li>Record the applicable data-handling rule and evidence permitting the intended use and recipients (resolve unclear cases with the data owner before approval).</li><li data-for="external"><b>Externally hosted:</b> for a public read-only profile, record the public-only query rule and confirm the approved client sends public information only. When non-public data may be sent, obtain operator or contractual evidence covering data retention, secondary use and sub-processors.</li></ul><p class="evidence"><b>Keep</b> the data flow, policy reference and relevant provider terms.</p></td></tr>
-          <tr id="ctrl-user-consent" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">User consent and workload authorization</th><td>Hosts invoking tools or sharing user data, including unattended jobs</td><td><ul class="check-list"><li><b>Interactive use.</b> Verify explicit user consent covers the tools, operations and data shared. Block calls and disclosures outside that consent.</li><li><b>Delegated automation.</b> Verify prior explicit consent from the user covers the job and is still valid. Stop when consent is withdrawn or the scope changes.</li><li><b>Workload acting on its own behalf.</b> For a job without user data or delegated access, record explicit authorization from the accountable owner. Bind it to the workload, tools, targets and data. Deny anything outside that scope. Owner approval cannot replace required user consent.</li></ul><p class="evidence"><b>Keep</b> the consent or workload authorization record and a denied operation.</p></td></tr>
+          <tr id="ctrl-permitted-data-use" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="req" data-external-op="1"><th scope="row">Permitted data use</th><td>All external services and any client, model or server that accesses or transmits data</td><td><ul class="check-list"><li>Document permitted data, recipients and the governing policy. Resolve uncertain cases with the data owner before approval.</li><li><b>Public documentation.</b> Limit the client to public context or enforce outbound filtering. Use a synthetic private marker in a test workspace. Verify it cannot enter the outbound query and no credential reaches the public endpoint.</li><li data-for="external"><b>Externally hosted.</b> When non-public data may be sent, obtain operator or contractual evidence covering data retention, secondary use and sub-processors.</li></ul><p class="evidence"><b>Keep</b> the data flow, policy reference, relevant denial tests and provider terms.</p></td></tr>
+          <tr id="ctrl-user-consent" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">User consent and workload authorization</th><td>Hosts invoking tools or sharing user data, including unattended jobs</td><td><ul class="check-list"><li><b>Interactive use.</b> Verify explicit user consent covers the tools, operations and data shared. Block calls and disclosures outside that consent.</li><li><b>Delegated automation.</b> Verify prior explicit consent from the user covers the job and is still valid. Stop when consent is withdrawn or the scope changes.</li><li><b>Workload acting on its own behalf.</b> Bind the accountable owner’s authorization to the workload, purpose, tools, targets and data. Enforce those limits. For user data, verify permission for that processing and obtain required user consent separately. Block the job if either is missing.</li></ul><p class="evidence"><b>Keep</b> the consent or workload authorization record and a denied operation.</p></td></tr>
           <tr id="ctrl-requests-for-user-input-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Requests for user input (elicitation)</th><td>Integrations with elicitation enabled</td><td><ul class="check-list"><li>Verify the host identifies the requesting server and lets the user decline or cancel.</li><li><b>Forms:</b> verify users can review and edit replies and the server never requests secrets such as passwords or API keys.</li></ul><p class="evidence"><b>Keep</b> a redacted request, cancellation and form review result.</p></td></tr>
           <tr id="ctrl-url-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">URL elicitation</th><td>Integrations with URL mode enabled</td><td><ul class="check-list"><li>Reject URLs containing sensitive user information or pre-authorized access to a protected resource. Display the full URL without prefetching it or its metadata. Open it only with explicit consent and prevent the client and model from inspecting the page or user input.</li><li>Verify the server checks the user’s identity before accepting input. For external authorization, require the initiating user to complete it. Never use this flow to authorize access to the MCP server itself. <a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation#security-considerations">URL security</a></li></ul><p class="evidence"><b>Keep</b> the consent flow and identity check with sensitive values removed.</p></td></tr>
-          <tr id="ctrl-human-approval-for-sensitive-actions" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Human approval for sensitive actions</th><td>Tool actions that policy requires a person to approve</td><td>Verify the exact action has no effect while pending, after denial or if no approver is available, including on unattended runs. Only an authorized person may release that action.<p class="evidence"><b>Keep</b> pending, denied and approved outcomes for the same type of action.</p></td></tr>
-          <tr id="ctrl-tool-input-validation-and-output-sanitization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Schema validation and tool input and output checks</th><td>Integrations processing schemas or exposing tools</td><td><ul class="check-list"><li>Verify schema validation never fetches network <code>$ref</code> targets by default. Reject unresolved schemas. If external resolution is explicitly approved, restrict destinations, time and size. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/index#$ref-resolution">Schema resolution</a></li><li>For each tool, record a valid request and an invalid one rejected before any action. Check the schema and allowed values.</li><li>Verify output sanitization for the intended format with a harmless marker in success and error responses. Check client validation before results reach the model. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">Tool security</a></li></ul><p class="evidence"><b>Keep</b> schema validation results and redacted input, output and error samples.</p></td></tr>
-          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Tool calls:</b> verify server-side rate limiting for every server that exposes tools. For an externally hosted server, use authorized observations or operator evidence. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li><li><b>Resource limits:</b> verify that CPU, memory or other configured limits stop excess work on components you control. For a server without tools, verify at least one such limit on the components you control.</li><li><b>Fail closed:</b> verify operations under your control have no effect when authorization is denied or cannot complete.</li><li data-for="external"><b>Externally hosted:</b> test observable denials and client- or gateway-enforced timeouts or throttling directly. When non-public data, credentials or state-changing operations are in scope, obtain operator evidence for server-side resource limits and authorization failure handling where applicable.</li></ul><p class="evidence"><b>Keep</b> the configured limits, denial and timeout results, plus any provider reports.</p></td></tr>
+          <tr id="ctrl-human-approval-for-sensitive-actions" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Human approval for sensitive actions</th><td>All writes, privilege changes and other actions requiring human confirmation</td><td><ul class="check-list"><li><b>Always require individual approval</b> for destructive or irreversible actions, privilege elevation and external publication, including unattended runs. Apply stricter policy where required.</li><li><b>Other writes.</b> For production, require a matching change approval or a pre-authorized standard job. For non-production, allow pre-authorization only for bounded, reversible, low-impact writes. Otherwise require individual approval. Enforce the approved identity, operations, targets, parameter bounds, run limits and expiry for every pre-authorized job.</li><li><b>Reads.</b> Enforce permissions and consent. Require extra confirmation when policy calls for it. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool guidance</a></li><li><b>Test the decision.</b> Bind individual approval to the actor, action, target, parameters and expiry. Test that only an authorized person can release it. Verify no effect while pending, after denial, after expiry or without an approver. Reject altered requests and replayed approvals. Test an out-of-bounds run for any pre-authorized job.</li></ul><p class="evidence"><b>Keep</b> the approval rule, authorized approver or job limits, and redacted allowed and blocked outcomes.</p></td></tr>
+          <tr id="ctrl-tool-input-validation-and-output-sanitization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Schema validation and tool input and output checks</th><td>Integrations processing schemas or exposing tools</td><td><ul class="check-list"><li>Verify schema validation never fetches network <code>$ref</code> targets by default. Reject unresolved schemas. If external resolution is explicitly approved, restrict destinations, time and size. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/index#$ref-resolution">Schema resolution</a></li><li>For each enabled tool, record a valid request and an invalid one rejected before any action. Check the schema and allowed values. Verify excluded tools cannot be called.</li><li>Verify output sanitization for the intended format with a harmless marker in success and error responses. Check client validation before results reach the model. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">Tool security</a></li></ul><p class="evidence"><b>Keep</b> schema validation results and redacted input, output and error samples.</p></td></tr>
+          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Tool calls:</b> verify server-side rate limiting for every server that exposes tools. For an externally hosted server, use authorized observations or operator evidence. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li><li><b>Resource limits:</b> verify that CPU, memory or other configured limits stop excess work on components you control. For a server without tools, verify at least one such limit on the components you control.</li><li><b>Fail closed:</b> verify operations under your control have no effect when authorization is denied or cannot complete. For writes, simulate a timeout after success. Verify a retry cannot duplicate the effect, or require reconciliation before retrying.</li><li data-for="external"><b>Externally hosted:</b> test observable denials and client- or gateway-enforced timeouts or throttling directly. When non-public data, credentials or state-changing operations are in scope, obtain operator evidence for server-side resource limits and authorization failure handling where applicable.</li></ul><p class="evidence"><b>Keep</b> the configured limits, denial and timeout results, plus any provider reports.</p></td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#permissions-and-tool-surface">Permissions and tool surface signals</a>.</p>
@@ -846,9 +861,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
         <tbody>
           <tr id="ctrl-production-administration" data-local-stdio="no" data-local-http="no" data-internal="req" data-external="cond" data-external-op="1"><th scope="row">Production administration</th><td>Internally hosted services, and externally hosted services handling non-public data, credentials or state-changing operations</td><td><ul class="check-list"><li>Identify who can deploy or administer the service and verify production privileges are restricted and logged per actor.</li><li>Review internal access records for an internally hosted service, or obtain operator evidence for an in-scope externally hosted service. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></li></ul><p class="evidence"><b>Keep</b> the administrator access review and a sample audit record.</p></td></tr>
-          <tr id="ctrl-enforcement-of-restrictions" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Enforcement of restrictions</th><td>All integrations</td><td><ul class="check-list"><li>Permit only approved servers and configurations. Block untrusted workspace or project settings from starting unapproved processes or connections.</li><li>Test each restriction under deployment-equivalent policy, including a denied write for read-only access. With synthetic untrusted content, verify out-of-scope actions stay blocked and required human approvals still trigger.</li><li><b>Multi-round requests.</b> When <code>requestState</code> affects authorization, resource access or business logic, verify integrity checks reject altered state. Check binding to the user and request, expiry and server-side enforcement of any single-use limit. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr#security-considerations">Request state security</a></li></ul><p class="evidence"><b>Keep</b> the enforced policy and test results for each restriction.</p></td></tr>
+          <tr id="ctrl-enforcement-of-restrictions" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Enforcement of restrictions</th><td>All integrations</td><td><ul class="check-list"><li>Allow only approved servers and configurations. Test that workspace settings and user overrides cannot start unapproved processes or connections.</li><li><b>Protocol.</b> For each component, check representative requests against approved transports, revisions and extensions. Test permitted compatibility paths and block unapproved fallback. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">MCP versioning</a></li><li><b>Discovery and refresh.</b> Compare capabilities and instructions with the approved baseline for each identity and scope before exposing them to the agent. Withhold new tools, changed descriptions, schemas or instructions until approved. Where live filtering is unavailable, pin reviewed definitions and restrict calls to approved operations. Exempt only predefined cosmetic changes outside model input and permissions. Suspend access if the boundary cannot be enforced. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#capabilities">Tool discovery</a></li><li><b>Combined tools.</b> Test each restriction under deployment-equivalent policy. Use synthetic untrusted input from internal and external sources to verify that unauthorized writes and disclosures stay blocked and required approvals still trigger. For read-only access, prove writes are unavailable or denied with an authorized test or equivalent evidence.</li><li><b>Multi-round requests.</b> When <code>requestState</code> affects authorization, resource access or business logic, verify integrity checks reject altered state. Check binding to the user and request, expiry and server-side enforcement of any single-use limit. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr#security-considerations">Request state security</a></li></ul><p class="evidence"><b>Keep</b> the enforced policy, approved baseline and test outcomes for each restriction.</p></td></tr>
           <tr id="ctrl-action-traceability" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Action traceability</th><td>All integrations</td><td><ul class="check-list"><li>Trace a synthetic action from the user or workload identity and its owner to the operation, authorization decision and outcome. Match deployed logging to the tested fields. Exclude secrets and unnecessary sensitive payloads.</li><li data-for="local-stdio"><b>Local stdio.</b> Trace the host or client policy decision and any downstream action. For local-only tools, retain the local outcome.</li><li data-for="external"><b>Externally hosted.</b> Trace all calls in client or gateway logs. Obtain operator evidence or customer-accessible audit logs for server authorization decisions or writes.</li></ul><p class="evidence"><b>Keep</b> a redacted correlation trace and the deployed logging configuration.</p></td></tr>
-          <tr id="ctrl-revocation" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Revocation</th><td>All integrations</td><td>Disable the test integration and confirm the managed path no longer reaches the target. Revoke its credentials where present and verify they no longer work.<p class="evidence"><b>Keep</b> the disablement record and the denied retry.</p></td></tr>
+          <tr id="ctrl-revocation" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Revocation</th><td>All integrations</td><td><ul class="check-list"><li>Agree a maximum time to block access with the owner under the incident policy before testing. Disable the test integration and measure the delay. Test new calls, active sessions and cached access. Revoke test credentials and verify denial. If issued tokens remain valid, block their use at an enforcement point until expiry.</li><li>Where applicable, cancel queued jobs, prevent retries and stop or contain running work. Check the target for effects already committed. Fail if access or further effects remain possible beyond the approved response time.</li></ul><p class="evidence"><b>Keep</b> the disablement record, elapsed time, denied attempts and outstanding job outcomes.</p></td></tr>
         </tbody>
       </table></div>
         <p>Evidence checks: <a href="#change-control">Change control signals</a>.</p>
@@ -933,7 +948,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <td><span class="status-badge is-cond">Required if</span><small>MCP 2026-07-28</small></td>
             </tr>
             <tr>
-              <th scope="row"><a href="#ctrl-oauth-discovery-destinations" data-highlight="ctrl-oauth-discovery-destinations ctrl-oauth-authorization-code-protection ctrl-oauth-proxy-consent">OAuth client and proxy controls (3)</a><small>Discovery destinations, PKCE, proxy consent</small></th>
+              <th scope="row"><a href="#ctrl-oauth-discovery-destinations" data-highlight="ctrl-oauth-discovery-destinations ctrl-oauth-authorization-code-protection ctrl-oauth-proxy-consent">OAuth client and proxy controls (3)</a><small>Discovery destinations, code and redirect protection, proxy consent</small></th>
               <td><span class="status-badge is-na">N/A</span></td>
               <td><span class="status-badge is-cond">Required if</span><small>using MCP OAuth or proxy</small></td>
               <td><span class="status-badge is-cond">Required if</span><small>using MCP OAuth or proxy</small></td>
@@ -941,7 +956,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </tr>
             <tr>
               <th scope="row"><a href="#ctrl-token-handling">Token handling</a></th>
-              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using downstream credentials</small></td>
               <td><span class="status-badge is-cond">Required if</span><small>using OAuth, API keys or other credentials</small></td>
               <td><span class="status-badge is-cond">Required if</span><small>using OAuth, API keys or other credentials</small></td>
               <td><span class="status-badge is-cond">Required if</span><small>using OAuth, API keys or other credentials; operator evidence for downstream calls</small></td>
@@ -969,10 +984,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </tr>
             <tr>
               <th scope="row"><a href="#ctrl-user-consent" data-highlight="ctrl-user-consent ctrl-requests-for-user-input-elicitation ctrl-url-elicitation ctrl-human-approval-for-sensitive-actions">Host consent and human approval (4)</a><small>User consent and workload authorization, Elicitation, URL elicitation, Human approval</small></th>
-              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation or approval policy</small></td>
-              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation or approval policy</small></td>
-              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation or approval policy</small></td>
-              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation or approval policy</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
             </tr>
             <tr>
               <th scope="row"><a href="#ctrl-tool-input-validation-and-output-sanitization">Schema validation and tool input and output checks</a></th>
@@ -983,7 +998,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </tr>
             <tr class="matrix-total">
               <th scope="row">Total applicable (of 28)</th>
-              <td>9 always required<small>8 required if applicable · 11 N/A</small></td>
+              <td>9 always required<small>9 required if applicable · 10 N/A</small></td>
               <td>11 always required<small>14 required if applicable · 3 N/A</small></td>
               <td>11 always required<small>14 required if applicable · 3 N/A</small></td>
               <td>10 always required<small>15 required if applicable · 3 N/A</small></td>
@@ -1018,7 +1033,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <li><details class="execution-step" id="execution-step-3"><summary>Record what the server exposes</summary>
               <ul>
                 <li>Connect from the isolated test environment after static checks complete.</li>
-                <li>Record the protocol revision and enabled extensions for each connection. Inventory tools, resources, templates, prompts, instructions and authentication for each relevant identity and scope.</li>
+                <li>For each hop, record the permitted revisions, transports, extensions and fallback paths. With MCP 2026-07-28, check the revision in each sampled request’s <code>_meta</code> and, for HTTP, the <code>MCP-Protocol-Version</code> header. For approved legacy sessions, check the <code>initialize</code> handshake. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#protocol-version-negotiation">Version negotiation</a></li>
+                <li>Inventory tools, resources, templates, prompts, instructions and authentication for each relevant identity and scope. Distinguish advertised capabilities from those actually available to the agent.</li>
               </ul>
             </details></li>
             <li><details class="execution-step" id="execution-step-4"><summary>Review combined tool access and untrusted content</summary>
@@ -1036,7 +1052,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </details></li>
             <li><details class="execution-step" id="execution-step-6"><summary>Document the proposed approval baseline</summary>
               <ul>
-                <li>Record the tested client configuration, protocol revision, extensions, target environments, permissions, server instructions, capability fingerprints, runtime restrictions, endpoint and auth settings (credential references only, never raw secrets).</li>
+                <li>Assign the baseline an ID. Record the tested client, transport and version policy, extensions, target environments, permissions, server instructions, capability fingerprints by scope, runtime restrictions, endpoint and authentication settings. Use credential references only.</li>
                 <li><b>Software you deploy:</b> record the server artifact, resolved dependencies and verified digests or integrity evidence.</li>
                 <li><b>Externally hosted service:</b> identify the endpoint operator and link any required operator evidence for server-side controls.</li>
                 <li>If approved, the environment administrator checks the live deployment against this baseline <a href="#step-5-enable-and-monitor">before enabling access</a>.</li>
@@ -1052,10 +1068,10 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major methods" aria-labelledby="2-scanning-techniques-and-applicability">
           <h3 id="2-scanning-techniques-and-applicability"><a class="sec-link" href="#2-scanning-techniques-and-applicability">2. Scanning techniques and applicability</a></h3>
-          <p>Collect every item marked Required for the deployment and applicable features. For a bridge, cover both components. Accept an equivalent test or report only if it covers the same control, version or service, configuration and review period. Record the substitution and its scope.</p>
+          <p>Collect every item marked Required for the deployment and applicable features. For a bridge, cover both components. Accept a shared test or provider report only for the same control, version or service, configuration and review period. Record its scope and source assessment. Keep deployment and use-specific tests for anything it does not cover.</p>
           <p>Attach each required item to its control. Missing evidence makes that control <b>UNKNOWN</b> and blocks approval. For example, a matching digest cannot compensate for a missing required vulnerability scan. For items marked “If available”, record any gap and still prove the applicable <a href="#mandatory-controls-for-production-approval">pass conditions</a>.</p>
           <h4 id="hosted-evidence"><a class="sec-link" href="#hosted-evidence">Hosted evidence</a></h4>
-          <p>For an externally hosted server, test the behavior you can observe. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review. See <a href="#ctrl-access-limits">access limits</a> and <a href="#ctrl-resource-limits-and-secure-failure">resource limits and secure failure</a> for the pass conditions.</p>
+          <p>For an externally hosted server, test observable behavior within authorized limits. Attach any available provider scans to <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a>. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review. See <a href="#ctrl-access-limits">access limits</a> and <a href="#ctrl-resource-limits-and-secure-failure">resource limits and secure failure</a> for the pass conditions.</p>
           <details id="scanning-applicability-matrix"><summary>Evidence to collect by deployment model</summary><div class="details-content">
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table class="stack-table">
         <thead><tr><th scope="col">Technique</th><th scope="col">Local (stdio or Streamable HTTP)</th><th scope="col">Internally hosted (remote)</th><th scope="col">Externally hosted (remote)</th></tr></thead>
@@ -1068,7 +1084,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Connect in the test environment to list all advertised tools, resources, prompts and server instructions, and scan them for hidden instructions or tool poisoning.">MCP-specific scanning and capability discovery</button><a href="#ctrl-caller-access">Caller access</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Inspect how the MCP client connects (stdio launch settings or HTTP endpoint), verify transport encryption and origin checks, and test who can discover or call capabilities.">Client configuration, connection security and caller access</button><a href="#ctrl-caller-access">Caller access</a></th><td>Required for the configured transport</td><td>Required for the configured transport</td><td>Required for the configured transport</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Identify the OS account or workload identity running the server and test whether it can read unrelated local or cloud credentials (such as SSH keys, Git tokens or cloud profiles).">Running account and inherited credentials</button><a href="#ctrl-access-limits">Access limits</a></th><td>Required (workstation or runner account)</td><td>Required (workload identity and service credentials)</td><td>Required for the client or agent. Obtain operator evidence when the server holds credentials or accesses non-public data</td></tr>
-          <tr><th scope="row"><button type="button" class="term-btn" data-def="Identify data sources external actors can influence and review what risky actions the agent could take if this server is combined with other enabled tools.">Untrusted content and cross-tool exposure analysis</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Trace who can influence each source, including internal records. Check which data and actions the agent can reach through other enabled tools.">Untrusted content and cross-tool exposure analysis</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Feed synthetic untrusted content containing hidden instructions through the server to verify the agent does not run out-of-scope actions or bypass human approvals.">Indirect prompt injection testing</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Run the server in a sandbox and observe actual filesystem access, spawned child processes, outbound network destinations and tool behavior against what is advertised.">Runtime behavioral analysis</button><a href="#ctrl-access-limits">Access limits</a></th><td>Required</td><td>Required</td><td>Required for observable behavior</td></tr>
           <tr><th scope="row"><button type="button" class="term-btn" data-def="Review the hosting provider’s security documentation, audit reports (such as SOC 2 or pen-test summaries) and terms for coverage of the service and controls under review.">Third-party operator security assessment</button><a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a></th><td>N/A</td><td>As applicable (if run on a managed third-party platform)</td><td>Required when non-public data, credentials or writes are in scope</td></tr>
@@ -1090,16 +1106,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
         <tbody>
           <tr><th scope="row">Server identity, URL, domain and operator</th><td>Verify publisher affiliation, endpoint identity and encryption where required by the transport control.</td><td>Partial</td></tr>
-          <tr><th scope="row">Authentication mechanism and OAuth metadata</th><td>Identify how the server authenticates callers. Where it uses OAuth, compare the discovery metadata with the configuration.</td><td>Partial</td></tr>
-          <tr><th scope="row">Token audience, issuer and expiration</th><td>Use test credentials to confirm that valid tokens work and tokens with the wrong audience, an untrusted issuer or an expired lifetime are rejected.</td><td>Partial</td></tr>
+          <tr><th scope="row">Authentication mechanism and OAuth metadata</th><td>Identify the authentication method. For OAuth, compare endpoint URLs and registered redirects with the client configuration. Check rejected redirects and applicable refresh token rotation using redacted evidence.</td><td>Partial</td></tr>
+          <tr><th scope="row">Token audience, issuer and expiration</th><td>For OAuth, compare a valid token outcome with denials for a wrong audience, an untrusted issuer and expiry. Check API keys against their configured service and permissions.</td><td>Partial</td></tr>
           <tr><th scope="row">Requested and granted scopes</th><td>Compare the scopes requested and granted during authorization with the permissions the use case requires.</td><td>Partial</td></tr>
-          <tr><th scope="row">Credential handling and inherited environment variables</th><td>Scan the source and configuration, then inspect which environment variables the process inherits in the sandbox.</td><td>Partial</td></tr>
+          <tr><th scope="row">Credential handling and inherited environment variables</th><td>Review secret storage and its access policy. Check the process environment, logs and caches for unintended exposure using synthetic values.</td><td>Partial</td></tr>
           <tr><th scope="row">Running account and inherited credentials (SSH keys, Git, cloud and package registry credentials)</th><td>Identify the running account, its inherited privileges and the credential stores it can reach. Use synthetic credentials to check isolation.</td><td>Partial</td></tr>
           <tr><th scope="row">Token passthrough and downstream credentials</th><td>Trace outbound credential use on authenticated and anonymous downstream API calls.</td><td>Partial</td></tr>
           <tr><th scope="row">Shared or long-lived credentials</th><td>Review configuration and documentation to identify credentials used by multiple workloads or retained for long periods.</td><td>Partial</td></tr>
         </tbody>
       </table></div>
-        <p>Investigate any accepted invalid credential, unsafe token handling or token passthrough. Check whether the running account can use unrelated credentials or has more privilege than the task needs.</p>
+        <p>Fail the affected control if the integration accepts invalid credentials, mishandles secrets, forwards an inbound credential or can use unrelated privileges.</p>
         <p>Approval gates: <a href="#mandatory-identity-and-authentication">Identity and authentication mandatory controls</a>.</p>
             </div>
           </details>
@@ -1150,14 +1166,14 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
         <tbody>
           <tr><th scope="row">Approved artifact and resolved dependency identities</th><td>Compare artifact and dependency digests with the approved values to verify integrity.</td><td>Automatable</td></tr>
-          <tr><th scope="row">Approved endpoint, transport, protocol revision, extensions and authentication configuration</th><td>Inspect the configuration and observed connection to verify that the endpoint, transport, revision, enabled extensions and authentication match the approval.</td><td>Partial</td></tr>
-          <tr><th scope="row">Server instructions and definitions of tools, resources, resource templates and prompts</th><td>Compare canonicalized definitions and the full server instructions with the approved baseline. Flag additions, removals and edits.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Approved endpoints, transports, protocol revisions, extensions and authentication</th><td>Compare representative requests on each hop with the approved configuration. Check that an unsupported revision cannot trigger an unapproved fallback.</td><td>Partial</td></tr>
+          <tr><th scope="row">Server instructions and definitions of tools, resources, resource templates and prompts</th><td>Compare normalized definitions and full instructions by identity and scope at discovery and refresh. Test a changed description on an existing tool as well as a new tool. Verify neither reaches the model before approval.</td><td>Automatable</td></tr>
           <tr><th scope="row">Prompt wording used for approval</th><td>When approval depends on prompt wording, record the messages returned by <code>prompts/get</code> for representative fixed inputs. Repeat with the same inputs during change monitoring and review changes to the approved wording.</td><td>Partial</td></tr>
           <tr><th scope="row">Changes to code, dependencies and permissions</th><td>Compare current scan results and configuration with the approved baseline.</td><td>Automatable</td></tr>
           <tr><th scope="row">Update mechanisms, floating versions/tags and runtime code downloads</th><td>Inspect startup commands, package configuration and source code. Observe what gets updated or downloaded during controlled execution.</td><td>Partial</td></tr>
           <tr id="mcp-client-configuration-scanning"><th scope="row">Deployed MCP client configuration and configuration drift</th><td>Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline.</td><td>Automatable</td></tr>
           <tr><th scope="row">Enforcement of approved servers, tools and access restrictions</th><td>Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway.</td><td>Partial</td></tr>
-          <tr><th scope="row">Ability to disable the integration and revoke access</th><td>Disable the test integration and verify that its managed access path no longer reaches the target system. If the integration has credentials, revoke them and verify they no longer work.</td><td>Partial</td></tr>
+          <tr><th scope="row">Ability to disable the integration and revoke access</th><td>Correlate the disablement time with access logs, outstanding sessions and job history. Verify denial within the approved time and check for later side effects.</td><td>Partial</td></tr>
           <tr><th scope="row">Audit logging and action traceability</th><td>Correlate a test request with its authorization and execution records. For unattended actions, use the workload identity to look up its accountable owner. Exclude secrets and unnecessary sensitive payloads.</td><td>Partial</td></tr>
           <tr><th scope="row">Third-party operator change notification</th><td>Check available operator documentation and agreements for which changes are reported and how notice is delivered.</td><td>Manual</td></tr>
         </tbody>
@@ -1169,7 +1185,8 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         </section>
         <section class="major methods" aria-labelledby="4-evaluate-and-record-evidence">
           <h3 id="4-evaluate-and-record-evidence"><a class="sec-link" href="#4-evaluate-and-record-evidence">4. Evaluate and record evidence</a></h3>
-          <p>Use one record per control and component. Record the assessor, date, scope, test method, expected and observed results, <a href="#result-key">status</a> and an evidence reference or N/A reason. For a bridge, require a passing result for each applicable side.</p>
+          <p>Use one record per control and component. Record the assessor, date, scope, test method, expected and observed results, <a href="#result-key">status</a> and an evidence reference or N/A reason. For a bridge, require a passing result for each applicable side. Link each result to the tested baseline and any inherited assessment.</p>
+          <p>Name an owner for each required item. The assessor sets a validity date based on risk, capped by any earlier test or provider expiry. Track which approvals depend on it. When a result relies on several items, record the earliest expiry in the worksheet.</p>
         <p>Record gaps in <a href="#recommended-controls">recommended controls</a> separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.</p>
         <details id="example-evidence-record"><summary>Example evidence record (hypothetical)</summary><div class="details-content">
         <div class="table-scroll"><table class="evidence-record">
@@ -1182,6 +1199,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr><th scope="row">Observed result</th><td>All 13 digests matched. Dependency, vulnerability, code, malware and secret checks were complete. No release blockers remained.</td></tr>
             <tr><th scope="row">Status</th><td>PASS</td></tr>
             <tr><th scope="row">Evidence</th><td>Signed manifest, comparison report and scan reports with finding dispositions.</td></tr>
+            <tr><th scope="row">Owner and validity</th><td>Platform security team. Shared assessment A42 covers baseline B42 through 12 March 2027, subject to earlier material change.</td></tr>
             <tr><th scope="row">Assessment context</th><td>Example-server v1.2, local stdio, isolated build 42. Assessor A, 12 December 2026. Digest verifier v1.0 in SHA-256 mode.</td></tr>
         </tbody>
       </table></div>
@@ -1199,7 +1217,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <tr><th scope="row">MCP Governance and Assessment Process</th><td>Summarize the <a href="#process-overview">five steps</a>, owners and decisions in one to two pages.</td><td>Everyone</td></tr>
           <tr><th scope="row">MCP Request Form</th><td>Collect the <a href="#step-1-request">five intake fields</a>. Aim for a form the requester can complete in five minutes.</td><td>Requesters</td></tr>
           <tr><th scope="row">MCP Security Assessment Checklist</th><td>Use the <a href="#detailed-control-descriptions">deployment worksheet</a> to keep the selected controls, verification methods, scan results and <a href="#4-evaluate-and-record-evidence">evidence records</a> together with the approval decision.</td><td>Security assessors and environment administrators</td></tr>
-          <tr><th scope="row">Approved MCP Catalog</th><td>Maintain a searchable register of approved servers and their approved use cases (users or workloads, client and target environments, configurations, restrictions, owners and review deadlines). Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables, suspends or disables access</a>.</td><td>Everyone</td></tr>
+          <tr><th scope="row">Approved MCP Catalog</th><td>List approved uses, users or workloads, environments, restrictions, owners and effective expiry. Link each entry to its tested configuration, shared evidence, review deadline and suspension procedure. Restrict access to sensitive records. Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables, suspends or disables access</a>.</td><td>Everyone</td></tr>
         </tbody>
       </table></div>
       </section>
@@ -1255,6 +1273,7 @@ const bridgeLocal = document.getElementById('bridge-local');
 const bridgeHosted = document.getElementById('bridge-hosted');
 const mandatoryToolbar = document.getElementById('mandatory-control-toolbar');
 const mandatorySummary = document.getElementById('mandatory-filter-summary');
+const controlReference = document.getElementById('control-reference');
 const mandatoryGroups = [...document.querySelectorAll('.mandatory-group')];
 const deployButtons = [...document.querySelectorAll('.filter-pill[data-deploy]')];
 let activeDeploy = 'all';
@@ -1267,7 +1286,10 @@ const makeBadge = (text, cls) => {
   return span;
 };
 
-const applyMandatoryFilter = (deploy, { autoOpen = true } = {}) => {
+const appliesTo = (item, profile) => item.dataset.for.split(' ').some(key => DEPLOY_PROFILES[key] === profile);
+
+const applyMandatoryFilter = (deploy) => {
+  controlReference.hidden = true;
   const isBridge = deploy === 'bridge';
   const profiles = isBridge
     ? [DEPLOY_PROFILES[bridgeLocal.value], DEPLOY_PROFILES[bridgeHosted.value]]
@@ -1325,7 +1347,7 @@ const applyMandatoryFilter = (deploy, { autoOpen = true } = {}) => {
       const visible = status !== 'no';
       row.hidden = !visible;
       for (const item of row.querySelectorAll('[data-for]')) {
-        item.hidden = !profiles.includes(DEPLOY_PROFILES[item.dataset.for]);
+        item.hidden = !profiles.some(profile => appliesTo(item, profile));
       }
       row.classList.toggle('is-first-visible', visible && firstVisible);
       const headingCell = row.querySelector('th');
@@ -1354,10 +1376,10 @@ const applyMandatoryFilter = (deploy, { autoOpen = true } = {}) => {
     if (groupCond) parts.push(`${groupCond} required if applicable`);
     group.hidden = parts.length === 0;
     summary.textContent = parts.length ? `${baseName} (${parts.join(', ')})` : `${baseName} (none)`;
-    if (!group.hidden && autoOpen) group.open = true;
+    if (!group.hidden) group.open = true;
   }
 
-  if (autoOpen && mandatoryToolbar) {
+  if (mandatoryToolbar) {
     for (let disclosure = mandatoryToolbar.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
       disclosure.open = true;
     }
@@ -1437,7 +1459,8 @@ copyRequest.addEventListener('click', async () => {
 function worksheetRows() {
   const rows = [['Component', 'Control', 'Requirement', 'Applies to', 'Verification and pass condition',
     'Evidence to retain', 'Evidence collection requirements', 'Observed result', 'Status (PASS, FAIL, UNKNOWN, N/A)',
-    'Evidence reference or N/A reason', 'Assessor', 'Assessment date', 'Request or catalog ID']];
+    'Evidence reference or N/A reason', 'Assessor', 'Assessment date', 'Request or catalog ID',
+    'Evidence owner', 'Evidence valid until', 'Source assessment ID if inherited', 'Approved configuration or baseline ID']];
   const profiles = activeDeploy === 'bridge' ? [bridgeLocal.value, bridgeHosted.value] : [activeDeploy];
   for (const key of profiles) {
     const profile = DEPLOY_PROFILES[key];
@@ -1449,7 +1472,7 @@ function worksheetRows() {
       const instructions = test.cloneNode(true);
       instructions.querySelector('.evidence').remove();
       for (const item of instructions.querySelectorAll('[data-for]')) {
-        if (profile && item.dataset.for !== key) item.remove();
+        if (profile && !appliesTo(item, profile)) item.remove();
       }
       const list = instructions.querySelector('ul');
       const method = list ? [...list.children].map(li => li.textContent).join(' ') : instructions.textContent;
@@ -1463,9 +1486,11 @@ function worksheetRows() {
         const rule = profile ? cells[evidenceColumn].textContent : 'See deployment matrix';
         return cells[0].querySelector('button').textContent + ' (' + rule + ')';
       }).join('\n');
-      rows.push([profile?.label ?? 'All deployments', title.firstChild.textContent,
+      const fields = [profile?.label ?? 'All deployments', title.firstChild.textContent,
         {req: 'Required', cond: 'Required if applicable', all: 'Check applicability'}[requirement],
-        scope.textContent, method.trim(), test.querySelector('.evidence').textContent, evidence, '', 'UNKNOWN', '', '', '', '']);
+        scope.textContent, method.trim(), test.querySelector('.evidence').textContent, evidence, '', 'UNKNOWN'];
+      while (fields.length < rows[0].length) fields.push('');
+      rows.push(fields);
     }
   }
   return rows;
@@ -1543,11 +1568,27 @@ function groupControls(link) {
   return link.dataset.highlight.split(/\s+/).map((id) => document.getElementById(id)).filter(Boolean);
 }
 
+// A reference link must never change the scope of a worksheet or printout.
 function revealControls(targets, scroll) {
   if (!targets.length) return;
-  if (activeDeploy !== 'all' && targets.some((el) => el.hidden || el.closest('.mandatory-group')?.hidden)) {
-    applyMandatoryFilter('all', { autoOpen: false });
-    history.replaceState(null, '', deploymentUrl('all', location.hash));
+  if (targets.every(row => row.hidden)) {
+    const content = controlReference.querySelector('div');
+    content.replaceChildren();
+    for (const row of targets) {
+      const [name, scope, test] = row.cells;
+      const title = document.createElement('p');
+      const label = document.createElement('b');
+      label.textContent = name.textContent;
+      title.append(label, ' · ', scope.textContent);
+      content.append(title, ...test.cloneNode(true).childNodes);
+    }
+    for (const item of content.querySelectorAll('[data-for]')) item.hidden = false;
+    document.getElementById('provider-scan-note').hidden =
+      activeDeploy !== 'external' || !targets.some(row => row.id === 'ctrl-artifact-integrity');
+    controlReference.hidden = false;
+    targets = [controlReference];
+  } else {
+    targets = targets.filter(row => !row.hidden);
   }
   for (const el of targets) {
     for (let disclosure = el.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
@@ -1557,6 +1598,7 @@ function revealControls(targets, scroll) {
   if (scroll) {
     const block = targets[0].offsetHeight > innerHeight * .8 ? 'start' : 'center';
     targets[0].scrollIntoView({ block, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    focusTarget(targets[0]);
   }
   highlightControls(targets);
 }
@@ -1571,6 +1613,7 @@ function focusTarget(target) {
 
 function revealTarget(scroll, groupLink) {
   restoreDeployment();
+  controlReference.hidden = true;
   const hash = location.hash.slice(1);
   const target = hash === 'action-pop' ? panes[0] : document.getElementById(hash);
   showStep(target?.closest('.pane') || null);
@@ -1581,7 +1624,6 @@ function revealTarget(scroll, groupLink) {
   if (group || target.matches('.mandatory-controls tbody tr')) {
     const controls = group ? groupControls(group) : [target];
     revealControls(controls, scroll);
-    if (scroll) focusTarget(controls[0]);
     return;
   }
   const card = target.closest('.map-card');
