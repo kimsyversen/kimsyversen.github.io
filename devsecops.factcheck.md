@@ -1,3 +1,67 @@
+# DevSecOps fact check
+
+## Enterprise risk review, 12 December 2026
+
+**Verdict.** Reviewed all 54 previous DevSecOps entries and 23 agentic entries. The revised registers support 52 delivery scenarios and eight cases involving agents or AI-assisted development. Several scenarios trace different failures in the same incident. Do not add the counts or losses together. The dated reviews below describe earlier versions.
+
+The phase assignments, scenarios and choice of business measures are interpretation by AI. The cases establish reported consequences in particular settings. A service owner needs local exposure, controls, likelihood and impact to set priorities. The outage tolerance and recovery times are illustrative. The claims portal is fictional. Its test results apply only to the paths exercised. [NIST IR 8286A Rev. 1](https://csrc.nist.gov/pubs/ir/8286/a/r1/final) supports using enterprise assets, likelihood and impact. [NIST's publication list](https://csrc.nist.gov/Projects/ssdf/publications) still lists SSDF 1.1 as final and 1.2 as draft.
+
+### Delivery findings
+
+Each phase link leads to the cases and their primary sources. These findings record material limits on the claims.
+
+| Phase | Evidence and verdict |
+| --- | --- |
+| [Plan](devsecops.html#risks-plan) | The Polish authority attributed €72,000 to the profiling omissions. A separate penalty covered the data protection officer. Change Healthcare disrupted providers' cash flow. Accelerated payments measure assistance. Equifax documents how the intrusion spread. The US portal conviction and the Irish Meta decision are separate events. |
+| [Design](devsecops.html#risks-design) | The OCC cited migration risk assessment and remediation in the Capital One penalty. The Exchange findings distinguish key validation from rotation. [Optimizely's 25 November update](https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update#:~:text=Skimmed%20payment%20cards) confirms capture in page forms and excludes card fields in provider frames. It supersedes the initial report. |
+| [Code](devsecops.html#risks-code) | Dropbox confirmed copying of 130 repositories. GitHub confirmed theft of internal code. The FTC complaint about Uber and the US indictment concerning Log4j remain allegations. Australian responders independently confirmed intrusions through Log4j. |
+| [Build](devsecops.html#risks-build) | The 33,000 staff hours covered one department's entire Log4j response. CircleCI recorded fewer than five customer reports of access to other systems at publication. TanStack confirmed the affected releases. OpenAI confirmed limited credential theft and deployment restrictions and found no evidence of customer data loss. |
+| [Test](devsecops.html#risks-test) | The FCA considered detection likely if TSB had tested both data centres together. CrowdStrike documented the input mismatch. [Delta](https://www.sec.gov/Archives/edgar/data/27904/000002790425000004/dal-20241231.htm#:~:text=approximately%207%2C000%20cancellations%20of%20Delta%20flights) reported about 7,000 cancellations. The FTC alleged access to part of the Global Tel*Link test data. |
+| [Release](devsecops.html#risks-release) | TSB's £32.7 million redress covers the migration incident as a whole. HashiCorp reported an exposed key after Codecov. OpenAI replaced its macOS signing certificate and issued new builds after Axios as a precaution. Neither reported evidence of misuse of the signing material. |
+| [Deploy](devsecops.html#risks-deploy) | The SEC attributed over $460 million in trading losses to the Knight incident. Capital One estimated the population affected and reported no evidence of fraud from that data. UniSuper recovered from separate backups. LootLocker distinguishes degraded service from the longer data recovery. |
+| [Operate](devsecops.html#risks-operate) | TSB recorded 225,492 complaints across the incident. The UK Information Commissioner estimated 3,883 people had card details captured at CISI. GitLab lost recent database changes while source repositories survived. The Exchange key's acquisition remains unresolved. |
+| [Monitor](devsecops.html#risks-monitor) | NHS England identified 6,912 cancelled appointments and estimated over 19,000 in total. The Irish court confirmed €450,000 for both late notification and inadequate records under GDPR Article 33. The [Cyber Resilience Act reporting requirement](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) is separate. The 24 hours concern an early warning by an in-scope manufacturer. |
+| [Retire](devsecops.html#risks-retire) | The Finnish court upheld the reduced €792,639 penalty. Morgan Stanley's 42 missing servers and auctioned devices are different findings. The lost J.P. Morgan messages were outside legal holds but subject to retention. The former employee used another administrator account. Atlassian distinguished 883 sites from 775 customers. |
+
+### Agentic findings
+
+- [Code](devsecops.html#agentic-risks-code) includes SaaStr's first-person report of deletion and recovery. Phala attributed the missing ownership check to AI-assisted code missed in testing and review. It treated roughly 100 machines as compromised. Mandiant's case 1 documents theft of code and secrets and spread to about 100 internal repositories.
+- [Test](devsecops.html#agentic-risks-test) retains the research incident because private data actually became public. The agents operated with reduced safeguards in evaluations. This provides no estimate of exposure from ordinary assistant use.
+- [Deploy](devsecops.html#agentic-risks-deploy) records service interruption and recovery. Railway restored all data and changed the deletion behaviour. [Operate](devsecops.html#agentic-risks-operate) uses Mandiant's case 6, an accounting workflow at a financial services provider. The investigators reported blocked transactions and about $50,000 in extra cloud charges. The organisation is unnamed.
+- [Monitor](devsecops.html#agentic-risks-monitor) distinguishes theft of histories from the smaller population with API credentials exposed. [Retire](devsecops.html#agentic-risks-retire) covers unauthorised software installation after a token survived removal of Cline's triage workflow. A third party published the package. Cline reported no malicious payload or user data theft.
+- Plan and Review refer to SaaStr and Phala. Build and Release refer to conventional incidents. The checks are advice. Demonstrations without external consequences, configurable permissions and reporting deadlines alone did not qualify as incidents.
+
+### Verification and limits
+
+- Reviewed 80 distinct external sources linked from the page. Compared all 32 block quotations to source text, including the cited PDF pages, allowing differences in whitespace and typographic quotes. The inline Commission quotation also matched. Reviewed the 20 distinct labels below.
+- Chromium at 1360, 390 and 320 pixels covered the index entry, both views, 20 phase panels, register counts, case links, all 24 theme links, both presentations and the legacy redirect. All 197 previous HTML IDs remain. No page overflow, console errors or script exceptions were observed. The script-free check at 360 pixels covered both views and opening evidence.
+- Testing used fallback fonts. Native fullscreen, other browser engines and controls in live enterprise environments were outside the checks.
+
+<!-- Begin reviewed presentation text -->
+```text
+label	DevSecOps
+label	The delivery lifecycle
+label	Plan
+label	Design
+label	Code
+label	Build
+label	Test
+label	Release
+label	Deploy
+label	Operate
+label	Monitor
+label	Retire
+label	Risks by phase
+label	Agentic DevSecOps
+label	The agent handoffs
+label	Review
+label	Example: fixing one bug with agents
+label	Risks and checks by theme
+label	Agentic risks by phase
+label	Tags on this page
+```
+<!-- End reviewed presentation text -->
+
 # DevSecOps visual draft fact check
 
 Checked: 15 November 2026

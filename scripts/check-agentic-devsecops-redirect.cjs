@@ -8,6 +8,7 @@ const legacy = read('agentic-devsecops.html');
 const destination = read('devsecops.html');
 const redirect = legacy.match(/<script>([\s\S]*?)<\/script>/)[1];
 const route = destination.match(/  function route\(scroll\) \{[\s\S]*?\n  \}/)[0];
+const phaseOf = destination.match(/  function phaseOf\(m, raw\) \{[\s\S]*?\n  \}/)[0];
 const agenticStart = destination.indexOf('<div class="view" id="view-agentic"');
 const footerStart = destination.indexOf('<footer id="shared-risk-audit">');
 assert.ok(agenticStart > 0 && footerStart > agenticStart);
@@ -19,7 +20,7 @@ for (const match of destination.matchAll(/<[a-z][^<>]*\sid="([^"]+)"[^<>]*>/gi))
   const containerView = match.index >= agenticStart && match.index < footerStart ? 'agentic' : null;
   const anchorView = tag.match(/data-anchor-view="([^"]+)"/)?.[1] ?? null;
   targets.set(id, {
-    closest: () => containerView && { getAttribute: () => containerView },
+    closest: (selector) => selector === '[data-view]' && containerView && { getAttribute: () => containerView },
     getAttribute: (name) => name === 'data-anchor-view' ? anchorView : null,
   });
 }
@@ -58,6 +59,27 @@ follow('#%74ag-key', 'agentic-tag-key');
 follow('#%70lan', 'agentic-plan');
 for (const hash of ['', '#', '#unknown', '#risk-p-g1', '#%', '#%E0%A4%A']) {
   follow(hash, 'view-agentic');
+}
+
+// Old risk links now land on guidance inside a normally hidden phase panel.
+for (const [id, phase] of [['risk-b-g1', 'build'], ['risk-r-g2', 'release']]) {
+  const panelId = 'phase-' + phase;
+  const panel = destination.split('id="' + panelId + '"')[1].split('</section>')[0];
+  assert.ok(panel.includes('id="' + id + '"'), id);
+  let selected;
+  vm.runInNewContext(phaseOf + '\n' + route + '\nroute(false);', {
+    location: { hash: '#' + id },
+    document: { getElementById: () => ({
+      closest: (selector) => selector === '.phase-panel' ? { id: panelId } : null,
+      getAttribute: () => null,
+    }) },
+    presentation: null,
+    current: 'devsecops',
+    maps: [{ prefix: '', links: [{ hash: '#' + phase }] }],
+    showView: () => {},
+    showPhase: (_, name) => { selected = name; },
+  });
+  assert.equal(selected, phase, id);
 }
 
 assert.match(legacy, /http-equiv="refresh" content="0; url=devsecops\.html#view-agentic"/);

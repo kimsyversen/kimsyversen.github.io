@@ -32,10 +32,10 @@ The registers and their case evidence are maintained in [devsecops.html](devseco
 - <a name="agentic-monitor"></a>[Agentic Monitor](devsecops.html#agentic-audit-agentic-monitor)
 - <a name="agentic-retire"></a>[Agentic Retire](devsecops.html#agentic-audit-agentic-retire)
 
-<a name="existing-agent-risk-themes"></a>[Agentic risks by theme](devsecops.html#what-changes)
+<a name="existing-agent-risk-themes"></a>[Risks and checks by theme](devsecops.html#what-changes)
 
 ## Evidence and coverage checks
 
-[Fact check](devsecops.factcheck.md#evidence-and-coverage-checks)
+[Fact check](devsecops.factcheck.md#enterprise-risk-review-12-december-2026)
 
 <a name="tags-on-this-page"></a>[Tag key](devsecops.html#tag-key)
