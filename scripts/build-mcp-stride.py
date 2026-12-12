@@ -2,19 +2,21 @@
 
   python3 -I scripts/build-mcp-stride.py
 
-Writes mcp-governance-stride.drawio (3 pages), mcp-governance-stride.threats.tsv and
-mcp-governance-stride.dfd.xml (page 1 alone, for a quick draw.io paste).
+Writes mcp-governance-stride.drawio (3 pages), mcp-governance-stride.threats.tsv,
+mcp-governance-stride.dfd.xml (page 1 alone, for a quick draw.io paste) and
+mcp-governance-stride.dfd.txt (ASCII figure and flow description).
 Fails if a STRIDE-per-element cell has no threat, a page id does not exist, or a dash slipped in.
 """
 
 import html
+import math
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mcp_stride_data import (APPLIES, ELEMENTS, NOT_APPLICABLE, OUTSIDE, SC500, STRIDE,
-                             THREATS, OBSERVED, adjust, dread_score, level_of, rating)
+                             THREATS, OBSERVED, dread_score, level_of, rating)
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "mcp-governance-microsoft-interactive.html"
@@ -23,7 +25,7 @@ BASE = "mcp-governance-stride"
 
 def check():
     errs = []
-    ids = set(re.findall(r'id="((?:ctrl|gap|n)-[a-z0-9-]+)"', PAGE.read_text()))
+    ids = set(re.findall(r'id="((?:ctrl|gap)-[a-z0-9-]+)"', PAGE.read_text()))
     seen = {}
     for i, t in enumerate(THREATS):
         el, cat, text, ctrls, sc, dr, basis = t
@@ -59,7 +61,7 @@ def numbered():
     for t in THREATS:
         per_cat[t[1]] = per_cat.get(t[1], 0) + 1
         tid = f"{t[1]}{per_cat[t[1]]}"
-        out.append((tid,) + t[:5] + (adjust(tid, t[5]), t[6]))
+        out.append((tid,) + t)
     unknown = set(OBSERVED) - {o[0] for o in out}
     if unknown:
         sys.exit(f"OBSERVED ids with no threat: {sorted(unknown)}")
@@ -86,7 +88,6 @@ def write_tsv(rows):
 
 
 # ---------- draw.io ----------
-FILL = {"ext": ("#F2F4F7", "#B8C0CC"), "proc": ("#EEF4FF", "#9DB8F2"), "store": ("#F3EEFF", "#B9A6F0")}
 RCOL = {"High": ("#FDECEC", "#C9302C"), "Medium": ("#FFF6E0", "#9B661A"), "Low": ("#E7F6EC", "#1E7F3E")}
 
 
@@ -106,13 +107,10 @@ class Page:
         cid = cid or self.nid()
         self.cells.append(f'<mxCell id="{cid}" value="{esc(value)}" style="{style}html=1;" vertex="1" parent="1">'
                           f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
-        return cid
 
-    def edge(self, a, b, value, style="", cid=None, pts=None, off=None):
-        cid = cid or self.nid()
+    def edge(self, a, b, value, style="", pts=None):
+        cid = self.nid()
         geo = '<mxGeometry relative="1" as="geometry"/>'
-        if off:
-            geo = f'<mxGeometry relative="1" as="geometry"><mxPoint x="0" y="{off}" as="offset"/></mxGeometry>'
         if pts:
             geo = ('<mxGeometry relative="1" as="geometry"><Array as="points">'
                    + "".join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in pts) + '</Array></mxGeometry>')
@@ -239,7 +237,7 @@ def dfd_page(rows):
     return p
 
 
-def table_page(name, header, rows, widths, title, w=1500):
+def table_page(name, header, rows, widths, title):
     p = Page(name)
     p.box(20, 8, 1200, 30, title, "text;fontSize=20;fontStyle=1;align=left;fontColor=#1F2937;")
     th = "".join(f"<th align='left' style='padding:6px;background:#1F2937;color:#ffffff;'>{esc(h)}</th>" for h in header)
@@ -253,14 +251,13 @@ def table_page(name, header, rows, widths, title, w=1500):
         body += f"<tr>{tds}</tr>"
     cols = "".join(f"<col width='{x}'/>" for x in widths)
     tbl = f"<table style='border-collapse:collapse;font-size:11px;width:{sum(widths)}px' cellpadding='0'>{cols}<tr>{th}</tr>{body}</table>"
-    import math, re as _re
     def row_h(r):
         mx = 1
         for i, c in enumerate(r["cells"]):
             parts = c.split("<br>")
             n = 0
             for part in parts:
-                txt = _re.sub(r"<[^>]+>", "", part)
+                txt = re.sub(r"<[^>]+>", "", part)
                 n += max(1, math.ceil(len(txt) / max(4, (widths[i] - 12) / 5.4)))
             mx = max(mx, n)
         return 13 * mx + 10

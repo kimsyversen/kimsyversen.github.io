@@ -11,8 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-/* A printed worksheet, like the design page it models: paper, ink, hairline rules.
-   Red marks trust boundaries and bypass flows. Rating colours appear only on threat ids and scores. */
+/* A printed worksheet, like the design page it models: paper, ink, hairline rules. */
 :root{
   color-scheme:light;
   --bg:#F3F0E8; --ink:#17150F; --muted:#5F5A4F; --line:#D2CCBE; --rule:#17150F;
@@ -106,7 +105,7 @@ h1{font-size:clamp(2.9rem,7.5vw,5.5rem);font-weight:800;font-stretch:112%;line-h
 .k-ext .shape{fill:var(--bg)}
 .k-store .shape{fill:var(--store);stroke:none}
 .store-line{stroke:var(--ink);stroke-width:2.2;fill:none}
-.nm{font:500 13.5px var(--body);fill:var(--ink)}
+.dfd .nm{font:500 13.5px var(--body);fill:var(--ink)}
 .eid{font-family:var(--mono);font-weight:600}
 .edge{fill:none;stroke-width:1.5;transition:stroke-width .15s}
 .e-flow{stroke:var(--muted)}
@@ -268,7 +267,6 @@ h1{font-size:clamp(2.9rem,7.5vw,5.5rem);font-weight:800;font-stretch:112%;line-h
 .mini b{color:var(--ink);font-weight:600;margin-left:4px}
 .mini i{display:flex;height:4px;margin-top:4px;background:var(--line)}
 .mini u{display:block;background:var(--c)}
-.mini s{display:block;background:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 4px)}
 .ec-ev{margin-top:10px;font-size:0.76rem;color:var(--muted)}
 .ec-ev .lv{margin-right:6px}
 
@@ -368,11 +366,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <thead><tr>
           <th scope="col" aria-sort="none" data-k="id"><button type="button" class="sort" data-k="id">ID</button></th>
           <th scope="col" class="th-tx">Threat</th>
-          <th scope="col" aria-sort="none" data-k="0"><button type="button" class="sort" data-k="0" title="Damage">D</button></th>
-          <th scope="col" aria-sort="none" data-k="1"><button type="button" class="sort" data-k="1" title="Reproducibility">R</button></th>
-          <th scope="col" aria-sort="none" data-k="2"><button type="button" class="sort" data-k="2" title="Exploitability">E</button></th>
-          <th scope="col" aria-sort="none" data-k="3"><button type="button" class="sort" data-k="3" title="Affected users">A</button></th>
-          <th scope="col" aria-sort="none" data-k="4"><button type="button" class="sort" data-k="4" title="Discoverability">Di</button></th>
+          <th scope="col" aria-sort="none" data-k="0"><button type="button" class="sort" data-k="0" title="Damage">D<span class="vh"> Damage</span></button></th>
+          <th scope="col" aria-sort="none" data-k="1"><button type="button" class="sort" data-k="1" title="Reproducibility">R<span class="vh"> Reproducibility</span></button></th>
+          <th scope="col" aria-sort="none" data-k="2"><button type="button" class="sort" data-k="2" title="Exploitability">E<span class="vh"> Exploitability</span></button></th>
+          <th scope="col" aria-sort="none" data-k="3"><button type="button" class="sort" data-k="3" title="Affected users">A<span class="vh"> Affected users</span></button></th>
+          <th scope="col" aria-sort="none" data-k="4"><button type="button" class="sort" data-k="4" title="Discoverability">Di<span class="vh"> Discoverability</span></button></th>
           <th scope="col" aria-sort="descending" data-k="score"><button type="button" class="sort" data-k="score">Score</button></th>
           <th scope="col" aria-sort="none" data-k="ev"><button type="button" class="sort" data-k="ev">Evidence</button></th>
         </tr></thead>
@@ -421,7 +419,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <div id="d-tview">
     <div class="d-score"><b id="d-score"></b><span class="rt" id="d-rating"></span><span class="tg i">inference</span></div>
     <ol class="d-bars" id="d-bars"></ol>
-    <p id="d-lift" hidden></p>
     <div class="d-block"><p class="lbl">Evidence</p><div id="d-ev"></div></div>
     <div class="d-block"><p class="lbl">Controls on the design page</p><ul id="d-ctrl"></ul></div>
     <div class="d-block" id="d-risk-block" hidden>
@@ -452,7 +449,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   const st = { cat: new Set(), rating: new Set(), pub: false, el: null, sort: { k: 'score', dir: -1 }, sel: null };
   const drawer = $('#detail');
   const tbody = $('#reg tbody');
-  let trigger = null;
+  let trigger = null, hashFrom = null;
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rcls = t => 'r-' + t.rating.toLowerCase() + (t.level !== 'theoretical' ? ' pub' : '');
@@ -506,7 +503,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   }
 
   // The panel has two views: one threat, or every threat on one element.
-  // Opening an element also filters the diagram and register to it until the panel closes.
+  // Opening an element also filters the diagram and register to it. The filter ends when the panel closes, the filter is cleared or a threat on another element opens.
   const ELS = Object.keys(D.elements);
   let mode = null, back = null, elPanel = null;
 
@@ -649,7 +646,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       history.replaceState(null, '', location.pathname + location.search);
     }
     // Focus the user moved outside the panel stays put, so closing reveals it instead of moving it.
-    // The trigger scrolls back into view; a fallback (spread-chart dot, shared link) is focused without a jump.
+    // The trigger scrolls back into view. When the trigger cannot take focus (spread-chart dot, shared link), the register button, else the pressed filter or the diagram, is focused without a jump.
     const to = outside && usable(here) ? null : usable(trigger) ? trigger : usable(row) ? row : $('.fb[aria-pressed="true"]') || $('.fig-scroll');
     if (restoreFocus && to) to.focus({ preventScroll: to !== trigger });
     trigger = null;
@@ -678,7 +675,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       open(hash.slice(3));
       return;
     }
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a')) { hashFrom = e.target.closest('a'); return; }
     const fb = e.target.closest('.fb');
     if (fb) {
       const f = fb.dataset.f;
@@ -705,6 +702,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       return;
     }
   });
+  // Chromium leaves some focused diagram controls scrolled out of the sideways scroller.
+  $('.fig-scroll').addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const box = e.currentTarget, r = e.target.getBoundingClientRect(), q = box.getBoundingClientRect();
+    if (r.left < q.left || r.right > q.right) box.scrollLeft += (r.left + r.right - q.left - q.right) / 2;
+  });
   $('#d-back').addEventListener('click', () => { if (back) openEl(back); });
   $('#el-pill-x').addEventListener('click', () => { st.el = null; apply(); (usable($('#fclear')) ? $('#fclear') : $('.fb')).focus(); });
   $('#fclear').addEventListener('click', () => { st.cat.clear(); st.rating.clear(); st.pub = false; st.el = null; apply(); $('.fb').focus(); });
@@ -729,13 +732,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     }
   });
-  const fromHash = () => {
-    const focus = !drawer.hidden;
+  // A link or Back/Forward is a user action, so it moves focus into the panel; a page load does not.
+  const fromHash = e => {
+    const focus = !!e || !drawer.hidden;
+    const from = hashFrom && hashFrom.hash === location.hash ? hashFrom : null;
+    hashFrom = null;
     const m = location.hash.match(/^#t-([A-Z]\d+)$/);
-    if (m && T[m[1]]) { open(m[1], { focus }); return; }
+    if (m && T[m[1]]) { open(m[1], { focus, from }); return; }
     const k = location.hash.match(/^#el-([A-Z]+\d+)$/);
-    if (k && D.elements[k[1]]) { openEl(k[1], { focus }); return; }
-    close({ restoreFocus: false });
+    if (k && D.elements[k[1]]) { openEl(k[1], { focus, from }); return; }
+    close({ restoreFocus: !!e && !location.hash });
   };
   addEventListener('hashchange', fromHash);
   apply();

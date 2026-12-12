@@ -110,16 +110,16 @@ def route(e, nodes):
     return out
 
 
-def point_at(path, frac):
+def midpoint(path):
     segs = list(zip(path, path[1:]))
     lens = [abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in segs]
-    goal = sum(lens) * frac
+    goal = sum(lens) / 2
     for (a, b), ln in zip(segs, lens):
         if goal <= ln and ln:
             f = goal / ln
-            return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f), abs(b[0] - a[0]) >= abs(b[1] - a[1])
+            return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
         goal -= ln
-    return path[-1], True
+    return path[-1]
 
 
 # ---------- threats ----------
@@ -183,7 +183,7 @@ def chip_svg(t, x, y):
     if t["level"] != "theoretical":
         lab += f', {t["level"]}'
     w = chip_w(t["id"])
-    return (f'<g class="chip r-{t["rating"].lower()}{pub}" data-t="{t["id"]}" data-cat="{t["cat"]}" role="button" tabindex="0" '
+    return (f'<g class="chip r-{t["rating"].lower()}{pub}" data-t="{t["id"]}" role="button" tabindex="0" '
             f'aria-label="{esc(lab)}" transform="translate({x:.1f} {y:.1f})"><title>{esc(t["id"])}: {esc(t["text"])}</title>'
             f'<rect width="{w}" height="{CHIP_H}" rx="3"/><text x="{w / 2:.1f}" y="15">{esc(t["id"])}</text></g>')
 
@@ -253,8 +253,8 @@ def node_svg(eid, n, ts):
             f'{shape}<text class="nm" y="{ty}">{tspans}</text></g>{chips}</g>')
 
 
-def flow_label_svg(e, path, ts_by_el, frac):
-    (cx, cy), _ = point_at(path, frac)
+def flow_label_svg(e, path, ts_by_el):
+    cx, cy = midpoint(path)
     fid, label = e["fid"], e["label"]
     title = f"{fid} {label}".strip() if fid else label
     if not title:
@@ -276,10 +276,6 @@ def flow_label_svg(e, path, ts_by_el, frac):
             f'<text x="{cx:.1f}" y="{top + 16:.1f}"><tspan class="eid">{esc(fid)}</tspan> {esc(label)}</text></g>{chips}</g>')
 
 
-# label position along the edge, where the midpoint would sit on another line or box
-LABEL_AT = {("P2", "EE4"): 0.5, ("EE2", "P3"): None}
-
-
 def diagram(ts):
     bounds, nodes, edges = read_drawio()
     by_el = {}
@@ -295,10 +291,7 @@ def diagram(ts):
         d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in path)
         el = f' data-el="{e["fid"]}"' if e["fid"] else ""
         lines.append(f'<path class="edge e-{e["kind"]}"{el} d="{d}" marker-end="url(#m-{e["kind"]})"/>')
-        frac = LABEL_AT.get((e["src"], e["tgt"]), 0.5)
-        if frac is None:
-            continue
-        labels.append(flow_label_svg(e, path, by_el, frac))
+        labels.append(flow_label_svg(e, path, by_el))
     node_svgs = [node_svg(eid, n, by_el.get(eid, [])) for eid, n in nodes.items()]
     xs = [b["x"] for b in bounds] + [b["x"] + b["w"] for b in bounds]
     ys = [b["y"] for b in bounds] + [b["y"] + b["h"] for b in bounds]
@@ -307,7 +300,7 @@ def diagram(ts):
         f'<marker id="m-{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
         f'<path class="mk-{k}" d="{"M1 1L9 5L1 9" if k == "thin" else "M0 0L10 5L0 10z"}"/></marker>' for k in ("flow", "bad", "thin"))
     return (f'<svg class="dfd" viewBox="{" ".join(f"{v:g}" for v in vb)}" role="group" xmlns="http://www.w3.org/2000/svg"><defs>{defs}</defs>'
-            + "".join(parts) + "".join(lines) + "".join(node_svgs) + "".join(labels) + "</svg>"), len(bounds), edges
+            + "".join(parts) + "".join(lines) + "".join(node_svgs) + "".join(labels) + "</svg>"), len(bounds)
 
 
 # ---------- score spread ----------
@@ -348,9 +341,9 @@ def spread(ts):
 # ---------- register ----------
 def register_rows(ts):
     rows = []
-    for t in sorted(ts, key=lambda t: (-t["score"], t["id"])):
+    for t in sorted(ts, key=lambda t: (-t["score"], "STRIDE".index(t["id"][0]), int(t["id"][1:]))):
         pub = " pub" if t["level"] != "theoretical" else ""
-        bars = "".join(f'<td class="f" data-v="{v}"><span>{v}</span><i style="--v:{v}"></i></td>' for v in t["dr"])
+        bars = "".join(f'<td class="f"><span>{v}</span><i style="--v:{v}"></i></td>' for v in t["dr"])
         nrefs = len(t["refs"])
         ev = f'<span class="lv lv-{t["level"]}">{t["level"]}</span>'
         if nrefs:
@@ -361,12 +354,12 @@ def register_rows(ts):
             f'{t["id"]}</button></td>'
             f'<td class="tx"><p>{esc(t["text"])}</p><p class="sub"><b>{t["el"]}</b> {esc(SHORT.get(t["el"], ELEMENTS[t["el"]][1]))}'
             f' <span aria-hidden="true">·</span> {STRIDE[t["cat"]]}</p></td>'
-            f'{bars}<td class="sc"><b>{t["score"]:.1f}</b><span class="rt rt-{t["rating"].lower()}">{t["rating"]}</span></td>'
+            f'{bars}<td class="sc"><b>{t["score"]:.1f}</b><span class="rt">{t["rating"]}</span></td>'
             f'<td class="ev">{ev}</td></tr>')
     return "".join(rows)
 
 
-def strip_dashes(s):
+def forbid_dashes(s):
     if "—" in s or "–" in s:
         sys.exit("em or en dash in page output")
     return s
@@ -377,7 +370,7 @@ def main():
     ts = threats()
     ctrl_ids = sorted({c for t in ts for c in t["ctrls"]})
     labels = control_labels(ctrl_ids)
-    svg, n_bounds, _ = diagram(ts)
+    svg, n_bounds = diagram(ts)
     n = len(ts)
     cnt = {k: sum(t["rating"] == k for t in ts) for k in ("High", "Medium", "Low")}
     lv = {k: sum(t["level"] == k for t in ts) for k in LEVELS}
@@ -406,7 +399,7 @@ def main():
     left = re.findall(r"\{\{[A-Z]+\}\}", page)
     if left:
         sys.exit(f"unfilled placeholders: {left}")
-    page = strip_dashes(add_anchors(page))
+    page = forbid_dashes(add_anchors(page))
     (ROOT / f"{BASE}.html").write_text(page)
     print(f"wrote {BASE}.html: {n} threats, {cnt}, {lv}")
 

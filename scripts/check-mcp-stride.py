@@ -24,7 +24,7 @@ from urllib.parse import urldefrag
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-from mcp_stride_data import ELEMENTS, OBSERVED, STRIDE, THREATS, adjust, dread_score, level_of, rating  # noqa: E402
+from mcp_stride_data import ELEMENTS, OBSERVED, STRIDE, dread_score, level_of, rating  # noqa: E402
 
 
 def norm(text):
@@ -124,8 +124,6 @@ def check(cache=None):
         assert web["refs"] == [list(r) for r in records], f"{tid}: page evidence drift"
         assert tsv["evidence_refs"] == " | ".join(f"{title} <{url}>" for _, title, url in records), f"{tid}: TSV evidence drift"
         assert web["level"] == tsv["evidence"] == level_of(tid), f"{tid}: evidence level drift"
-    for tid, t in zip((r[0] for r in rows), THREATS):
-        assert adjust(tid, t[5]) == t[5], f"{tid}: evidence changed scenario score"
     assert set(model["elements"]) == set(ELEMENTS), "element IDs differ"
     for eid in ELEMENTS:
         assert f"#el-{eid}" in notes, f"{eid}: stable deep link not recorded"
@@ -158,7 +156,7 @@ def check(cache=None):
         urls = set()
         for qid, quote, link in quotes:
             if qid in unavailable_ids:
-                assert qid not in page, f"{qid}: unresolved quote used on STRIDE page"
+                assert not re.search(rf"\b{qid}\b", page), f"{qid}: unresolved quote used on STRIDE page"
                 print(f"UNVERIFIED {qid}: source unavailable, historical quote only")
                 continue
             url = urldefrag(link)[0]

@@ -231,8 +231,10 @@ for _key, _source, _quote in [
 PREVIEW_ONLY.difference_update({"pv-gr-def-a365", "pv-gr-def-unsup"})
 PREVIEW_ONLY.update({"def-migrate", "def-recreate", "def-after", "def-harness", "ttp-integration", "ttp-policy-mode", "byo-no-republish", "a365-apim-title", "def-disable"})
 
-QUOTES.extend(RELEASE_QUOTES)
-IDS.update(RELEASE_IDS)
+# Release quotes from V336 on belong to the static page; the December block below owns V336 onward here.
+_RELEASE = [row for row in RELEASE_QUOTES if int(RELEASE_IDS[row[0]][1:]) < 336]
+QUOTES.extend(_RELEASE)
+IDS.update({key: RELEASE_IDS[key] for key, _, _ in _RELEASE})
 
 # 2026-12-01 statement review. Explicit ids start above the shared release block, so earlier V ids stay put.
 _MS = "https://learn.microsoft.com/en-us/"

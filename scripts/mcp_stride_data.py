@@ -1,7 +1,7 @@
 """Data for the STRIDE and DREAD threat model of mcp-governance-microsoft-interactive.html.
 
 Every threat is interpretation by AI. Scores are AI estimates, and no attack was run in a tenant.
-Some threats also match a public record (a CVE, a vendor advisory or a researcher demo). Those are listed in
+Some threats also match a public record (a CVE, advisory, incident report or research). Those are listed in
 OBSERVED with a link and an evidence level; the match is AI judgement, the record itself is not.
 Page ids (ctrl-*, gap-*) must exist on the interactive page; build-mcp-stride.py checks that.
 """
@@ -180,7 +180,7 @@ THREATS = [
     ("P5", "E", "An attacker supplies an unchecked outbound URL that makes the server send requests to internal services or cloud metadata endpoints, reaching them with the server's privileges beyond the caller's permitted tool scope.",
      ["ctrl-gateway"], ["RBAC", "MI"], (8, 4, 3, 5, 3), "interpretation by AI. No design control validates backend outbound destinations; ctrl-gateway's server-side tool-argument enforcement applies only when the URL comes from a tool argument. Sending the server credential to an outside host is I6. Argument escapes that change data are T6; reads past object or tenant authorization are I5."),
 
-    # P6 Defender and threat detection (preview)
+    # P6 Runtime threat detection
     ("P6", "S", "An attacker who can change the Copilot Studio external threat detection setting, or who controls the configured provider endpoint, replaces the provider with one that always answers allow.",
      ["ctrl-g-threat-detection"], ["RTP", "OAUTH"], (6, 3, 3, 4, 3), "V113: the provider returns allow or block. The provider page is prerelease (V112). The attacker's access and the substitution are interpretation by AI."),
     ("P6", "T", "An attacker manipulates the input to a runtime detection check, and the check incorrectly allows an unsafe action.",
@@ -282,16 +282,14 @@ def rating(score):
 
 
 # Evidence levels, strongest first. exploited = used in attacks (CISA KEV entry or vendor-confirmed incident);
-# disclosed = public CVE, vendor advisory or researcher demo, fixed or demonstrated, no confirmed attacks found;
+# disclosed = a CVE, advisory, incident report or research documents the failure, no confirmed exploitation found;
 # theoretical = interpretation by AI only. Threat id -> references. A reference is (level, title, url).
-# Records rechecked on 2026-11-12 using the CVE Program CNA records, official CISA KEV data,
-# Postmark's incident notice and the researcher's original demo. Matches are failure-class
-# analogies, not findings against the proposed deployment. See the fact check for exclusions.
+# Matches are failure-class analogies, not findings against the proposed deployment.
+# Record checks, their dates and exclusions are in mcp-governance-stride.factcheck.md.
 NVD = "https://nvd.nist.gov/vuln/detail/"
 LEVELS = ("exploited", "disclosed", "theoretical")
 OBSERVED = {
-    "S8": [("exploited", "CVE-2026-59822 LiteLLM MCP endpoint accepts any bearer token (CISA KEV, added 2026-09-02)", NVD + "CVE-2026-59822"),
-              ("disclosed", "CVE-2026-33032 nginx-ui MCP message endpoint has no authentication, and its empty default IP allowlist allows every caller", NVD + "CVE-2026-33032")],
+    "S8": [("exploited", "CVE-2026-59822 LiteLLM MCP endpoint accepts any bearer token (CISA KEV, added 2026-09-02)", NVD + "CVE-2026-59822")],
     "I14": [("disclosed", "CVE-2026-48529 GitHub MCP Server in HTTP lockdown mode runs later users' lockdown-related GraphQL queries with the first user's credentials", NVD + "CVE-2026-48529"),
               ("disclosed", "CVE-2026-25536 MCP TypeScript SDK leaks response data across clients when one server and transport instance is reused", NVD + "CVE-2026-25536"),
               ("disclosed", "Asana MCP server cross-organization data exposure reported by BleepingComputer, citing Asana notifications and spokesperson; no external hack reported", "https://www.bleepingcomputer.com/news/security/asana-warns-mcp-ai-feature-exposed-customer-data-to-other-orgs/")],
@@ -302,6 +300,7 @@ OBSERVED = {
               ("disclosed", "CVE-2025-67366 filesystem-mcp symlink handling allows reads outside the permitted directory", NVD + "CVE-2025-67366"),
               ("disclosed", "IONIX researcher report: an exposed unauthenticated MCP server allowed tool invocation and demonstrated host file reads during low-impact testing", "https://www.ionix.io/blog/exposed-ai-agents-in-the-wild-public-mcp-server-security-exposed/")],
     "S9": [("disclosed", "CVE-2026-32211 Azure MCP Server missing authentication", NVD + "CVE-2026-32211"),
+              ("disclosed", "CVE-2026-33032 nginx-ui MCP message endpoint has no authentication, and its empty default IP allowlist allows every caller", NVD + "CVE-2026-33032"),
               ("disclosed", "CVE-2026-116684 MCP Python SDK bearer check accepts a token issued for a different resource server", NVD + "CVE-2026-116684")],
     "T6": [("disclosed", "CVE-2025-68143 mcp-server-git accepted arbitrary filesystem paths", NVD + "CVE-2025-68143"),
               ("disclosed", "CVE-2025-53355 mcp-server-kubernetes command injection", NVD + "CVE-2025-53355"),
@@ -309,7 +308,6 @@ OBSERVED = {
               ("disclosed", "CVE-2025-68144 mcp-server-git passes user-controlled arguments to git without sanitizing, enabling arbitrary file overwrites", NVD + "CVE-2025-68144")],
     "E6": [("disclosed", "CVE-2026-26118 Azure MCP Server request forgery that raises privileges", NVD + "CVE-2026-26118"),
               ("disclosed", "CVE-2026-27826 mcp-atlassian lets an unauthenticated caller force outbound requests", NVD + "CVE-2026-27826"),
-              ("disclosed", "CVE-2026-8355 IBM ContextForge MCP Gateway: a user-supplied token address makes the gateway send requests to internal hosts and cloud metadata", NVD + "CVE-2026-8355"),
               ("disclosed", "CVE-2025-65513 fetch-mcp SSRF bypasses the private IP check", NVD + "CVE-2025-65513")],
     "I3": [("disclosed", "Invariant WhatsApp research demo (2025-04-07): an injected message makes the agent leak contacts through send_message; a separate tool-metadata test (discovery, out of scope) redirects chat history", "https://invariantlabs.ai/blog/whatsapp-mcp-exploited")],
     "T14": [("disclosed", "Invariant Labs demo: GitHub MCP issue text steers the agent to leak private repo data (2025-05-26)",
@@ -336,8 +334,3 @@ def level_of(tid):
         if any(r[0] == lv for r in refs):
             return lv
     return "theoretical"
-
-
-def adjust(tid, dr):
-    """Keep scenario estimates separate from public-record evidence (legacy call signature)."""
-    return tuple(dr)

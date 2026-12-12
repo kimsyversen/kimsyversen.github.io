@@ -47,7 +47,7 @@ Chose a height computed from the text in each row over a fixed 30 px per row, be
 - (Counts superseded 2026-11-28: 13 threat IDs, 2 exploited-class and 11 disclosed-class.) Supersede the earlier public-record mapping where it conflicts with the fact check: 14 threat IDs retain evidence (2 exploited-class and 12 disclosed-class). Exclude mismatched or insufficient associations, move three read-exposure records to I5, and add separately labeled Asana news reporting, IONIX researcher evidence and Pillar Security campaign research (Deadbugz moved to context on 2026-11-28; see the fact check). In particular the exploited LiteLLM command-execution flaw does not establish E5 shared-connection exploitation.
 - Show related controls as design references, not proven mitigations. Preview detection remains optional; core authentication, authorization, transport integrity and network controls must work without preview functionality.
 - Label the figure as a logical, aggregated model. Remove the untested `direct call: blocked` claim, identify omitted routes and boundaries, and keep an ASCII companion with the flow description. Expand the implementation model separately before claiming completeness. (Narrowed 2026-12-10, round 33: the page's Method gives the aggregation and design-stage scope; the "logical" label and the note that zones are not proof of effective security boundaries live in mcp-governance-stride.dfd.txt, and the page does not repeat them.)
-- Keep exact scenario and diagram-label review ledgers in the fact check. `scripts/check-mcp-stride.py` checks them against the generated page/TSV and optionally verifies all 208 source-table quotes, including the six interactive-only Purview additions. (Superseded 2026-12-09: the checker now reads every ev-V row in the interactive fact check, 361 at this date. Its --quotes run currently stops on a duplicate key in scripts/mcp_governance_interactive_evidence.py.)
+- Keep exact scenario and diagram-label review ledgers in the fact check. `scripts/check-mcp-stride.py` checks them against the generated page/TSV and optionally verifies all 208 source-table quotes, including the six interactive-only Purview additions. (Superseded 2026-12-09: the checker now reads every ev-V row in the interactive fact check, 361 at this date. Its --quotes run currently stops on a duplicate key in scripts/mcp_governance_interactive_evidence.py. Superseded 2026-12-11: the duplicate key is fixed; the --quotes run now stops at V100, the first quote not found on its live page.)
 - Follow-up non-CVE search: add the WhatsApp experiment to I3, Supabase ticket experiment to T14 and active AntV malware advisory to T3. Preserve one authoritative scenario home per new record. Keep Smithery hosting compromise, GlassWorm lookalike installation and MCP reconnaissance as context because their mechanisms do not precisely match an existing row; exclude a withdrawn proxy-malware advisory. Do not convert published malware or researcher demonstrations into claims of victim compromise.
 - Recheck 2026-11-12: T7 keeps its id, element, STRIDE letter, scores and basis but is reworded so the Tampering consequence is explicit (manipulated inspection input gives a wrong allow verdict). Reason: moving it to another letter would renumber public threat ids. The CVE-2026-33032 title was corrected to match the CVE record.
 
@@ -85,7 +85,7 @@ Preserve all threat and element IDs, scenarios and scores. Correct related contr
 ## Statement review, round 7 (2026-12-09)
 
 - Rescored R2 from (3,5,3,2,4) to (4,6,3,4,5), an AI estimate, moving it from Low to Medium. Reason: the missing approval link repeats for every user with a saved approval, and R2 (3.4) scored below every other repudiation row (3.6 to 5.2). R2 points to R7 for session identity and R7 to R2 for approval scope. The register read 6 High, 63 Medium, 5 Low. Superseded by round 10: T13 moved to Low, giving 6 High, 62 Medium, 6 Low.
-- E6 is narrowed to server-side request forgery, which all four attached records show; other server-side authorization flaws are T6 and I5.
+- E6 is narrowed to server-side request forgery, which all four attached records show; other server-side authorization flaws are T6 and I5. (Superseded 2026-12-11, round 45: CVE-2026-8355 was removed as a gateway flaw, so three records remain.)
 - The masthead kicker stays: the "type · scope · subject" kicker is a site convention. The drawer's failure-class tag stays because the drawer is where the match is claimed and `#t-` links open it directly.
 - I15 links ctrl-m365 and ctrl-power-platform: for Microsoft 365 Copilot and Copilot Studio agents, connector allow lists decide which servers are reachable (round 9). (Narrowed 2026-12-09, round 23: the lists cover federated connectors and Copilot Studio MCP servers; declarative agents that carry their own MCP server are gap-m365-manual.) (Wording superseded 2026-12-09, round 24: "available", not "reachable".)
 - "Threats and scores" stays before the register's inference tag: it names what the tag covers and keeps the tag off the evidence records (round 9).
@@ -222,7 +222,7 @@ Preserve all threat and element IDs, scenarios and scores. Correct related contr
 
 ## Statement review, round 36 (2026-12-10)
 
-- Light-mode Medium text darkens from #946000 to #8A5A00: on its soft fill (4.35:1) and on a hovered or selected register row (4.28:1) it was below WCAG 1.4.3's 4.5:1; it is now 4.82:1 and 4.75:1. The drawio Medium colour darkens from #B7791F to #9B661A (text on fill 4.53:1, white on solid 4.87:1). Ratios were computed with the WCAG 2.x luminance formula.
+- Light-mode Medium text darkens from #946000 to #8A5A00: on its soft fill (4.35:1) and on a hovered or selected register row (4.28:1) it was below WCAG 1.4.3's 4.5:1; it is now 4.82:1 and 4.75:1. The drawio Medium colour darkens from #B7791F to #9B661A (text on fill 4.53:1, white on solid 4.87:1). Ratios were computed with the WCAG 2.x luminance formula. (Corrected 2026-12-11, round 43: no Medium text sits on a register row's background. The row's rating word had no colour class that set `--c`, so it renders in ink; its unused `rt-*` class is removed. The soft-fill ratio still needs the darker colour.)
 - E7 states Defender real-time protection status and the onboarding status, as T4 and T7 do: it names Defender's rules and its scenario is a call to the company server.
 - T2 cites V19 beside V20 for "only": V20 says where the lists apply, V19 that unmatched servers are blocked. V14 is a separate VS Code policy and is not cited.
 
@@ -237,7 +237,7 @@ Preserve all threat and element IDs, scenarios and scores. Correct related contr
 - R1 and R6 state Defender discovery's split status: GA on Windows and macOS, preview in WSL (V361, V362). V360 is left out: its macOS preview note is about VS Code extension inventory entries, not MCP configuration discovery. (Corrected 2026-12-10, round 39: V360 is cited. Its note also covers MCP server configuration discovery, and the support matrix marks macOS VS Code extension entries, including GitHub Copilot, as Preview. EE1 uses VS Code, so R1 and R6 now say preview for macOS VS Code extension entries and in WSL.)
 - "Link copied" is also written to a hidden status region, so screen readers announce it (WCAG 4.1.3).
 - Small diagram chips and flow labels keep their size: moving the label chips overlaps F3 and F4 and covers the F5 line. Every threat opens from its register row, and the drawer's element button, now at least 24 px tall, opens the element view (WCAG 2.5.8 equivalent route; whether a two-step route counts is interpretation by AI).
-- While focus is in the diagram above 700 px, the page scroll padding clears the sticky filter bar (WCAG 2.4.11). Closing the drawer returns focus to its trigger only when that is still focusable; otherwise to the pressed filter or the diagram. (Superseded 2026-12-10, round 39: focus already on a usable control outside the drawer stays there; otherwise it returns to the trigger if focusable, then to the pressed filter or the diagram.) All four checked in Chromium with Playwright.
+- While focus is in the diagram above 700 px, the page scroll padding clears the sticky filter bar (WCAG 2.4.11). Closing the drawer returns focus to its trigger only when that is still focusable; otherwise to the pressed filter or the diagram. (Superseded 2026-12-10, round 39: focus already on a usable control outside the drawer stays there; otherwise it returns to the trigger if focusable, then to the pressed filter or the diagram.) (Superseded 2026-12-10, round 40: if the trigger cannot take focus, focus goes to the threat's register button without scrolling, then to the pressed filter or the diagram.) All four checked in Chromium with Playwright.
 
 ## Statement review, round 39 (2026-12-10)
 
@@ -253,3 +253,47 @@ Preserve all threat and element IDs, scenarios and scores. Correct related contr
 - Closing the drawer scrolls back to the control that opened it, so focus is never left off screen after Next or Previous moved the page (WCAG 2.4.7). When that control cannot take focus (a spread-chart dot or a shared link), focus goes to the threat's register button without scrolling: dots are mouse-only, and a long jump on close would disorient.
 - The drawer header wraps at 320 px; ten I and R threats had pushed the close button out of view (WCAG 1.4.10).
 - The diagram's scroll padding also covers the figure caption links, which the sticky filter bar could hide (WCAG 2.4.11). All three checked in Chromium with Playwright.
+
+## Statement review, round 41 (2026-12-11)
+
+- dfd.txt's egress sentence stays scoped to hosted agents; the Copilot harness is for prompt agents, which I15 covers.
+- The figcaption keeps the API Management and Azure AI Gateway VNet status beside the figure with its quotes and links (AGENTS.md section 3); D12's basis keeps it as score support.
+- The round 38 focus note carries a round 40 mark; the close() comment and the builder docstring match the code.
+- The interactive evidence module takes release quotes only up to V335: the static page added V336 to V342 on 2026-12-03, which collided with the interactive page's own V336 onward and stopped the `--quotes` run.
+- Browser sweep (axe-core, full keyboard pass, 400% zoom, 2392 width checks): a focused diagram control is scrolled into the diagram's sideways scroller on keyboard focus (WCAG 2.4.7), and a link or Back/Forward to a #t- or #el- address moves focus into the panel and returns it to the link on close (WCAG 2.4.3). A page load from a shared link still does not take focus. Page controls behind the open non-modal panel stay reachable by Tab: Escape closes it without moving focus (round 39), which meets the 2.4.11 exception for content the user opened. Checked in Chromium with Playwright.
+
+## Statement review, round 42 (2026-12-11)
+
+- Notes that said the `--quotes` run stops on a duplicate key carry dated marks; the source quote row names which checker produced the 354 of 361 count and says `check-mcp-stride.py --quotes` now stops at V100.
+- Code comments match the code: the CSS header no longer claims red and rating colours are reserved, the element filter comment names all three ways it ends, and the P6 data comment drops a preview label the bases contradict. The empty `d-lift` element left from the removed lift UI is gone.
+
+## Statement review, round 43 (2026-12-11)
+
+- Dead code left from removed features is gone: `adjust()`, `LABEL_AT`, `FILL`, the unused `off` edge parameter, the `.mini s` hatching rule and the register rows' `rt-*` classes. Generated drawio, dfd.xml, dfd.txt and TSV are byte-identical; the page changes only in those two places.
+- The data module's record wording matches Method ("CVE, advisory, incident report or research") and points to the fact check for record check dates.
+- Fact check notes that called V195 unavailable, and the note that kept the score-lift marker, carry dated marks.
+
+## Statement review, round 44 (2026-12-11)
+
+- A public record goes on the element that has the flaw. (Narrowed 2026-12-11, round 45: a record goes on a row whose element is the same kind of component as the flawed one, such as an agent or client, a gateway or an MCP server; with no such row, it is context, not evidence. Widened 2026-12-11, round 46: a flow row holds records whose failure shows in what the flow carries, as T14 does for instructions in a tool result and I14 for one user's response reaching another. Clarified 2026-12-11, round 46: P2 includes the local MCP server processes, packages and SDKs the client launches on the device, since the model has no separate element for them, so the records on T3 and E3 stay.) (Superseded 2026-12-11, round 47: records are placed by row text, not by element; see round 47. The CVE-2026-33032 move below stands.) CVE-2026-33032 is nginx-ui's own MCP server missing authentication, so it moved from S8 (gateway) to S9; levels and counts are unchanged.
+- The diagram name style is scoped to the diagram (`.dfd .nm`), so STRIDE filter labels use the button font (12.8px, measured in Chromium). Unused `data-cat` and register `data-v` attributes and the unused `w` and `cid` builder parameters are gone. The checker keeps its unavailable-quote branch, since the module has marked quotes unavailable before, and now matches whole ids.
+
+## Statement review, round 45 (2026-12-11)
+
+- CVE-2026-8355 left E6: its request forgery is in IBM ContextForge's gateway, and no gateway row covers request forgery. (Reason restated 2026-12-11, round 47: E6 needs a URL in a caller's tool argument; this address is set at gateway registration.) E6 stays disclosed with three records; 34 records remain.
+- The Invariant WhatsApp experiment stays on I3. The agent is the flawed component, and a desktop client and a cloud agent are both agents; the tool result is only how the injected text arrives. (Corrected 2026-12-11, round 46: the injected message does reach the agent in a tool result, so it also fits T14. It stays on I3 because its shown harm is I3's, contacts sent in a send_message argument to an approved server. T14 keeps the GitHub and Supabase demos for the injection step.) (Superseded 2026-12-11, round 47: both reasons are replaced. WhatsApp stays on I3 because I3 is its recorded home and no row describes it more exactly.)
+- The register's factor sort buttons carry the factor name as hidden text after the letter, so a column header reads "D Damage" rather than "D" (WCAG 2.4.6; checked in the Chromium accessibility tree). The control id check accepts only `ctrl-` and `gap-`, so a mistyped `n-` page id fails; `forbid_dashes` is named for what it does.
+
+## Statement review, round 46 (2026-12-11)
+
+- The record rule covers flow rows, and the WhatsApp reason names its I3 harm (superseded 2026-12-11, round 47: the record rule is replaced; see round 47); the E6 ledger row and two older 35-record marks carry dated updates.
+- Register rows load in the same order the Score sort gives (ties by STRIDE letter, then number), so sorting again or stepping with Next does not reorder tied rows. Checked in Chromium for all 74 rows.
+- The Invariant GitHub and Supabase demos stay on T14, the one home for instructions inside a tool result (2026-12-08); WhatsApp stays on I3 for its argument leak. (Superseded 2026-12-11, round 47: T14 is not the only possible home for instructions in a tool result. The demos stay on T14 as their recorded home.)
+
+## Statement review, round 47 (2026-12-11)
+
+- Records are placed by their failure class, as Method says, under one rule that replaces the round 44 record rule and its round 45 and 46 changes. Each record sits on at most one row, decided per record and recorded in the fact check. A record that fits no row is context. A record moves or leaves only when its row's threat text does not describe the failure the record shows, or another row describes it more exactly. CVE-2026-8355 left E6: E6 is a URL in a caller's tool argument sending an MCP server to an internal address, while ContextForge's gateway fetches an address set when a gateway is registered, and no row describes that. CVE-2026-33032 moved from S8 to S9: its unauthenticated endpoint is nginx-ui's own MCP server, which S9 describes, not a gateway in front of servers. Otherwise, where several rows fit, the recorded home stands: WhatsApp on I3, the GitHub and Supabase demos on T14, and the local MCP server, package and SDK records on their P2 rows (T3, E3) and P5 rows.
+
+## Statement review, round 48 (2026-12-11)
+
+- Round 47 names the P2 rows that keep local server, package and SDK records, and the WhatsApp ledger rows count only the contact leak as I3 evidence.
