@@ -187,8 +187,18 @@ async function check(page) {
   await checkReferences(page);
   await checkProfiles(page);
 
-  for (const width of [320, 390, 701, 768, 1024, 1081, 1440]) {
+  for (const width of [320, 390, 640, 641, 701, 768, 1024, 1081, 1440, 1576]) {
     await page.setViewportSize({width, height: 844});
+    await page.goto(url + '#step-2-classify');
+    const risk = page.locator('.risk-table');
+    assert(await risk.evaluate(table => table.parentElement.scrollWidth <= table.parentElement.clientWidth),
+      'Risk table overflow at ' + width);
+    const lines = await risk.locator('th:first-child').evaluateAll(labels => labels.map(label => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      return range.getClientRects().length;
+    }));
+    assert.deepEqual(lines, [1, 1, 1, 1], 'Wrapped risk label at ' + width);
     await page.goto(url);
     if (width <= 1080) {
       await page.locator('#map-request a').click();
