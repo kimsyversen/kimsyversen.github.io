@@ -431,7 +431,20 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div><dt>Approved server, new scope</dt><dd><a href="#step-1-request">Request the new use</a> and link the catalog entry. Reuse valid server evidence.</dd></div>
         <div><dt>New or unapproved server</dt><dd><a href="#step-1-request">Request assessment</a> of the server and its intended use together.</dd></div>
       </dl>
-      <p>For new users, check <a href="#self-service-catalog-profiles">self-service eligibility</a>. If the match is uncertain, leave access off and submit a request.</p>
+      <p>Match the <a href="#profile-catalog">profile catalog</a> first. For new users, check <a href="#self-service-catalog-profiles">self-service eligibility</a>. If the match is uncertain, leave access off and submit a request.</p>
+      <details id="profile-catalog"><summary>Profile catalog</summary><div class="details-content">
+      <p>Use one profile ID per approved configuration. Match the purpose, group or workload, client, runtime, tools, targets and data against the active decision. Check expiry and suspension before granting access. Never combine separate approvals to cover a new tool set.</p>
+      <p><a href="mcp-profile-catalog.csv" download>Download the profile catalog template (CSV)</a> · <a href="#cross-tool-decision-matrix">Check a new combination</a></p>
+      <p><b>Examples only.</b> Each entry needs its own approval.</p>
+      <div class="table-scroll"><table class="stack-table" style="--second-column:'Enabled combination';--third-column:'Enforced limits'">
+      <thead><tr><th scope="col">Profile</th><th scope="col">Enabled combination</th><th scope="col">Enforced limits</th></tr></thead><tbody>
+        <tr><th scope="row">DOCS · Low</th><td>Developers search and fetch reviewed public manuals.</td><td>Allow only the documentation endpoint and public queries. Exclude workspace context and credentials.</td></tr>
+        <tr><th scope="row">STAFF · Medium</th><td>Employees search the staff handbook and read published internal procedures.</td><td>Limit reads to non-sensitive editorial collections under the caller’s permissions. Exclude comments, external search and writes.</td></tr>
+        <tr><th scope="row">TEST · Medium</th><td>Testers read curated test cases and create issues in a sandbox.</td><td>Allow only reversible issue creation in one test project with synthetic data. Deny publishing and production access. Require restricted assignment.</td></tr>
+        <tr><th scope="row">CASE · High</th><td>Named analysts read confidential cases and search internal policy.</td><td>Enforce case assignments and approved recipients. Disable external tools and writes. Require individual authorization.</td></tr>
+      </tbody></table></div>
+      <p>Only DOCS and STAFF are candidates for <a href="#self-service-catalog-profiles">self-service</a>. Adding web search to CASE requires a new assessment even if web search has a separate approval.</p>
+      </div></details>
       <details id="self-service-catalog-profiles"><summary>Self-service requirements and exclusions</summary>
         <div class="details-content">
           <p>Use normal access management for an active Low or Medium read-only profile. Match the approved group, client, runtime, server configuration, targets, permissions, data, sources and combined tools. Block writes and command execution through enforced permissions or policy.</p>
@@ -623,8 +636,34 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <ol class="assessment-path">
             <li><a href="#1-assessment-execution">Prepare an isolated assessment</a> and obtain permission before testing.</li>
             <li>Choose the <a href="#detailed-control-descriptions">deployment checklist</a> and collect the <a href="#scanning-applicability-matrix">required evidence</a>.</li>
+            <li>Complete the <a href="#tool-capability-checklist">tool capability checklist</a> and apply the <a href="#cross-tool-decision-matrix">cross-tool decision matrix</a>.</li>
             <li><a href="#4-evaluate-and-record-evidence">Record results</a> and send the confirmed risk, tested configuration and any restrictions to the <a href="#approval-authority">approver</a>.</li>
           </ol>
+          <details id="tool-capability-checklist"><summary>Tool capability checklist</summary><div class="details-content">
+          <p>Record one row per enabled operation and permission set in the <a href="mcp-tool-capabilities.csv" download>capability checklist (CSV)</a>. Include native tools, browsers, shells, inherited credentials and shared context. Use the same profile ID for tools that can share information or trigger one another.</p>
+          <p>Mark each answer Yes, No or Unknown. Verify effective access with an allowed test and a denied test using synthetic data. Record the enforcement point and evidence for each limit. Treat a tool description or model instruction alone as Unknown.</p>
+          <div class="table-scroll"><table class="stack-table" style="--second-column:'Question';--third-column:'Record'">
+          <thead><tr><th scope="col">Capability</th><th scope="col">Question</th><th scope="col">Record</th></tr></thead><tbody>
+            <tr><th scope="row">U · Untrusted input</th><td>Can an outside or unreviewed contributor influence the agent?</td><td>Who controls descriptions, prompts, files and results, including copied customer text</td></tr>
+            <tr><th scope="row">D · Sensitive data</th><td>Can the agent read sensitive information?</td><td>Highest data class, collections and accessible conversation or workspace data</td></tr>
+            <tr><th scope="row">E · External transfer</th><td>Can any argument or result reach an external recipient or service?</td><td>Recipients and destinations, including query text, URLs and tool arguments</td></tr>
+            <tr><th scope="row">W · Write</th><td>Can the operation change state or trigger another process?</td><td>Targets, side effects, downstream jobs and recovery options</td></tr>
+            <tr><th scope="row">P · Privileged action</th><td>Can it execute commands, change access or perform high-impact operations?</td><td>Execution identity, isolation, production reach and destructive permissions</td></tr>
+          </tbody></table></div>
+          </div></details>
+          <details id="cross-tool-decision-matrix"><summary>Cross-tool decision matrix</summary><div class="details-content">
+          <p>Combine the <a href="#tool-capability-checklist">capability answers</a> across the profile. Count a Yes anywhere as present. Keep every Unknown open. Trace which inputs can reach each action or destination, including through shared files and later jobs. Accept separation only after testing it.</p>
+          <p>Apply the first matching row. Record the route separately from the <a href="#risk-level">risk level</a>. Only <a href="#step-4-approve">Step 4</a> can grant a new approval.</p>
+          <div class="table-scroll"><table class="stack-table" style="--second-column:'First matching condition';--third-column:'Next action'">
+          <thead><tr><th scope="col">Route</th><th scope="col">First matching condition</th><th scope="col">Next action</th></tr></thead><tbody>
+            <tr><th scope="row">Block</th><td>A capability is unknown, a mandatory limit fails, data can reach an unauthorized destination, or untrusted input can direct unrestricted execution or privileged changes.</td><td>Keep access off. Remove the path or resolve the evidence gap, then retest. Suspend existing access if its controls no longer hold.</td></tr>
+            <tr><th scope="row">Reuse</th><td>An active <a href="#profile-catalog">catalog profile</a> covers this exact use and its restrictions still hold.</td><td>Follow its assignment rules. Check self-service eligibility separately.</td></tr>
+            <tr><th scope="row">High-risk review</th><td>Sensitive data, privileged access, external publishing, untrusted input that can trigger writes (U to W) or send data across a trust boundary, or any other High risk.</td><td>Have security and the relevant owner review the reachable paths and tested limits.</td></tr>
+            <tr><th scope="row">Restricted review</th><td>Remaining Low or Medium uses outside self-service, including bounded test writes, open public content and named automation.</td><td>Specify permitted identities, targets and actions. Test that attempts outside those limits fail.</td></tr>
+            <tr><th scope="row">Standard review</th><td>A new configuration qualifies under the <a href="#self-service-catalog-profiles">self-service requirements</a>.</td><td>Obtain approval for the profile before opening routine membership requests.</td></tr>
+          </tbody></table></div>
+          <p><b>Example.</b> A confidential case reader (D) and public search (E) both read data. If case text can enter a public query, block the combination. Disable public search and verify the denial. The remaining case access still needs High-risk review unless an active profile covers it.</p>
+          </div></details>
           <details><summary>Who assesses what and when to reuse evidence</summary><div class="details-content">
           <ul id="assess-new-use">
             <li><b>Platform team.</b> Assess a managed client, identity configuration and enforcement policy once per approved version and configuration.</li>
@@ -676,7 +715,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </div></details>
           <details><summary>Evidence and decision records</summary><div class="details-content">
           <p>Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
-          <p>Record the decision, date, approvers and reasons. Bind every approval, including a self-service profile, to its owner, tested configuration, users or workloads, targets, data class, combined tools, permissions and restrictions. Link the evidence and set a review deadline based on risk. Approval expires at the review deadline or when any required evidence expires, whichever comes first.</p>
+          <p>Record the decision, date, approvers and reasons. Add approved combinations to the <a href="#profile-catalog">profile catalog</a> with the matrix route and assignment rules. Bind every approval, including a self-service profile, to its owner, tested configuration, users or workloads, targets, data class, combined tools, permissions and restrictions. Link the evidence and set a review deadline based on risk. Approval expires at the review deadline or when any required evidence expires, whichever comes first.</p>
           </div></details>
           </div>
           <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#step-3-assess" data-step>← Assess</a> <a href="#workflow-map">All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>

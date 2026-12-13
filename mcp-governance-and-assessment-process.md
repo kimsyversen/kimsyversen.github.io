@@ -13,7 +13,24 @@ Apply this proposed process to Model Context Protocol (MCP) servers in developme
 - **Approved server, new scope.** [Request the new use](#step-1-request) and link the catalog entry. Reuse valid server evidence.
 - **New or unapproved server.** [Request assessment](#step-1-request) of the server and its intended use together.
 
-For new users, check [self-service eligibility](#self-service-catalog-profiles). If the match is uncertain, leave access off and submit a request.
+Match the [profile catalog](#profile-catalog) first. For new users, check [self-service eligibility](#self-service-catalog-profiles). If the match is uncertain, leave access off and submit a request.
+
+### Profile catalog
+
+Use one profile ID per approved configuration. Match the purpose, group or workload, client, runtime, tools, targets and data against the active decision. Check expiry and suspension before granting access. Never combine separate approvals to cover a new tool set.
+
+[Download the profile catalog template (CSV)](mcp-profile-catalog.csv) · [Check a new combination](#cross-tool-decision-matrix)
+
+**Examples only.** Each entry needs its own approval.
+
+| Profile | Enabled combination | Enforced limits |
+|---|---|---|
+| DOCS · Low | Developers search and fetch reviewed public manuals. | Allow only the documentation endpoint and public queries. Exclude workspace context and credentials. |
+| STAFF · Medium | Employees search the staff handbook and read published internal procedures. | Limit reads to non-sensitive editorial collections under the caller’s permissions. Exclude comments, external search and writes. |
+| TEST · Medium | Testers read curated test cases and create issues in a sandbox. | Allow only reversible issue creation in one test project with synthetic data. Deny publishing and production access. Require restricted assignment. |
+| CASE · High | Named analysts read confidential cases and search internal policy. | Enforce case assignments and approved recipients. Disable external tools and writes. Require individual authorization. |
+
+Only DOCS and STAFF are candidates for [self-service](#self-service-catalog-profiles). Adding web search to CASE requires a new assessment even if web search has a separate approval.
 
 <a id="self-service-catalog-profiles"></a>
 
@@ -96,9 +113,42 @@ For a new server, assess both the server and its use. For a new use, [confirm th
 
 1. [Prepare an isolated assessment](#1-assessment-execution) and obtain permission before testing.
 2. Choose the [deployment checklist](mcp-governance-and-assessment-process.html#detailed-control-descriptions) and collect the [required evidence](#scanning-applicability-matrix).
-3. [Record results](#4-evaluate-and-record-evidence) and send the confirmed risk, tested configuration and any restrictions to the [approver](#approval-authority).
+3. Complete the [tool capability checklist](#tool-capability-checklist) and apply the [cross-tool decision matrix](#cross-tool-decision-matrix).
+4. [Record results](#4-evaluate-and-record-evidence) and send the confirmed risk, tested configuration and any restrictions to the [approver](#approval-authority).
+
+### Tool capability checklist
+
+Record one row per enabled operation and permission set in the [capability checklist (CSV)](mcp-tool-capabilities.csv). Include native tools, browsers, shells, inherited credentials and shared context. Use the same profile ID for tools that can share information or trigger one another.
+
+Mark each answer Yes, No or Unknown. Verify effective access with an allowed test and a denied test using synthetic data. Record the enforcement point and evidence for each limit. Treat a tool description or model instruction alone as Unknown.
+
+| Capability | Question | Record |
+|---|---|---|
+| U · Untrusted input | Can an outside or unreviewed contributor influence the agent? | Who controls descriptions, prompts, files and results, including copied customer text |
+| D · Sensitive data | Can the agent read sensitive information? | Highest data class, collections and accessible conversation or workspace data |
+| E · External transfer | Can any argument or result reach an external recipient or service? | Recipients and destinations, including query text, URLs and tool arguments |
+| W · Write | Can the operation change state or trigger another process? | Targets, side effects, downstream jobs and recovery options |
+| P · Privileged action | Can it execute commands, change access or perform high-impact operations? | Execution identity, isolation, production reach and destructive permissions |
+
+### Cross-tool decision matrix
+
+Combine the [capability answers](#tool-capability-checklist) across the profile. Count a Yes anywhere as present. Keep every Unknown open. Trace which inputs can reach each action or destination, including through shared files and later jobs. Accept separation only after testing it.
+
+Apply the first matching row. Record the route separately from the [risk level](#risk-level). Only [Step 4](#step-4-approve) can grant a new approval.
+
+| Route | First matching condition | Next action |
+|---|---|---|
+| Block | A capability is unknown, a mandatory limit fails, data can reach an unauthorized destination, or untrusted input can direct unrestricted execution or privileged changes. | Keep access off. Remove the path or resolve the evidence gap, then retest. Suspend existing access if its controls no longer hold. |
+| Reuse | An active [catalog profile](#profile-catalog) covers this exact use and its restrictions still hold. | Follow its assignment rules. Check self-service eligibility separately. |
+| High-risk review | Sensitive data, privileged access, external publishing, untrusted input that can trigger writes (U to W) or send data across a trust boundary, or any other High risk. | Have security and the relevant owner review the reachable paths and tested limits. |
+| Restricted review | Remaining Low or Medium uses outside self-service, including bounded test writes, open public content and named automation. | Specify permitted identities, targets and actions. Test that attempts outside those limits fail. |
+| Standard review | A new configuration qualifies under the [self-service requirements](#self-service-catalog-profiles). | Obtain approval for the profile before opening routine membership requests. |
+
+**Example.** A confidential case reader (D) and public search (E) both read data. If case text can enter a public query, block the combination. Disable public search and verify the denial. The remaining case access still needs High-risk review unless an active profile covers it.
 
 <a id="assess-new-use"></a>
+
+### Who assesses what and when to reuse evidence
 
 - **Platform team.** Assess a managed client, identity configuration and enforcement policy once per approved version and configuration.
 - **Security assessor.** Link the server build or provider review to the platform evidence. Verify the actual deployment, including local overrides and network restrictions.
@@ -149,7 +199,7 @@ Review the evidence behind each [control status](#4-evaluate-and-record-evidence
 | Medium | Security assessor. Use an independent approver where policy requires separation of duties. |
 | High | Security assessor and relevant system or data owner (plus executive escalation if required by policy) |
 
-Record the decision, date, approvers and reasons. Bind every approval, including a self-service profile, to its owner, tested configuration, users or workloads, targets, data class, combined tools, permissions and restrictions. Link the evidence and set a review deadline based on risk. Approval expires at the review deadline or when any required evidence expires, whichever comes first.
+Record the decision, date, approvers and reasons. Add approved combinations to the [profile catalog](#profile-catalog) with the matrix route and assignment rules. Bind every approval, including a self-service profile, to its owner, tested configuration, users or workloads, targets, data class, combined tools, permissions and restrictions. Link the evidence and set a review deadline based on risk. Approval expires at the review deadline or when any required evidence expires, whichever comes first.
 
 **Outcome:** A documented approval decision with any conditions.
 

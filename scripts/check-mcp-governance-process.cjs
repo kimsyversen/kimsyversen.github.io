@@ -59,6 +59,30 @@ async function checkReferences(page) {
   assert.equal(await page.evaluate(() => worksheetRows().length), 1 + 18 + 25);
 }
 
+async function checkProfiles(page) {
+  await page.goto(url + '#profile-catalog');
+  for (const [id, filename] of [['profile-catalog', 'mcp-profile-catalog.csv'],
+                                ['tool-capability-checklist', 'mcp-tool-capabilities.csv']]) {
+    const link = page.locator('#' + id + ' a[download]');
+    assert.equal(await link.getAttribute('href'), filename);
+    const download = page.waitForEvent('download');
+    await link.click();
+    const file = await download;
+    assert.equal(file.suggestedFilename(), filename);
+    assert.match(fs.readFileSync(await file.path(), 'utf8'), /^Profile ID,.*Evidence/i);
+    if (id === 'profile-catalog') {
+      await page.locator('#profile-catalog a[href="#cross-tool-decision-matrix"]').press('Enter');
+      await page.reload();
+      const matrix = page.locator('#step-3-assess #cross-tool-decision-matrix');
+      assert(await matrix.locator('table').isVisible());
+      assert.deepEqual(await matrix.locator('tbody th').allTextContents(),
+        ['Block', 'Reuse', 'High-risk review', 'Restricted review', 'Standard review']);
+      await matrix.locator('a[href="#tool-capability-checklist"]').click();
+    }
+  }
+  assert.equal(await page.locator('#tool-capability-checklist tbody tr:visible').count(), 5);
+}
+
 async function check(page) {
   await page.goto(url);
   const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
@@ -161,6 +185,7 @@ async function check(page) {
   assert.equal(await page.inputValue('#bridge-local'), 'local-stdio');
   assert.equal(await page.inputValue('#bridge-hosted'), 'external');
   await checkReferences(page);
+  await checkProfiles(page);
 
   for (const width of [320, 390, 701, 768, 1024, 1081, 1440]) {
     await page.setViewportSize({width, height: 844});
@@ -174,6 +199,9 @@ async function check(page) {
     await page.locator('[data-deploy=bridge]').click();
     await page.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
+    await page.locator('a[href="#cross-tool-decision-matrix"]:visible').first().click();
+    assert(await page.locator('#cross-tool-decision-matrix table').isVisible());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Matrix overflow at ' + width);
   }
 }
 
@@ -185,7 +213,11 @@ async function check(page) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-    await page.route('**/*', route => route.request().url().startsWith(url) ? route.continue() : route.abort());
+    const templates = ['mcp-profile-catalog.csv', 'mcp-tool-capabilities.csv'].map(file => new URL(file, url).href);
+    await page.route('**/*', route => {
+      const target = route.request().url();
+      return target.startsWith(url) || templates.includes(target) ? route.continue() : route.abort();
+    });
     await check(page);
     assert.deepEqual(errors, []);
     console.log('MCP assessment checks passed in Chromium ' + browser.version());

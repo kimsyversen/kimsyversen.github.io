@@ -1,4 +1,9 @@
 # Fact check: MCP Governance and Assessment Process
+### Cross-tool governance, 13 December 2026
+
+- Verified against the [MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) that available tools can vary with authorization and that clients must treat annotations as untrusted unless the server is trusted. [Microsoft's tool response guidance](https://learn.microsoft.com/en-us/microsoft-cloud/dev/dev-proxy/concepts/test-ai-agent-prompt-injection-tool-responses) describes indirect prompt injection through retrieved content.
+- Proposed policy. The five questions, route precedence, scope of reuse and assignment rules are organizational choices. The four examples are hypothetical. The matrix retains the existing risk levels and approval authorities.
+- Checked the HTML and Markdown tables for matching wording. Chromium 145 verified the two CSV downloads, the catalog link into Step 3, direct reload, route order, checklist navigation and existing worksheet tests. No page overflow or console errors at seven widths from 320 to 1440 pixels. Section anchors passed. No live tenant, identity provider, data transfer restrictions or enforcement policies were tested.
 
 ### Enterprise review follow-up, 12 December 2026
 
