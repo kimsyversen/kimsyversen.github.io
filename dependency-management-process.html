@@ -486,6 +486,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <button type="button" class="opt" data-scenario="malware" aria-pressed="false"><span class="swatch red"></span>Malware without a CVE</button>
             <button type="button" class="opt" data-scenario="poisoning" aria-pressed="false"><span class="swatch red"></span>MCP tool poisoning</button>
             <button type="button" class="opt" data-scenario="unverified-ext" aria-pressed="false"><span class="swatch red"></span>Unlisted extension</button>
+            <button type="button" class="opt" data-scenario="runner" aria-pressed="false"><span class="swatch red"></span>Suspicious CI connection</button>
             <button type="button" class="opt" data-scenario="secret" aria-pressed="false"><span class="swatch red"></span>Secret before merge</button>
             <button type="button" class="opt" data-scenario="update" aria-pressed="false">Routine update</button>
             <button type="button" class="opt" data-scenario="advisory" aria-pressed="false">Known exploitation</button>
@@ -593,6 +594,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             </div>
             <div class="routes">
               <div data-route="code">
+                <button type="button" class="node" data-node="edr" aria-pressed="false">
+                  <span class="node-kicker">A · Runner protection</span>
+                  <span class="node-title">EDR for CI/CD</span>
+                  <span class="node-sub">Start endpoint detection and response before checkout or installation. Watch for build steps that try to send secrets outside the runner or alter release files.</span>
+                </button>
+                <div class="conn" data-for="ci" aria-hidden="true"></div>
                 <button type="button" class="node" data-node="ci" aria-pressed="false">
                   <span class="node-kicker">A · CI/CD</span>
                   <span class="node-title">Test the change in an isolated build</span>
@@ -621,7 +628,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <button type="button" class="node" data-node="monitor" aria-pressed="false">
               <span class="node-kicker">Continuous monitoring</span>
               <span class="node-title">Match new findings to actual use</span>
-              <span class="node-sub" data-route="code">Watch CI runners for unexpected processes and outbound connections during builds. Match advisories to build records and deployed releases.</span>
+              <span class="node-sub" data-route="code">Link alerts from CI runners to the exact job, artifact and deployment. Match new advisories to build records and deployed releases.</span>
               <span class="node-sub" data-route="ext">Check device activity and match advisories to installed tools.</span>
               <span class="node-sub">Alert the owner to suspicious activity or lost support.</span>
             </button>
@@ -731,6 +738,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <th scope="row">Code execution during install or loading</th>
               <td>Disable install scripts by default. Run approved scripts and infrastructure hooks in isolation with restricted network access and no release credentials. Reject models that require untrusted code to load.</td>
               <td>Watch for unexpected processes, file changes and outbound connections. Stop the job or isolate the device and preserve logs for investigation.</td>
+            </tr>
+            <tr>
+              <th scope="row">Secret theft or artifact tampering on a CI runner</th>
+              <td>Start runner monitoring before untrusted code runs. Restrict outbound traffic to reviewed destinations and limit which steps can write release files.</td>
+              <td>Use <a href="https://github.com/step-security/harden-runner">StepSecurity Harden-Runner</a> on GitHub Actions to trace processes, file writes and outbound connections to workflow steps. On suspected compromise, stop the job, quarantine outputs and preserve the logs.</td>
             </tr>
             <tr>
               <th scope="row">Poisoned build or shared cache</th>
@@ -894,6 +906,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       ],
       record: 'The reason, approver, scope, safeguards and expiry date.'
     },
+    edr: {
+      owner: 'Build platform team',
+      summary: 'Monitor the entire job, including code from dependencies that passed the gateway. Keep runner events after the job ends.',
+      points: [
+        'On GitHub-hosted Linux runners, add StepSecurity Harden-Runner as the first step of each job. Pin the action to a reviewed commit.',
+        'Start in audit mode to record outbound connections. Review the destinations, then enable blocking outside the allowlist on supported runners.',
+        'Investigate unexpected connections and changes to release files. If compromise is suspected, stop deployment and go to stage 4.'
+      ],
+      record: 'Workflow run, job, step, process, affected file or destination, and whether the connection was allowed or blocked.'
+    },
     ci: {
       owner: 'Service and build teams',
       summary: 'Use the reviewed dependency list for the build and verify the result before deployment.',
@@ -971,7 +993,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     clean: {
       track: 'code', tone: 'green', focus: 'green',
       text: 'A developer runs npm install through the private registry and commits the manifest and lockfile. CI runs npm ci, tests the build and records its contents. After deployment, the owner tracks advisories against that release.',
-      path: ['tracks', 'gateway', 'green', 'ci', 'deploy', 'monitor']
+      path: ['tracks', 'gateway', 'green', 'edr', 'ci', 'deploy', 'monitor']
     },
     tool: {
       track: 'ext', tone: 'green', focus: 'endpoint',
@@ -981,7 +1003,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     'low-maint': {
       track: 'code', tone: 'yellow', focus: 'yellow',
       text: 'A library has one active maintainer. The owner decides to proceed and schedules a review. The build still has to pass every required check.',
-      path: ['tracks', 'gateway', 'yellow', 'ci', 'deploy', 'monitor']
+      path: ['tracks', 'gateway', 'yellow', 'edr', 'ci', 'deploy', 'monitor']
     },
     typosquat: {
       track: 'code', tone: 'red', focus: 'red',
@@ -1008,10 +1030,15 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       text: 'A developer requests an extension outside the approved list. Keep it blocked during review. If security grants an exception, repeat stage 1 for that exact version.',
       path: ['tracks', 'gateway', 'red', 'exception']
     },
+    runner: {
+      track: 'code', tone: 'red', focus: 'edr',
+      text: 'An approved dependency starts an unexpected process during the build. The runner blocks its connection to an unapproved domain. Stop the job, hold the artifact and check the logs for earlier access to secrets.',
+      path: ['tracks', 'gateway', 'green', 'edr', 'ci', 'response']
+    },
     secret: {
       track: 'code', tone: 'red', focus: 'ci',
       text: 'A build scan finds a possible credential in a bundled dependency. Stop the merge and quarantine the file. Start stage 4 if exposure is suspected.',
-      path: ['tracks', 'gateway', 'green', 'ci']
+      path: ['tracks', 'gateway', 'green', 'edr', 'ci']
     },
     update: {
       focus: 'routine',

@@ -61,7 +61,12 @@ BEFORE THE FIRST INSTALL
 
     A. CI/CD                            B. Developer tools
     ------------------                  ------------------
-    Commit the reviewed lockfile.
+    Enable EDR for CI/CD before
+    checkout. Trace processes,
+    file writes and connections
+    to each step. Restrict outbound
+    traffic to approved destinations.
+    Use the reviewed lockfile.
     Run npm ci via the same gateway.    Enforce device policy for the
     Build in isolation. Scan for        source, tool ID, version and
     vulnerabilities and secrets.        permissions. Include manual
@@ -83,8 +88,8 @@ BEFORE THE FIRST INSTALL
 
 3. MONITOR AND MAINTAIN
 
-    Start continuous monitoring during builds. Watch CI runners for
-    unexpected processes and outbound connections. Alert the owner.
+    Link CI runner alerts to jobs, artifacts and deployments. Alert the
+    owner. On suspected compromise, stop release and go to 4.
     Match advisories, support status and suspicious activity to build
     history, deployed releases and device inventories. Check for gaps.
           |

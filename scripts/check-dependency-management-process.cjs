@@ -12,15 +12,16 @@ assert.doesNotMatch(flow, /[^\x00-\x7f]/);
 
 // Compare highlighted steps in page order, including stops before release.
 const paths = {
-  clean: 'tracks gateway green ci deploy monitor',
+  clean: 'tracks gateway green edr ci deploy monitor',
   tool: 'tracks gateway green endpoint install monitor',
-  'low-maint': 'tracks gateway yellow ci deploy monitor',
+  'low-maint': 'tracks gateway yellow edr ci deploy monitor',
   malware: 'tracks gateway red',
   poisoning: 'tracks gateway red',
   confusion: 'tracks gateway red',
   typosquat: 'tracks gateway red',
   'unverified-ext': 'tracks gateway red exception',
-  secret: 'tracks gateway green ci',
+  runner: 'tracks gateway green edr ci response',
+  secret: 'tracks gateway green edr ci',
   update: 'gateway monitor routine',
   advisory: 'gateway monitor urgent',
   retired: 'monitor retire',
@@ -49,7 +50,11 @@ async function check(page, width) {
     assert(await fits(), key + ' overflow at ' + width);
   }
 
+  await click('scenario', 'runner');
+  assert.equal(await active('node'), 'edr');
+  assert.match(await page.locator('#insPoints').innerText(), /Harden-Runner.*audit mode.*blocking/s);
   await click('scenario', 'poisoning');
+  assert(await page.locator('[data-node=edr]').isHidden());
   assert.equal(await active('track'), 'ext');
   assert.match(await page.locator('#scenarioText').innerText(), /isolated scan/);
   await click('scenario', 'malware');
