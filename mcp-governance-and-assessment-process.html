@@ -66,14 +66,16 @@ ol,ul{padding-left:1.35rem}
 .table-scroll:focus-visible{outline-color:var(--green)}
 table{border-collapse:collapse;width:100%;font-size:.91rem}
 .table-scroll.roomy table{min-width:35rem}
-th,td{text-align:left;vertical-align:top;padding:.62rem .78rem;overflow-wrap:anywhere}
+th,td{text-align:left;vertical-align:top;padding:.62rem .78rem;overflow-wrap:break-word}
+@media screen and (min-width:701px){
+  :where(table:not(.risk-table)) th:first-child{min-width:10rem}
+}
 .risk-table th:first-child{white-space:nowrap}
 thead th{background:#e7f0e5;color:#204c3e}
 tbody th{font-weight:650}
 tbody tr+tr>*{border-top:1px solid var(--line)}
 tbody tr:nth-child(even){background:#f3f6ef}
 .mandatory-controls th,.mandatory-controls td{overflow-wrap:normal}
-.mandatory-controls th:first-child{min-width:10rem}
 .mandatory-controls td:nth-child(2){min-width:12rem}
 .mandatory-controls td:nth-child(3){min-width:13rem}
 .mandatory-controls{--second-column:"Applies to";--third-column:"How to verify and what to keep"}
@@ -145,7 +147,6 @@ tbody tr:nth-child(even){background:#f3f6ef}
 .major h3,.major h4{margin-bottom:.65rem}
 .methods h4{margin-top:1rem}
 .assessment-domain th:last-child,.assessment-domain td:last-child{min-width:8rem;white-space:nowrap;overflow-wrap:normal}
-.evidence-record tbody th{width:9.5rem;overflow-wrap:normal}
 details{border:1px solid var(--line);border-radius:.55rem;margin:.65rem 0;background:var(--white)}
 summary{cursor:pointer;padding:.75rem .9rem;color:var(--green);font-weight:650;overflow-wrap:anywhere}
 summary:hover{background:#edf3e9}
@@ -201,7 +202,6 @@ h1{font-size:clamp(2.15rem,4.4vw,4rem)}
 .download:hover,#copy-request:hover{background:var(--dark)}
 .download:focus-visible,#copy-request:focus-visible,.filter-pill:focus-visible{outline-color:var(--green)}
 .mandatory-controls .evidence{margin:.45rem 0 0;color:var(--green);font-size:.88rem}
-.mandatory-controls td:last-child{overflow-wrap:anywhere}
 #scanning-applicability-matrix th a{display:block;margin-top:.25rem;font-size:.85rem;font-weight:500}
 #step-1-request .request-actions{margin-top:.8rem}
 @media(max-width:760px){
@@ -1163,7 +1163,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
         <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Advertised tools, resources, resource templates and prompts</th><td>For each relevant identity and scope set, collect every page of each supported list, including <code>resources/templates/list</code>. Record the lists, identities and scopes covered. Tools can return resource links absent from <code>resources/list</code>.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Advertised tools, resources, resource templates and prompts</th><td>For each relevant identity and scope set, collect every page of each supported list, including <code>resources/<wbr>templates/<wbr>list</code>. Record the lists, identities and scopes covered. Tools can return resource links absent from <code>resources/list</code>.</td><td>Automatable</td></tr>
           <tr><th scope="row">Tool names, descriptions, schemas and annotations</th><td>Scan the tool definitions and compare them with the baseline.</td><td>Automatable</td></tr>
           <tr><th scope="row">Read, write, delete and administrative capabilities</th><td>Classify each operation by its effect, then check the classification against the source and behavior in controlled tests.</td><td>Partial</td></tr>
           <tr><th scope="row">Prompt injection and tool poisoning indicators</th><td>Use signature checks and AI-assisted analysis to flag suspicious metadata or representative responses for review.</td><td>Partial</td></tr>
@@ -1229,7 +1229,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <p>Name an owner for each required item. The assessor sets a validity date based on risk, capped by any earlier test or provider expiry. Track which approvals depend on it. When a result relies on several items, record the earliest expiry in the worksheet.</p>
         <p>Record gaps in <a href="#recommended-controls">recommended controls</a> separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.</p>
         <details id="example-evidence-record"><summary>Example evidence record (hypothetical)</summary><div class="details-content">
-        <div class="table-scroll"><table class="evidence-record">
+        <div class="table-scroll"><table class="evidence-record stack-table">
         <thead><tr><th scope="col">Field</th><th scope="col">Hypothetical artifact integrity record</th></tr></thead>
         <tbody>
           <tr><th scope="row">Domain / control</th><td>Provenance and supply chain / Artifact integrity</td></tr>

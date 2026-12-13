@@ -83,6 +83,35 @@ async function checkProfiles(page) {
   assert.equal(await page.locator('#tool-capability-checklist tbody tr:visible').count(), 5);
 }
 
+async function checkTableWords(page, width) {
+  const issues = await page.evaluate(() => {
+    document.querySelectorAll('.pane').forEach(pane => pane.hidden = false);
+    document.querySelectorAll('details').forEach(details => details.open = true);
+    const problems = new Set();
+    const range = document.createRange();
+    for (const table of document.querySelectorAll('table')) {
+      const name = table.rows[0].innerText;
+      if (!table.offsetWidth) problems.add('Hidden table: ' + name);
+      if (table.parentElement.scrollWidth > table.parentElement.clientWidth &&
+          !table.matches('.deployment-matrix, .mandatory-controls')) problems.add('Scroll: ' + name);
+      for (const cell of table.querySelectorAll('th, td')) {
+        if (!cell.offsetWidth || cell.closest('thead')?.offsetWidth === 1) continue;
+        const nodes = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        while (nodes.nextNode()) {
+          const node = nodes.currentNode;
+          for (const match of node.data.matchAll(/[a-zA-Z]{2,}/g)) {
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            if (range.getClientRects().length > 1) problems.add(name + ': ' + match[0]);
+          }
+        }
+      }
+    }
+    return [...problems];
+  });
+  assert.deepEqual(issues, [], 'Table layout at ' + width + ': ' + issues.join(', '));
+}
+
 async function check(page) {
   await page.goto(url);
   const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
@@ -212,6 +241,8 @@ async function check(page) {
     await page.locator('a[href="#cross-tool-decision-matrix"]:visible').first().click();
     assert(await page.locator('#cross-tool-decision-matrix table').isVisible());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Matrix overflow at ' + width);
+    await page.goto(url + '?deploy=all#step-2-classify');
+    await checkTableWords(page, width);
   }
 }
 
