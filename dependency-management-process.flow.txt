@@ -5,6 +5,9 @@ Give every dependency an owner. Check each new version before it runs,
 including indirect dependencies and automatic updates. Follow both routes
 for tools used on developer devices and in builds.
 
+Example for 1,000 package requests: automatically approve 990 (99%),
+automatically block 7 and send 3 to owners for review.
+
 BEFORE THE FIRST INSTALL
 
     A. Configure the same package proxy or private registry for developer
@@ -22,8 +25,14 @@ BEFORE THE FIRST INSTALL
     Confirm need, owner, name and approved source.
     Check for typosquatting (lookalike names) and dependency
     confusion (public packages under private names). Verify tool IDs,
-    publishers and permissions. Check the full tree, integrity, malware,
-    vulnerability exposure and revoked versions.
+    publishers, hashes and permissions.
+    Run software composition analysis (SCA) on direct and transitive
+    dependencies for known vulnerabilities and licence policy.
+    Check threat intelligence, revocations and install behaviour for
+    malware even without a CVE. Recheck past approvals on new reports.
+    For local MCP servers, require an isolated scan of instructions,
+    tool descriptions and prompts for prompt injection and tool
+    poisoning. Hold changes for review. Block confirmed abuse.
                     |
                     +-- Failed requirement? --> RED. Block use.
                     |                           Fix or replace, then retry.

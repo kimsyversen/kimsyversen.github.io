@@ -15,6 +15,8 @@ const paths = {
   clean: 'tracks gateway green ci deploy monitor',
   tool: 'tracks gateway green endpoint install monitor',
   'low-maint': 'tracks gateway yellow ci deploy monitor',
+  malware: 'tracks gateway red',
+  poisoning: 'tracks gateway red',
   confusion: 'tracks gateway red',
   typosquat: 'tracks gateway red',
   'unverified-ext': 'tracks gateway red exception',
@@ -47,10 +49,18 @@ async function check(page, width) {
     assert(await fits(), key + ' overflow at ' + width);
   }
 
+  await click('scenario', 'poisoning');
+  assert.equal(await active('track'), 'ext');
+  assert.match(await page.locator('#scenarioText').innerText(), /isolated scan/);
+  await click('scenario', 'malware');
+  assert.equal(await active('track'), 'code');
+  assert.match(await page.locator('#scenarioText').innerText(), /No CVE/);
+  assert.match(await page.locator('.volume').innerText(), /Example.*990 .*99%/);
   await click('scenario', 'clean');
   const visibleText = key => page.locator('[data-node=' + key + ']').innerText();
   assert.match(await visibleText('tracks'), /proxy or private registry/);
   assert.match(await visibleText('gateway'), /npm install.*typosquatting.*dependency confusion/is);
+  assert.match(await visibleText('gateway'), /composition analysis.*threat intelligence.*MCP servers.*tool poisoning/is);
   assert.match(await visibleText('ci'), /CI\/CD.*npm ci/is);
   assert.match(await visibleText('monitor'), /CI runners/);
   await click('scenario', 'unverified-ext');
