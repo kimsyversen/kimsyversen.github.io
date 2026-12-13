@@ -52,6 +52,8 @@ async function check(page, width) {
 
   await click('scenario', 'runner');
   assert.equal(await active('node'), 'edr');
+  assert.match(await page.locator('#insBadge').innerText(), /CI\/CD runtime security/i);
+  assert.equal(await page.locator('#insTitle').textContent(), 'Monitor and protect the build runner');
   assert.match(await page.locator('#insPoints').innerText(), /Harden-Runner.*audit mode.*blocking/s);
   await click('scenario', 'poisoning');
   assert(await page.locator('[data-node=edr]').isHidden());

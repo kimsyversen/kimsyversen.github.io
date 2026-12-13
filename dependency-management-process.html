@@ -595,9 +595,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="routes">
               <div data-route="code">
                 <button type="button" class="node" data-node="edr" aria-pressed="false">
-                  <span class="node-kicker">A · Runner protection</span>
-                  <span class="node-title">EDR for CI/CD</span>
-                  <span class="node-sub">Start endpoint detection and response before checkout or installation. Watch for build steps that try to send secrets outside the runner or alter release files.</span>
+                  <span class="node-kicker">A · CI/CD runtime security</span>
+                  <span class="node-title">Monitor and protect the build runner</span>
+                  <span class="node-sub">Monitor processes, file changes and outbound connections from the start of each job. Watch for credential theft and build artifact tampering. Restrict outbound traffic to approved destinations.</span>
                 </button>
                 <div class="conn" data-for="ci" aria-hidden="true"></div>
                 <button type="button" class="node" data-node="ci" aria-pressed="false">
@@ -742,7 +742,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <tr>
               <th scope="row">Secret theft or artifact tampering on a CI runner</th>
               <td>Start runner monitoring before untrusted code runs. Restrict outbound traffic to reviewed destinations and limit which steps can write release files.</td>
-              <td>Use <a href="https://github.com/step-security/harden-runner">StepSecurity Harden-Runner</a> on GitHub Actions to trace processes, file writes and outbound connections to workflow steps. On suspected compromise, stop the job, quarantine outputs and preserve the logs.</td>
+              <td><a href="https://github.com/step-security/harden-runner">StepSecurity Harden-Runner</a> provides monitoring similar to endpoint detection and response (EDR) for GitHub Actions runners. Trace suspicious activity to the workflow step that triggered it. On suspected compromise, stop the job, quarantine outputs and preserve the logs.</td>
             </tr>
             <tr>
               <th scope="row">Poisoned build or shared cache</th>

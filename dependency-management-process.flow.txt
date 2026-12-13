@@ -61,7 +61,8 @@ BEFORE THE FIRST INSTALL
 
     A. CI/CD                            B. Developer tools
     ------------------                  ------------------
-    Enable EDR for CI/CD before
+    CI/CD runtime security
+    Monitor the runner before
     checkout. Trace processes,
     file writes and connections
     to each step. Restrict outbound
