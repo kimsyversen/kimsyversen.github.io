@@ -434,7 +434,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <header class="hero">
     <p class="lbl">Secure software development</p>
     <h1>Dependency management process</h1>
-    <p class="lede">Give each dependency an owner. Check every version before use, track where it runs and remove it when the team no longer needs it.</p>
+    <p class="lede">Route package requests through a managed gateway. Give each dependency an owner who can trace it from installation through CI/CD, deployment and retirement.</p>
 
     <div class="tier-strip" aria-label="Three-tier gate model">
       <div class="tier-item green">
@@ -473,10 +473,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <span class="ctrl-label">Scenario</span>
           <div class="opt-group" role="group" aria-label="Trace a scenario">
             <button type="button" class="opt" data-scenario="overview" aria-pressed="true"><span class="swatch blue"></span>Full process</button>
-            <button type="button" class="opt" data-scenario="clean" aria-pressed="false"><span class="swatch green"></span>Package install</button>
+            <button type="button" class="opt" data-scenario="clean" aria-pressed="false"><span class="swatch green"></span>npm install</button>
             <button type="button" class="opt" data-scenario="tool" aria-pressed="false"><span class="swatch green"></span>Extension install</button>
             <button type="button" class="opt" data-scenario="low-maint" aria-pressed="false"><span class="swatch yellow"></span>Maintenance warning</button>
-            <button type="button" class="opt" data-scenario="typosquat" aria-pressed="false"><span class="swatch red"></span>Lookalike package</button>
+            <button type="button" class="opt" data-scenario="typosquat" aria-pressed="false"><span class="swatch red"></span>Typosquatting</button>
+            <button type="button" class="opt" data-scenario="confusion" aria-pressed="false"><span class="swatch red"></span>Dependency confusion</button>
             <button type="button" class="opt" data-scenario="unverified-ext" aria-pressed="false"><span class="swatch red"></span>Unlisted extension</button>
             <button type="button" class="opt" data-scenario="secret" aria-pressed="false"><span class="swatch red"></span>Secret before merge</button>
             <button type="button" class="opt" data-scenario="update" aria-pressed="false">Routine update</button>
@@ -496,16 +497,16 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       <div class="workspace">
         <div class="flow" id="flowCanvas">
           <button type="button" class="node" data-node="tracks" aria-pressed="true">
-            <span class="node-kicker">Scope</span>
-            <span class="node-title">Where will it run?</span>
+            <span class="node-kicker">Before the first install</span>
+            <span class="node-title">Set up approved sources</span>
             <span class="tracks-grid">
               <span class="track-chip" data-route="code">
                 <strong>A. Code and builds</strong>
-                <span>Libraries, build tools, workflows, images, infrastructure modules and models.</span>
+                <span>Point developer machines and CI/CD runners at the same package proxy or private registry. Block downloads that bypass it.</span>
               </span>
               <span class="track-chip" data-route="ext">
                 <strong>B. Developer tools</strong>
-                <span>Editor and browser extensions, plugins and local command-line tools.</span>
+                <span>Use a curated marketplace for extensions and plugins. Apply device policy to local tools and manual installs.</span>
               </span>
             </span>
           </button>
@@ -516,9 +517,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="stage-when">Before first use and every update</span>
             </div>
             <button type="button" class="node" data-node="gateway" aria-pressed="false">
-              <span class="node-kicker">New or changed version</span>
-              <span class="node-title">Check the source and contents</span>
-              <span class="node-sub">Confirm the need, owner and intended source. Check the exact version and everything it pulls in before running code.</span>
+              <span class="node-kicker">Package gateway and tool policy</span>
+              <span class="node-title">Check each request before code runs</span>
+              <span class="node-sub" data-route="code">A developer runs <code>npm install &lt;package&gt;</code>. Check for typosquatting (a lookalike name) and dependency confusion (a public package under a private name).</span>
+              <span class="node-sub" data-route="ext">For extensions, verify the publisher, tool ID and requested permissions.</span>
+              <span class="node-sub">Check the version and its dependencies for malware, tampering and revocations.</span>
               <span class="node-sub">If a required check fails, block the version. Otherwise wait for all checks and any waiting period to finish.</span>
             </button>
 
@@ -567,9 +570,9 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
             <div class="routes">
               <div data-route="code">
                 <button type="button" class="node" data-node="ci" aria-pressed="false">
-                  <span class="node-kicker">A · Code and builds</span>
+                  <span class="node-kicker">A · CI/CD</span>
                   <span class="node-title">Test the change in an isolated build</span>
-                  <span class="node-sub">Enforce locked inputs. Scan for vulnerabilities and secrets. Stop the merge on failed checks or tests.</span>
+                  <span class="node-sub">For npm, commit the reviewed lockfile and run <code>npm ci</code> through the same gateway. Scan for vulnerabilities and secrets. Block the merge if checks or tests fail.</span>
                 </button>
                 <div class="conn" data-for="deploy" aria-hidden="true"></div>
                 <div class="trigger-node" data-trigger="deploy">Verify and deploy the tested artifact</div>
@@ -592,9 +595,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
               <span class="stage-when">Throughout use</span>
             </div>
             <button type="button" class="node" data-node="monitor" aria-pressed="false">
-              <span class="node-kicker">Ongoing checks</span>
+              <span class="node-kicker">Continuous monitoring</span>
               <span class="node-title">Match new findings to actual use</span>
-              <span class="node-sub">Check advisories, support status and behaviour against build records, deployed releases and installed tools. Send findings to the owner.</span>
+              <span class="node-sub" data-route="code">Watch CI runners for unexpected processes and outbound connections during builds. Match advisories to build records and deployed releases.</span>
+              <span class="node-sub" data-route="ext">Check device activity and match advisories to installed tools.</span>
+              <span class="node-sub">Alert the owner to suspicious activity or lost support.</span>
             </button>
 
             <svg class="branch-svg" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
@@ -674,9 +679,14 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Wrong package or source</th>
-              <td>Check names against the project's own documentation, including names suggested by AI. Map private names to internal sources only. Block public fallback and direct downloads that bypass policy.</td>
-              <td>Flag lookalike names and conflicting public packages. Check the source used for every direct and transitive dependency. Reject unexpected origins.</td>
+              <th scope="row">Typosquatting</th>
+              <td>Check names against the project's own documentation, including names suggested by AI.</td>
+              <td>Flag similar names for review. Block confirmed impersonation and trace earlier installs.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dependency confusion</th>
+              <td>Reserve private names for internal sources. Disable public fallback for those names at the proxy.</td>
+              <td>Check the resolved source of every direct and transitive dependency. Reject unexpected origins.</td>
             </tr>
             <tr>
               <th scope="row">Hijacked publisher or malicious update</th>
@@ -758,7 +768,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </main>
   <footer>
     <div class="footer-meta">
-      <p>Updated <time datetime="2026-12-12">12 Dec 2026</time></p>
+      <p>Updated <time datetime="2026-12-13">13 Dec 2026</time></p>
       <a href="#top">Back to top ↑</a>
     </div>
     <p class="ai-note"><strong>Made with AI</strong>, guided by human expertise, critical thinking and a healthy dose of skepticism.</p>
@@ -799,7 +809,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       points: [
         'Name the team responsible for updates and removal. Check whether an existing component already meets the need.'
       ],
-      code: 'Include third-party steps that can change a build, even if they never ship with the application.',
+      code: 'Set the default npm registry and check scope overrides. Define approved sources for build tools, workflows, images, infrastructure modules and models too.',
       ext: 'Include tools installed outside the editor and on remote development machines.',
       record: 'The intended use, owner and affected services or devices.'
     },
@@ -811,7 +821,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         'If you set a waiting period, try 3 to 7 days for new releases. For an urgent fix, document the exact version and waive only the wait.',
         'If a required check cannot run, keep the version on hold. Block a release that lacks required evidence, such as a mandatory signature.'
       ],
-      code: 'Check registry packages, direct downloads, source references and cached copies.',
+      code: 'Compare lockfile URLs, direct downloads and cached copies with approved sources. Keep install scripts disabled unless explicitly approved.',
       ext: 'Apply policy to each marketplace, local installer and automatic update.',
       record: 'Source, identifier, version, digest, check results and any reason for skipping the wait.'
     },
@@ -920,7 +930,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         'Revoke exposed tokens and sessions. Check for misuse and issue replacements from a trusted system.',
         'Remove the cause. Recheck replacement inputs and repeat stage 2. Verify integrity, normal operation and absence of further suspicious activity before closing.'
       ],
-      code: 'Isolate suspect workers, invalidate affected caches and replace deployed artifacts with clean builds or verified earlier releases.',
+      code: 'Block the affected version at the gateway, isolate suspect workers, invalidate affected caches and replace deployed artifacts with clean builds or verified earlier releases.',
       ext: 'Disable and remove the tool. Inspect affected devices and rebuild them if their integrity is uncertain.',
       record: 'The incident timeline, affected systems, actions taken and recovery checks.'
     }
@@ -929,7 +939,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   const SCENARIOS = {
     clean: {
       track: 'code', tone: 'green', focus: 'green',
-      text: 'A new library and its dependencies pass the checks. The team tests and deploys the approved build, then monitors it.',
+      text: 'A developer runs npm install through the private registry and commits the manifest and lockfile. CI runs npm ci, tests the build and records its contents. After deployment, the owner tracks advisories against that release.',
       path: ['tracks', 'gateway', 'green', 'ci', 'deploy', 'monitor']
     },
     tool: {
@@ -944,7 +954,12 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     },
     typosquat: {
       track: 'code', tone: 'red', focus: 'red',
-      text: 'A lookalike package contains known malware. Block it before execution and check whether any earlier builds or devices used it.',
+      text: 'A developer mistypes a package name. The gateway blocks a known malicious lookalike before installation. Check earlier builds and devices for the same version.',
+      path: ['tracks', 'gateway', 'red']
+    },
+    confusion: {
+      track: 'code', tone: 'red', focus: 'gateway',
+      text: 'A public registry offers a higher version of an internal package. Reject that source. If the private version is unavailable, stop the install and investigate the missing version.',
       path: ['tracks', 'gateway', 'red']
     },
     'unverified-ext': {

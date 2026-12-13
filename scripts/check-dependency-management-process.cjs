@@ -15,6 +15,7 @@ const paths = {
   clean: 'tracks gateway green ci deploy monitor',
   tool: 'tracks gateway green endpoint install monitor',
   'low-maint': 'tracks gateway yellow ci deploy monitor',
+  confusion: 'tracks gateway red',
   typosquat: 'tracks gateway red',
   'unverified-ext': 'tracks gateway red exception',
   secret: 'tracks gateway green ci',
@@ -46,7 +47,15 @@ async function check(page, width) {
     assert(await fits(), key + ' overflow at ' + width);
   }
 
+  await click('scenario', 'clean');
+  const visibleText = key => page.locator('[data-node=' + key + ']').innerText();
+  assert.match(await visibleText('tracks'), /proxy or private registry/);
+  assert.match(await visibleText('gateway'), /npm install.*typosquatting.*dependency confusion/is);
+  assert.match(await visibleText('ci'), /CI\/CD.*npm ci/is);
+  assert.match(await visibleText('monitor'), /CI runners/);
   await click('scenario', 'unverified-ext');
+  assert.doesNotMatch(await visibleText('gateway'), /npm install/);
+  assert.doesNotMatch(await visibleText('monitor'), /CI runners/);
   assert.equal(await active('track'), 'ext');
   assert(await page.locator('[data-node=ci]').isHidden());
   await click('track', 'code');

@@ -1,10 +1,12 @@
 # Dependency management process
 
-Reviewed 12 December 2026. The flow and scenarios describe a proposed policy and example decisions. The controls by risk give implementation advice. The rollout describes how a team can test the policy.
+Reviewed 12 December 2026. Rechecked package routing and name threats on 13 December 2026. The flow and scenarios describe a proposed policy and example decisions. The controls by risk give implementation advice. The rollout describes how a team can test the policy.
 
 | Topic | Verdict and evidence |
 |---|---|
 | Lifecycle | Verified. [NIST SSDF PW.4.1 and PW.4.4](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21) cover selection, deployed updates, integrity and plans for unsupported components. The four stages, owners, colours, exception scope and scan schedule are recommendations. |
+| npm routing and builds | Verified 13 December 2026. The npm [registry settings](https://docs.npmjs.com/cli/v11/using-npm/registry/) cover scope overrides and lockfile origins. [npm install](https://docs.npmjs.com/cli/v11/commands/npm-install/) accepts a package name. [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) requires a lockfile and rejects manifest mismatches. The shared gateway, blocking rules and CI runner monitoring are recommendations. |
+| Typosquatting | Verified 13 December 2026. The [OpenSSF evaluation guide](https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software.html) describes intentionally similar names. Similarity prompts review. The blocked example assumes known malware. |
 | Dependency confusion | Corrected. [AWS origin controls](https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.html) explain the risk of mixing public and private origins. [NuGet source mapping](https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping) covers direct and transitive downloads. A proxy alone gives no such guarantee. |
 | Waiting period | Qualified. The 3 to 7 day example follows [OWASP guidance](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-2-Software-Composition-Analysis/2-3-2-2-Dependency-Management-and-Cooldown-Policies/). [Dependabot](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-) excludes security updates from its cooldown. Removed unsupported detection rates, timing guarantees and approval percentages. |
 | Build integrity | Verified. [SLSA verification](https://slsa.dev/spec/v1.2/verifying-artifacts#how-to-verify) covers signature, digest, builder identity and source expectations. [GitHub Actions guidance](https://docs.github.com/en/actions/reference/security/secure-use) covers full commit hashes and privileged workflows. Blocking a failed verification is a policy decision. |
@@ -14,7 +16,7 @@ Reviewed 12 December 2026. The flow and scenarios describe a proposed policy and
 
 ## Verification
 
-- [Browser checks](scripts/check-dependency-management-process.cjs) passed in Chromium at 320, 375, 768, 981 and 1440 pixels. Covered the index link, 11 scenarios, both routes, reset, all step details, horizontal overflow, console errors and ASCII encoding.
-- Checked keyboard selection, resizing, light and dark themes, saved and unavailable browser storage, six heading links and all 26 existing IDs. All local destinations and ten public reference URLs resolved. Checked the HTML fragments and the recovery passage in the NIST PDF.
+- [Browser checks](scripts/check-dependency-management-process.cjs) passed in Chromium at 320, 375, 768, 981 and 1440 pixels. Covered the index link, 12 scenarios, both routes, reset, all step details, horizontal overflow, console errors and ASCII encoding.
+- On 12 December, checked keyboard selection, resizing, light and dark themes, saved and unavailable browser storage, six heading links and all 26 existing IDs. All local destinations and ten public reference URLs resolved. Checked the HTML fragments and the recovery passage in the NIST PDF.
 - Compared the text flow with the diagram for stopped requests, return paths, retirement and recovery. The diagram uses instructions, labels and hypothetical scenarios. It contains no sourced quotations.
 - Browser checks omitted remote fonts. No live registry, build, device policy or incident recovery procedure was tested.
