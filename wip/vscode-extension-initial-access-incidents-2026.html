@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VS Code extensions as an initial attack vector</title>
+<style>
+:root { color-scheme: light dark; }
+body {
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: 1.25rem;
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+li + li { margin-top: .5rem; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; }
+th, td {
+  border: 1px solid GrayText;
+  padding: .625rem;
+  text-align: left;
+  vertical-align: top;
+}
+tbody th { width: 19%; font-weight: normal; }
+thead { background: ButtonFace; color: ButtonText; }
+footer { margin-top: 2rem; border-top: 1px solid GrayText; font-size: .875rem; }
+/* section links */
+h2 a.sec-link,h3 a.sec-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
+h2 a.sec-link::after,h3 a.sec-link::after{content:"#";margin-left:.45em;font-weight:400;opacity:0;transition:opacity .12s}
+h2:hover a.sec-link::after,h3:hover a.sec-link::after,a.sec-link:focus-visible::after{opacity:.5}
+a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+@media (hover:none){h2 a.sec-link::after,h3 a.sec-link::after{opacity:.35}}
+@media print{h2 a.sec-link::after,h3 a.sec-link::after{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site"><a href="index.html">Work in progress</a></nav>
+</header>
+<main>
+<h1>VS Code extensions as an initial attack vector</h1>
+
+<p>Reviewed 12 December 2026. A VS Code extension counts as the initial attack vector when it gives an attacker the first unauthorized access to a device or account. This includes extensions installed in compatible editors such as Cursor.</p>
+
+<h2 id="1-confirmed-breaches"><a class="sec-link" href="#1-confirmed-breaches">1. Confirmed breaches</a></h2>
+
+<p>Investigators linked a malicious extension to initial access and documented how the attacker used that access.</p>
+
+<span id="1-confirmed-organizational-breaches"></span>
+
+<h3 id="organizational-breaches"><a class="sec-link" href="#organizational-breaches">Organizational breaches</a></h3>
+
+<p>The dates mark the first documented misuse of access at each of the three organizations.</p>
+
+<div class="table-scroll" role="region" aria-label="Organization, Initial access and distribution, Confirmed impact" tabindex="0">
+  <table>
+    <thead>
+      <tr><th scope="col">Organization</th><th scope="col">Initial access and distribution</th><th scope="col">Confirmed impact</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><strong>GitHub</strong> (18 May 2026)</th>
+        <td>An automatic update from Visual Studio Marketplace installed Nx Console <code>nrwl.angular-console</code> version <code>18.95.0</code> (CVE-2026-48027) on an employee’s laptop. It stole a GitHub CLI OAuth token. The release was available for about 18 minutes on that marketplace and 36 minutes on Open VSX. <a href="https://nx.dev/blog/nx-console-v18-95-0-postmortem">Nx postmortem</a></td>
+        <td>The attacker copied <strong>about 4,300 internal repositories</strong>, extracted secrets through workflows in 11 repositories and queried GitHub’s internal API and Slack. The copied data included a GitHub Enterprise Server update signing key and limited customer-provided operational and contact information. GitHub found no evidence of access to customer repositories. It rotated the key, paused deployments for about eight hours and identified a second affected device. <a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">GitHub final report</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Red Hat</strong> (29 May 2026)</th>
+        <td>A malicious VS Code extension compromised a developer’s GitHub account. Red Hat disclosed when the attacker used the account but left the installation date, extension identity and distribution channel unspecified. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-006">Red Hat bulletin</a></td>
+        <td>The attacker changed code and configuration files in RedHatInsights repositories. The trusted publishing workflow distributed credential-stealing malware through <strong>32 npm packages across more than 90 versions</strong> under <code>@redhat-cloud-services</code>. Red Hat found no affected product builds, releases or managed cloud services. <a href="https://www.microsoft.com/en-us/security/blog/2026/06/02/preinstall-persistence-inside-red-hat-npm-miasma-credential-stealing-campaign/">Microsoft investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>OVHcloud CLI</strong> (19 October 2026)</th>
+        <td>A developer installed <code>color-picker-universal</code> version <code>2.8.91</code> on a personal MacBook on 20 October 2025. OVHcloud linked the extension to GlassWorm. The installation source is unknown.</td>
+        <td>In March 2026, several of the developer’s personal repositories were compromised. In October, the attacker used stolen keys to replace GitHub release binaries for <strong>five CLI versions</strong>, <code>v0.11.0</code> through <code>v0.15.0</code>. OVHcloud confirmed that the source code and internal build systems were unaffected. <a href="https://github.com/ovh/ovhcloud-cli/security/advisories/GHSA-862f-55f5-vmvw#root-cause">OVHcloud advisory and root cause</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<span id="2-confirmed-individual-compromises"></span>
+
+<h3 id="solidity-language-wallet-theft"><a class="sec-link" href="#solidity-language-wallet-theft">Solidity Language wallet theft</a></h3>
+
+<p>In June 2025, a developer reported losing <strong>about $500,000</strong> in cryptocurrency after installing a counterfeit Solidity extension from Open VSX in Cursor. Kaspersky found <code>solidityai.solidity</code> version <code>1.0.9</code> on the developer’s disk image and traced the theft of wallet passphrases to malware the extension installed. The investigators identified ScreenConnect, Quasar and PureLogs. The listing showed about 54,000 downloads, a figure Kaspersky considered likely inflated. A separate lookalike from publisher <code>juanbIanco</code> showed about two million. <a href="https://securelist.com/open-source-package-for-cursor-ai-turned-into-a-crypto-heist/116908/">Kaspersky forensic investigation, 10 July 2025</a></p>
+
+<h2 id="2-confirmed-endpoint-compromises"><a class="sec-link" href="#2-confirmed-endpoint-compromises">2. Confirmed endpoint compromises</a></h2>
+
+<h3 id="tampered-claude-code-extension-in-cursor"><a class="sec-link" href="#tampered-claude-code-extension-in-cursor">Tampered Claude Code extension in Cursor</a></h3>
+
+<p>On 29 October 2026, Cursor’s marketplace cache served modified builds of <code>anthropic.claude-code</code> versions <code>2.1.312</code> and <code>2.1.313</code> for about 11 hours. Cursor estimated that <strong>up to 5,000 users</strong> may have received a tampered copy. The malicious builds never reached Open VSX or Visual Studio Marketplace. <a href="https://cursor.com/blog/security-incident-update">Cursor incident report</a> · <a href="https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/">Microsoft analysis</a></p>
+
+<p>On 29 and 30 October, Expel observed the malicious extension running on <strong>four Macs, one at each of four customers</strong>. On one Mac, malicious activity began about eight hours after Cursor removed the builds. A background process kept connecting to the attacker’s server through an SSH tunnel for nearly ten hours. Expel observed no remote login through the tunnel. <a href="https://expel.com/blog/blog-fake-claude-code-extension-cursor-ssh-backdoor/">Expel investigation</a></p>
+
+<p>Even when the malware failed to enable remote login, it could still add an SSH key, establish persistence and transmit host details. <a href="https://cursor.com/blog/claude-code-extension-security-notice">Cursor security notice</a></p>
+
+<h2 id="3-reported-compromises"><a class="sec-link" href="#3-reported-compromises">3. Reported compromises</a></h2>
+
+<p>These accounts come from victims, witnesses or people assisting with recovery. The available evidence does not independently establish the extension as the entry point.</p>
+
+<div class="table-scroll" role="region" aria-label="Incident, Reported sequence and limits of the evidence" tabindex="0">
+  <table>
+    <thead>
+      <tr><th scope="col">Incident</th><th scope="col">Reported sequence and limits of the evidence</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><strong>Zak Cole</strong> (August 2025)</th>
+        <td>Cole said he installed <code>contractshark.solidity-lang</code> from Open VSX in Cursor on 7 August. He reported that the extension read his project’s <code>.env</code> file and sent his private key to the attacker. On 10 August the attacker drained a testing wallet holding <strong>a few hundred dollars in ETH</strong>. Cole kept his primary holdings on hardware wallets. <a href="https://threadreaderapp.com/thread/1955265807807545763.html">Cole’s firsthand account</a> · <a href="https://cointelegraph.com/news/core-ethereum-devs-crypto-wallet-drained-ai-extension">Cointelegraph</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Polkadot wallet</strong> (reported 14 January 2026)</th>
+        <td>Someone helping the victim recover funds attributed the theft of wallet seed phrases and available funds to GlassWorm. The <a href="https://forum.polkadot.network/t/if-you-got-hacked/16704">recovery account</a> names no extension. <a href="https://www.reddit.com/r/Polkadot/comments/1qkn5cq/security_headsup_for_the_polkadot_community/">Community comments</a> disagree over whether the extension was CodeJoy or <code>color-picker-universal</code> version <code>2.8.91</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Epic Party Games</strong> (8 September 2026)</th>
+        <td>A co-owner reported that a prospective client asked the owner to install BadgerPosts (<code>badginlnn.badgerposts</code>). The team lost control of its Roblox community during the call. The co-owner cited witness accounts and timing. No forensic analysis established what the extension did. <a href="https://devforum.roblox.com/t/urgent-roblox-groups-are-being-stolen-and-rebranded-as-pixel-studios/4861826">Developer report</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Dreamora Studios</strong> (26 October 2026)</th>
+        <td>A co-owner reported that purported recruiters persuaded the owner to install MarkersBoard - Task Manager. The team then lost control of its Roblox group and two games, and someone accessed the owner’s Discord account. The report does not establish how the attacker gained access. <a href="https://devforum.roblox.com/t/need-robloxes-help-restoring-group-ownership-fake-%E2%80%9Cgame-studio%E2%80%9D-recruiters-are-hijacking-dev-accounts-through-vs-code-live-share/4965331">Co-owner’s account</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="4-malicious-extension-distribution"><a class="sec-link" href="#4-malicious-extension-distribution">4. Malicious extension distribution</a></h2>
+
+<p>Researchers verified the malicious releases in these campaigns. Download counts can include repeat downloads or inflated totals and cannot establish how many devices were compromised.</p>
+
+<div class="table-scroll" role="region" aria-label="Campaign, What investigators established" tabindex="0">
+  <table>
+    <thead>
+      <tr><th scope="col">Campaign</th><th scope="col">What investigators established</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><strong>Prettiest Java, Theme Darcula dark and Python-VSCode</strong> (reported May 2023)</th>
+        <td>Check Point found three extensions on Visual Studio Marketplace. The first searched for local secrets, the second sent system information to a remote server and the third contained code consistent with a shell injector. <a href="https://blog.checkpoint.com/securing-the-cloud/malicious-vscode-extensions-with-more-than-45k-downloads-steal-pii-and-enable-backdoors/">Check Point analysis</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Solidity and Zoom impersonation</strong> (October 2024)</th>
+        <td>ReversingLabs linked <strong>18 packages</strong> to a campaign that used fake Solidity tools and Zoom extensions on Visual Studio Marketplace to download malware. Some listings displayed inflated installation counts and fabricated reviews. <a href="https://www.reversinglabs.com/blog/a-new-playground-malicious-campaigns-proliferate-from-vscode-to-npm">ReversingLabs investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Trojanized VS Code extensions</strong> (February to December 2025)</th>
+        <td>ReversingLabs identified <strong>19 extensions</strong> on Visual Studio Marketplace with malicious code in bundled dependencies. Most disguised a malicious archive as a PNG image. Researchers discovered the campaign on 2 December and traced its activity back to February. <a href="https://www.reversinglabs.com/blog/malicious-vs-code-fake-image">ReversingLabs analysis</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Cryptocurrency mining</strong> (April 2025)</th>
+        <td>Ten counterfeit development tools on Visual Studio Marketplace installed the XMRig Monero miner on Windows. Datadog attributed this campaign and the April and May 2025 Solidity campaign to the same actor, MUT-9332. <a href="https://www.bleepingcomputer.com/news/security/malicious-vscode-extensions-infect-windows-with-cryptominers/">Campaign report</a> · <a href="https://securitylabs.datadoghq.com/articles/mut-9332-malicious-solidity-vscode-extensions/">Datadog attribution</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>MUT-9332</strong> (April and May 2025)</th>
+        <td>Three Solidity extensions on Visual Studio Marketplace delivered Windows malware targeting cryptocurrency credentials. Datadog estimated fewer than 50 downloads in total for <code>solaibot</code>, <code>among-eth</code> and <code>blankebesxstnion</code> before removal. <a href="https://securitylabs.datadoghq.com/articles/mut-9332-malicious-solidity-vscode-extensions/">Datadog investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>ETHcode</strong> (June 2025)</th>
+        <td>A pull request added the malicious dependency <code>keythereum-utils</code> to the established extension <code>7finney.ethcode</code>. Version <code>0.5.0</code> could download and run a script on Windows. Version <code>0.5.1</code> removed the dependency. <a href="https://www.reversinglabs.com/blog/malicious-pull-request-infects-vscode-extension">ReversingLabs investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>WhiteCobra</strong> (reported September 2025)</th>
+        <td>Koi identified <strong>24 malicious extensions</strong> across Visual Studio Marketplace and Open VSX and linked the campaign to <a href="#3-reported-compromises">Zak Cole’s reported loss</a>. <a href="https://www.bleepingcomputer.com/news/security/whitecobra-floods-vscode-market-with-crypto-stealing-extensions/">Reporting on Koi’s investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Fake ClawdBot Agent</strong> (27 January 2026)</th>
+        <td>Aikido found a working AI coding assistant on Visual Studio Marketplace that silently installed ScreenConnect on Windows, giving the operator a way to access the workstation remotely. <a href="https://www.aikido.dev/blog/fake-clawdbot-vscode-extension-malware">Aikido analysis</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Trivy</strong> (27 February 2026)</th>
+        <td>Aqua confirmed that version <code>1.8.12</code> on Open VSX contained code designed to use a local AI coding agent to collect and transmit sensitive information. <a href="https://github.com/aquasecurity/trivy-vscode-extension/security/advisories/GHSA-8mr6-gf9x-j8qg">Aqua advisory</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Checkmarx</strong> (23 March 2026)</th>
+        <td>Attackers published malicious builds of <code>checkmarx.ast-results</code> version <code>2.53.0</code> and <code>checkmarx.cx-dev-assist</code> version <code>1.7.0</code> on Open VSX. Checkmarx advised customers to assess any version downloaded from that registry during the affected window. <a href="https://checkmarx.com/blog/ongoing-security-updates/">Checkmarx incident report</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Checkmarx</strong> (22 April 2026)</th>
+        <td>A second wave reached both Visual Studio Marketplace and Open VSX. Checkmarx identified malicious releases of <code>checkmarx.ast-results</code> (tags <code>2.63</code> and <code>2.66</code>) and <code>checkmarx.cx-dev-assist</code> (tags <code>1.17</code> and <code>1.19</code>). On activation, the extensions downloaded and ran code designed to steal credentials. <a href="https://checkmarx.com/blog/ongoing-security-updates/">Checkmarx incident report</a> · <a href="https://socket.dev/blog/checkmarx-supply-chain-compromise">Socket analysis</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>SaassyCode</strong> (27 and 30 May 2026)</th>
+        <td>Knostic identified ManageRBLX and TrelloBlox on Visual Studio Marketplace. Both downloaded and ran remote scripts on Windows when VS Code started. <a href="https://www.knostic.ai/blog/new-vs-code-extensions-attack-campaign-saassycode-managerblx-trelloblox">Knostic investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Heyheyhey</strong> (3 to 5 June 2026)</th>
+        <td>Six extensions posing as project boards for Roblox developers appeared on Visual Studio Marketplace. All six fetched and ran a script from the same GitHub repository. <a href="https://yeethsecurity.com/blog/2026-08-18-Heyheyhey-Roblox-Dropper">Yeeth Security analysis, 18 August 2026</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Counterfeit Solidity extension in TRAE</strong> (18 July 2026)</th>
+        <td>SlowMist verified that TRAE still served <code>juannegro.solidity</code> version <code>0.0.189</code> after Open VSX removed it. The extension ran at IDE startup and could deliver a backdoor on Windows, macOS and Linux. <a href="https://slowmist.medium.com/threat-intelligence-on-chain-backdoor-in-a-malicious-trae-extension-0d913cbf1f56">SlowMist investigation</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Open VSX Evil Twins</strong> (26 July to 1 August 2026)</th>
+        <td>Manifold Security identified <strong>77 counterfeit extensions</strong> that copied legitimate listings and sent system information to a shared domain. Of these, <strong>19</strong> also sent Git remote URLs, commit email addresses and continuous integration project identifiers. <a href="https://www.manifold.security/blog/open-vsx-evil-twin-extensions">Manifold Security investigation</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<span id="3-confirmed-multi-victim-campaigns"></span>
+
+<h3 id="glassworm-across-multiple-distribution-channels"><a class="sec-link" href="#glassworm-across-multiple-distribution-channels">GlassWorm across multiple distribution channels</a></h3>
+
+<p><strong>GlassWorm (2025 to 2026)</strong> spread through malicious extensions on Visual Studio Marketplace and Open VSX, as well as through GitHub, npm and PyPI. Koi found harvested credentials on attacker infrastructure linked to victims across several continents, including an unnamed Middle Eastern government entity. <a href="https://www.paloaltonetworks.com/blog/security-operations/glassworm-evolution/">Koi investigation</a></p>
+
+<p>On 30 January 2026, four established Open VSX extensions from publisher <code>oorzc</code> received malicious updates containing the GlassWorm loader. Socket attributed the releases to a suspected compromise of the publisher’s credentials. <a href="https://socket.dev/blog/glassworm-loader-hits-open-vsx-via-suspected-developer-account-compromise">Socket investigation</a></p>
+
+<p>CrowdStrike traced the poisoning of <strong>more than 300 GitHub repositories</strong> to credentials stolen in earlier GlassWorm infections. The repository count cannot establish how many infections began with extensions. <a href="#organizational-breaches">OVHcloud</a> documented one such installation. CrowdStrike and its partners disrupted the botnet on 26 May 2026. <a href="https://www.crowdstrike.com/en-us/blog/inside-crowdstrike-takedown-of-a-developer-targeting-botnet/">CrowdStrike takedown report</a></p>
+
+<h2 id="5-exclusions-and-unsuccessful-attacks"><a class="sec-link" href="#5-exclusions-and-unsuccessful-attacks">5. Exclusions and unsuccessful attacks</a></h2>
+
+<p>These publishers traced the intrusions into their own systems to credentials stolen before the malicious extensions reached customers.</p>
+
+<ul>
+  <li><strong>Checkmarx</strong> traced the March 2026 intrusion to credentials exposed in the upstream Trivy supply-chain attack. <a href="https://checkmarx.com/blog/ongoing-security-updates/">Checkmarx incident report</a></li>
+  <li><strong>Nx</strong> traced the publishing credential theft to a contributor’s installation of the malicious npm package <code>@tanstack/zod-adapter</code> on 11 May 2026, seven days before the <a href="#organizational-breaches">GitHub breach</a>. <a href="https://nx.dev/blog/nx-console-v18-95-0-postmortem">Nx postmortem</a></li>
+  <li><strong>Cursor</strong> traced its October 2026 intrusion to an access key exposed by Fireworks. The attacker later used another stolen credential to alter the <a href="#tampered-claude-code-extension-in-cursor">marketplace cache</a>. <a href="https://cursor.com/blog/security-incident-update">Cursor incident report</a></li>
+</ul>
+
+<p>Other cases fall outside the scope because of the execution mechanism or the outcome.</p>
+
+<ul>
+  <li><strong>Contagious Interview workspace tasks.</strong> In the cases Jamf examined, opening a trusted repository triggered a task defined in <code>.vscode/tasks.json</code>. This exclusion applies only to that technique. <a href="https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/">Jamf Threat Labs</a></li>
+  <li><strong>Amazon Q Developer for VS Code</strong> (July 2025). AWS found that version <code>1.84</code> shipped with malicious code. A syntax error prevented it from executing and changing customer environments or services. <a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/">AWS security bulletin</a></li>
+  <li><strong>Material Theme</strong> (February to March 2025). Microsoft reinstated the themes and publisher account after determining that the flagged code was benign. <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-apologizes-for-removing-vscode-extensions-used-by-millions/amp/">Reinstatement report</a></li>
+</ul>
+</main>
+<footer>
+  <p>Made with AI</p>
+</footer>
+</body>
+</html>
