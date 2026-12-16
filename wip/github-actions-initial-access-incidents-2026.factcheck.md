@@ -1,6 +1,6 @@
 # Verification of GitHub Actions incidents
 
-Reviewed 16 December 2026 against the sources linked in the [incident review](github-actions-initial-access-incidents-2026.md). The unit of analysis is the project where access began. The linked action publishers count as one chain. Named downstream projects count separately because their reports describe distinct workflow runs.
+Reviewed 16 December 2026 against the sources linked in the [incident review](github-actions-initial-access-incidents-2026.md). The review selects documented cases in which GitHub Actions provided a route to unauthorized CI access or release activity; it is not a census of all incidents involving GitHub Actions. The unit of analysis is the project where access began. The linked action publishers count as one chain. Named downstream projects count separately because their reports describe distinct workflow runs.
 
 ## Evidence and verdicts
 
@@ -16,6 +16,7 @@ Reviewed 16 December 2026 against the sources linked in the [incident review](gi
 | Codfish and prt-scan | Confirmed by Wiz. The 106 versions cover two packages. Cloud credential theft was reported across the wider campaign. |
 | TanStack and AsyncAPI | Confirmed. Counts refer to versions and packages separately. The AsyncAPI generator report covers the first three releases. Wiz covers the wider July incident. The [November 2025 postmortem](https://www.asyncapi.com/blog/shai-hulud-postmortem) leaves the earlier entry point unresolved. |
 | awesome-go and Project Akri | Confirmed by StepSecurity at runner level. Its findings for Microsoft and Datadog were probable. The Ambient Code attempt was blocked. |
+| HashiCorp | Confirmed as a CI compromise. Aikido reports that two GitHub bot accounts added malicious workflows to 12 repositories and credentials left CI environments. HashiCorp reports no evidence that published releases were compromised. Public reporting does not establish how the bot accounts were initially compromised. |
 | Coinbase, Netresearch and NASA AMMOS | Execution confirmed. Evidence differs for leakage, outbound connections and token permissions. None of the cited reports establishes subsequent misuse of the affected token. |
 | tj-actions totals | Confirmed by Endor Labs. The 614 repositories ran relevant workflows within a buffered window. The 218 figure counts repositories with secrets in logs. |
 | GitHub, Checkmarx and LiteLLM | Excluded. GitHub identified an editor extension as the entry point. The March Trivy reports do not establish that Actions was the first environment affected at the two other companies. |
@@ -24,6 +25,6 @@ Reviewed 16 December 2026 against the sources linked in the [incident review](gi
 
 - The [HAMS Tech account](https://www.hams.tech/blog/incident-postmortem-compromised-github-action-aws-credentials.html) uses a placeholder action name. No independent confirmation of the AWS incident was found.
 - [Xygeni](https://www.stepsecurity.io/blog/xygeni-action-compromised-c2-reverse-shell-backdoor-injected-via-tag-poisoning), [Shellpanel](https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/) and [Fivetran](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) involved existing account access. The first entry point at [bex](https://www.stepsecurity.io/blog/bex-co-bex-compromise) remains uncertain.
-- [Apache](https://news.apache.org/foundation/entry/initial-report-on-trivy-security-incident) reported an investigation. [Antrea](https://gist.github.com/antoninbas/278e89e94da17c1cdf83a752fac1f2a5) ruled out execution of compromised versions. [Railway](https://blog.railway.com/p/incident-report-october-security-incident) identified its own build infrastructure as the entry point.
+- [Apache](https://news.apache.org/foundation/entry/initial-report-on-trivy-security-incident) reported an investigation. [Antrea](https://gist.github.com/antoninbas/278e89e94da17c1cdf83a752fac1f2a5) ruled out execution of compromised versions. [Railway](https://blog.railway.com/p/incident-report-october-security-incident) identified its own build infrastructure as the entry point. The Red Hat Cloud Services compromise began with unauthorized GitHub account access; Actions OIDC was used later to publish packages, so it does not meet this review’s initial CI access criterion. [Red Hat advisory](https://access.redhat.com/security/vulnerabilities/RHSB-2026-006)
 
 The review used public reports. No private audit logs were available and no attacks were reproduced.

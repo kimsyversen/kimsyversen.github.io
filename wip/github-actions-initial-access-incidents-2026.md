@@ -1,8 +1,8 @@
 # GitHub Actions as an initial attack vector
 
-Reviewed 16 December 2026. GitHub Actions counts as the initial attack vector when a workflow gives an attacker the first unauthorized access to a project's runner, credentials or repositories. The same campaign can enter different organizations through different routes.
+Reviewed 16 December 2026. This review counts incidents where GitHub Actions was the first documented route to unauthorized CI execution, credential access or repository changes. An attacker may have compromised an account or action publisher by another route first. The same campaign can enter different organizations through different routes.
 
-The review covers **17 cases or linked incident chains**. Eleven involved changes to repositories or releases, one involved access to private repositories, two establish runner compromise, and three document downstream exposure through third-party actions. These counts describe the available evidence. They do not measure the total number of victims.
+This review selects **18 documented cases or linked incident chains**. Eleven involved changes to repositories or releases, one involved access to private repositories, three establish runner or CI credential compromise, and three document downstream exposure through third-party actions. These counts describe the cases reviewed, not the total number of victims or incidents.
 
 ## 1. Repository access and software releases
 
@@ -26,6 +26,8 @@ Dates refer to the first documented attack activity or, where the entry date is 
 ## 2. Runner compromise
 
 [StepSecurity's HackerBot-Claw investigation](https://www.stepsecurity.io/blog/hackerbot-claw-github-actions-exploitation) confirmed unauthorized code execution in two additional projects during the campaign from 21 February to 2 March 2026. The investigation did not establish subsequent misuse of repository access in either case.
+
+On 5 December 2026, attackers used two compromised GitHub bot accounts to add secret-stealing workflows across 12 HashiCorp repositories. The initial compromise of those accounts is unknown. HashiCorp found no evidence that published releases were compromised. [Aikido investigation](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) · [HashiCorp advisory](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844)
 
 | Project | Confirmed impact |
 |---|---|
