@@ -1,8 +1,8 @@
 # GitHub Actions as an initial attack vector
 
-Reviewed 16 December 2026. This review counts incidents where GitHub Actions was the first documented route to unauthorized CI execution, credential access or repository changes. An attacker may have compromised an account or action publisher by another route first. The same campaign can enter different organizations through different routes.
+Reviewed 16 December 2026. This review counts incidents where a GitHub Actions workflow was the first documented route to unauthorized CI execution, credential access or repository changes. It excludes cases where attackers used an already-compromised account and public reporting does not establish how that account was first compromised. The same campaign can enter different organizations through different routes.
 
-This review selects **18 documented cases or linked incident chains**. Eleven involved changes to repositories or releases, one involved access to private repositories, three establish runner or CI credential compromise, and three document downstream exposure through third-party actions. These counts describe the cases reviewed, not the total number of victims or incidents.
+This review selects **17 documented cases or linked incident chains**: eleven involved changes to repositories or releases, one involved access to private repositories, two establish runner compromise, and three document downstream exposure through third-party actions. The linked publisher chain counts once; downstream projects and independently reported runner targets count separately. These counts describe the cases reviewed, not the total number of victims or incidents.
 
 ## 1. Repository access and software releases
 
@@ -23,11 +23,11 @@ Dates refer to the first documented attack activity or, where the entry date is 
 | **TanStack** (11 May 2026) | A privileged workflow ran code from a fork. A poisoned cache reached a release job and exposed its short-lived publishing credential. | The attacker used TanStack's trusted publishing identity to distribute **84 malicious versions across 42 npm packages**. The publishing workflow itself was unchanged. [TanStack postmortem](https://tanstack.com/blog/npm-supply-chain-compromise-postmortem) |
 | **AsyncAPI** (14 July 2026) | One of 37 pull requests exposed a privileged personal access token through a workflow in the generator repository. | The attacker pushed code to the release branch. Wiz identified **five malicious versions across four npm packages** carrying a remote access trojan. [Generator incident report](https://github.com/asyncapi/generator/issues/2184) · [Wiz investigation](https://www.wiz.io/blog/m-red-team-asyncapi-supply-chain-compromise-via-github-actions) |
 
-## 2. Runner compromise
+## 2. Runner and CI compromise
 
 [StepSecurity's HackerBot-Claw investigation](https://www.stepsecurity.io/blog/hackerbot-claw-github-actions-exploitation) confirmed unauthorized code execution in two additional projects during the campaign from 21 February to 2 March 2026. The investigation did not establish subsequent misuse of repository access in either case.
 
-On 5 December 2026, attackers used two compromised GitHub bot accounts to add secret-stealing workflows across 12 HashiCorp repositories. The initial compromise of those accounts is unknown. HashiCorp found no evidence that published releases were compromised. [Aikido investigation](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) · [HashiCorp advisory](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844)
+Related CI credential incidents outside this count include HashiCorp (5 December), Redis (14 December) and bex-co/bex (15 December). Public reporting describes malicious workflows or log exposure after attackers used compromised GitHub accounts, but does not establish how those accounts were first compromised. Aikido confirmed HashiCorp credentials left CI from six repositories and judged a seventh likely; HashiCorp found no evidence that published releases were compromised or that release signing was used without authorization. [Aikido on HashiCorp](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) · [HashiCorp advisory](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844) · [Aikido on Redis](https://www.aikido.dev/blog/redis-github-accounts-compromised) · [StepSecurity on bex-co/bex](https://www.stepsecurity.io/blog/bex-co-bex-compromise)
 
 | Project | Confirmed impact |
 |---|---|
