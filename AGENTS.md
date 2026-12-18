@@ -2,6 +2,8 @@
 
 Work and commit on `dev`. The owner publishes from `master`, where everything is public, including working notes. Keep secrets and customer data out of the repo.
 
+When creating, updating or reviewing pages in this repo, use the agents from `~/Code/agent-team`. Follow the role guide in `~/Code/agent-team/README.md` and delegate only to the specialists the task needs. Give each specialist a clear scope and specify which files they may edit.
+
 ## 1. Index
 
 Keep the published list in [index.html](index.html) in sync in the same commit. Add new entries first with the next id number (`n18`, `n19` and so on), remove retired entries, and preserve existing entry ids. The numbers are not shown on the page. Update the entry date for content changes and the footer date whenever the index changes. Check affected links.
