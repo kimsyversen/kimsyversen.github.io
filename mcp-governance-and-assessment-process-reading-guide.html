@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Five steps to request, assess, approve and monitor an MCP server, with an example security assessment approach.">
+<title>MCP Governance and Assessment Process | Reading guide</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f8f7f2;--ink:#162b29;--muted:#4e635e;--line:#d0dad1;--green:#145b49;
+  --dark:#122c29;--dark-line:#4c6760;--mint:#d8f99f;--white:#fffefa;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.6 var(--sans)}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:1rem}
+.wrap{width:min(1220px,calc(100% - clamp(28px,8vw,110px)));margin-inline:auto}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap;padding-block:1.05rem;border-bottom:1px solid var(--line)}
+.mast a{font-size:.88rem;font-weight:650;text-decoration:none}
+.mast a:hover{text-decoration:underline}
+.mast nav{display:flex;gap:.6rem 1.25rem;flex-wrap:wrap}
+.hero{padding-block:clamp(2rem,4vw,3.75rem) clamp(1.65rem,3.8vw,3.25rem)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,.pane h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.035em}
+h1{font-size:clamp(2.55rem,6.7vw,5.15rem)}
+.hero-copy{margin-top:1.1rem;color:var(--muted);font-size:clamp(1rem,1.7vw,1.25rem)}
+h2{font-size:clamp(2rem,4vw,3.6rem)}
+h3{font-size:1.3rem;line-height:1.25}
+h4{font-size:1.04rem}
+p+p,p+ul,ul+p,dl+p,table+p{margin-top:.8rem}
+ol,ul{padding-left:1.35rem}
+.flow{padding:1.1rem 0 0;border-top:1px solid var(--line)}
+.flow-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;flex-wrap:wrap;margin-bottom:.65rem}
+.step-number{font:650 .82rem/1.2 var(--mono);letter-spacing:.08em}
+.pane{
+  background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:.8rem;margin-top:1.2rem;padding:clamp(1rem,3vw,2.15rem);
+  display:grid;grid-template-columns:minmax(10rem,.83fr) minmax(0,2.25fr);gap:clamp(1rem,3.5vw,2.7rem)
+}
+.pane:not([hidden]) ~ .pane:not([hidden]){margin-top:1rem}
+.pane h3:focus-visible{outline-offset:3px}
+.pane-meta{padding-right:clamp(.7rem,2vw,1.6rem);border-right:1px solid var(--line)}
+.pane .step-number{color:var(--green);display:block;margin-bottom:.55rem}
+.pane h3{font-size:clamp(1.8rem,3.4vw,3rem);margin-bottom:1rem}
+.pane dl{margin:0}
+.pane dt,.eyebrow{font:700 .73rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--green)}
+.pane dd{margin:.19rem 0 .7rem}
+.pane-content>:first-child{margin-top:0}
+.pane-content>:last-child{margin-bottom:0}
+.pane-content h4{margin-block:.95rem .4rem}
+.risk-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.pane-nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;border-top:1px solid var(--line);padding-top:.75rem;font-size:.86rem;font-weight:650}
+.pane-nav a{padding-block:.2rem}
+.pane-nav a:last-child{margin-left:auto}
+.pane-nav a:first-child:not(:last-child){margin-right:auto}
+.check-list{margin:0;padding-left:1.1rem}
+.check-list li+li{margin-top:.3rem}
+.back-overview{font-size:.82rem;font-weight:650;white-space:nowrap}
+.table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:.45rem;margin:.6rem 0}
+.table-scroll:focus-visible{outline-color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+.table-scroll.roomy table{min-width:35rem}
+th,td{text-align:left;vertical-align:top;padding:.62rem .78rem;overflow-wrap:break-word}
+@media screen and (min-width:701px){
+  :where(table:not(.risk-table)) th:first-child{min-width:10rem}
+}
+.risk-table th:first-child{white-space:nowrap}
+thead th{background:#e7f0e5;color:#204c3e}
+tbody th{font-weight:650}
+tbody tr+tr>*{border-top:1px solid var(--line)}
+tbody tr:nth-child(even){background:#f3f6ef}
+.mandatory-controls th,.mandatory-controls td{overflow-wrap:normal}
+.mandatory-controls td:nth-child(2){min-width:12rem}
+.mandatory-controls td:nth-child(3){min-width:13rem}
+.mandatory-controls{--second-column:"Applies to";--third-column:"How to verify and what to keep"}
+.deployment-matrix{--second-column:"Local (stdio)";--third-column:"Local (Streamable HTTP)";--fourth-column:"Internally hosted";--fifth-column:"Externally hosted"}
+.deployment-matrix th:first-child{min-width:14rem}
+.deployment-matrix td{min-width:8.25rem;overflow-wrap:normal}
+.deployment-matrix th small,.deployment-matrix td small{display:block;margin-top:.2rem;color:var(--muted);font-weight:400;font-size:.82rem;line-height:1.38}
+.deployment-matrix tr.matrix-section>*{background:#edf2ea;color:var(--green);font:700 .74rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.5rem .78rem}
+.deployment-matrix tr.matrix-total>*{background:#e7f0e5;font-weight:650}
+.status-badge{display:inline-block;padding:.12rem .45rem;border-radius:.3rem;font:700 .73rem/1.35 var(--mono);letter-spacing:.03em;white-space:nowrap;vertical-align:baseline}
+.status-badge.is-req{background:#e3f1e9;color:#145b49}
+.status-badge.is-cond{background:#f5eddb;color:#765525}
+.status-badge.is-na{background:transparent;padding-inline:0;color:var(--muted);font-weight:500}
+.status-badge.is-op{background:#eaf0fa;color:#2d538d}
+.row-status{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.32rem}
+.mandatory-controls tbody tr[id]{scroll-margin-top:4rem}
+@keyframes control-fade{0%,28%{background:#dff6b8}100%{background:transparent}}
+@keyframes control-accent-fade{0%,28%{box-shadow:inset 4px 0 0 var(--green)}100%{box-shadow:inset 4px 0 0 transparent}}
+.mandatory-controls tbody tr.is-highlighted>*{animation:control-fade 3.2s ease-out forwards}
+.mandatory-controls tbody tr.is-highlighted>th{animation:control-fade 3.2s ease-out forwards,control-accent-fade 3.2s ease-out forwards}
+.mandatory-controls tbody tr.is-group-highlighted>*{background:#dff6b8}
+.mandatory-controls tbody tr.is-group-highlighted>th{box-shadow:inset 4px 0 0 var(--green)}
+.mandatory-controls tbody tr.is-first-visible>*{border-top:0}
+.control-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:.85rem 0 .45rem}
+.details-content>.control-toolbar{margin-top:.1rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.4rem}
+.filter-pill{padding:.4rem .72rem;border:1px solid var(--line);border-radius:.4rem;background:var(--white);color:var(--ink);font:inherit;font-size:.84rem;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+#bridge-profiles[hidden]{display:none}
+#bridge-profiles select{font:inherit;max-width:100%}
+.row-status .status-badge{white-space:normal}
+.filter-pill:hover{border-color:var(--green);background:#edf3e9;color:var(--green)}
+.filter-pill[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:var(--white)}
+.filter-pill:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.toolbar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem}
+.toolbar-actions .bulk-toggle{margin:0}
+.filter-summary{margin:.2rem 0 .55rem;color:var(--muted);font-size:.88rem}
+.filter-summary strong{color:var(--ink)}
+#control-reference{margin:.8rem 0;padding:.9rem 1rem;background:var(--paper);border-left:3px solid var(--green);overflow-wrap:anywhere}
+#control-reference p{margin:.35rem 0}
+[aria-labelledby="recommended-controls"]{--second-column:"Recommendation"}
+#scanning-applicability-matrix{--second-column:"Local (stdio or Streamable HTTP)";--third-column:"Internally hosted (remote)";--fourth-column:"Externally hosted (remote)"}
+.assessment-domain{--second-column:"Verification method";--third-column:"Automation"}
+[aria-labelledby="supporting-documentation"]{--second-column:"Purpose";--third-column:"Audience"}
+@media screen and (max-width:700px){
+  .table-scroll.roomy .stack-table,.stack-table{display:block;min-width:0}
+  .stack-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stack-table tbody,.stack-table tbody tr{display:block}
+  .stack-table tbody tr{padding:.85rem}
+  .stack-table tbody tr+tr{border-top:1px solid var(--line)}
+  .stack-table tbody tr>*,.mandatory-controls tbody tr>*,.deployment-matrix tbody tr>*{display:block;min-width:0;border:0;padding:0;overflow-wrap:anywhere}
+  .mandatory-controls tbody tr.is-highlighted{animation:control-fade 3.2s ease-out forwards,control-accent-fade 3.2s ease-out forwards}
+  .mandatory-controls tbody tr.is-highlighted>*,.mandatory-controls tbody tr.is-highlighted>th{animation:none}
+  .mandatory-controls tbody tr.is-group-highlighted>th,.mandatory-controls tbody tr.is-highlighted>th{box-shadow:none}
+  .deployment-matrix tbody tr.matrix-section{padding:.55rem .85rem;background:#edf2ea}
+  .deployment-matrix tbody tr.matrix-section th{font-size:.74rem}
+  .mandatory-controls th:first-child,.mandatory-controls td:nth-child(2),.mandatory-controls td:nth-child(3),.deployment-matrix th:first-child,.deployment-matrix td{min-width:0}
+  .stack-table tbody th{font-size:1rem}
+  .stack-table tbody td{margin-top:.55rem}
+  .stack-table td::before{display:block;color:var(--muted);font-size:.82rem;font-weight:650}
+  .stack-table td:nth-child(2)::before{content:var(--second-column) / ""}
+  .stack-table td:nth-child(3)::before{content:var(--third-column) / ""}
+  .stack-table td:nth-child(4)::before{content:var(--fourth-column) / ""}
+  .stack-table td:nth-child(5)::before{content:var(--fifth-column) / ""}
+}
+.document-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-block:1rem 0}
+.reference{padding:clamp(1rem,3.4vw,2.25rem);background:var(--white);border:1px solid var(--line);border-radius:.85rem;min-width:0}
+.reference>h2{margin-bottom:1.1rem}
+.major{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.major h3,.major h4{margin-bottom:.65rem}
+.methods h4{margin-top:1rem}
+.assessment-domain th:last-child,.assessment-domain td:last-child{min-width:8rem;white-space:nowrap;overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:.55rem;margin:.65rem 0;background:var(--white)}
+summary{cursor:pointer;padding:.75rem .9rem;color:var(--green);font-weight:650;overflow-wrap:anywhere}
+summary:hover{background:#edf3e9}
+details[open]>summary{background:#edf3e9;border-bottom:1px solid var(--line)}
+.details-content{padding:.7rem .85rem .85rem}
+.mandatory-group{border-color:#dde5de;border-radius:.45rem;margin:.45rem 0}
+.mandatory-group>summary{padding:.6rem .8rem;background:var(--paper);font-size:.94rem}
+.mandatory-group>summary:hover,.mandatory-group[open]>summary{background:#edf3e9}
+.mandatory-group[open]{border-left:3px solid var(--green)}
+.execution{margin:.65rem 0;padding:0;list-style:none;counter-reset:task}
+.execution>li{display:grid;grid-template-columns:minmax(1.9rem,auto) minmax(0,1fr);column-gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--line);counter-increment:task}
+.execution>li::before{content:counter(task,decimal-leading-zero);align-self:start;background:#e7f0e5;border-radius:.3rem;padding:.25rem .3rem;color:var(--green);font:700 .79rem var(--mono);text-align:center}
+.execution-step{margin:0;border:0;border-radius:0;background:transparent}
+.execution-step>summary{list-style:none;position:relative;padding:.12rem 1.5rem .12rem 0;color:var(--ink);font-weight:650;background:transparent}
+.execution-step>summary::-webkit-details-marker{display:none}
+.execution-step>summary::after{content:"+";position:absolute;right:.15rem;top:.12rem;font-weight:700;color:var(--green)}
+.execution-step[open]>summary::after{content:"−"}
+.execution-step>summary:hover,.execution-step[open]>summary{color:var(--green);background:transparent;border-bottom:0}
+.reference ul{margin:.6rem 0}
+.execution>li ul{margin:.45rem 0 .15rem}
+.execution ul li+li{margin-top:.35rem}
+.bulk-toggle{margin:.45rem 0 .2rem;padding:.38rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--white);color:var(--green);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
+.bulk-toggle:hover{background:#edf3e9}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 2.5rem;color:var(--muted);font-size:.85rem}
+.skip{position:absolute;left:1rem;top:1rem;translate:0 -200%;z-index:1;background:var(--white);padding:.6rem}
+.skip:focus{translate:0}
+
+.wrap{width:min(1360px,calc(100% - clamp(28px,6.7vw,100px)));margin-inline:auto}
+.document-grid,footer{width:min(1220px,100%);margin-inline:auto}
+.hero,.start,.mast{width:min(100%,72rem);margin-inline:auto}
+.hero{padding-block:clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,4rem)}
+h1{font-size:clamp(2.25rem,4.4vw,3.9rem)}
+.hero-copy{margin-top:1rem;font-size:inherit}
+.answer{background:var(--dark);color:var(--white);padding:clamp(1.2rem,2.5vw,2rem);border-radius:.8rem}
+.answer strong{display:block;font:400 1.7rem/1.2 var(--serif);margin-bottom:.85rem}
+.answer a{color:var(--mint)}
+.eyebrow{font-size:.82rem;margin-bottom:.7rem}
+.review-date{font-size:.9rem;margin-bottom:1.4rem;color:var(--muted)}
+.start,.flow{padding-block:2rem;border-top:1px solid var(--line)}
+.start h2,.flow h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15}
+.story{width:min(100%,45rem);margin:1rem 0 2.2rem}
+.story>a{display:inline-block;margin-top:.9rem}
+.shortcuts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:.75rem 0;font-size:1rem}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .pane{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .pane-meta{border-right:0;border-bottom:1px solid var(--line);padding:0 0 .4rem}
+}
+@media print{
+  .hero{display:block}
+  .answer,.answer a{background:white;color:black;padding:0}
+  .print-checklist .answer,.print-checklist .hero .eyebrow,.shortcuts{display:none}
+  .print-checklist h1{font-size:0!important}
+  .print-checklist h1::before{content:"MCP assessment checklist";font-size:1.55rem}
+}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#e7f0e5;border-radius:.55rem;padding:1rem 0;margin:.75rem 0 .55rem}
+.routes div{padding:0 1.2rem}
+.routes div+div{border-left:1px solid #b8cdbc}
+.routes dt{font-weight:700}
+.routes dd{margin:.4rem 0 0}
+.start>p{margin-block:1rem}
+.start details{margin:.55rem 0 0}
+.start summary{padding:.75rem 1rem;font-size:1.05rem}
+.request-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+#copy-result{flex:1 1 12rem;font-size:.9rem;color:var(--green)}
+#copy-result textarea{width:100%;font:inherit}
+.assessment-path li+li{margin-top:.55rem}
+.checklist-guidance{font-size:.93rem}
+#bridge-profiles{gap:.55rem 1rem}
+#bridge-profiles label{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;font-size:.9rem}
+#bridge-profiles select{padding:.3rem}
+.download,#copy-request{background:var(--green);color:white}
+.download:hover,#copy-request:hover{background:var(--dark)}
+.download:focus-visible,#copy-request:focus-visible,.filter-pill:focus-visible{outline-color:var(--green)}
+.mandatory-controls .evidence{margin:.45rem 0 0;color:var(--green);font-size:.88rem}
+#scanning-applicability-matrix th a{display:block;margin-top:.25rem;font-size:.85rem;font-weight:500}
+#step-1-request .request-actions{margin-top:.8rem}
+@media(max-width:760px){
+  .routes{grid-template-columns:1fr;padding:.2rem 1rem}
+  .routes div{padding:.65rem 0}
+  .routes div+div{border-left:0;border-top:1px solid #b8cdbc}
+}
+.workflow-map{
+  --map-gap:clamp(1.2rem,2vw,2rem);
+  --half-card:calc((100% - 4 * var(--map-gap)) / 10);
+  --reuse:var(--green);
+}
+.workflow-map :focus-visible{outline-color:var(--green)}
+.map-steps,.map-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--map-gap)}
+.map-steps{position:relative;z-index:1;align-items:stretch;margin:0;padding:0;list-style:none}
+.map-card{
+  --card-pad:clamp(.65rem,1vw,.9rem);
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:.65rem;padding:var(--card-pad);
+}
+.map-card:not(:last-child)::after{
+  content:"";position:absolute;top:2.2rem;left:100%;width:calc(var(--map-gap) + 1px);height:.55rem;
+  background:var(--muted);opacity:.65;
+  clip-path:polygon(0 44%,74% 44%,74% 0,100% 50%,74% 100%,74% 56%,0 56%);
+  pointer-events:none;
+}
+.map-card:nth-child(3)::before{
+  content:"";position:absolute;top:100%;left:50%;translate:-50% 0;
+  border:4px solid transparent;border-bottom-color:var(--muted);border-top:0;pointer-events:none;
+}
+.stage-body{display:flex;flex:1;flex-direction:column}
+.map-card-head{
+  display:grid;grid-template-columns:auto 1fr;align-items:baseline;align-content:start;column-gap:.55rem;
+  padding-bottom:.6rem;border-bottom:1px solid var(--line);
+}
+.map-number{color:var(--muted);font:600 .76rem/1 var(--mono)}
+.map-card h3{font-size:clamp(1.08rem,1.35vw,1.25rem);letter-spacing:-.025em;overflow-wrap:anywhere}
+.map-owner{grid-column:2;margin:.2rem 0 0;color:var(--muted);font-size:.82rem;line-height:1.35}
+.handoff{margin:.4rem 0 .7rem;font-size:.88rem;line-height:1.45}
+.map-actions{flex:1;list-style:none;margin:0;padding:.4rem 0}
+.map-actions li{margin:0;padding:.42rem 0;font-size:.88rem;line-height:1.35}
+.map-actions li+li{border-top:1px solid var(--line)}
+.pane-content summary{padding:.55rem .75rem}
+.map-route summary{
+  list-style:none;position:relative;padding:.6rem 1rem .6rem 0;
+  font-size:.87rem;line-height:1.3;color:var(--ink);
+}
+.map-route summary::-webkit-details-marker{display:none}
+.map-route summary::after{
+  content:"+";position:absolute;right:0;top:.61rem;font-weight:700;color:var(--green);
+}
+.map-route[open]>summary::after{content:"−"}
+.map-route summary:hover,.map-route[open]>summary{
+  color:var(--green);background:transparent;border-bottom:0;
+}
+.map-route p{margin:0 0 .65rem;font-size:.8rem;line-height:1.45}
+.term-btn{
+  padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  text-decoration:underline dotted var(--green);text-underline-offset:.22em;
+}
+.term-btn:hover,.term-btn[aria-expanded="true"]{color:var(--green)}
+.term-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+.term-pop{
+  position:fixed;inset:auto;margin:0;width:min(26rem,calc(100vw - 1.5rem));max-height:calc(100vh - 1.5rem);overflow:auto;
+  padding:.8rem .95rem .9rem;border:1px solid var(--line);border-radius:.55rem;background:var(--white);color:var(--ink);
+  box-shadow:0 10px 28px #162b2922,0 1px 3px #162b2918;
+}
+.term-pop:focus{outline:none}
+.term-pop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;margin-bottom:.45rem}
+#term-pop-title{font-family:var(--sans);font-weight:700;font-size:.96rem;line-height:1.3;color:var(--green)}
+.term-pop-close{
+  display:grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;margin:-.25rem -.35rem 0 0;padding:0;border:0;border-radius:.3rem;
+  background:transparent;color:var(--muted);font:inherit;font-size:1.15rem;line-height:1;cursor:pointer;
+}
+.term-pop-close:hover{background:var(--paper);color:var(--ink)}
+#term-pop-body{font-size:.88rem;line-height:1.5;color:var(--ink)}
+.map-outcome{
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+  margin:.15rem calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad));
+  padding:.62rem var(--card-pad);border-top:1px solid var(--line);border-radius:0 0 .62rem .62rem;
+  background:#f3f6f0;color:var(--green);font-size:.83rem;font-weight:650;text-decoration:none;
+  transition:background .15s;
+}
+.map-outcome::after{content:"→";flex:none}
+.map-outcome:hover{background:#e7f0e5;text-decoration:none}
+.map-outcome[aria-current="step"]{background:#e7f0e5;text-decoration:underline}
+.map-route{
+  position:relative;width:fit-content;max-width:min(100%,38rem);margin:0 auto;
+  border-color:var(--line);background:var(--paper);
+}
+.map-route summary{padding:.55rem 1.95rem .55rem .75rem;color:var(--green);font-size:.82rem}
+.map-route summary::after{right:.7rem;top:.55rem}
+.map-route p{padding:0 .75rem}
+
+.map-branches{position:relative;z-index:0;padding:1.15rem 0 .1rem}
+.map-branches::before{
+  content:"";position:absolute;inset:0 var(--half-card) auto calc(50% - 1px);height:2.3rem;
+  border:1px dashed var(--muted);border-top:0;border-radius:0 0 .55rem .55rem;pointer-events:none;
+}
+.map-return{grid-column:3/6}
+.map-branches a{font-weight:700}
+
+@media(min-width:1081px){
+  .map-card,.stage-body{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  .map-card{grid-row:span 4}
+  .stage-body{grid-row:span 3}
+  .handoff{align-self:end}
+}
+
+@media(max-width:1080px){
+  .wrap{width:min(48rem,calc(100% - clamp(28px,6.7vw,100px)))}
+  .map-steps,.map-branches{display:block}
+  .map-card{--card-pad:.75rem;min-height:0}
+  .map-card+.map-card{margin-top:.35rem}
+  .map-card-head{position:relative;grid-template-columns:auto 1fr auto;min-height:0;padding-bottom:0;border-bottom:0}
+  .map-card h3{font-size:1.13rem}
+  .map-owner{margin:.1rem 0 0}
+  .stage-toggle::before{content:"";position:absolute;inset:0}
+  .map-card h3 a{position:relative;z-index:1}
+  .stage-toggle{grid-column:3;grid-row:1/3;align-self:stretch;border:0;background:transparent;color:var(--green);cursor:pointer;width:2.75rem}
+  .stage-toggle::after{content:"";display:inline-block;width:.55rem;height:.55rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .stage-toggle[aria-expanded="true"]::after{transform:rotate(225deg)}
+  .stage-body{margin-top:.6rem;border-top:1px solid var(--line)}
+  .map-route p,.map-outcome{font-size:.85rem}
+  .map-card:not(:last-child)::after,.map-card:nth-child(3)::before,.map-branches::before{display:none}
+  .map-branches{padding-top:.85rem}
+  .map-route{width:auto;max-width:none}
+}
+@media(max-width:640px){
+  .map-card{--card-pad:.6rem}
+  .mast{padding-block:.65rem;gap:.4rem}
+  .mast nav{gap:.3rem .75rem}
+  .mast nav a{font-size:.82rem;padding-block:.2rem}
+  .hero{padding-block:1rem}
+  .flow{padding-top:.8rem}
+  .pane-content .risk-table th:first-child{width:5.5rem}
+  .pane-content th,.pane-content td{padding:.55rem}
+  .pane-content table:not(.risk-table),.pane-content table:not(.risk-table) tbody,.pane-content table:not(.risk-table) tbody tr{display:block}
+  .pane-content table:not(.risk-table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pane-content table:not(.risk-table) tbody tr{padding:.65rem .75rem}
+  .pane-content table:not(.risk-table) tbody tr+tr{border-top:1px solid var(--line)}
+  .pane-content table:not(.risk-table) tbody tr>*{display:block;padding:0;border:0}
+  .pane-content table:not(.risk-table) td{margin-top:.2rem}
+  .pane-nav{gap:.6rem}
+  .pane-nav a:last-child{margin-left:0}
+  .pane h3{margin-bottom:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  .mandatory-controls tbody tr.is-highlighted,.mandatory-controls tbody tr.is-highlighted>*{animation:none!important;background:#dff6b8}
+  .mandatory-controls tbody tr.is-highlighted>th{box-shadow:inset 4px 0 0 var(--green)}
+}
+@media print{
+  .wrap{width:auto}
+  .pane[hidden]{display:block!important}
+  .flow,.pane,.reference{color:#000;background:#fff;border:0;padding:.5rem 0}
+  .flow h2{color:#000}
+  .pane{display:block!important;border-top:1px solid #999;border-radius:0}
+  .pane-meta{border:0;padding:0}
+  .pane dl{display:flex;gap:1.4rem}
+  .panes[hidden]{display:block!important}
+  .mast,.pane-nav,.workflow-map,.request-actions,.term-pop,.control-toolbar,.bulk-toggle,footer a{display:none!important}
+  .term-btn{text-decoration:none}
+  .filtered #mandatory-controls-by-deployment,#control-reference{display:none}
+  .table-scroll{overflow:visible}
+  .mandatory-controls,.deployment-matrix{table-layout:fixed}
+  .table-scroll.roomy table{width:100%;min-width:0}
+  .mandatory-controls th:first-child,.mandatory-controls td:nth-child(2),.mandatory-controls td:nth-child(3),.deployment-matrix th:first-child,.deployment-matrix td{min-width:0;overflow-wrap:anywhere}
+  .mandatory-controls th:first-child{width:21%}
+  .mandatory-controls th:nth-child(2){width:23%}
+  .status-badge{white-space:normal}
+  .routes{break-inside:avoid}
+  .document-grid{display:block}
+  .mandatory-group tr>*{animation:none!important}
+  .hero{padding:0}
+  .reference{margin-top:.5rem}
+  details::details-content{content-visibility:visible;display:block}
+  .print-checklist .start,.print-checklist .flow,.print-checklist .hero-copy,
+  .print-checklist .reference:not([aria-labelledby="enterprise-controls-that-put-the-principles-into-practice"]),
+  .print-checklist .reference>:not([aria-labelledby="mandatory-controls-for-production-approval"]),
+  .print-checklist #mandatory-controls-by-deployment,.print-checklist .mandatory-group .details-content>p{display:none}
+  .print-checklist h1{font-size:1.55rem}
+  .print-checklist .reference,.print-checklist .major,.print-checklist .document-grid{margin:0;padding:0;border:0}
+  .print-checklist .details-content{padding:0 .3rem}
+  .print-checklist table,.print-checklist .evidence,.print-checklist .checklist-guidance{font-size:10pt;line-height:1.35}
+  .print-checklist th,.print-checklist td{padding:.42rem}
+  h2,h3,h4,summary{break-after:avoid}
+  tr{break-inside:avoid}
+}
+/* section links */
+h2 a.sec-link,h3 a.sec-link,h4 a.sec-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
+h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{content:"#";margin-left:.45em;font-weight:400;opacity:0;transition:opacity .12s}
+h2:hover a.sec-link::after,h3:hover a.sec-link::after,h4:hover a.sec-link::after,a.sec-link:focus-visible::after{opacity:.5}
+a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+@media (hover:none){h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{opacity:.35}}
+@media print{h2 a.sec-link::after,h3 a.sec-link::after,h4 a.sec-link::after{display:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header>
+    <div class="mast">
+      <a href="index.html">← All pages</a>
+      <nav aria-label="On this page">
+        <a href="#quick-answer">Quick answer</a>
+        <a href="#case-example">Worked example</a>
+        <a href="#process-overview">Full process</a>
+        <a href="#detailed-control-descriptions">Assessment checklist</a>
+      </nav>
+    </div>
+    <div class="hero" id="quick-answer">
+      <div>
+        <div class="eyebrow">MCP approval · 30 seconds</div>
+        <h1>Can your AI assistant use these tools together?</h1>
+        <p class="hero-copy">Use this proposed process when connecting an AI assistant to company systems through the Model Context Protocol (MCP).</p>
+      </div>
+      <div class="answer">
+        <strong>One active approval must cover the entire setup.</strong>
+        <p>Check who can use the tools, what they can do together and where the data can go. If you’re unsure, keep the new access off and <a href="#step-1-request">request a review</a>.</p>
+        <p>Until approval, limit use to <a href="#1-assessment-execution">isolated, authorized testing</a>.</p>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="start" aria-labelledby="case-example">
+      <div class="eyebrow">Worked example · 3 minutes</div>
+      <h2 id="case-example"><a class="sec-link" href="#case-example">Can a case analyst add web search?</a></h2>
+      <div class="story">
+        <p>An analyst’s assistant can read confidential cases and search internal policies. The team also has separate approval for public web search.</p>
+        <p><strong>The combination needs a new review.</strong> Even if both tools only read data, the assistant could include confidential case notes in a public search query.</p>
+        <p>If case text can reach public search, block the combination. Disable public search and test that the assistant can no longer use it. The remaining case access needs a high-risk review unless an active approval still covers it.</p>
+        <a href="#cross-tool-decision-matrix">Compare other tool combinations →</a>
+      </div>
+      <h2 id="map-reuse"><a class="sec-link" href="#map-reuse">What does your existing approval cover?</a></h2>
+      <dl class="routes">
+        <div><dt>This exact use</dt><dd>Reuse the approval, including for a named job or High-risk use. Enforce consent and <a href="#ctrl-human-approval-for-sensitive-actions">action approvals</a>.</dd></div>
+        <div><dt>The server, but for a different use</dt><dd><a href="#step-1-request">Request the new use</a> and link the catalog entry. Reuse valid server evidence.</dd></div>
+        <div><dt>No approval for this server</dt><dd><a href="#step-1-request">Request assessment</a> of the server and its intended use together.</dd></div>
+      </dl>
+      <p>Check the <a href="#profile-catalog">Approved MCP Catalog</a> for a matching profile. For new users, check <a href="#self-service-catalog-profiles">self-service eligibility</a>.</p>
+      <details id="profile-catalog"><summary>Profile catalog</summary><div class="details-content">
+      <p>Use one profile ID per approved configuration. Match the purpose, group or workload, client, runtime, tools, targets and data against the active decision. Check expiry and suspension before granting access. Never combine separate approvals to cover a new tool set.</p>
+      <p><a href="mcp-profile-catalog.csv" download>Download the profile catalog template (CSV)</a> · <a href="#cross-tool-decision-matrix">Check a new combination</a></p>
+      <p><b>Examples only.</b> Each entry needs its own approval.</p>
+      <div class="table-scroll"><table class="stack-table" style="--second-column:'Enabled combination';--third-column:'Enforced limits'">
+      <thead><tr><th scope="col">Profile</th><th scope="col">Enabled combination</th><th scope="col">Enforced limits</th></tr></thead><tbody>
+        <tr><th scope="row">DOCS · Low</th><td>Developers search and fetch reviewed public manuals.</td><td>Allow only the documentation endpoint and public queries. Exclude workspace context and credentials.</td></tr>
+        <tr><th scope="row">STAFF · Medium</th><td>Employees search the staff handbook and read published internal procedures.</td><td>Limit reads to non-sensitive editorial collections under the caller’s permissions. Exclude comments, external search and writes.</td></tr>
+        <tr><th scope="row">TEST · Medium</th><td>Testers read curated test cases and create issues in a sandbox.</td><td>Allow only reversible issue creation in one test project with synthetic data. Deny publishing and production access. Require restricted assignment.</td></tr>
+        <tr><th scope="row">CASE · High</th><td>Named analysts read confidential cases and search internal policy.</td><td>Enforce case assignments and approved recipients. Disable external tools and writes. Require individual authorization.</td></tr>
+      </tbody></table></div>
+      <p>Only DOCS and STAFF are candidates for <a href="#self-service-catalog-profiles">self-service</a>.</p>
+      </div></details>
+      <details id="self-service-catalog-profiles"><summary>Self-service requirements and exclusions</summary>
+        <div class="details-content">
+          <p>Use normal access management for an active Low or Medium read-only profile. Match the approved group, client, runtime, server configuration, targets, permissions, data, sources and combined tools. Block writes and command execution through enforced permissions or policy.</p>
+          <ul>
+            <li><b>Public documentation.</b> Use a verified HTTPS endpoint for curated public material. Send only public queries and no credentials, even when the endpoint offers several tools. The managed client may require sign-in.</li>
+            <li><b>Internal read-only.</b> Require individual sign-in and enforce each user’s downstream permissions. Limit access to approved, non-sensitive internal collections. Exclude content from untrusted contributors, including customer submissions copied into internal systems.</li>
+          </ul>
+          <p>Automation requires its own approval for a named workload, owner, tools, targets and limits. Request assessment for any new use outside these profiles, including writes, execution, High-risk access or a change to the approved tools.</p>
+        </div>
+      </details>
+    </section>
+    <section class="flow" aria-labelledby="process-overview">
+      <div class="eyebrow">Full process and reference · 15+ minutes</div>
+      <div class="flow-head">
+        <h2 id="process-overview"><a class="sec-link" href="#process-overview">Process overview</a></h2>
+        <a href="mcp-governance-and-assessment-process.flow.txt">Process as plain text</a>
+      </div>
+      <p>This proposed process applies to MCP servers in development, testing, continuous integration (CI) and production.</p>
+      <nav class="shortcuts" aria-label="Reference">
+        <a href="#enterprise-controls-that-put-the-principles-into-practice">Governance</a>
+        <a href="#security-assessment-methodology">Assessment methods</a>
+        <a href="#supporting-documentation">Documents</a>
+      </nav>
+      <p class="review-date">Evidence reviewed 12 December 2026 · <a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP 2026-07-28</a></p>
+      <div class="workflow-map" id="workflow-map" tabindex="-1">
+        <ol class="map-steps" role="list" aria-label="Intake workflow">
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">01</span>
+              <h3 id="map-request"><a class="sec-link" href="#map-request">Request</a></h3>
+              <p class="map-owner">Requester</p>
+              <button class="stage-toggle" type="button" aria-label="Request actions" aria-expanded="false" aria-controls="request-actions" hidden></button>
+            </header>
+            <div id="request-actions" class="stage-body">
+              <ul class="map-actions">
+                <li>Identify the server</li>
+                <li>Describe the use case</li>
+                <li>Specify access and owner</li>
+              </ul>
+              <p class="handoff">Send the request through your organization’s intake process.</p>
+              <a class="map-outcome" href="#step-1-request" data-step>View request fields</a>
+            </div>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">02</span>
+              <h3 id="map-classify"><a class="sec-link" href="#map-classify">Classify</a></h3>
+              <p class="map-owner">Environment administrator</p>
+              <button class="stage-toggle" type="button" aria-label="Classify actions" aria-expanded="false" aria-controls="classify-actions" hidden></button>
+            </header>
+            <div id="classify-actions" class="stage-body">
+              <ul class="map-actions">
+                <li>Identify the deployment</li>
+                <li>Check actual access</li>
+                <li>Assign the highest applicable risk</li>
+              </ul>
+              <p class="handoff">Include inherited credentials and other enabled tools.</p>
+              <a class="map-outcome" href="#step-2-classify" data-step>View risk criteria</a>
+            </div>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">03</span>
+              <h3 id="map-assess"><a class="sec-link" href="#map-assess">Assess</a></h3>
+              <p class="map-owner">Security assessor</p>
+              <button class="stage-toggle" type="button" aria-label="Assess actions" aria-expanded="false" aria-controls="assess-actions" hidden></button>
+            </header>
+            <div id="assess-actions" class="stage-body">
+              <ul class="map-actions">
+                <li>Check existing approval</li>
+                <li>Verify controls</li>
+                <li>Record findings</li>
+              </ul>
+              <p class="handoff">Send the findings and proposed restrictions to the approver.</p>
+              <a class="map-outcome" href="#step-3-assess" data-step>View assessment tasks</a>
+            </div>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">04</span>
+              <h3 id="map-approve"><a class="sec-link" href="#map-approve">Approve</a></h3>
+              <p class="map-owner">Designated approver</p>
+              <button class="stage-toggle" type="button" aria-label="Approve actions" aria-expanded="false" aria-controls="approve-actions" hidden></button>
+            </header>
+            <div id="approve-actions" class="stage-body">
+              <ul class="map-actions">
+                <li>Identify the approver</li>
+                <li>Set restrictions if needed</li>
+                <li id="map-rejected">Approve or reject</li>
+              </ul>
+              <p class="handoff"><strong>Every applicable mandatory control must pass.</strong></p>
+              <a class="map-outcome" href="#step-4-approve" data-step>View approval criteria</a>
+            </div>
+          </li>
+          <li class="map-card">
+            <header class="map-card-head">
+              <span class="map-number" aria-hidden="true">05</span>
+              <h3 id="map-enable"><a class="sec-link" href="#map-enable">Enable and monitor</a></h3>
+              <p class="map-owner">Environment administrator and monitoring owner</p>
+              <button class="stage-toggle" type="button" aria-label="Enable and monitor actions" aria-expanded="false" aria-controls="enable-actions" hidden></button>
+            </header>
+            <div id="enable-actions" class="stage-body">
+              <ul class="map-actions">
+                <li>Register approved access</li>
+                <li>Monitor changes</li>
+                <li>Suspend unsafe access</li>
+              </ul>
+              <p class="handoff">Confirm the monitoring owner receives a test event before enabling access.</p>
+              <a class="map-outcome" href="#step-5-enable-and-monitor" data-step>View release checks</a>
+            </div>
+          </li>
+        </ol>
+        <div class="map-branches">
+          <details class="map-route map-return" id="map-reassessment">
+            <summary>Reassess after a material change</summary>
+            <p>If deployment or risk inputs change, <a href="#map-classify">return to Classify</a> first. In every case, <a href="#map-assess">repeat the affected assessment checks</a>, retain the updated evidence, <a href="#map-approve">obtain a new decision</a> and complete the <a href="#release-checks">release checks</a> before enabling changed or suspended access.</p>
+          </details>
+        </div>
+      </div>
+      <div class="panes" id="action-pop">
+        <article class="pane" id="step-1-request" aria-labelledby="step-1-request-heading">
+          <div class="pane-meta">
+            <span class="step-number" id="action-pop-title">Step 01</span>
+            <h3 id="step-1-request-heading" tabindex="-1"><a class="sec-link" href="#step-1-request-heading">Request</a></h3>
+            <dl>
+              <div><dt>Responsible</dt><dd>Requester</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>Submit these five fields through your organization’s intake process. Use credential references only. Leave out secrets and customer data.</p>
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">Request field</th><th scope="col">What to include</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Server and client</th><td>Server URL or package and version, client, runtime or CI job</td></tr>
+            <tr><th scope="row">Purpose</th><td>Task and business need, with a catalog reference for a new use</td></tr>
+            <tr><th scope="row">Users and owner</th><td>Team or workload identity, any delegated users and an accountable owner</td></tr>
+            <tr><th scope="row">Access</th><td>Target systems and environments, required permissions and other enabled tools</td></tr>
+            <tr><th scope="row">Data</th><td>Data classification, recipients and sources of untrusted content</td></tr>
+            </tbody>
+          </table></div>
+          <div class="request-actions">
+            <button type="button" id="copy-request" class="bulk-toggle" hidden>Copy request template</button>
+            <span id="copy-result" role="status"></span>
+          </div>
+          </div>
+          <nav class="pane-nav" aria-label="Step 1 navigation"><a href="#workflow-map">↑ All steps</a> <a id="action-pop-next" href="#step-2-classify" data-step>Classify →</a></nav>
+        </article>
+        <article class="pane" id="step-2-classify" aria-labelledby="step-2-classify-heading">
+          <div class="pane-meta">
+            <span class="step-number">Step 02</span>
+            <h3 id="step-2-classify-heading" tabindex="-1"><a class="sec-link" href="#step-2-classify-heading">Classify</a></h3>
+            <dl>
+              <div><dt>Responsible</dt><dd>Environment administrator</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <h4 id="risk-level"><a class="sec-link" href="#risk-level">Proposed risk levels</a></h4>
+          <p>Record deployment, operator, transports and protocol revisions. Assign the highest applicable risk across the running account, inherited credentials and combined tools. Use your organization’s data classification policy.</p>
+          <div class="table-scroll"><table class="risk-table">
+            <thead><tr><th scope="col">Risk</th><th scope="col">Effective access</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Low</th><td>Read-only access to curated public data, or no data access. Require hosted HTTPS or isolated local execution.</td></tr>
+              <tr><th scope="row">Medium</th><td>Read-only access to non-sensitive internal data or open public content, or bounded, low-impact writes to named non-production targets. Require hosting or isolated local execution.</td></tr>
+              <tr><th scope="row">High</th><td>Sensitive data, privileged access, broad or production writes, external publishing, destructive actions or unrestricted execution. Include untrusted content that could trigger writes or send data across a trust boundary through any enabled tool. Treat remaining cases outside Low and Medium as High.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Check who can influence the content, even inside the organization. A customer ticket that can steer an agent to share internal files through another tool is High risk. Treat sources as curated only when an accountable publisher reviews additions. If uncertain, use the highest plausible risk until verified.</p>
+          <details><summary>Deployment models and connection methods</summary><div class="details-content">
+          <p>Record where the server runs, who operates it and how the client reaches it. Two servers on the same workstation can need different connection checks.</p>
+          <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Deployment</th><th scope="col">How the client connects</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Local on a device or CI runner</th><td><p><b>stdio (direct process input/output).</b> The client starts the server as a child process and exchanges messages over standard input and output. Record the launch command and the account the process runs under.</p><p><b>Streamable HTTP.</b> The client connects to a local service through a URL on the loopback interface, which limits network access to the same host but does not by itself isolate users or processes on a shared host. Record the endpoint, how the local process starts and who can connect to it.</p></td></tr>
+            <tr><th scope="row">Internally hosted</th><td><p>The client connects over Streamable HTTP (or a recorded custom network transport) to a service operated internally on company infrastructure or in its cloud account. Record the endpoint, transport and the team responsible.</p></td></tr>
+            <tr><th scope="row">Externally hosted</th><td><p>The client connects over Streamable HTTP (or a recorded custom network transport) to a provider-operated endpoint. Record the endpoint, transport and provider so the assessor knows who must supply evidence for server-side controls.</p></td></tr>
+          </tbody>
+          </table></div>
+          <p>Apply the <a href="#mandatory-controls-for-production-approval">mandatory controls</a> for the recorded deployment and transport: <a href="?deploy=local-stdio#detailed-control-descriptions" data-filter-deploy="local-stdio">Local (stdio)</a>, <a href="?deploy=local-http#detailed-control-descriptions" data-filter-deploy="local-http">Local (Streamable HTTP)</a>, <a href="?deploy=internal#detailed-control-descriptions" data-filter-deploy="internal">Internally hosted</a> or <a href="?deploy=external#detailed-control-descriptions" data-filter-deploy="external">Externally hosted</a>. For a local bridge or proxy, assess both the local executable and the hosted server. <a href="#bridge-checklist" data-filter-deploy="bridge">Open the combined bridge checklist</a>.</p>
+          </div></details>
+          <details><summary>How to verify access and environment limits</summary><div class="details-content">
+          <p class="risk-links"><a href="#self-service-catalog-profiles">Self-service catalog profiles</a> <a href="#hosted-evidence">Hosted evidence</a></p>
+          <p>Include existing logins, keys and other credentials available to the running account.</p>
+          <p>For each reachable environment, determine what the account can read or change, including through network trust alone. Verify denied operations with scoped credentials, target policy or network isolation. Classify production access by the data and operations available. Reject access that fails the <a href="#ctrl-access-limits">mandatory limits</a> at any risk level.</p>
+          </div></details>
+          </div>
+          <nav class="pane-nav" aria-label="Step 2 navigation"><a id="action-pop-prev" href="#step-1-request" data-step>← Request</a> <a href="#workflow-map">All steps</a> <a href="#step-3-assess" data-step>Assess →</a></nav>
+        </article>
+        <article class="pane" id="step-3-assess" aria-labelledby="step-3-assess-heading">
+          <div class="pane-meta">
+            <span class="step-number">Step 03</span>
+            <h3 id="step-3-assess-heading" tabindex="-1"><a class="sec-link" href="#step-3-assess-heading">Assess</a></h3>
+            <dl>
+              <div><dt>Responsible</dt><dd>Security assessor</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <p>For a new server, assess both the server and its use. For a new use, <a href="#assess-new-use">confirm the server baseline</a> and test what changes.</p>
+          <ol class="assessment-path">
+            <li><a href="#1-assessment-execution">Prepare an isolated assessment</a> and obtain permission before testing.</li>
+            <li>Choose the <a href="#detailed-control-descriptions">deployment checklist</a> and collect the <a href="#scanning-applicability-matrix">required evidence</a>.</li>
+            <li>Complete the <a href="#tool-capability-checklist">tool capability checklist</a> and apply the <a href="#cross-tool-decision-matrix">cross-tool decision matrix</a>.</li>
+            <li><a href="#4-evaluate-and-record-evidence">Record results</a> and send the confirmed risk, tested configuration and any restrictions to the <a href="#approval-authority">approver</a>.</li>
+          </ol>
+          <details id="tool-capability-checklist"><summary>Tool capability checklist</summary><div class="details-content">
+          <p>Record one row per enabled operation and permission set in the <a href="mcp-tool-capabilities.csv" download>capability checklist (CSV)</a>. Include native tools, browsers, shells, inherited credentials and shared context. Use the same profile ID for tools that can share information or trigger one another.</p>
+          <p>Mark each answer Yes, No or Unknown. Verify effective access with an allowed test and a denied test using synthetic data. Record the enforcement point and evidence for each limit. Treat a tool description or model instruction alone as Unknown.</p>
+          <div class="table-scroll"><table class="stack-table" style="--second-column:'Question';--third-column:'Record'">
+          <thead><tr><th scope="col">Capability</th><th scope="col">Question</th><th scope="col">Record</th></tr></thead><tbody>
+            <tr><th scope="row">U · Untrusted input</th><td>Can an outside or unreviewed contributor influence the agent?</td><td>Who controls descriptions, prompts, files and results, including copied customer text</td></tr>
+            <tr><th scope="row">D · Sensitive data</th><td>Can the agent read sensitive information?</td><td>Highest data class, collections and accessible conversation or workspace data</td></tr>
+            <tr><th scope="row">E · External transfer</th><td>Can any argument or result reach an external recipient or service?</td><td>Recipients and destinations, including query text, URLs and tool arguments</td></tr>
+            <tr><th scope="row">W · Write</th><td>Can the operation change state or trigger another process?</td><td>Targets, side effects, downstream jobs and recovery options</td></tr>
+            <tr><th scope="row">P · Privileged action</th><td>Can it execute commands, change access or perform high-impact operations?</td><td>Execution identity, isolation, production reach and destructive permissions</td></tr>
+          </tbody></table></div>
+          </div></details>
+          <details id="cross-tool-decision-matrix"><summary>Cross-tool decision matrix</summary><div class="details-content">
+          <p>Combine the <a href="#tool-capability-checklist">capability answers</a> across the profile. Count a Yes anywhere as present. Keep every Unknown open. Trace which inputs can reach each action or destination, including through shared files and later jobs. Accept separation only after testing it.</p>
+          <p>Apply the first matching row. Record the route separately from the <a href="#risk-level">risk level</a>. Only <a href="#step-4-approve">Step 4</a> can grant a new approval.</p>
+          <div class="table-scroll"><table class="stack-table" style="--second-column:'First matching condition';--third-column:'Next action'">
+          <thead><tr><th scope="col">Route</th><th scope="col">First matching condition</th><th scope="col">Next action</th></tr></thead><tbody>
+            <tr><th scope="row">Block</th><td>A capability is unknown, a mandatory limit fails, data can reach an unauthorized destination, or untrusted input can direct unrestricted execution or privileged changes.</td><td>Keep access off. Remove the path or resolve the evidence gap, then retest. Suspend existing access if its controls no longer hold.</td></tr>
+            <tr><th scope="row">Reuse</th><td>An active <a href="#profile-catalog">catalog profile</a> covers this exact use and its restrictions still hold.</td><td>Follow its assignment rules. Check self-service eligibility separately.</td></tr>
+            <tr><th scope="row">High-risk review</th><td>Sensitive data, privileged access, external publishing, untrusted input that can trigger writes (U to W) or send data across a trust boundary, or any other High risk.</td><td>Have security and the relevant owner review the reachable paths and tested limits.</td></tr>
+            <tr><th scope="row">Restricted review</th><td>Remaining Low or Medium uses outside self-service, including bounded test writes, open public content and named automation.</td><td>Specify permitted identities, targets and actions. Test that attempts outside those limits fail.</td></tr>
+            <tr><th scope="row">Standard review</th><td>A new configuration qualifies under the <a href="#self-service-catalog-profiles">self-service requirements</a>.</td><td>Obtain approval for the profile before opening routine membership requests.</td></tr>
+          </tbody></table></div>
+          <p><a href="#case-example">Worked example with a confidential case reader (D) and public search (E)</a></p>
+          </div></details>
+          <details><summary>Who assesses what and when to reuse evidence</summary><div class="details-content">
+          <ul id="assess-new-use">
+            <li><b>Platform team.</b> Assess a managed client, identity configuration and enforcement policy once per approved version and configuration.</li>
+            <li><b>Security assessor.</b> Link the server build or provider review to the platform evidence. Verify the actual deployment, including local overrides and network restrictions.</li>
+            <li><b>Accountable owner and assessor.</b> Test the permissions, targets, data flows and combined tools for the intended users or workload. Repeat only the checks affected by a change.</li>
+            <li><b>Access administrator.</b> Grant and remove memberships through the existing identity system. For example, 500 developers can share one public documentation assessment if each uses the same enforced profile.</li>
+          </ul>
+          <p>Reuse only current, matching <a href="#2-scanning-techniques-and-applicability">evidence</a> from an active approval. Record the source of each inherited result. Verify each team’s access to its targets separately.</p>
+          </div></details>
+          <details><summary>Four assessment domains and evidence for approval</summary><div class="details-content">
+          <p>Use the <a href="#3-security-signals-and-verification-methods">verification methods</a> to answer one question for each domain. Automate checks where possible and review the evidence manually wherever an automated result is inconclusive.</p>
+          <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Assessment domain</th><th scope="col">Key question</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#identity-and-authentication">Identity and authentication</a></th><td>How do we verify the server’s identity, and how does it authenticate callers?</td></tr>
+            <tr><th scope="row"><a href="#permissions-and-tool-surface">Permissions and tool surface</a></th><td>Does each tool and permission serve the intended task, and can the server reach anything beyond it?</td></tr>
+            <tr><th scope="row"><a href="#provenance-and-supply-chain">Provenance and supply chain</a></th><td>What evidence ties the running software or hosted service to its claimed source?</td></tr>
+            <tr><th scope="row"><a href="#change-control">Change control</a></th><td>How will the team detect changes, reassess them and suspend access if needed?</td></tr>
+          </tbody>
+        </table></div>
+
+          </div></details>
+          </div>
+          <nav class="pane-nav" aria-label="Step 3 navigation"><a href="#step-2-classify" data-step>← Classify</a> <a href="#workflow-map">All steps</a> <a href="#step-4-approve" data-step>Approve →</a></nav>
+        </article>
+        <article class="pane" id="step-4-approve" aria-labelledby="step-4-approve-heading">
+          <div class="pane-meta">
+            <span class="step-number">Step 04</span>
+            <h3 id="step-4-approve-heading" tabindex="-1"><a class="sec-link" href="#step-4-approve-heading">Approve</a></h3>
+            <dl>
+              <div><dt>Responsible</dt><dd>Designated approver</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <h4 id="approval-authority"><a class="sec-link" href="#approval-authority">Proposed approval authority</a></h4>
+          <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Risk level</th><th scope="col">Approver</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Low</th><td>Environment administrator</td></tr>
+            <tr><th scope="row">Medium</th><td>Security assessor. Use an independent approver where policy requires separation of duties.</td></tr>
+            <tr><th scope="row">High</th><td>Security assessor and relevant system or data owner (plus executive escalation if required by policy)</td></tr>
+          </tbody>
+        </table></div>
+          <p>Approve only when every applicable <a href="#mandatory-controls-for-production-approval">mandatory control</a> passes and the <a href="#scanning-applicability-matrix">required evidence</a> is complete. Test any restrictions before conditional approval.</p>
+          <p>Keep access off while gathering evidence. Reject and record the reason at decision time if risk is unacceptable, a required control fails or required evidence is still missing.</p>
+          <details id="github-issue-creation-with-restricted-approval"><summary id="playwright-mcp-restricted-approval">When an action needs human approval</summary><div class="details-content">
+          <p>Prefer read-only access for interactive clients. Reject writes that cannot be confined to the approved targets and operations. For example, allow submissions to one test system and verify that publishing and production changes fail.</p>
+          <p>Record who can release a sensitive action and any limits on unattended runs. Apply the <a href="#ctrl-human-approval-for-sensitive-actions">action approval rules</a> even when the integration already has approval.</p>
+          </div></details>
+          <details><summary>Evidence and decision records</summary><div class="details-content">
+          <p>Review the evidence behind each <a href="#4-evaluate-and-record-evidence">control status</a> (PASS, FAIL, UNKNOWN or N/A). If a control is marked N/A, check the reason it does not apply.</p>
+          <p>Record the decision, date, approvers and reasons. Add approved combinations to the <a href="#profile-catalog">profile catalog</a> with the matrix route and assignment rules. Bind every approval, including a self-service profile, to its owner, tested configuration, users or workloads, targets, data class, combined tools, permissions and restrictions. Link the evidence and set a review deadline based on risk. Approval expires at the review deadline or when any required evidence expires, whichever comes first.</p>
+          </div></details>
+          </div>
+          <nav class="pane-nav" aria-label="Step 4 navigation"><a href="#step-3-assess" data-step>← Assess</a> <a href="#workflow-map">All steps</a> <a href="#step-5-enable-and-monitor" data-step>Enable and monitor →</a></nav>
+        </article>
+        <article class="pane" id="step-5-enable-and-monitor" aria-labelledby="step-5-enable-and-monitor-heading">
+          <div class="pane-meta">
+            <span class="step-number">Step 05</span>
+            <h3 id="step-5-enable-and-monitor-heading" tabindex="-1"><a class="sec-link" href="#step-5-enable-and-monitor-heading">Enable and monitor</a></h3>
+            <dl>
+              <div><dt>Responsible</dt><dd>Environment administrator and monitoring owner</dd></div>
+            </dl>
+          </div>
+          <div class="pane-content">
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">When</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Before enabling</th><td>Verify approval and restrictions, name a monitoring owner and test alerts. Update the catalog and enable only after all checks pass.</td></tr>
+            <tr><th scope="row">Material change or review due</th><td>Reassess changes before enabling them. Suspend access if the review deadline passes without renewal or evidence expires.</td></tr>
+              <tr><th scope="row">Broken approval condition or suspected compromise</th><td>Suspend affected access immediately. Escalate suspected incidents and revoke potentially exposed credentials.</td></tr>
+              <tr><th scope="row">Approval revoked</th><td>Disable access and update the catalog.</td></tr>
+            </tbody>
+          </table></div>
+          <details><summary>Release checks and monitoring responsibilities</summary><div class="details-content">
+          <h4 id="release-checks"><a class="sec-link" href="#release-checks">Release checks</a></h4>
+          <ul>
+            <li>Compare the deployed configuration and restrictions with the approval record. If approval is missing or a check fails, keep access disabled and send any deviation for reassessment and a new approval decision.</li>
+            <li>Link the deployed configuration to its approval and shared assessments. Record the effective expiry, monitoring owner, alerts and escalation path. Confirm a test alert reaches the owner.</li>
+            <li>Name the administrator who can suspend access. Record how to disable each affected deployment. Confirm the <a href="#ctrl-revocation">revocation test</a> met the agreed time limit and covered all dependent uses.</li>
+            <li>Once all checks pass, register or update the integration in the Approved MCP Catalog, enable access and mark it active.</li>
+          </ul>
+          <h4>Monitoring and reassessment</h4>
+          <p>The monitoring owner and environment administrator track <a href="#mcp-client-configuration-scanning">configuration drift</a>, approaching expiry and provider notices. Automate comparisons and alerts where possible. <a href="#ctrl-enforcement-of-restrictions">Block new or changed capabilities</a> until approved. Reassess material changes to any of the following.</p>
+          <ul>
+            <li>The software version or artifact, server operator or hosting environment.</li>
+            <li>Client configuration, authentication, accessible credentials, permissions or enforcement controls.</li>
+            <li>The intended use, client or target environments, data access, content sources, server instructions, approved prompt wording, available tools, protocol revision, extensions or agent capabilities.</li>
+            <li>Known security risks.</li>
+          </ul>
+          </div></details>
+          <details><summary>Review, suspension and recovery procedures</summary><div class="details-content">
+          <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Trigger</th><th scope="col">Response</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Planned material change</th><td>Revisit <a href="#step-2-classify">classification</a> if deployment or risk has changed. Repeat the affected checks, obtain <a href="#step-4-approve">a new approval decision</a> and complete the <a href="#release-checks">release checks</a> before enabling the change.</td></tr>
+            <tr><th scope="row">Scheduled review due</th><td>The owner supplies current evidence for the server, users, client, targets and restrictions. Reassess changes. The designated approver renews with a new deadline or revokes approval.</td></tr>
+            <tr><th scope="row">Overdue review, expired evidence or unexpected change that puts approval in doubt</th><td>The administrator suspends every dependent use and marks affected entries inactive. Keep independently verified uses running. Refresh the evidence, reassess affected controls and obtain a new decision before repeating release checks.</td></tr>
+            <tr><th scope="row">Suspected compromise or credential exposure</th><td>The administrator immediately blocks affected access, stops pending work, updates the catalog and activates incident response. Credential owners revoke exposed or suspect credentials. Check for completed or ongoing effects. Restore only after containment, reassessment, a new decision and release checks.</td></tr>
+            <tr><th scope="row">Approval revoked</th><td>The designated approver records the decision and reason. The administrator disables the affected uses, removes access, checks outstanding work and updates the catalog.</td></tr>
+          </tbody>
+        </table></div>
+          </div></details>
+          </div>
+          <nav class="pane-nav" aria-label="Step 5 navigation"><a href="#step-4-approve" data-step>← Approve</a> <a href="#workflow-map">All steps</a></nav>
+        </article>
+      </div>
+    </section>
+
+    <div class="document-grid">
+      <section class="reference" aria-labelledby="enterprise-controls-that-put-the-principles-into-practice">
+        <h2 id="enterprise-controls-that-put-the-principles-into-practice"><a class="sec-link" href="#enterprise-controls-that-put-the-principles-into-practice">Governance principles and controls</a></h2>
+        <dl class="criteria" aria-label="How the control layers fit together">
+          <div><dt>1. Platform guardrails</dt><dd><a href="#recommended-controls">Recommended controls</a> that establish platform-wide guardrails and security hygiene across MCP servers.</dd></div>
+          <div><dt>2. Approval gates</dt><dd><a href="#mandatory-controls-for-production-approval">Mandatory controls</a> that each proposed deployment and use case must meet before routine use.</dd></div>
+          <div><dt>3. Evidence checks</dt><dd><a href="#3-security-signals-and-verification-methods">Signals and verification methods</a> that assessors use to prove the gates and spot wider risks.</dd></div>
+        </dl>
+        <section class="major" aria-labelledby="governing-principles">
+          <h3 id="governing-principles"><a class="sec-link" href="#governing-principles">Governing principles</a></h3>
+          <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Principle</th><th scope="col">Requirement</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Default deny</th><td>Keep access disabled unless an active approval covers the deployed configuration and the intended use.</td></tr>
+            <tr><th scope="row"><strong>Automation first</strong></th><td>Automate repeatable checks and refer inconclusive results for manual review.</td></tr>
+            <tr><th scope="row"><strong>Risk-based</strong></th><td>Match the depth of testing to the integration’s effective access and the impact of misuse.</td></tr>
+            <tr><th scope="row"><strong>Least privilege</strong></th><td>Grant only the permissions and capabilities the approved task requires.</td></tr>
+            <tr><th scope="row"><strong>Verifiable trust</strong></th><td>Tie each approval to the specific artifact or remote integration covered by the evidence.</td></tr>
+            <tr><th scope="row"><strong>Continuous assurance</strong></th><td>Reassess material changes and retain the ability to revoke access.</td></tr>
+          </tbody>
+        </table></div>
+        </section>
+        <section class="major" aria-labelledby="recommended-controls">
+          <h3 id="recommended-controls"><a class="sec-link" href="#recommended-controls">Recommended controls</a></h3>
+          <p>Manage deployed MCP server packages through your normal dependency management (approved registries, version pinning, scanning) and runtime security controls (isolation, network egress, least-privileged identity).</p>
+          <details id="recommended-controls-list"><summary>Recommended platform guardrails (9 controls)</summary><div class="details-content">
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Enterprise controls table"><table class="stack-table">
+            <thead><tr><th scope="col">Control</th><th scope="col">Recommendation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Package governance</th><td>Use approved packages from approved publishers. Before reusing review evidence, verify that the client launches the reviewed executable with its reviewed dependencies. Launch the installed binary directly because <code>npx</code> can install a missing package in its cache.</td></tr>
+              <tr><th scope="row">Software distribution</th><td>Configure deployments to install approved MCP server packages and dependencies only from a controlled internal registry.</td></tr>
+              <tr><th scope="row">Version pinning and dependency locking</th><td>Pin each server package to its approved version and install dependencies from a reviewed lockfile. Lock direct and transitive versions to reduce the risk of automatically installing a compromised release through a version range.</td></tr>
+              <tr><th scope="row">Supply chain security</th><td>Automate provenance checks (mandatory gates: <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a> and <a href="#ctrl-artifact-integrity">Artifact integrity</a>) and scan the server and its direct and transitive dependencies for known vulnerabilities and malware. Route scanner findings for investigation before approval.</td></tr>
+              <tr><th scope="row">Execution isolation</th><td>Choose a restricted account, isolated runner, sandbox, container or VM that enforces the <a href="#ctrl-access-limits">access limits</a>. Verify the effective policy for the process and its children. <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices#local-mcp-server-compromise">Local server guidance</a></td></tr>
+              <tr><th scope="row">Network security</th><td>Deny outbound connections by default and allow only the destinations and ports the MCP server needs for its approved use.</td></tr>
+              <tr><th scope="row">Identity</th><td>Give each server a dedicated, least-privileged workload identity and prevent it from inheriting unrelated credentials. Where a server acts on behalf of a user, configure user-scoped delegation rather than a shared service identity (mandatory gate: <a href="#ctrl-downstream-user-access">Downstream user access</a>).</td></tr>
+              <tr><th scope="row">Tool approval and permissions</th><td>Scan server instructions, tool descriptions and prompts for signs of prompt injection, then review them manually. Check that sensitive tools behave as described. When approving servers and tools, <a href="#permissions-and-tool-surface">review their combined permissions</a> because a malicious description can steer the model into misusing another server’s tool.</td></tr>
+              <tr><th scope="row">Change management</th><td>Automate baseline comparisons of deployed versions, configuration, server instructions and tool definitions against the approved baseline, and route material changes through <a href="#step-5-enable-and-monitor">Step 5 reassessment and approval</a>.</td></tr>
+            </tbody>
+          </table></div>
+          </div></details>
+        </section>
+        <section class="major" aria-labelledby="mandatory-controls-for-production-approval">
+          <h3 id="mandatory-controls-for-production-approval"><a class="sec-link" href="#mandatory-controls-for-production-approval">Mandatory controls for routine use</a></h3>
+          <p>Apply these organizational requirements to every target environment. Some exceed the protocol. For instance, require authenticated callers on local HTTP even though the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security-&amp;-endpoint">MCP transport guidance</a> recommends authentication.</p>
+          <details id="detailed-control-descriptions" open><summary>Assessment checklist by deployment</summary><div class="details-content" id="bridge-checklist">
+          <p class="checklist-guidance">Use an <a href="#1-assessment-execution">authorized test environment</a>. Collect the <a href="#scanning-applicability-matrix">required evidence</a> for each component. Hosted profiles assume Streamable HTTP. For other transports, document which HTTP checks do not apply.</p>
+          <p class="checklist-guidance" id="result-key"><b>PASS</b> requires evidence for the whole control. Use <b>FAIL</b> for a failed test, <b>UNKNOWN</b> for incomplete evidence and <b>N/A</b> with a reason for an inapplicable control. FAIL and UNKNOWN block approval.</p>
+          <div class="control-toolbar" id="mandatory-control-toolbar" hidden>
+            <div class="filter-group" role="group" aria-label="Deployment model">
+              <button type="button" class="filter-pill" data-deploy="all" aria-pressed="true">All deployments (28)</button>
+              <button type="button" class="filter-pill" data-deploy="local-stdio" aria-pressed="false">Local (stdio)</button>
+              <button type="button" class="filter-pill" data-deploy="local-http" aria-pressed="false">Local (Streamable HTTP)</button>
+              <button type="button" class="filter-pill" data-deploy="internal" aria-pressed="false">Internally hosted</button>
+              <button type="button" class="filter-pill" data-deploy="external" aria-pressed="false">Externally hosted</button>
+              <button type="button" class="filter-pill" data-deploy="bridge" aria-pressed="false">Local bridge to hosted server</button>
+            </div>
+            <div id="bridge-profiles" class="filter-group" hidden>
+              <label>Local connection <select id="bridge-local"><option value="local-stdio">stdio</option><option value="local-http">Streamable HTTP</option></select></label>
+              <label>Hosted server <select id="bridge-hosted"><option value="external">Externally hosted</option><option value="internal">Internally hosted</option></select></label>
+            </div>
+            <div class="toolbar-actions">
+              <button class="bulk-toggle download" type="button" id="download-checklist">Download worksheet (CSV)</button>
+              <button class="bulk-toggle" type="button" id="print-checklist">Print checklist</button>
+              <button class="bulk-toggle" id="expand-mandatory-controls" type="button" aria-controls="mandatory-identity-and-authentication mandatory-permissions-and-tool-surface mandatory-provenance-and-supply-chain mandatory-change-control" aria-expanded="false" hidden>Expand all control groups</button>
+              <a class="back-overview" href="#mandatory-controls-by-deployment">Compare deployment models</a>
+            </div>
+          </div>
+          <p class="filter-summary" id="mandatory-filter-summary" aria-live="polite" hidden></p>
+          <aside id="control-reference" aria-label="Outside the selected checklist" tabindex="-1" hidden>
+            <strong>Reference only. These checks fall outside the selected deployment.</strong>
+            <p id="provider-scan-note" hidden>Attach available provider scans to <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a>.</p>
+            <div></div>
+          </aside>
+          <details class="mandatory-group" id="mandatory-identity-and-authentication"><summary>Identity and authentication (11 controls)</summary><div class="details-content">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Identity and authentication mandatory controls"><table class="mandatory-controls stack-table">
+        <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
+        <tbody>
+          <tr id="ctrl-caller-access" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Caller access</th><td>All integrations</td><td><ul class="check-list"><li>Verify who can discover capabilities and invoke operations, including any approved anonymous access. For unattended jobs, check the workload identity, owner and authorized scope.</li><li data-for="local-stdio"><b>Local stdio.</b> Check which workspaces and agents can invoke the process. Confirm it opens no network listener.</li><li data-for="local-http"><b>Local HTTP.</b> Require authentication even on loopback.</li><li><b>Private caches.</b> If discovery or list results are private, repeat the request with another token or identity and verify cached results cannot cross authorization contexts. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching#cache-scope-field">MCP caching</a></li></ul><p class="evidence"><b>Keep</b> the caller policy and allowed and denied test results.</p></td></tr>
+          <tr id="ctrl-network-transport" data-local-stdio="no" data-local-http="cond" data-internal="req" data-external="req"><th scope="row">Network transport</th><td>Internally hosted and externally hosted integrations, and local (Streamable HTTP) services where policy requires transport encryption</td><td>Verify the endpoint’s identity and require encrypted connections (HTTPS for HTTP). Check that the client validates the server certificate.<p class="evidence"><b>Keep</b> endpoint and certificate validation results.</p></td></tr>
+          <tr id="ctrl-local-process-launch" data-local-stdio="req" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Local process launch</th><td>Local processes on workstations and CI runners</td><td>Verify who controls startup, which account runs the server and what credentials and environment variables it inherits. <a href="https://nhimg.org/local-mcp-server-security-guide">Local hardening guide</a><p class="evidence"><b>Keep</b> the launch configuration and a redacted inventory of inherited access.</p></td></tr>
+          <tr id="ctrl-workstation-http-listener" data-local-stdio="no" data-local-http="req" data-internal="no" data-external="no"><th scope="row">Workstation HTTP listener</th><td>Local (Streamable HTTP) services intended only for use on the same device</td><td><ul class="check-list"><li>Verify the local service binds only to loopback (<code>127.0.0.1</code> or <code>::1</code>, the IPv6 loopback address defined by <a href="https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3">RFC 4291 §2.5.3</a>) so other network hosts cannot reach it (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security-&amp;-endpoint">MCP transport guidance</a>).</li><li><b>Shared multi-user hosts:</b> isolate the listener by user (OS-ACL IPC, a separate network namespace or mutual TLS (mTLS) with a user-private client key).</li></ul><p class="evidence"><b>Keep</b> the listener address and a per-user isolation test on shared devices.</p></td></tr>
+          <tr id="ctrl-http-origin-validation" data-local-stdio="no" data-local-http="req" data-internal="req" data-external="req"><th scope="row">HTTP origin validation</th><td>Local (Streamable HTTP), internally hosted and externally hosted HTTP servers (Streamable HTTP and legacy HTTP+SSE)</td><td>Verify that the server validates the <code>Origin</code> header on incoming connections and rejects a present, invalid <code>Origin</code> header (with HTTP 403 for Streamable HTTP).<p class="evidence"><b>Keep</b> the origin policy and responses for valid and invalid origins.</p></td></tr>
+          <tr id="ctrl-http-header-consistency" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">HTTP header consistency</th><td>Streamable HTTP clients and servers using MCP 2026-07-28</td><td><ul class="check-list"><li>Check that clients exclude tools with invalid <code>x-mcp-header</code> annotations. Trace mirrored arguments through gateways and logs. Exclude secrets and restrict exposure to approved recipients. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#schema-extension">Header rules</a></li><li>For servers processing the body, verify missing or malformed required headers and mismatched values return HTTP 400 with JSON-RPC <code>-32020</code> (<code>HeaderMismatch</code>). Use requests for this revision and account for <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#protocol-version-header">legacy fallback</a>. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#server-validation">Server validation</a></li></ul><p class="evidence"><b>Keep</b> a redacted header comparison, rejection results and log sample.</p></td></tr>
+          <tr id="ctrl-oauth-discovery-destinations" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth discovery destinations</th><td>Clients that fetch OAuth discovery metadata (HTTP transports)</td><td><ul class="check-list"><li>Verify the client restricts metadata and endpoint requests to approved destinations.</li><li>Verify resolved addresses and each redirect against the same network policy.</li></ul><p class="evidence"><b>Keep</b> the destination policy and redacted discovery trace.</p></td></tr>
+          <tr id="ctrl-oauth-authorization-code-protection" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth authorization code protection</th><td>Clients using the OAuth authorization code flow (HTTP transports)</td><td><ul class="check-list"><li>Verify that the authorization server accepts only exact registered redirect URIs. Require HTTPS except for localhost redirects. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#open-redirection">Redirect protection</a></li><li>Verify Proof Key for Code Exchange (PKCE) with <code>S256</code> when technically capable. Stop before authorization if metadata omits usable challenge methods. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#authorization-code-protection">PKCE requirements</a></li><li>Bind the validated issuer to the request. Before exchanging a code, reject a mismatched <code>iss</code> or a missing <code>iss</code> when the issuer advertised support. Verify exact matching, including on error responses. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#authorization-response-validation">Response validation</a></li></ul><p class="evidence"><b>Keep</b> registration settings, metadata and redacted redirect and response tests.</p></td></tr>
+          <tr id="ctrl-oauth-proxy-consent" data-local-stdio="no" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">OAuth proxy consent</th><td>MCP proxies using a static upstream client ID for multiple or dynamically registered MCP clients (HTTP transports)</td><td>Approve one client for a test user, then verify the proxy requires that user’s separate consent for a second client before redirecting to the upstream authorization server.<p class="evidence"><b>Keep</b> the consent records for both clients.</p></td></tr>
+          <tr id="ctrl-token-handling" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Token handling</th><td>Integrations using tokens, API keys or other credentials, including downstream access</td><td><ul class="check-list"><li><b>All credentials.</b> Verify protected storage on clients and servers, including downstream credentials. Check access to the secret store and exclude secrets from logs. Test denial of invalid or expired credentials and out-of-scope actions.</li><li data-for="local-stdio"><b>Local stdio.</b> Check the process’s downstream credentials. Apply MCP HTTP authorization tests only to HTTP connections.</li><li data-for="local-http internal external"><b>MCP OAuth.</b> Require HTTPS for all authorization server endpoints. Verify the canonical server URI as <code>resource</code> in every authorization and token request the flow makes. Send access tokens only in the Authorization header. Reject tokens for another audience or from an untrusted issuer. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#resource-parameter-implementation">Resource indicators</a></li><li data-for="local-http internal external"><b>OAuth credentials.</b> Key pre-registered or dynamically issued client credentials by issuer. If the issuer changes, require a matching registration and prevent reuse across issuers. For public clients issued refresh tokens, verify rotation on use. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration#authorization-server-binding">Issuer binding</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#token-theft">Storage and rotation</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations#communication-security">HTTPS</a></li><li><b>API keys.</b> Use key restrictions and denial tests to verify the permitted service, account and operations. Apply issuer and audience tests only to OAuth tokens.</li><li><b>Downstream calls.</b> Never forward an inbound MCP credential. Use a separate, scoped credential for authenticated calls.</li><li data-for="external"><b>Externally hosted.</b> Obtain operator evidence for downstream credential use that you cannot observe.</li></ul><p class="evidence"><b>Keep</b> redacted storage and scope checks, applicable OAuth traces and operator evidence.</p></td></tr>
+          <tr id="ctrl-provider-custody-of-credentials" data-local-stdio="no" data-local-http="no" data-internal="no" data-external="cond" data-external-op="1"><th scope="row">Provider custody of credentials</th><td>Externally hosted services that hold downstream credentials</td><td>Obtain evidence of how the provider protects and revokes the credentials it holds. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a><p class="evidence"><b>Keep</b> the operator’s credential protection and revocation records.</p></td></tr>
+        </tbody>
+      </table></div>
+        <p>Evidence checks: <a href="#identity-and-authentication">Identity and authentication signals</a>.</p>
+          </div></details>
+          <details class="mandatory-group" id="mandatory-permissions-and-tool-surface"><summary>Permissions and tool surface (11 controls)</summary><div class="details-content">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Permissions and tool surface mandatory controls"><table class="mandatory-controls stack-table">
+        <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
+        <tbody>
+          <tr id="ctrl-access-limits" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Access limits</th><td>All integrations</td><td><ul class="check-list"><li>In isolation, test system, file and network limits on the client and components you operate under deployment-equivalent policy. Verify the approved task succeeds. Match deployed settings to tested policy at release.</li><li data-for="local-stdio local-http"><b>Local processes.</b> Confine the server and its children to approved privileges, filesystem paths and network destinations, including necessary runtime dependencies. Use synthetic credentials and test files to verify unrelated secrets, paths, destinations and privileged operations are inaccessible. Any successful out-of-scope access fails this control.</li><li data-for="external"><b>Externally hosted.</b> Obtain operator evidence when approval depends on server-side access limits.</li></ul><p class="evidence"><b>Keep</b> the enforced boundaries and traces of allowed and denied access.</p></td></tr>
+          <tr id="ctrl-downstream-user-access" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Downstream user access</th><td>Integrations acting on behalf of users</td><td><ul class="check-list"><li>Use two accounts with different permissions. Verify each can act on allowed objects and cannot act on restricted objects. For shared read-only collections, verify the permitted collection boundary and deny an out-of-scope operation.</li><li>For local deployments, use separate accounts with the planned credential setup. Rule out a shared overprivileged credential.</li></ul><p class="evidence"><b>Keep</b> the access matrix and both users’ test outcomes.</p></td></tr>
+          <tr id="ctrl-tenant-isolation" data-local-stdio="no" data-local-http="no" data-internal="cond" data-external="cond" data-external-op="1"><th scope="row">Tenant isolation</th><td>Internally or externally hosted integrations shared by multiple tenants</td><td><ul class="check-list"><li data-for="internal"><b>Internally hosted:</b> test identities from two tenants (or workload identities for unattended integrations) to confirm own-tenant access succeeds and cross-tenant reads and writes are denied.</li><li data-for="external"><b>Externally hosted:</b> obtain operator evidence separating tenant data and state, and run the two-tenant test when two authorized test tenants or workspaces are available. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></li></ul><p class="evidence"><b>Keep</b> the tenant boundary test or scoped operator evidence and any test limitations.</p></td></tr>
+          <tr id="ctrl-resource-read-authorization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Resource read authorization</th><td>Servers exposing protected MCP resources</td><td><ul class="check-list"><li>Request a protected resource with and without permission. Verify only the authorized read succeeds. Include templates and links returned by tools.</li><li>Where reads are cached, verify protected results are private and repeat the unauthorized read after the authorized one. Confirm no private data is returned.</li></ul><p class="evidence"><b>Keep</b> resource identifiers, identity scopes and redacted read results.</p></td></tr>
+          <tr id="ctrl-permitted-data-use" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="req" data-external-op="1"><th scope="row">Permitted data use</th><td>All external services and any client, model or server that accesses or transmits data</td><td><ul class="check-list"><li>Document permitted data, recipients and the governing policy. Resolve uncertain cases with the data owner before approval.</li><li><b>Public documentation.</b> Limit the client to public context or enforce outbound filtering. Use a synthetic private marker in a test workspace. Verify it cannot enter the outbound query and no credential reaches the public endpoint.</li><li data-for="external"><b>Externally hosted.</b> When non-public data may be sent, obtain operator or contractual evidence covering data retention, secondary use and sub-processors.</li></ul><p class="evidence"><b>Keep</b> the data flow, policy reference, relevant denial tests and provider terms.</p></td></tr>
+          <tr id="ctrl-user-consent" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">User consent and workload authorization</th><td>Hosts invoking tools or sharing user data, including unattended jobs</td><td><ul class="check-list"><li><b>Interactive use.</b> Verify explicit user consent covers the tools, operations and data shared. Block calls and disclosures outside that consent.</li><li><b>Delegated automation.</b> Verify prior explicit consent from the user covers the job and is still valid. Stop when consent is withdrawn or the scope changes.</li><li><b>Workload acting on its own behalf.</b> Bind the accountable owner’s authorization to the workload, purpose, tools, targets and data. Enforce those limits. For user data, verify permission for that processing and obtain required user consent separately. Block the job if either is missing.</li></ul><p class="evidence"><b>Keep</b> the consent or workload authorization record and a denied operation.</p></td></tr>
+          <tr id="ctrl-requests-for-user-input-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Requests for user input (elicitation)</th><td>Integrations with elicitation enabled</td><td><ul class="check-list"><li>Verify the host identifies the requesting server and lets the user decline or cancel.</li><li><b>Forms:</b> verify users can review and edit replies and the server never requests secrets such as passwords or API keys.</li></ul><p class="evidence"><b>Keep</b> a redacted request, cancellation and form review result.</p></td></tr>
+          <tr id="ctrl-url-elicitation" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">URL elicitation</th><td>Integrations with URL mode enabled</td><td><ul class="check-list"><li>Reject URLs containing sensitive user information or pre-authorized access to a protected resource. Display the full URL without prefetching it or its metadata. Open it only with explicit consent and prevent the client and model from inspecting the page or user input.</li><li>Verify the server checks the user’s identity before accepting input. For external authorization, require the initiating user to complete it. Never use this flow to authorize access to the MCP server itself. <a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation#security-considerations">URL security</a></li></ul><p class="evidence"><b>Keep</b> the consent flow and identity check with sensitive values removed.</p></td></tr>
+          <tr id="ctrl-human-approval-for-sensitive-actions" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Human approval for sensitive actions</th><td>All writes, privilege changes and other actions requiring human confirmation</td><td><ul class="check-list"><li><b>Always require individual approval</b> for destructive or irreversible actions, privilege elevation and external publication, including unattended runs. Apply stricter policy where required.</li><li><b>Other writes.</b> For production, require a matching change approval or a pre-authorized standard job. For non-production, allow pre-authorization only for bounded, reversible, low-impact writes. Otherwise require individual approval. Enforce the approved identity, operations, targets, parameter bounds, run limits and expiry for every pre-authorized job.</li><li><b>Reads.</b> Enforce permissions and consent. Require extra confirmation when policy calls for it. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool guidance</a></li><li><b>Test the decision.</b> Bind individual approval to the actor, action, target, parameters and expiry. Test that only an authorized person can release it. Verify no effect while pending, after denial, after expiry or without an approver. Reject altered requests and replayed approvals. Test an out-of-bounds run for any pre-authorized job.</li></ul><p class="evidence"><b>Keep</b> the approval rule, authorized approver or job limits, and redacted allowed and blocked outcomes.</p></td></tr>
+          <tr id="ctrl-tool-input-validation-and-output-sanitization" data-local-stdio="cond" data-local-http="cond" data-internal="cond" data-external="cond"><th scope="row">Schema validation and tool input and output checks</th><td>Integrations processing schemas or exposing tools</td><td><ul class="check-list"><li>Verify schema validation never fetches network <code>$ref</code> targets by default. Reject unresolved schemas. If external resolution is explicitly approved, restrict destinations, time and size. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/index#$ref-resolution">Schema resolution</a></li><li>For each enabled tool, record a valid request and an invalid one rejected before any action. Check the schema and allowed values. Verify excluded tools cannot be called.</li><li>Verify output sanitization for the intended format with a harmless marker in success and error responses. Check client validation before results reach the model. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">Tool security</a></li></ul><p class="evidence"><b>Keep</b> schema validation results and redacted input, output and error samples.</p></td></tr>
+          <tr id="ctrl-resource-limits-and-secure-failure" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Resource limits and secure failure</th><td>All integrations</td><td><ul class="check-list"><li><b>Tool calls:</b> verify server-side rate limiting for every server that exposes tools. For an externally hosted server, use authorized observations or operator evidence. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">MCP tool security requirements</a></li><li><b>Resource limits:</b> verify that CPU, memory or other configured limits stop excess work on components you control. For a server without tools, verify at least one such limit on the components you control.</li><li><b>Fail closed:</b> verify operations under your control have no effect when authorization is denied or cannot complete. For writes, simulate a timeout after success. Verify a retry cannot duplicate the effect, or require reconciliation before retrying.</li><li data-for="external"><b>Externally hosted:</b> test observable denials and client- or gateway-enforced timeouts or throttling directly. When non-public data, credentials or state-changing operations are in scope, obtain operator evidence for server-side resource limits and authorization failure handling where applicable.</li></ul><p class="evidence"><b>Keep</b> the configured limits, denial and timeout results, plus any provider reports.</p></td></tr>
+        </tbody>
+      </table></div>
+        <p>Evidence checks: <a href="#permissions-and-tool-surface">Permissions and tool surface signals</a>.</p>
+          </div></details>
+          <details class="mandatory-group" id="mandatory-provenance-and-supply-chain"><summary>Provenance and supply chain (2 controls)</summary><div class="details-content">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Provenance and supply chain mandatory controls"><table class="mandatory-controls stack-table">
+        <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
+        <tbody>
+          <tr id="ctrl-publisher-or-operator-identity" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Publisher or operator identity</th><td>All integrations</td><td>Verify who published the artifact or operates the service and record the reviewed artifact or endpoint in the proposed baseline.<p class="evidence"><b>Keep</b> the authoritative publisher or operator reference and verified target.</p></td></tr>
+          <tr id="ctrl-artifact-integrity" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="no"><th scope="row">Artifact integrity</th><td>Local (stdio), local (Streamable HTTP) and internally hosted (executable artifacts under organizational control)</td><td><ul class="check-list"><li>Compare the artifact and every resolved executable dependency with independently approved digests or equivalent integrity evidence. Include anything installed or loaded at launch.</li><li>Account for the <a href="#scanning-applicability-matrix">required scans</a>. Investigate findings and resolve any that breach the organization’s release policy before approval.</li></ul><p class="evidence"><b>Keep</b> the approved manifest, comparison report, scans and finding dispositions.</p></td></tr>
+        </tbody>
+      </table></div>
+        <p>Evidence checks: <a href="#provenance-and-supply-chain">Provenance and supply chain signals</a>.</p>
+          </div></details>
+          <details class="mandatory-group" id="mandatory-change-control"><summary>Change control (4 controls)</summary><div class="details-content">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Change control mandatory controls"><table class="mandatory-controls stack-table">
+        <thead><tr><th scope="col">Mandatory control</th><th scope="col">Applies to</th><th scope="col">How to verify and what to keep</th></tr></thead>
+        <tbody>
+          <tr id="ctrl-production-administration" data-local-stdio="no" data-local-http="no" data-internal="req" data-external="cond" data-external-op="1"><th scope="row">Production administration</th><td>Internally hosted services, and externally hosted services handling non-public data, credentials or state-changing operations</td><td><ul class="check-list"><li>Identify who can deploy or administer the service and verify production privileges are restricted and logged per actor.</li><li>Review internal access records for an internally hosted service, or obtain operator evidence for an in-scope externally hosted service. <a href="https://nhimg.org/remote-mcp-server-hardening-guide">Remote hardening guide</a></li></ul><p class="evidence"><b>Keep</b> the administrator access review and a sample audit record.</p></td></tr>
+          <tr id="ctrl-enforcement-of-restrictions" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Enforcement of restrictions</th><td>All integrations</td><td><ul class="check-list"><li>Allow only approved servers and configurations. Test that workspace settings and user overrides cannot start unapproved processes or connections.</li><li><b>Protocol.</b> For each component, check representative requests against approved transports, revisions and extensions. Test permitted compatibility paths and block unapproved fallback. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">MCP versioning</a></li><li><b>Discovery and refresh.</b> Compare capabilities and instructions with the approved baseline for each identity and scope before exposing them to the agent. Withhold new tools, changed descriptions, schemas or instructions until approved. Where live filtering is unavailable, pin reviewed definitions and restrict calls to approved operations. Exempt only predefined cosmetic changes outside model input and permissions. Suspend access if the boundary cannot be enforced. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#capabilities">Tool discovery</a></li><li><b>Combined tools.</b> Test each restriction under deployment-equivalent policy. Use synthetic untrusted input from internal and external sources to verify that unauthorized writes and disclosures stay blocked and required approvals still trigger. For read-only access, prove writes are unavailable or denied with an authorized test or equivalent evidence.</li><li><b>Multi-round requests.</b> When <code>requestState</code> affects authorization, resource access or business logic, verify integrity checks reject altered state. Check binding to the user and request, expiry and server-side enforcement of any single-use limit. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr#security-considerations">Request state security</a></li></ul><p class="evidence"><b>Keep</b> the enforced policy, approved baseline and test outcomes for each restriction.</p></td></tr>
+          <tr id="ctrl-action-traceability" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req" data-external-op="1"><th scope="row">Action traceability</th><td>All integrations</td><td><ul class="check-list"><li>Trace a synthetic action from the user or workload identity and its owner to the operation, authorization decision and outcome. Match deployed logging to the tested fields. Exclude secrets and unnecessary sensitive payloads.</li><li data-for="local-stdio"><b>Local stdio.</b> Trace the host or client policy decision and any downstream action. For local-only tools, retain the local outcome.</li><li data-for="external"><b>Externally hosted.</b> Trace all calls in client or gateway logs. Obtain operator evidence or customer-accessible audit logs for server authorization decisions or writes.</li></ul><p class="evidence"><b>Keep</b> a redacted correlation trace and the deployed logging configuration.</p></td></tr>
+          <tr id="ctrl-revocation" data-local-stdio="req" data-local-http="req" data-internal="req" data-external="req"><th scope="row">Revocation</th><td>All integrations</td><td><ul class="check-list"><li>Agree a maximum time to block access with the owner under the incident policy before testing. Disable the test integration and measure the delay. Test new calls, active sessions and cached access. Revoke test credentials and verify denial. If issued tokens remain valid, block their use at an enforcement point until expiry.</li><li>Where applicable, cancel queued jobs, prevent retries and stop or contain running work. Check the target for effects already committed. Fail if access or further effects remain possible beyond the approved response time.</li></ul><p class="evidence"><b>Keep</b> the disablement record, elapsed time, denied attempts and outstanding job outcomes.</p></td></tr>
+        </tbody>
+      </table></div>
+        <p>Evidence checks: <a href="#change-control">Change control signals</a>.</p>
+          </div></details>
+          </div></details>
+          <details id="mandatory-controls-by-deployment"><summary>Compare deployment models</summary><div class="details-content">
+          <p>For a local bridge to a hosted server, apply both local and hosted controls. <a href="#bridge-checklist" data-filter-deploy="bridge">Open the combined bridge checklist</a>.</p>
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Mandatory controls by deployment model"><table class="stack-table deployment-matrix">
+          <thead>
+            <tr>
+              <th scope="col">Control or group</th>
+              <th scope="col">Local (stdio)</th>
+              <th scope="col">Local (Streamable HTTP)</th>
+              <th scope="col">Internally hosted</th>
+              <th scope="col">Externally hosted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="matrix-section"><th colspan="5" scope="colgroup">Required by deployment</th></tr>
+            <tr>
+              <th scope="row"><a id="core-controls" href="#core-controls" data-highlight="ctrl-caller-access ctrl-access-limits ctrl-resource-limits-and-secure-failure ctrl-publisher-or-operator-identity ctrl-enforcement-of-restrictions ctrl-action-traceability ctrl-revocation">Core controls (7)</a><small>Caller access, Access limits, Resource limits and secure failure, Publisher or operator identity, Enforcement of restrictions, Action traceability, Revocation</small></th>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span><small>See each control for when operator evidence is required</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-local-process-launch">Local process launch</a></th>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-workstation-http-listener">Workstation HTTP listener</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-artifact-integrity">Artifact integrity</a></th>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-production-administration">Production administration</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>non-public data, credentials or writes; operator evidence</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-http-origin-validation">HTTP origin validation</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-network-transport">Network transport</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>policy requires encryption</small></td>
+              <td><span class="status-badge is-req">Required</span></td>
+              <td><span class="status-badge is-req">Required</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-permitted-data-use">Permitted data use</a></th>
+              <td><span class="status-badge is-cond">Required if</span><small>accessing or sending data</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>accessing or sending data</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>accessing or sending data</small></td>
+              <td><span class="status-badge is-req">Required</span><small>Operator evidence when sending non-public data</small></td>
+            </tr>
+            <tr class="matrix-section"><th colspan="5" scope="colgroup">Required only when a feature or setup applies</th></tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-http-header-consistency">HTTP header consistency</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>MCP 2026-07-28</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>MCP 2026-07-28</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>MCP 2026-07-28</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-oauth-discovery-destinations" data-highlight="ctrl-oauth-discovery-destinations ctrl-oauth-authorization-code-protection ctrl-oauth-proxy-consent">OAuth client and proxy controls (3)</a><small>Discovery destinations, code and redirect protection, proxy consent</small></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using MCP OAuth or proxy</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using MCP OAuth or proxy</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using MCP OAuth or proxy</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-token-handling">Token handling</a></th>
+              <td><span class="status-badge is-cond">Required if</span><small>using downstream credentials</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using OAuth, API keys or other credentials</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using OAuth, API keys or other credentials</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>using OAuth, API keys or other credentials; operator evidence for downstream calls</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-provider-custody-of-credentials">Provider custody of credentials</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>provider holds downstream credentials; operator evidence</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-tenant-isolation">Tenant isolation</a></th>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-na">N/A</span></td>
+              <td><span class="status-badge is-cond">Required if</span><small>multi-tenant</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>multi-tenant; operator evidence</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-downstream-user-access" data-highlight="ctrl-downstream-user-access ctrl-resource-read-authorization">User and resource authorization (2)</a><small>Downstream user access, Resource read authorization</small></th>
+              <td><span class="status-badge is-cond">Required if</span><small>acting for users or protecting resources</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>acting for users or protecting resources</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>acting for users or protecting resources</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>acting for users or protecting resources</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-user-consent" data-highlight="ctrl-user-consent ctrl-requests-for-user-input-elicitation ctrl-url-elicitation ctrl-human-approval-for-sensitive-actions">Host consent and human approval (4)</a><small>User consent and workload authorization, Elicitation, URL elicitation, Human approval</small></th>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>tool use, user data, elicitation, writes or sensitive actions</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#ctrl-tool-input-validation-and-output-sanitization">Schema validation and tool input and output checks</a></th>
+              <td><span class="status-badge is-cond">Required if</span><small>schemas or tools</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>schemas or tools</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>schemas or tools</small></td>
+              <td><span class="status-badge is-cond">Required if</span><small>schemas or tools</small></td>
+            </tr>
+            <tr class="matrix-total">
+              <th scope="row">Total applicable (of 28)</th>
+              <td>9 always required<small>9 required if applicable · 10 N/A</small></td>
+              <td>11 always required<small>14 required if applicable · 3 N/A</small></td>
+              <td>11 always required<small>14 required if applicable · 3 N/A</small></td>
+              <td>10 always required<small>15 required if applicable · 3 N/A</small></td>
+            </tr>
+          </tbody>
+          </table></div>
+          </div></details>
+        </section>
+      </section>
+      <section class="reference" aria-labelledby="security-assessment-methodology">
+        <h2 id="security-assessment-methodology"><a class="sec-link" href="#security-assessment-methodology">Security assessment methods</a></h2>
+          <p>Agree on <a href="#risk-level">risk levels</a>, <a href="#approval-authority">approval authority</a> and acceptable evidence before assessment. Adapt the tools and test depth to the risk. The four domains follow the <a href="https://nhimg.org/mcp-server-trust-assessment-guide">NHI MCP Server Trust Assessment Guide</a>, with guidance on endpoints and agent context from <a href="https://www.backslash.security/learning/how-to-evaluate-an-mcp-server-s-risk-before-employees-install-it">Backslash Security</a>.</p>
+        <section class="major methods" aria-labelledby="1-assessment-execution">
+          <span id="3-assessment-execution"></span>
+          <h3 id="1-assessment-execution"><a class="sec-link" href="#1-assessment-execution">1. Assessment execution</a></h3>
+          <p>Run active tests in an isolated environment with restricted network access, synthetic data, dedicated least-privileged test credentials and mock secrets. Keep unapproved servers off employee workstations and obtain authorization before active testing (including third-party services).</p>
+          <button class="bulk-toggle" id="expand-execution-steps" type="button" aria-controls="execution-step-1 execution-step-2 execution-step-3 execution-step-4 execution-step-5 execution-step-6 execution-step-7" aria-expanded="false" hidden>Expand all steps</button>
+          <ol class="execution">
+            <li><details class="execution-step" id="execution-step-1"><summary>Set the assessment scope</summary>
+              <ul>
+                <li><b>Confirm the target.</b> Identify the publisher or operator, and check effective central, user and workspace settings to confirm which executable and package version or endpoint the client uses.</li>
+                <li><b>Select the checks.</b> Record the applicable <a href="#mandatory-controls-for-production-approval">mandatory controls</a> and <a href="#scanning-applicability-matrix">evidence to collect</a>. For a server version or endpoint already approved in the catalog, reuse valid server checks and check only what changes for the new use case.</li>
+                <li><b>Record the client’s access.</b> Identify the client, its running account, target environments, available credentials and tools, untrusted content sources and runtime enforcement boundaries.</li>
+              </ul>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-2"><summary>Inspect artifacts before running code</summary>
+              <ul>
+                <li>Obtain available artifacts without executing them and use the <a href="#3-security-signals-and-verification-methods">domain verification methods</a> to check provenance, code, dependencies, malware indicators and embedded secrets.</li>
+                <li>Reuse enterprise tools where available, record tool versions and settings, and check data handling before sending code or metadata to an external scanner.</li>
+              </ul>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-3"><summary>Record what the server exposes</summary>
+              <ul>
+                <li>Connect from the isolated test environment after static checks complete.</li>
+                <li>For each hop, record the permitted revisions, transports, extensions and fallback paths. With MCP 2026-07-28, check the revision in each sampled request’s <code>_meta</code> and, for HTTP, the <code>MCP-Protocol-Version</code> header. For approved legacy sessions, check the <code>initialize</code> handshake. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#protocol-version-negotiation">Version negotiation</a></li>
+                <li>Inventory tools, resources, templates, prompts, instructions and authentication for each relevant identity and scope. Distinguish advertised capabilities from those actually available to the agent.</li>
+              </ul>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-4"><summary>Review combined tool access and untrusted content</summary>
+              <ul>
+                <li>Review the combined access the agent gains when this server’s tools can be used alongside other enabled tools.</li>
+                <li>Inspect tool definitions, resources, prompts and sample responses as untrusted input (even when assisted by an AI tool).</li>
+                <li>Record who controls that content and what actions it could trigger through the agent’s other tools.</li>
+              </ul>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-5"><summary>Test the applicable controls</summary>
+              <ul>
+                <li>Use the <a href="#mandatory-controls-for-production-approval">mandatory pass conditions</a> to test authentication, permissions, credential isolation, runtime behavior and proposed restrictions within authorized scope.</li>
+                <li>Keep destructive tests off production systems, and scale indirect prompt injection tests to the assessed risk level whenever the agent reads untrusted input.</li>
+              </ul>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-6"><summary>Document the proposed approval baseline</summary>
+              <ul>
+                <li>Assign the baseline an ID. Record the tested client, transport and version policy, extensions, target environments, permissions, server instructions, capability fingerprints by scope, runtime restrictions, endpoint and authentication settings. Use credential references only.</li>
+                <li><b>Software you deploy:</b> record the server artifact, resolved dependencies and verified digests or integrity evidence.</li>
+                <li><b>Externally hosted service:</b> identify the endpoint operator and link any required operator evidence for server-side controls.</li>
+                <li>If approved, the environment administrator checks the live deployment against this baseline <a href="#step-5-enable-and-monitor">before enabling access</a>.</li>
+              </ul>
+            </details></li>
+            <li><details class="execution-step" id="execution-step-7"><summary>Send the assessment to the approver</summary>
+              <ul>
+                <li>Confirm the risk level and <a href="#4-evaluate-and-record-evidence">record the result and supporting evidence</a> for each selected control.</li>
+                <li>Send the confirmed risk level, proposed baseline and recommendation to the designated approver for that level, highlighting any unresolved controls and required safeguards.</li>
+              </ul>
+            </details></li>
+          </ol>
+        </section>
+        <section class="major methods" aria-labelledby="2-scanning-techniques-and-applicability">
+          <h3 id="2-scanning-techniques-and-applicability"><a class="sec-link" href="#2-scanning-techniques-and-applicability">2. Scanning techniques and applicability</a></h3>
+          <p>Collect every item marked Required for the deployment and applicable features. For a bridge, cover both components. Accept a shared test or provider report only for the same control, version or service, configuration and review period. Record its scope and source assessment. Keep deployment and use-specific tests for anything it does not cover.</p>
+          <p>Attach each required item to its control. Missing evidence makes that control <b>UNKNOWN</b> and blocks approval. For example, a matching digest cannot compensate for a missing required vulnerability scan. For items marked “If available”, record any gap and still prove the applicable <a href="#mandatory-controls-for-production-approval">pass conditions</a>.</p>
+          <h4 id="hosted-evidence"><a class="sec-link" href="#hosted-evidence">Hosted evidence</a></h4>
+          <p>For an externally hosted server, test observable behavior within authorized limits. Attach any available provider scans to <a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a>. When a control calls for operator evidence, verify that the reports, test summaries or documentation cover the service, time period and control under review. See <a href="#ctrl-access-limits">access limits</a> and <a href="#ctrl-resource-limits-and-secure-failure">resource limits and secure failure</a> for the pass conditions.</p>
+          <details id="scanning-applicability-matrix"><summary>Evidence to collect by deployment model</summary><div class="details-content">
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Technique table"><table class="stack-table">
+        <thead><tr><th scope="col">Technique</th><th scope="col">Local (stdio or Streamable HTTP)</th><th scope="col">Internally hosted (remote)</th><th scope="col">Externally hosted (remote)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Confirm who built, signed or operates the server, and check that the package or endpoint matches official publisher documentation.">Provenance and identity verification</button><a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="List all direct and transitive software libraries (for example, via an SBOM) and check them against known vulnerability databases.">Dependency inventory and vulnerability scanning</button><a href="#ctrl-artifact-integrity">Artifact integrity</a></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Inspect source code or build artifacts without running them to find security flaws such as command injection, path traversal or unsafe file access.">Static code analysis (SAST)</button><a href="#ctrl-artifact-integrity">Artifact integrity</a></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Scan packages and install scripts before execution for obfuscated code, suspicious network calls, unexpected binaries or known malware signatures.">Static malware indicator scanning</button><a href="#ctrl-artifact-integrity">Artifact integrity</a></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Search source code, configuration files and container layers for hardcoded API keys, tokens, passwords or private keys.">Secret scanning</button><a href="#ctrl-artifact-integrity">Artifact integrity</a></th><td>Required</td><td>Required</td><td>If available</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Connect in the test environment to list all advertised tools, resources, prompts and server instructions, and scan them for hidden instructions or tool poisoning.">MCP-specific scanning and capability discovery</button><a href="#ctrl-caller-access">Caller access</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Inspect how the MCP client connects (stdio launch settings or HTTP endpoint), verify transport encryption and origin checks, and test who can discover or call capabilities.">Client configuration, connection security and caller access</button><a href="#ctrl-caller-access">Caller access</a></th><td>Required for the configured transport</td><td>Required for the configured transport</td><td>Required for the configured transport</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Identify the OS account or workload identity running the server and test whether it can read unrelated local or cloud credentials (such as SSH keys, Git tokens or cloud profiles).">Running account and inherited credentials</button><a href="#ctrl-access-limits">Access limits</a></th><td>Required (workstation or runner account)</td><td>Required (workload identity and service credentials)</td><td>Required for the client or agent. Obtain operator evidence when the server holds credentials or accesses non-public data</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Trace who can influence each source, including internal records. Check which data and actions the agent can reach through other enabled tools.">Untrusted content and cross-tool exposure analysis</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Feed synthetic untrusted content containing hidden instructions through the server to verify the agent does not run out-of-scope actions or bypass human approvals.">Indirect prompt injection testing</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td><td>Required for untrusted input, with risk-based depth</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Run the server in a sandbox and observe actual filesystem access, spawned child processes, outbound network destinations and tool behavior against what is advertised.">Runtime behavioral analysis</button><a href="#ctrl-access-limits">Access limits</a></th><td>Required</td><td>Required</td><td>Required for observable behavior</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Review the hosting provider’s security documentation, audit reports (such as SOC 2 or pen-test summaries) and terms for coverage of the service and controls under review.">Third-party operator security assessment</button><a href="#ctrl-publisher-or-operator-identity">Publisher or operator identity</a></th><td>N/A</td><td>As applicable (if run on a managed third-party platform)</td><td>Required when non-public data, credentials or writes are in scope</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Check how the server and its dependencies update (floating version ranges, npx auto-downloads, container tags or provider rollouts) to prevent unreviewed code changes.">Update mechanism analysis</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required (launch command, package manager and auto-updates)</td><td>Required (deployment pipeline, image tags and dependencies)</td><td>Inspect observable capability changes. Obtain operator evidence when non-public data, credentials or writes are in scope</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Record the approved configuration and capability fingerprint, test deployment-equivalent policies in the isolated assessment environment, then verify at release that deployed policy matches the tested baseline and blocks unapproved servers, tools or out-of-scope operations.">Change baseline and runtime enforcement verification</button><a href="#ctrl-enforcement-of-restrictions">Enforcement of restrictions</a></th><td>Required</td><td>Required</td><td>Required</td></tr>
+          <tr><th scope="row"><button type="button" class="term-btn" data-def="Trace a synthetic action in the isolated assessment environment, then verify deployed logging is configured to capture the initiating user or workload owner, operation, authorization decision and outcome.">Action traceability</button><a href="#ctrl-action-traceability">Action traceability</a></th><td>Required (for stdio: host or client decision, local outcome and any downstream logs)</td><td>Required</td><td>Required (client or gateway logs, plus operator evidence or customer-accessible audit logs for server-side authorization or writes)</td></tr>
+        </tbody>
+      </table></div>
+            </div>
+          </details>
+        </section>
+        <section class="major methods" aria-labelledby="3-security-signals-and-verification-methods">
+          <span id="1-security-signals-and-verification-methods"></span>
+          <h3 id="3-security-signals-and-verification-methods"><a class="sec-link" href="#3-security-signals-and-verification-methods">3. Security signals and verification methods</a></h3>
+          <p>These tables list the concrete signals to collect and how to verify them when running the <a href="#2-scanning-techniques-and-applicability">scanning techniques in section 2</a>.</p>
+        <button class="bulk-toggle" id="expand-assessment-domains" type="button" aria-controls="identity-and-authentication permissions-and-tool-surface provenance-and-supply-chain change-control" aria-expanded="false" hidden>Expand all domains</button>
+          <details class="assessment-domain" id="identity-and-authentication"><summary>Identity and authentication (8 signals)</summary><div class="details-content">
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
+        <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Server identity, URL, domain and operator</th><td>Verify publisher affiliation, endpoint identity and encryption where required by the transport control.</td><td>Partial</td></tr>
+          <tr><th scope="row">Authentication mechanism and OAuth metadata</th><td>Identify the authentication method. For OAuth, compare endpoint URLs and registered redirects with the client configuration. Check rejected redirects and applicable refresh token rotation using redacted evidence.</td><td>Partial</td></tr>
+          <tr><th scope="row">Token audience, issuer and expiration</th><td>For OAuth, compare a valid token outcome with denials for a wrong audience, an untrusted issuer and expiry. Check API keys against their configured service and permissions.</td><td>Partial</td></tr>
+          <tr><th scope="row">Requested and granted scopes</th><td>Compare the scopes requested and granted during authorization with the permissions the use case requires.</td><td>Partial</td></tr>
+          <tr><th scope="row">Credential handling and inherited environment variables</th><td>Review secret storage and its access policy. Check the process environment, logs and caches for unintended exposure using synthetic values.</td><td>Partial</td></tr>
+          <tr><th scope="row">Running account and inherited credentials (SSH keys, Git, cloud and package registry credentials)</th><td>Identify the running account, its inherited privileges and the credential stores it can reach. Use synthetic credentials to check isolation.</td><td>Partial</td></tr>
+          <tr><th scope="row">Token passthrough and downstream credentials</th><td>Trace outbound credential use on authenticated and anonymous downstream API calls.</td><td>Partial</td></tr>
+          <tr><th scope="row">Shared or long-lived credentials</th><td>Review configuration and documentation to identify credentials used by multiple workloads or retained for long periods.</td><td>Partial</td></tr>
+        </tbody>
+      </table></div>
+        <p>Fail the affected control if the integration accepts invalid credentials, mishandles secrets, forwards an inbound credential or can use unrelated privileges.</p>
+        <p>Approval gates: <a href="#mandatory-identity-and-authentication">Identity and authentication mandatory controls</a>.</p>
+            </div>
+          </details>
+          <details class="assessment-domain" id="permissions-and-tool-surface"><summary>Permissions and tool surface (11 signals)</summary><div class="details-content">
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
+        <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Advertised tools, resources, resource templates and prompts</th><td>For each relevant identity and scope set, collect every page of each supported list, including <code>resources/<wbr>templates/<wbr>list</code>. Record the lists, identities and scopes covered. Tools can return resource links absent from <code>resources/list</code>.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Tool names, descriptions, schemas and annotations</th><td>Scan the tool definitions and compare them with the baseline.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Read, write, delete and administrative capabilities</th><td>Classify each operation by its effect, then check the classification against the source and behavior in controlled tests.</td><td>Partial</td></tr>
+          <tr><th scope="row">Prompt injection and tool poisoning indicators</th><td>Use signature checks and AI-assisted analysis to flag suspicious metadata or representative responses for review.</td><td>Partial</td></tr>
+          <tr><th scope="row">Exposure to untrusted content and indirect prompt injection</th><td>Identify who can control retrieved content. Use synthetic content in the intended client or agent to test exposure at the assessed risk level.</td><td>Partial</td></tr>
+          <tr><th scope="row">Cross-tool attack potential</th><td>Review the combined permissions of available tools. Check with representative synthetic inputs that out-of-scope actions stay blocked.</td><td>Partial</td></tr>
+          <tr><th scope="row">Effective permissions to underlying systems</th><td>Inspect the granted permissions and test whether the identity can access systems or actions outside the business need.</td><td>Partial</td></tr>
+          <tr><th scope="row">Filesystem access, network destinations and child processes</th><td>Inspect the code and observe which files, network destinations and child processes the server accesses in the sandbox.</td><td>Partial</td></tr>
+          <tr><th scope="row">Telemetry, external data recipients and sensitive data disclosure</th><td>Use data-flow analysis, source inspection, controlled network monitoring or operator documentation.</td><td>Partial</td></tr>
+          <tr><th scope="row">Hidden functionality and input validation</th><td>Inspect the source and use authorized negative tests to check how the server handles unexpected input.</td><td>Partial</td></tr>
+          <tr><th scope="row">Tool naming collisions</th><td>Verify that the client or gateway distinguishes tools with the same name across approved servers.</td><td>Automatable</td></tr>
+        </tbody>
+      </table></div>
+        <p>Compare observed behavior with the tool’s description and annotations. Investigate excessive privileges, malicious instructions directed at the model, arbitrary command execution or unsafe tool combinations. Trace unexpected destinations and any disclosure of sensitive data.</p>
+        <p>Approval gates: <a href="#mandatory-permissions-and-tool-surface">Permissions and tool surface mandatory controls</a>.</p>
+            </div>
+          </details>
+          <details class="assessment-domain" id="provenance-and-supply-chain"><summary>Provenance and supply chain (11 signals)</summary><div class="details-content">
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
+        <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Publisher, maintainer and vendor affiliation</th><td>Check that the registry and repository identify the publisher named in official vendor documentation.</td><td>Partial</td></tr>
+          <tr><th scope="row">Relationship between repository and distributed artifact</th><td>Use available build provenance and attestations to verify that the artifact came from the reviewed repository.</td><td>Partial</td></tr>
+          <tr><th scope="row">Package version and artifact digest pinning</th><td>Compare the version and digest with independently approved values.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Signatures and attestations</th><td>Verify the signature, the identity of the trusted signer and the artifact covered by the attestation.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Direct and transitive dependencies</th><td>Generate a software bill of materials and use software composition analysis to inspect the dependency tree.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Known vulnerabilities and malware</th><td>Check the artifact and its dependencies against vulnerability databases, malware signatures and threat intelligence.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Suspicious code, obfuscation, installation scripts and dynamic downloads</th><td>Use static analysis, malware scanning and AI-assisted review to identify code or downloads that need investigation.</td><td>Partial</td></tr>
+          <tr><th scope="row">Embedded credentials</th><td>Scan available source and artifacts for embedded secrets.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Maintenance, publisher and release history</th><td>Review package age, release activity, maintainer and ownership changes, and changes in signing identity where historical evidence is available.</td><td>Partial</td></tr>
+          <tr><th scope="row">Package impersonation and typosquatting</th><td>Compare names and publisher namespaces against official vendor and registry information.</td><td>Partial</td></tr>
+          <tr><th scope="row">Externally hosted service security</th><td>Review the operator’s documentation and, when non-public data, credentials or writes are in scope, its security assessment for coverage of the service under review.</td><td>Manual</td></tr>
+        </tbody>
+      </table></div>
+        <p>Investigate unverified publishers or executable dependencies, signs of impersonation or compromise, exploitable vulnerabilities and unexplained obfuscation. A verified origin still calls for a software review. Use package age, popularity and ownership changes to guide that review.</p>
+        <p>Approval gates: <a href="#mandatory-provenance-and-supply-chain">Provenance and supply chain mandatory controls</a>.</p>
+            </div>
+          </details>
+          <details class="assessment-domain" id="change-control"><summary>Change control (11 signals)</summary><div class="details-content">
+          <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Signal to collect table"><table class="stack-table">
+        <thead><tr><th scope="col">Signal to collect</th><th scope="col">Verification method</th><th scope="col">Automation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Approved artifact and resolved dependency identities</th><td>Compare artifact and dependency digests with the approved values to verify integrity.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Approved endpoints, transports, protocol revisions, extensions and authentication</th><td>Compare representative requests on each hop with the approved configuration. Check that an unsupported revision cannot trigger an unapproved fallback.</td><td>Partial</td></tr>
+          <tr><th scope="row">Server instructions and definitions of tools, resources, resource templates and prompts</th><td>Compare normalized definitions and full instructions by identity and scope at discovery and refresh. Test a changed description on an existing tool as well as a new tool. Verify neither reaches the model before approval.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Prompt wording used for approval</th><td>When approval depends on prompt wording, record the messages returned by <code>prompts/get</code> for representative fixed inputs. Repeat with the same inputs during change monitoring and review changes to the approved wording.</td><td>Partial</td></tr>
+          <tr><th scope="row">Changes to code, dependencies and permissions</th><td>Compare current scan results and configuration with the approved baseline.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Update mechanisms, floating versions/tags and runtime code downloads</th><td>Inspect startup commands, package configuration and source code. Observe what gets updated or downloaded during controlled execution.</td><td>Partial</td></tr>
+          <tr id="mcp-client-configuration-scanning"><th scope="row">Deployed MCP client configuration and configuration drift</th><td>Enumerate configured servers and compare endpoints, commands, arguments, environment and overrides with the approved baseline.</td><td>Automatable</td></tr>
+          <tr><th scope="row">Enforcement of approved servers, tools and access restrictions</th><td>Test that unauthorized connections, execution and tool calls are blocked at the relevant client, endpoint or gateway.</td><td>Partial</td></tr>
+          <tr><th scope="row">Ability to disable the integration and revoke access</th><td>Correlate the disablement time with access logs, outstanding sessions and job history. Verify denial within the approved time and check for later side effects.</td><td>Partial</td></tr>
+          <tr><th scope="row">Audit logging and action traceability</th><td>Correlate a test request with its authorization and execution records. For unattended actions, use the workload identity to look up its accountable owner. Exclude secrets and unnecessary sensitive payloads.</td><td>Partial</td></tr>
+          <tr><th scope="row">Third-party operator change notification</th><td>Check available operator documentation and agreements for which changes are reported and how notice is delivered.</td><td>Manual</td></tr>
+        </tbody>
+      </table></div>
+        <p>Investigate unapproved changes, dependencies that can change at launch, uncontrolled upgrades, unauthorized client settings, bypassable policies, gaps in audit evidence or failed revocation. For an externally hosted server, a capability fingerprint covers only the visible interface. Seek operator evidence for changes to the underlying service when non-public data, credentials or writes are in scope.</p>
+        <p>Approval gates: <a href="#mandatory-change-control">Change control mandatory controls</a>.</p>
+            </div>
+          </details>
+        </section>
+        <section class="major methods" aria-labelledby="4-evaluate-and-record-evidence">
+          <h3 id="4-evaluate-and-record-evidence"><a class="sec-link" href="#4-evaluate-and-record-evidence">4. Evaluate and record evidence</a></h3>
+          <p>Use one record per control and component. Record the assessor, date, scope, test method, expected and observed results, <a href="#result-key">status</a> and an evidence reference or N/A reason. For a bridge, require a passing result for each applicable side. Link each result to the tested baseline and any inherited assessment.</p>
+          <p>Name an owner for each required item. The assessor sets a validity date based on risk, capped by any earlier test or provider expiry. Track which approvals depend on it. When a result relies on several items, record the earliest expiry in the worksheet.</p>
+        <p>Record gaps in <a href="#recommended-controls">recommended controls</a> separately as findings or suggested safeguards. They inform the decision and any restrictions, but do not block approval on their own.</p>
+        <details id="example-evidence-record"><summary>Example evidence record (hypothetical)</summary><div class="details-content">
+        <div class="table-scroll"><table class="evidence-record stack-table">
+        <thead><tr><th scope="col">Field</th><th scope="col">Hypothetical artifact integrity record</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Domain / control</th><td>Provenance and supply chain / Artifact integrity</td></tr>
+            <tr><th scope="row">Signal</th><td>Executable and all 12 resolved executable dependencies, including one loaded at startup.</td></tr>
+            <tr><th scope="row">Verification method</th><td>Compare the files with an independently approved SHA-256 manifest and review the required scans.</td></tr>
+            <tr><th scope="row">Expected result</th><td>Every digest matches. Required scans cover the build and dependencies. No unresolved finding breaches release policy.</td></tr>
+            <tr><th scope="row">Observed result</th><td>All 13 digests matched. Dependency, vulnerability, code, malware and secret checks were complete. No release blockers remained.</td></tr>
+            <tr><th scope="row">Status</th><td>PASS</td></tr>
+            <tr><th scope="row">Evidence</th><td>Signed manifest, comparison report and scan reports with finding dispositions.</td></tr>
+            <tr><th scope="row">Owner and validity</th><td>Platform security team. Shared assessment A42 covers baseline B42 through 12 March 2027, subject to earlier material change.</td></tr>
+            <tr><th scope="row">Assessment context</th><td>Example-server v1.2, local stdio, isolated build 42. Assessor A, 12 December 2026. Digest verifier v1.0 in SHA-256 mode.</td></tr>
+        </tbody>
+      </table></div>
+        </div></details>
+        <p>Limit each conclusion to what the check examined. A clean scan establishes only that the scanner found nothing in scope. Validate heuristic and AI-generated findings before relying on them.</p>
+        <p>Keep the supporting evidence with the decision, protect sensitive information and exclude raw credentials from reports. When the integration is reassessed, keep the updated evidence with the new decision.</p>
+        </section>
+      </section>
+      <section class="reference" aria-labelledby="supporting-documentation">
+        <h2 id="supporting-documentation"><a class="sec-link" href="#supporting-documentation">Supporting documentation</a></h2>
+          <p>Use your organization’s request system, approved evidence store and catalog. Link the request or profile, assessment, decision and deployed configuration.</p>
+        <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Component table"><table class="stack-table">
+        <thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Audience</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MCP Governance and Assessment Process</th><td>Summarize the <a href="#process-overview">five steps</a>, owners and decisions in one to two pages.</td><td>Everyone</td></tr>
+          <tr><th scope="row">MCP Request Form</th><td>Collect the <a href="#step-1-request">five intake fields</a>. Aim for a form the requester can complete in five minutes.</td><td>Requesters</td></tr>
+          <tr><th scope="row">MCP Security Assessment Checklist</th><td>Use the <a href="#detailed-control-descriptions">deployment worksheet</a> to keep the selected controls, verification methods, scan results and <a href="#4-evaluate-and-record-evidence">evidence records</a> together with the approval decision.</td><td>Security assessors and environment administrators</td></tr>
+          <tr><th scope="row">Approved MCP Catalog</th><td>List approved uses, users or workloads, environments, restrictions, owners and effective expiry. Link each entry to its tested configuration, shared evidence, review deadline and suspension procedure. Restrict access to sensitive records. Update it when the <a href="#step-5-enable-and-monitor">environment administrator enables, suspends or disables access</a>.</td><td>Everyone</td></tr>
+        </tbody>
+      </table></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p><strong>Made with AI</strong>, guided by human expertise, critical thinking and a healthy dose of skepticism.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+<div class="term-pop" id="term-pop" popover tabindex="-1" role="dialog" aria-labelledby="term-pop-title">
+  <div class="term-pop-head">
+    <h4 id="term-pop-title"></h4>
+    <button class="term-pop-close" type="button" aria-label="Close">×</button>
+  </div>
+  <p id="term-pop-body"></p>
+</div>
+<script>
+const bindBulkToggle = (buttonId, selector, expandLabel, collapseLabel) => {
+  const button = document.getElementById(buttonId);
+  const items = [...document.querySelectorAll(selector)];
+  if (!button || !items.length) return () => {};
+  const visibleItems = () => items.filter((item) => !item.hidden);
+  const update = () => {
+    const visible = visibleItems();
+    const allOpen = visible.length > 0 && visible.every((item) => item.open);
+    button.textContent = allOpen ? collapseLabel : expandLabel;
+    button.setAttribute('aria-expanded', String(allOpen));
+  };
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const visible = visibleItems();
+    const open = !visible.every((item) => item.open);
+    for (const item of visible) item.open = open;
+    update();
+  });
+  for (const item of items) item.addEventListener('toggle', update);
+  update();
+  return update;
+};
+const updateMandatoryBulk = bindBulkToggle('expand-mandatory-controls', '.mandatory-group', 'Expand all control groups', 'Collapse all control groups');
+bindBulkToggle('expand-execution-steps', '.execution-step', 'Expand all steps', 'Collapse all steps');
+bindBulkToggle('expand-assessment-domains', '.assessment-domain', 'Expand all domains', 'Collapse all domains');
+
+const DEPLOY_PROFILES = {
+  'local-stdio': { attr: 'localStdio', label: 'Local (stdio)' },
+  'local-http': { attr: 'localHttp', label: 'Local (Streamable HTTP)' },
+  'internal': { attr: 'internal', label: 'Internally hosted' },
+  'external': { attr: 'external', label: 'Externally hosted' },
+};
+const bridgeProfiles = document.getElementById('bridge-profiles');
+const bridgeLocal = document.getElementById('bridge-local');
+const bridgeHosted = document.getElementById('bridge-hosted');
+const mandatoryToolbar = document.getElementById('mandatory-control-toolbar');
+const mandatorySummary = document.getElementById('mandatory-filter-summary');
+const controlReference = document.getElementById('control-reference');
+const mandatoryGroups = [...document.querySelectorAll('.mandatory-group')];
+const deployButtons = [...document.querySelectorAll('.filter-pill[data-deploy]')];
+let activeDeploy = 'all';
+let preFilterOpen = null;
+
+const makeBadge = (text, cls) => {
+  const span = document.createElement('span');
+  span.className = `status-badge ${cls}`;
+  span.textContent = text;
+  return span;
+};
+
+const appliesTo = (item, profile) => item.dataset.for.split(' ').some(key => DEPLOY_PROFILES[key] === profile);
+
+const applyMandatoryFilter = (deploy) => {
+  controlReference.hidden = true;
+  const isBridge = deploy === 'bridge';
+  const profiles = isBridge
+    ? [DEPLOY_PROFILES[bridgeLocal.value], DEPLOY_PROFILES[bridgeHosted.value]]
+    : [DEPLOY_PROFILES[deploy]].filter(Boolean);
+  bridgeProfiles.hidden = !isBridge;
+  const wasAll = activeDeploy === 'all';
+  activeDeploy = profiles.length ? deploy : 'all';
+  document.body.classList.toggle('filtered', activeDeploy !== 'all');
+
+  for (const btn of deployButtons) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.deploy === activeDeploy));
+  }
+
+  if (!profiles.length) {
+    mandatorySummary.hidden = true;
+    for (const group of mandatoryGroups) {
+      group.hidden = false;
+      const summary = group.querySelector('summary');
+      if (summary.dataset.defaultLabel) summary.textContent = summary.dataset.defaultLabel;
+      for (const row of group.querySelectorAll('tbody tr')) {
+        row.hidden = false;
+        for (const item of row.querySelectorAll('[data-for]')) item.hidden = false;
+        row.classList.remove('is-first-visible');
+        row.querySelector('.row-status')?.remove();
+      }
+      if (preFilterOpen && group.id in preFilterOpen) group.open = preFilterOpen[group.id];
+    }
+    preFilterOpen = null;
+    updateMandatoryBulk();
+    return;
+  }
+
+  if (wasAll) {
+    preFilterOpen = Object.fromEntries(mandatoryGroups.map((group) => [group.id, group.open]));
+  }
+  let totalReq = 0;
+  let totalCond = 0;
+  let totalNa = 0;
+
+  for (const group of mandatoryGroups) {
+    const summary = group.querySelector('summary');
+    if (!summary.dataset.defaultLabel) summary.dataset.defaultLabel = summary.textContent;
+    const baseName = summary.dataset.defaultLabel.replace(/\s*\([^)]*\)$/, '');
+    let groupReq = 0;
+    let groupCond = 0;
+    let firstVisible = true;
+
+    for (const row of group.querySelectorAll('tbody tr')) {
+      const statuses = profiles.map(profile => row.dataset[profile.attr]);
+      const status = statuses.includes('req') ? 'req' : statuses.includes('cond') ? 'cond' : 'no';
+      if (status === 'req') totalReq += 1;
+      else if (status === 'cond') totalCond += 1;
+      else totalNa += 1;
+
+      const visible = status !== 'no';
+      row.hidden = !visible;
+      for (const item of row.querySelectorAll('[data-for]')) {
+        item.hidden = !profiles.some(profile => appliesTo(item, profile));
+      }
+      row.classList.toggle('is-first-visible', visible && firstVisible);
+      const headingCell = row.querySelector('th');
+      headingCell.querySelector('.row-status')?.remove();
+      if (visible) {
+        firstVisible = false;
+        if (status === 'req') groupReq += 1;
+        else groupCond += 1;
+        const wrap = document.createElement('span');
+        wrap.className = 'row-status';
+        profiles.forEach((profile, index) => {
+          const componentStatus = statuses[index];
+          if (componentStatus === 'no') return;
+          const label = componentStatus === 'req' ? 'Required' : 'Required if applicable';
+          wrap.append(makeBadge(isBridge ? profile.label + ': ' + label : label, componentStatus === 'req' ? 'is-req' : 'is-cond'));
+        });
+        if (profiles.includes(DEPLOY_PROFILES.external) && row.dataset.externalOp === '1') {
+          wrap.append(makeBadge('See operator evidence rules', 'is-op'));
+        }
+        headingCell.append(wrap);
+      }
+    }
+
+    const parts = [];
+    if (groupReq) parts.push(`${groupReq} required`);
+    if (groupCond) parts.push(`${groupCond} required if applicable`);
+    group.hidden = parts.length === 0;
+    summary.textContent = parts.length ? `${baseName} (${parts.join(', ')})` : `${baseName} (none)`;
+    if (!group.hidden) group.open = true;
+  }
+
+  if (mandatoryToolbar) {
+    for (let disclosure = mandatoryToolbar.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
+      disclosure.open = true;
+    }
+  }
+  mandatorySummary.hidden = false;
+  const strong = document.createElement('strong');
+  strong.textContent = profiles.map(profile => profile.label).join(' + ') + ': ';
+  const detail = `${totalReq} always required, ${totalCond} required if applicable (${totalNa} N/A hidden).`;
+  mandatorySummary.replaceChildren(strong, document.createTextNode(detail));
+  if (isBridge) mandatorySummary.append(' Record separate results for the local and hosted components.');
+  updateMandatoryBulk();
+};
+
+const checklist = document.getElementById('detailed-control-descriptions');
+const filterHash = deploy => deploy === 'bridge' ? '#bridge-checklist' : '#' + checklist.id;
+
+function deploymentUrl(deploy, hash) {
+  const url = new URL(location.href);
+  for (const key of ['deploy', 'local', 'hosted']) url.searchParams.delete(key);
+  if (deploy !== 'all') url.searchParams.set('deploy', deploy);
+  if (deploy === 'bridge') {
+    url.searchParams.set('local', bridgeLocal.value);
+    url.searchParams.set('hosted', bridgeHosted.value);
+  }
+  url.hash = hash;
+  return url;
+}
+
+function updateDeployment(deploy) {
+  const url = deploymentUrl(deploy, filterHash(deploy));
+  if (url.href !== location.href) history.pushState(null, '', url);
+  applyMandatoryFilter(deploy);
+}
+
+function restoreDeployment() {
+  const params = new URLSearchParams(location.search);
+  const value = params.get('deploy');
+  const deploy = location.hash === '#bridge-checklist' ? 'bridge'
+    : deployButtons.some(btn => btn.dataset.deploy === value) ? value : 'all';
+  const local = params.get('local') === 'local-http' ? 'local-http' : 'local-stdio';
+  const hosted = params.get('hosted') === 'internal' ? 'internal' : 'external';
+  if (deploy !== activeDeploy || bridgeLocal.value !== local || bridgeHosted.value !== hosted) {
+    bridgeLocal.value = local;
+    bridgeHosted.value = hosted;
+    applyMandatoryFilter(deploy);
+  }
+}
+
+mandatoryToolbar.hidden = false;
+for (const btn of deployButtons) {
+  btn.addEventListener('click', () => updateDeployment(btn.dataset.deploy));
+}
+bridgeProfiles.addEventListener('change', () => updateDeployment('bridge'));
+
+const copyRequest = document.getElementById('copy-request');
+copyRequest.hidden = false;
+copyRequest.addEventListener('click', async () => {
+  const fields = document.querySelectorAll('#step-1-request tbody tr');
+  const template = [...fields].map(row => row.cells[0].textContent + ': [' + row.cells[1].textContent + ']').join('\n');
+  const result = document.getElementById('copy-result');
+  try {
+    await navigator.clipboard.writeText(template);
+    result.textContent = 'Template copied.';
+  } catch {
+    const text = document.createElement('textarea');
+    text.readOnly = true;
+    text.rows = 7;
+    text.setAttribute('aria-label', 'Request template for manual copying');
+    text.value = template;
+    result.replaceChildren(text);
+    text.focus();
+    text.select();
+  }
+});
+
+// Use the visible control definitions as the source for the offline worksheet.
+function worksheetRows() {
+  const rows = [['Component', 'Control', 'Requirement', 'Applies to', 'Verification and pass condition',
+    'Evidence to retain', 'Evidence collection requirements', 'Observed result', 'Status (PASS, FAIL, UNKNOWN, N/A)',
+    'Evidence reference or N/A reason', 'Assessor', 'Assessment date', 'Request or catalog ID',
+    'Evidence owner', 'Evidence valid until', 'Source assessment ID if inherited', 'Approved configuration or baseline ID']];
+  const profiles = activeDeploy === 'bridge' ? [bridgeLocal.value, bridgeHosted.value] : [activeDeploy];
+  for (const key of profiles) {
+    const profile = DEPLOY_PROFILES[key];
+    const evidenceColumn = { 'local-stdio': 1, 'local-http': 1, internal: 2, external: 3 }[key];
+    for (const row of document.querySelectorAll('.mandatory-controls tbody tr')) {
+      const requirement = profile ? row.dataset[profile.attr] : 'all';
+      if (requirement === 'no') continue;
+      const [title, scope, test] = row.cells;
+      const instructions = test.cloneNode(true);
+      instructions.querySelector('.evidence').remove();
+      for (const item of instructions.querySelectorAll('[data-for]')) {
+        if (profile && !appliesTo(item, profile)) item.remove();
+      }
+      const list = instructions.querySelector('ul');
+      const method = list ? [...list.children].map(li => li.textContent).join(' ') : instructions.textContent;
+      // For provider-run services, attach any available scans to the operator review.
+      const includeProviderScans = key === 'external' && row.id === 'ctrl-publisher-or-operator-identity';
+      const selector = '#scanning-applicability-matrix a[href="#' + row.id + '"]';
+      const techniques = document.querySelectorAll(includeProviderScans
+        ? selector + ', #scanning-applicability-matrix a[href="#ctrl-artifact-integrity"]' : selector);
+      const evidence = [...techniques].map(link => {
+        const cells = link.closest('tr').cells;
+        const rule = profile ? cells[evidenceColumn].textContent : 'See deployment matrix';
+        return cells[0].querySelector('button').textContent + ' (' + rule + ')';
+      }).join('\n');
+      const fields = [profile?.label ?? 'All deployments', title.firstChild.textContent,
+        {req: 'Required', cond: 'Required if applicable', all: 'Check applicability'}[requirement],
+        scope.textContent, method.trim(), test.querySelector('.evidence').textContent, evidence, '', 'UNKNOWN'];
+      while (fields.length < rows[0].length) fields.push('');
+      rows.push(fields);
+    }
+  }
+  return rows;
+}
+
+document.getElementById('print-checklist').addEventListener('click', () => {
+  document.body.classList.add('print-checklist');
+  window.print();
+});
+window.addEventListener('afterprint', () => document.body.classList.remove('print-checklist'));
+
+document.getElementById('download-checklist').addEventListener('click', () => {
+  const csv = worksheetRows().map(row => row.map(field => '"' + field.replaceAll('"', '""') + '"').join(',')).join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
+  const name = activeDeploy === 'bridge' ? bridgeLocal.value + '-' + bridgeHosted.value : activeDeploy;
+  link.download = 'mcp-assessment-' + name + '.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+
+const stepLinks = Array.from(document.querySelectorAll('.map-outcome'));
+const panes = Array.from(document.querySelectorAll('.pane'));
+const paneGroup = document.querySelector('.panes');
+const workflowMap = document.getElementById('workflow-map');
+
+const stackedMap = matchMedia('(max-width: 1080px)');
+for (const toggle of workflowMap.querySelectorAll('.stage-toggle')) {
+  const body = document.getElementById(toggle.getAttribute('aria-controls'));
+  const update = () => {
+    toggle.hidden = !stackedMap.matches;
+    body.hidden = stackedMap.matches && toggle.getAttribute('aria-expanded') === 'false';
+  };
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(body.hidden));
+    update();
+  });
+  stackedMap.addEventListener('change', update);
+  update();
+}
+
+function showStep(pane) {
+  paneGroup.hidden = !pane;
+  for (const item of panes) item.hidden = item !== pane;
+  for (const link of stepLinks) {
+    if (pane && link.hash === '#' + pane.id) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+let highlightTimer = null;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clearControlHighlights = () => {
+  clearTimeout(highlightTimer);
+  for (const row of document.querySelectorAll('.mandatory-controls .is-highlighted, .mandatory-controls .is-group-highlighted')) {
+    row.classList.remove('is-highlighted', 'is-group-highlighted');
+  }
+};
+const highlightControls = (rows) => {
+  const validRows = rows.filter((row) => row?.matches?.('.mandatory-controls tbody tr'));
+  if (!validRows.length) return;
+  clearControlHighlights();
+  if (validRows.length > 1) {
+    for (const row of validRows) row.classList.add('is-group-highlighted');
+    return;
+  }
+  void validRows[0].offsetWidth;
+  for (const row of validRows) row.classList.add('is-highlighted');
+  highlightTimer = setTimeout(() => {
+    for (const row of validRows) row.classList.remove('is-highlighted');
+  }, 3300);
+};
+
+function groupControls(link) {
+  return link.dataset.highlight.split(/\s+/).map((id) => document.getElementById(id)).filter(Boolean);
+}
+
+// A reference link must never change the scope of a worksheet or printout.
+function revealControls(targets, scroll) {
+  if (!targets.length) return;
+  if (targets.every(row => row.hidden)) {
+    const content = controlReference.querySelector('div');
+    content.replaceChildren();
+    for (const row of targets) {
+      const [name, scope, test] = row.cells;
+      const title = document.createElement('p');
+      const label = document.createElement('b');
+      label.textContent = name.textContent;
+      title.append(label, ' · ', scope.textContent);
+      content.append(title, ...test.cloneNode(true).childNodes);
+    }
+    for (const item of content.querySelectorAll('[data-for]')) item.hidden = false;
+    document.getElementById('provider-scan-note').hidden =
+      activeDeploy !== 'external' || !targets.some(row => row.id === 'ctrl-artifact-integrity');
+    controlReference.hidden = false;
+    targets = [controlReference];
+  } else {
+    targets = targets.filter(row => !row.hidden);
+  }
+  for (const el of targets) {
+    for (let disclosure = el.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
+      disclosure.open = true;
+    }
+  }
+  if (scroll) {
+    const block = targets[0].offsetHeight > innerHeight * .8 ? 'start' : 'center';
+    targets[0].scrollIntoView({ block, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    focusTarget(targets[0]);
+  }
+  highlightControls(targets);
+}
+
+function focusTarget(target) {
+  const focus = target.id === 'bridge-checklist' ? mandatoryToolbar.querySelector('[aria-pressed="true"]')
+    : target.matches('details') ? target.querySelector('summary')
+    : target.matches('.pane') ? target.querySelector('h3') : target;
+  if (!focus.matches('a,button,summary,select,[tabindex]')) focus.tabIndex = -1;
+  focus.focus({preventScroll: true});
+}
+
+function revealTarget(scroll, groupLink) {
+  restoreDeployment();
+  controlReference.hidden = true;
+  const hash = location.hash.slice(1);
+  const target = hash === 'action-pop' ? panes[0] : document.getElementById(hash);
+  showStep(target?.closest('.pane') || null);
+  clearControlHighlights();
+  if (!target) return;
+
+  const group = groupLink || (target.dataset.highlight ? target : null);
+  if (group || target.matches('.mandatory-controls tbody tr')) {
+    const controls = group ? groupControls(group) : [target];
+    revealControls(controls, scroll);
+    return;
+  }
+  const card = target.closest('.map-card');
+  if (card && stackedMap.matches) {
+    card.querySelector('.stage-toggle').setAttribute('aria-expanded', 'true');
+    card.querySelector('.stage-body').hidden = false;
+  }
+  for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
+    disclosure.open = true;
+  }
+  if (scroll) {
+    target.scrollIntoView();
+    focusTarget(target);
+  }
+}
+
+revealTarget(Boolean(location.hash));
+window.addEventListener('popstate', () => revealTarget(true));
+window.addEventListener('hashchange', () => revealTarget(true));
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+  const link = event.target.closest('a[href^="#"], a[data-filter-deploy]');
+  if (!link || !document.getElementById(link.hash.slice(1))) return;
+  event.preventDefault();
+  if (link.dataset.filterDeploy) {
+    const deploy = link.dataset.filterDeploy;
+    updateDeployment(deploy);
+    mandatoryToolbar.scrollIntoView();
+    mandatoryToolbar.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+    return;
+  }
+  const url = deploymentUrl(activeDeploy, link.hash);
+  if (location.href !== url.href) history.pushState(null, '', url);
+  revealTarget(true, link.dataset.highlight ? link : null);
+});
+
+const termPop = document.getElementById('term-pop');
+if (termPop && typeof termPop.showPopover === 'function') {
+  const termTitle = document.getElementById('term-pop-title');
+  const termBody = document.getElementById('term-pop-body');
+  let activeTerm = null;
+  let closedTerm = null;
+
+  const placeTerm = () => {
+    if (!activeTerm) return;
+    const gap = 8;
+    const anchor = activeTerm.getBoundingClientRect();
+    const width = termPop.offsetWidth;
+    const height = termPop.offsetHeight;
+    let top = anchor.bottom + gap;
+    if (top + height > innerHeight - gap && anchor.top - height - gap >= gap) top = anchor.top - height - gap;
+    top = Math.max(gap, Math.min(top, innerHeight - height - gap));
+    const left = Math.max(gap, Math.min(anchor.left, innerWidth - width - gap));
+    termPop.style.top = `${top}px`;
+    termPop.style.left = `${left}px`;
+  };
+
+  const openTerm = (btn) => {
+    if (activeTerm) {
+      activeTerm.setAttribute('aria-expanded', 'false');
+      termPop.hidePopover();
+    }
+    termTitle.textContent = btn.textContent.trim();
+    termBody.textContent = btn.dataset.def || '';
+    activeTerm = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    termPop.showPopover();
+    placeTerm();
+    termPop.focus({preventScroll:true});
+  };
+
+  for (const btn of document.querySelectorAll('.term-btn')) {
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (closedTerm === btn) { closedTerm = null; return; }
+      openTerm(btn);
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    const trigger = event.target.closest('.term-btn');
+    closedTerm = activeTerm && trigger === activeTerm ? activeTerm : null;
+  }, true);
+  termPop.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed' || !activeTerm) return;
+    const trigger = activeTerm;
+    activeTerm = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (!termPop.contains(document.activeElement) && document.activeElement !== document.body) return;
+    trigger.focus({preventScroll:true});
+  });
+  termPop.querySelector('.term-pop-close').addEventListener('click', () => termPop.hidePopover());
+  addEventListener('resize', placeTerm);
+  addEventListener('scroll', placeTerm, {passive:true});
+}
+</script>
+</body>
+</html>
