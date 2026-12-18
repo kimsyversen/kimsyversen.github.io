@@ -47,15 +47,18 @@ FACTCHECK_URL = ns["FACTCHECK_URL"]
 UNV, INF, PRE = ns["UNV"], ns["INF"], ns["PRE"]
 LAYER_ROWS, DESIGN_ROWS, GR_PREV_RAW = ns["LAYER_ROWS"], ns["DESIGN_ROWS"], ns["GR_PREV_RAW"]
 GR_PREV_FY = ns["GR_PREV"][0]
-PREVIEW_HTML, ROLLOUT, GAPS = ns["PREVIEW"], ns["ROLLOUT"], ns["GAPS"]
+PREVIEW_HTML, table = ns["PREVIEW"], ns["table"]
 QUOTES, IDS, SOURCES, PREVIEW_ONLY, CHECKED = ns["QUOTES"], ns["IDS"], ns["SOURCES"], ns["PREVIEW_ONLY"], ns["CHECKED"]
 frag, ev, evp, anchors = ns["frag"], ns["ev"], ns["evp"], ns["anchors"]
 
 _shared_frag = frag
 
 
-def frag(quote):
+def frag(key, quote):
     """Keep published fragments unless the shared helper produces an empty range."""
+    if key == "log-trace":
+        # The published V374 link targets the opening clause, before the examples.
+        return "#:~:text=To%20capture%20data,not%20in%20the%20built%2Din%20schema"
     fragment = _shared_frag(quote)
     if fragment.startswith('#:~:text=,') or fragment.endswith(','):
         return '#:~:text=' + urlquote(quote, safe='').replace('-', '%2D')
@@ -150,6 +153,40 @@ for name, product, layer, text in [GR_PREV_FY] + [r[1] for r in GR_PREV_RAW]:
     CONTROLS.append(dict(id="g-" + slug(name), title=name, meta="Guardrail", applies=product, req=None,
                          doc=text, layers=PV_GR_LAYERS[name], objs=[], preview=True, guardrail=True,
                          layer_text=layer))
+
+# The interactive review edits use these page-specific inputs. Keep the
+# original design free to revise its own requirements and test cases.
+interactive_fields = {
+    "g-defender-for-endpoint-runtime-protection": dict(
+        doc=f"Microsoft announced GA for supported local Windows agents {ev('rel-endpoint-ga')}. Set up endpoint runtime protection separately {evp('pv-gr-def-local')}. The support matrix still labels Windows preview and lists the VS Code GitHub Copilot extension {evp('pv-gr-mde-win', 'pv-gr-mde-vs')}. Verify inspection and blocking on the target extension.",
+    ),
+    "foundry": dict(
+        req="Configure each approved MCP connection with a nonempty allowed tool list. Remove or disable the connection when no tools should be allowed. Validate the pipeline separately.",
+    ),
+    "m365": dict(
+        req=f"<span id=\"gap-m365-by-hand\"></span>Add each approved company MCP server by hand as a custom federated connector that points at the gateway address. Clear the external publisher type unless a server is on the list. Stage each connector to named groups. Record every manual change in the repository.",
+        doc=f"Federated connectors use MCP {ev('m365-mcp')}. A custom one starts with an MCP server {ev('m365-server')} and needs an admin role {ev('m365-roles')}. Admins control availability {ev('m365-admin', 'm365-org')}; every setting must allow the user {ev('m365-all')}. Tools can be blocked {ev('m365-toolblock')}. Agent and plugin access has no PowerShell or API option {ev('m365-noapi')}.",
+    ),
+    "g-approval-lock": dict(
+        doc=f"A company can limit the levels above. A policy that turns off global auto-approval leaves only one-time approval and ignores saved approvals {ev('gr-vs-pol-auto')}. A managed setting can disable Allow all {ev('gr-vs-pol-bypass')}.",
+    ),
+    "g-tool-call-hook": dict(
+        doc=f"VS Code labels agent hooks preview {evp('rel-vs-hooks')}. A hook can deny a call {evp('rel-vs-hook-deny')}. A preToolUse command hook error denies it, but a timeout falls back to normal permissions, even for policy hooks {evp('gr-vs-hook')}. VS Code says hooks are not a substitute for enforced permissions or enterprise controls {evp('gr-vs-hook-not')}. {UNV} MCP call coverage is unverified.",
+    ),
+    "m365-network": dict(
+        req=f"Let the gateway accept the Microsoft 365 Copilot outbound addresses, and still require sign-in. Review the address list on a schedule. Do not count on device controls for this client. {INF} Interpretation by AI: calls leave from the Microsoft cloud, so device URL policy and Windows firewall rules do not see them.",
+    ),
+    "a365-consent": dict(
+        req="Before anyone grants it, name who approves the consent, who reviews the policy changes it allows, and how it is withdrawn.",
+    ),
+    "outbound-filter": dict(
+        doc=f"The Global Secure Access MCP firewall filters by URL pattern {evp('fw-urls')}. It carries the preview label {evp('fw-preview')} and inspects remote servers only {evp('fw-remote')}.",
+    ),
+}
+for control in CONTROLS:
+    control.update(interactive_fields.pop(control["id"], {}))
+if interactive_fields:
+    sys.exit(f"missing interactive controls: {list(interactive_fields)}")
 
 # Keep hosted-agent egress separate from toolbox networking.
 for _c in CONTROLS:
@@ -1147,11 +1184,25 @@ DESIGN = f"""
 """
 
 # ---- preview section -----------------------------------------------------
-def cut_block(start, end):
-    i = PREVIEW_HTML.index(start)
-    j = PREVIEW_HTML.index(end, i)
-    return strip_anchors(PREVIEW_HTML[i:j])
-
+PREVIEW_TESTS = f"""<div class="sub3" id="preview-tests">
+      {anchors("added-with-preview-preview-2")}
+      <h3>Tests added with preview</h3>
+      <p class="q-note">No test has been run.</p>
+      {table(["Test", "Expected result", "What establishes the guarantee"], [
+        ["Approved client calls the approved gateway MCP endpoint", "Allowed", "Gateway sign-in and the published tool policy"],
+        ["Admin blocks a whole MCP server in the API Management integration", "Denied at the gateway", "A verified integration and a runtime block"],
+        ["Admin blocks a single tool in the API Management integration", "Denied, only on a supported gateway with a static tool list", "An explicit tool-level policy test"],
+        ["Pre-invocation evaluation denies a tool argument", "Tool not run", "Block mode before the call"],
+        ["Post-invocation evaluation denies a tool result", "Result withheld; the tool may already have run", "Block mode after the call"],
+        ["Microsoft admin rejects a registered MCP server request", "Server remains unavailable", "Requests preview decision"],
+        ["Microsoft admin approves without granting Entra consent", "Server remains unavailable to agent-building surfaces", "Approval plus required tenant consent"],
+        ["Admin blocks an Available MCP server", "Tool calls are denied at runtime", "Registry block and the connected Agent 365 enforcement path"],
+        ["Review the Agent registry, Tools registry and Requests queue", "Agent inventory, Available or Blocked server states, and pending preview requests are visible in their respective views", "Microsoft 365 admin center"],
+        ["An app-only caller reaches a tool with the delegated-token protection", "Unsupported, or the protected call fails", "An explicit sign-in compatibility test"],
+        ["The gateway is down, or a preview feature is withdrawn", "Safe stop, or a rollback to the released-only design", "Backend and client controls of the released-only design"],
+      ])}
+    </div>
+    """
 
 pv_header = f"""<header class="sh"><h2 id="h-preview">With preview</h2>
     <p class="goal"><b>Sandbox scope</b>Test private connectivity, Agent 365 blocking and tool threat protection separately.
@@ -1194,7 +1245,7 @@ PREVIEW = f"""
       {workflow_html()}
       <p class="q-note">Rejecting at either gate stops rollout. The Microsoft 365 admin center holds the Agent 365 request in its MCP server request queue {ev('a365-tools-tabs', 'review-req-queue')}.</p><p class="q-note">Approval of an agent publication is a separate workflow. The All agents registry is an inventory view; its Data &amp; tools details are read-only and may be missing for some agents. {ev('a365-agent-approve', 'a365-agent-request-review', 'a365-agent-readonly', 'a365-agent-incomplete')} These are distinct admin pages: Agents &gt; All agents &gt; Registry, and Agents &gt; Tools &gt; Registry or Requests (preview). {ev('a365-agent-all', 'a365-tools-tabs', 'a365-tools-status')}</p>
     </div>
-    {cut_block('<div class="sub3" id="preview-tests">', '<div class="sub3" id="pilot">')}
+    {strip_anchors(PREVIEW_TESTS)}
     <div class="sub3" id="pilot"><h3>Preview pilot, after the baseline</h3>
       <ol class="steps">
         <li>Choose a low-risk server with two read-only tools and one controlled write. Record its owner, data class and expected callers.</li>
@@ -1217,6 +1268,58 @@ FOOTER = f"""
       </dl>
     </section>
   </footer>
+"""
+
+ROLLOUT = f"""
+  <section class="sec" id="rollout" aria-labelledby="h-rollout">
+    <header class="sh"><h2 id="h-rollout">Rollout and tests</h2>
+    <p class="goal"><b>Goal</b>Do not rely on API Management alone for objectives A and B.</p></header>
+    <div class="sub3" id="order">
+      <h3 id="h-order">Order of work</h3>
+    <ol class="steps">
+      <li><strong>First.</strong> Inventory MCP use, put the approved list in a repository and build the pipeline that applies it.</li>
+      <li><strong>Next.</strong> Isolate the company MCP backends and require access through API Management.</li>
+      <li><strong>Then.</strong> Add endpoint application control, local server limits and outbound policy.</li>
+      <li><strong>Finally.</strong> Add monitoring, review exceptions and run the bypass tests on a schedule.</li>
+    </ol>
+    </div>
+    <div class="sub3" id="tests">
+      <h3 id="h-tests">Acceptance tests</h3>
+    <p class="q-note">No test has been run.</p>
+    {table(["Test", "Expected result", "Objective"], [
+        ["Call an approved MCP server through API Management", "Allowed", "A"],
+        ["Call from each configured Foundry tool through its effective gateway endpoint", "Allowed and confirmed in the gateway telemetry", "A"],
+        ["Call the protected backend directly", "Blocked", "A"],
+        ["Call API Management without valid authorization", "Rejected", "A"],
+        ["Add an unapproved remote MCP server in a managed client", "Blocked within verified client-policy scope", "B"],
+        ["Change the MCP URL in VS Code to a different server", "Blocked", "B"],
+        ["Start an unauthorized local MCP server", "Blocked or contained by endpoint controls", "B"],
+        ["Merge a pull request that denies a server", "Denied after automated policy propagation and manual policy updates", "B"],
+        ["Edit a target by hand, then run the pipeline", "The edit is overwritten or flagged", "B"],
+        ["Call an approved connector from Microsoft 365 Copilot", "Allowed, through API Management", "A"],
+        ["Add a custom connector for an unapproved server without an admin role", "Blocked", "B"],
+        ["Block a connector in the Microsoft 365 admin center", "Unavailable to users after the change takes effect", "B"],
+        ["Repeat the direct call by IP address, from an unmanaged client, by another network path and from a cloud-hosted agent", "Blocked", "A"],
+    ])}
+    </div>
+  </section>
+"""
+
+GAPS_LIST = [
+    f"<strong id=\"gap-github-builtin\">Built-in GitHub MCP server.</strong> Allow and deny lists exempt it {ev('gh-builtin-order', 'gh-builtin')}. In Copilot CLI, disabling MCP in the account policy stops it {ev('rel-gh-cli-policy', 'rel-gh-cli-off')}. Two switches are untested: the MCP servers in Copilot policy, which turns off every MCP server {ev('gh-policy-off')}, and Registry only {ev('gh-reg-only')}, a public preview with weaker enforcement {ev('gh-reg-preview', 'gh-reg-bypass')}. No design control covers it. Pilot both, or limit it through GitHub account permissions.",
+    f"<strong id=\"gap-m365-manual\">Microsoft 365 Copilot is set by hand.</strong> Agent and plugin access has no PowerShell or API option {ev('m365-noapi')}, so the pipeline cannot keep this target in step. {UNV} No page read says whether a custom connector can be created by API. Declarative agents that carry their own MCP server were not checked.",
+    *[gap for gap in ns["GAPS_LIST"] if not gap.startswith(('<strong id="gap-github-builtin">', '<strong id="gap-m365-manual">'))],
+]
+GAPS_OL = "\n".join(f"<li>{x}</li>" for x in GAPS_LIST)
+GAPS = f"""
+  <section class="sec" id="gaps" aria-labelledby="h-gaps">
+    <header class="sh"><h2 id="h-gaps">Gaps</h2>
+    </header>
+    <ol>
+{GAPS_OL}
+    </ol>
+    {anchors("open", "h-open", "open-questions")}
+  </section>
 """
 
 ROLLOUT_HTML = strip_anchors(ROLLOUT)
@@ -1312,7 +1415,8 @@ for ch in (chr(0x2014), chr(0x2013)):
 # ---- quote table in the fact check file ----------------------------------
 QUOTES_BEGIN, QUOTES_END = "<!-- Begin source quotes -->", "<!-- End source quotes -->"
 _unavailable = set(interactive_evidence.UNAVAILABLE)
-PREVIEW_COUNT = len(PREVIEW_ONLY - _unavailable)
+# The shared preview set includes quotes that only the original design uses.
+PREVIEW_COUNT = len((PREVIEW_ONLY & IDS.keys()) - _unavailable)
 historical = interactive_evidence.HISTORICAL
 SAFE_COUNT = len(QUOTES) - PREVIEW_COUNT - len(_unavailable) - len(historical)
 
@@ -1337,7 +1441,7 @@ for key, skey, q in QUOTES:
         where = "earlier documentation"
     else:
         where = "pilot" if key in PREVIEW_ONLY else "released"
-    rows.append(f'| <a id="ev-{IDS[key]}"></a>{IDS[key]} | {md_cell(q)} | [{md_cell(title)}]({md_url(url + frag(q))}) | {date or "not captured in review"} | {where} |')
+    rows.append(f'| <a id="ev-{IDS[key]}"></a>{IDS[key]} | {md_cell(q)} | [{md_cell(title)}]({md_url(url + frag(key, q))}) | {date or "not captured in review"} | {where} |')
 table = (f"{QUOTES_BEGIN}\nGenerated by `scripts/build-mcp-governance-interactive.py` from the shared quote list. Do not edit by hand. "
          f"{len(QUOTES)} quotes, checked {CHECKED}: {SAFE_COUNT} support released capabilities, {PREVIEW_COUNT} cover pilot features and {len(historical)} preserve earlier documentation" + (f"; {len(_unavailable)} unverified because the source was unavailable" if _unavailable else "") + ". "
          "Links request the quoted passage with browser text fragments. Page date is the date the source page showed when it was captured.\n\n"

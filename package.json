@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test": "python3 -I scripts/section_anchors.py --check && npm run check:quotes && node scripts/check-site.cjs && node scripts/check-dependency-management-process.cjs && node scripts/check-mcp-governance-process.cjs",
+    "test": "python3 -I scripts/section_anchors.py --check && python3 -I scripts/check-mcp-interactive-build.py && npm run check:quotes && node scripts/check-site.cjs && node scripts/check-dependency-management-process.cjs && node scripts/check-mcp-governance-process.cjs",
     "check:quotes": "python3 -I scripts/check-evidence-quotes.py --offline mcp_governance_evidence mcp-governance-microsoft.html && python3 -I scripts/check-evidence-quotes.py --offline mcp_governance_interactive_evidence mcp-governance-microsoft-interactive.html"
   },
   "devDependencies": {
