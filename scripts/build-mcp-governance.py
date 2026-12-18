@@ -49,7 +49,7 @@ STYLE = cut("<style>", "</style>")
 MARKERS = SRC[SRC.index("<body>") + 6:SRC.index('<div class="page" id="top">')]
 AI_NOTE = cut('<p class="ai-note">', "</p>")
 
-TITLE = "MCP Governance in a Microsoft ecosystem"
+TITLE = "How to control access to MCP servers with Microsoft tools"
 DESC = "A short design to make a gateway the only way to reach a company MCP server, using API Management for a private backend, with Azure AI Gateway as a generally available alternative and optional preview controls."
 HEAD = re.sub(r"<title>.*?</title>", f"<title>{TITLE}</title>", HEAD, flags=re.S)
 HEAD = re.sub(r'(<meta name="description" content=")[^"]*(")', rf"\g<1>{DESC}\2", HEAD)
@@ -240,7 +240,7 @@ MAST = f"""
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="mast">
     <div class="meta"><span>Design · Microsoft stack · MCP</span><span>Gateway documentation checked 19 Nov 2026</span></div>
-    <h1>MCP Governance in a Microsoft ecosystem</h1>
+    <h1>How to control access to MCP servers with Microsoft tools</h1>
     <div class="intro">
       <p class="lead">A proposed design to make a gateway the only way to reach a company MCP server and to limit each verified managed client and runtime to approved servers, across GitHub Copilot, VS Code, Foundry, Copilot Studio and Microsoft 365 Copilot.</p>
       <p><a href="mcp-governance-microsoft-interactive.html">Interactive design and controls</a></p>
@@ -343,7 +343,7 @@ DESC_PREVIEW = ("Design target: the pilot uses the released Azure AI Gateway wit
 
 FIGURE = f"""
   <section class="sec" id="design" aria-labelledby="h-design">
-    <header class="sh"><h2 id="h-design">The design</h2>
+    <header class="sh"><h2 id="h-design">How the proposed setup works</h2>
     <p class="goal"><b>In short</b>Keep the company MCP server behind the gateway and limit managed clients to approved servers.</p>
     <p class="goal view-safe"><b>Scope</b>Use API Management Standard v2 or Premium v2 to reach the private backend {ev('rel-apim-network')}. Standalone Azure AI Gateway is a released option for publishing MCP tools {ev('rel-gateway')}.</p>
     <p class="goal view-preview"><b>Scope</b>Pilot Azure AI Gateway private networking and optional Agent 365 controls in a sandbox. Keep the API Management route available for rollback.</p></header>
@@ -574,7 +574,7 @@ GAPS_LIST = [
 GAPS_OL = "\n".join(f"<li>{x}</li>" for x in GAPS_LIST)
 GAPS = f"""
   <section class="sec" id="gaps" aria-labelledby="h-gaps">
-    <header class="sh"><h2 id="h-gaps">Gaps</h2>
+    <header class="sh"><h2 id="h-gaps">What the setup cannot enforce</h2>
     </header>
     <ol>
 {GAPS_OL}

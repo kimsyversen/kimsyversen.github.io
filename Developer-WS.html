@@ -7,7 +7,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 @media print{h2 a.sec-link::after,h3 a.sec-link::after{display:none}}
 :is(section,article,details,h2,h3)[id]{scroll-margin-top:64px}
 </style></head><body>
-<title>Developer Workstation Risk Map | VS Code and GitHub Copilot</title>
+<title>What can a developer’s computer expose?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,7 +256,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 <div class="wrap">
   <header class="top">
     <p class="eyebrow">Risk map · VS Code and GitHub Copilot</p>
-    <h1>Developer workstation risk map</h1>
+    <h1>What can a developer’s computer expose?</h1>
     <p class="lead">Assess which code, credentials and business systems a managed workstation running VS Code and GitHub Copilot can expose.</p>
     <div class="meta">
       <span><b>Frameworks</b> OWASP Agentic Top 10 and MCP Top 10 (beta)</span>
@@ -301,8 +301,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     </section>
 
     <section id="scope-and-residual-risk">
-      <h2 id="what-you-get-and-what-remains"><a class="sec-link" href="#what-you-get-and-what-remains">Assess enterprise impact</a></h2>
-      <h3 id="scope-and-exclusions"><a class="sec-link" href="#scope-and-exclusions">Scope and exclusions</a></h3>
+      <h2 id="what-you-get-and-what-remains"><a class="sec-link" href="#what-you-get-and-what-remains">How could this affect the organization?</a></h2>
+      <h3 id="scope-and-exclusions"><a class="sec-link" href="#scope-and-exclusions">What this assessment covers</a></h3>
       <p>Assume a developer without local administrator rights using the Copilot harness in VS Code’s Agent Host. Include the remote machines and containers where extensions and tools run. Assess the deprecated Local harness separately if it remains available.</p>
       <p>Packages, project tasks, extensions and tunnels can affect the workstation independently of Copilot. Standalone agent clients, editor forks, operating system hardening and the internals of cloud agents and build systems need separate assessments.</p>
       <h3 id="what-these-controls-give-you"><a class="sec-link" href="#what-these-controls-give-you">Which findings need action?</a></h3>
@@ -311,13 +311,13 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
         <li><b>Check what stops the action.</b> Use a harmless test under the same permissions. If a service rejects the change, record that result. If nobody can show what the account can do, record the gap as unknown.</li>
         <li><b>Count each loss once.</b> An extension, a stolen token and a workflow can be steps in one incident. Record the affected repositories, data recipients or recovery time with the owner of the service at risk.</li>
       </ul>
-      <h3 id="residual-risk"><a class="sec-link" href="#residual-risk">Residual risk</a></h3>
+      <h3 id="residual-risk"><a class="sec-link" href="#residual-risk">What risks remain?</a></h3>
       <p>A session with read-only repository access can still send private code to an external service. Write access to a development branch might give no access to a release. <span class="tag">[inference]</span></p>
       <p>Rate protection for D01 to D10 in the <a href="#workstation-checklist">workstation checklist</a>. Review <a href="#more-D11">D11 to D17</a> separately wherever the capability is available. Record an exclusion only when you can show what prevents the loss.</p>
     </section>
 
     <section id="risk-by-zone">
-      <h2 id="risk-by-zone-2"><a class="sec-link" href="#risk-by-zone-2">Risk by zone</a></h2>
+      <h2 id="risk-by-zone-2"><a class="sec-link" href="#risk-by-zone-2">Where can problems start?</a></h2>
       <p class="sub">Component and owner assignments <span class="tag">[inference]</span></p>
       <div class="tbl-wrap" tabindex="0" role="region" aria-label="Risk by zone table">
         <table class="mx">
@@ -329,7 +329,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     </section>
 
     <section id="first">
-      <h2 id="risks-and-mitigations"><a class="sec-link" href="#risks-and-mitigations"><span id="before-you-use-the-map">Risks and mitigations</span></a></h2>
+      <h2 id="risks-and-mitigations"><a class="sec-link" href="#risks-and-mitigations"><span id="before-you-use-the-map">What can go wrong and how to prevent it</span></a></h2>
       <div class="more-list" id="moreDetails"></div>
     </section>
 
@@ -343,7 +343,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     </section>
 
     <aside class="callout" id="current">
-      <h3 id="current-as-of-1-november-2026"><a class="sec-link" href="#current-as-of-1-november-2026">Copilot control boundaries</a></h3>
+      <h3 id="current-as-of-1-november-2026"><a class="sec-link" href="#current-as-of-1-november-2026">What can Copilot settings control?</a></h3>
       <ul id="currentList">
         <li><b>Device policy</b> controls editor features such as extension installation. Check whether the selected harness enforces each restriction.</li>
         <li><b>Copilot enterprise-managed settings</b> take precedence over device policy for overlapping controls. GitHub account policies can independently restrict access and model availability. <a href="https://code.visualstudio.com/docs/enterprise/manage-ai-settings">VS Code enterprise AI settings</a></li>
@@ -587,7 +587,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
     </div>
 
     <section id="respond">
-      <h2 id="incident-response"><a class="sec-link" href="#incident-response">Incident response</a></h2>
+      <h2 id="incident-response"><a class="sec-link" href="#incident-response">What to do after an incident</a></h2>
       <ol class="ir">
         <li><b>Establish the impact.</b> Start the incident process for suspected misuse or disclosure. Identify affected accounts, data, release artefacts and services. Preserve available session, host, repository and service logs while containing the incident. Limit access to the evidence.</li>
         <li><b>Stop ongoing access.</b> For suspected code execution, isolate affected hosts and runners. Stop active sessions, commands and remote sharing. Disable future automations and stop active runs separately. Manage cloud automations <span class="tag">[preview]</span> on GitHub. Closing a client or hiding controls leaves remote work running.</li>

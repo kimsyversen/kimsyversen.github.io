@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCP server intake</title>
+<title>How to review a request for an MCP server</title>
 <meta name="description" content="Four steps to screen, assess, approve and monitor an MCP server, with detailed checks and reassessment triggers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,7 +176,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <div class="top"><a href="index.html">Kim Syversen</a><span>Current as of <time datetime="2026-11-26">26 November 2026</time></span></div>
 
   <header class="hero">
-    <h1>MCP server intake</h1>
+    <h1>How to review a request for an MCP server</h1>
     <p class="lede">Local packages, containers and remote endpoints</p>
   </header>
   <main>
@@ -444,7 +444,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </details>
   <details class="reference"><summary>Risk tiers and approval record</summary>
   <section id="tiers">
-    <h2 id="h-tiers"><a class="sec-link" href="#h-tiers">Risk tiers and decisions</a></h2>
+    <h2 id="h-tiers"><a class="sec-link" href="#h-tiers">How risk affects approval</a></h2>
     <p>Use the highest tier that fits. Adjust the names and intervals to your organisation.</p>
     <div class="tbl"><table><thead><tr><th scope="col">Tier</th><th scope="col">The server</th><th scope="col">Who approves</th><th scope="col">Recertify at least every</th></tr></thead><tbody><tr><th scope="row">1 Low</th><td>Reads only public or non-sensitive data. Remote.</td><td>Platform owner</td><td>12 months</td></tr><tr><th scope="row">2 Moderate</th><td>Reads internal or personal data.</td><td>Platform owner and security reviewer</td><td>6 months</td></tr><tr><th scope="row">3 High</th><td>Changes data, sends data outward, or runs as a local process.</td><td>Security reviewer and data owner</td><td>6 months</td></tr><tr><th scope="row">4 Critical</th><td>Runs commands or code, spends money, or holds administrator or production access.</td><td>Security reviewer and system owner</td><td>3 months</td></tr></tbody></table></div>
     <h3 id="h-decisions"><a class="sec-link" href="#h-decisions">Decisions</a></h3>
@@ -1202,7 +1202,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </section>
 
   <section id="not-covered">
-    <h2 id="h-not-covered"><a class="sec-link" href="#h-not-covered">Not covered</a></h2>
+    <h2 id="h-not-covered"><a class="sec-link" href="#h-not-covered">What the checks leave out</a></h2>
     <dl class="pairs"><dt>Vetting the MCP client, host or local proxy</dt><dd>A weak client can undo a well reviewed server. Assess clients separately.</dd><dt>Message integrity past TLS</dt><dd>A proxy or other component that handles decrypted messages could change or replay them. Assess it with the platform.</dd><dt>Prompt injection controls during use</dt><dd>Per-call approval prompts, output filtering and permission controls during use belong to the platform and agent design.</dd><dt>Inside a remote service</dt><dd>Its code, build and staff are visible only through the vendor&#x27;s evidence.</dd><dt>Legal and privacy assessment</dt><dd>License and data answers are collected here. Contracts and privacy review follow your normal process.</dd></dl>
   </section>
   </details>

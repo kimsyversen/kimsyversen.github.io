@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Enterprise AI agent security</title>
+<title>How to secure AI agents and MCP servers at work</title>
 <meta name="description" content="A proposed security baseline for Microsoft AI agents and MCP servers, with route coverage, a read-only pilot and steps for deployment and operations.">
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
@@ -368,7 +368,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="mast">
     <div class="meta"><span>Security recommendation · Microsoft stack</span><span>Documentation reviewed 5 and 6 Nov 2026</span></div>
-    <h1>Governing AI agents and MCP servers</h1>
+    <h1>How to secure AI agents and MCP servers at work</h1>
     <div class="intro">
       <p class="lead">A proposed security baseline for AI agents and MCP servers on the Microsoft stack. Start with a read-only pilot. Prove access, blocking and revocation before expanding use.</p>
       <dl class="spec">
@@ -407,7 +407,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <section class="sec target-state" id="s21" aria-labelledby="h21">
     <div class="part">
       <p class="lbl">Architecture overview · 2.1</p>
-      <h2 id="h21"><a class="sec-link" href="#h21">Technical target state</a></h2>
+      <h2 id="h21"><a class="sec-link" href="#h21">How the proposed setup works</a></h2>
       <p><span class="tg r">recommendation</span> Start with the people and devices at the top. Follow the proposed controls down to tools, data and audit.</p>
     </div>
     <figure>
@@ -1064,7 +1064,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </section>
 
   <section class="sec" id="s24" aria-labelledby="h24">
-    <header class="sh"><span class="num">2.4</span><h2 id="h24"><a class="sec-link" href="#h24">Governing which MCP servers are allowed</a></h2>
+    <header class="sh"><span class="num">2.4</span><h2 id="h24"><a class="sec-link" href="#h24">Which MCP servers should you allow?</a></h2>
     <p class="goal"><b>Goal</b>Keep one approved list in Git and distribute it automatically. Verify each route before allowing use.&nbsp;<span class="tg r">recommendation</span></p></header>
 
     <figure>
@@ -1335,7 +1335,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </section>
 
   <section class="sec" id="s29" aria-labelledby="h29">
-    <header class="sh"><span class="num">2.9</span><h2 id="h29"><a class="sec-link" href="#h29">Monitoring and inventory</a></h2>
+    <header class="sh"><span class="num">2.9</span><h2 id="h29"><a class="sec-link" href="#h29">How to track agents and their activity</a></h2>
     <p class="goal"><b>Goal</b>Know who runs what, and see it when something changes.</p></header>
     <ul class="glance two">
       <li><span>Entra sign-in logs show who signs in and from where.</span></li>

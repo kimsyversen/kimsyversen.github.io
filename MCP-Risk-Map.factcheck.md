@@ -1113,7 +1113,7 @@ Text with no evidence list holds requirements, labels and code tokens only. Each
 
 <!-- Begin reviewed presentation text (Microsoft view) -->
 ```text
-label	MCP Risk Map
+label	What can go wrong when AI agents use MCP servers?
 label	Risk map · MCP servers and AI agents · Microsoft ecosystem
 requirement	Where the main risks sit when developers connect AI agents to MCP servers through Microsoft products: VS Code, Visual Studio, GitHub Copilot, Copilot Studio, Windows, Azure and Microsoft Entra. Third-party servers used inside these clients still apply. The detail is kept low on purpose. Exceptions exist.
 label	Vendor sources Microsoft Learn, VS Code, GitHub Docs, MCP specification, CVE records, Invariant Labs

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VS Code agent guardrails for GitHub Copilot</title>
+<title>Can a VS Code agent delete files or send them elsewhere?</title>
 <meta name="description" content="See when VS Code asks before a Copilot action, what the sandbox can block and how to check your settings. Try seven simulated actions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,7 +243,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   </section>
 
   <section id="not-a-fence">
-    <div class="ph"><h2 id="h-not-a-fence"><a class="sec-link" href="#h-not-a-fence">What remains exposed?</a></h2></div>
+    <div class="ph"><h2 id="h-not-a-fence"><a class="sec-link" href="#h-not-a-fence">What can the agent still reach?</a></h2></div>
     <div class="rows" id="holes">
       <div class="row"><strong>Files</strong><div data-evidence="cwd sensrules worktree">
         <p>Sensitive-file rules do not prevent reads or catch every terminal write. A Git worktree keeps edits separate while commands retain their access to files and the network.</p>

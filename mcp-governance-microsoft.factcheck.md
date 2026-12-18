@@ -686,9 +686,9 @@ The checker proves a verdict was recorded for the exact wording, not that the ve
 
 <!-- Begin reviewed presentation text -->
 ```text
-label	MCP Governance in a Microsoft ecosystem
+label	How to control access to MCP servers with Microsoft tools
 requirement	A proposed design to make a gateway the only way to reach a company MCP server and to limit each verified managed client and runtime to approved servers, across GitHub Copilot, VS Code, Foundry, Copilot Studio and Microsoft 365 Copilot.
-label	The design
+label	How the proposed setup works
 requirement	Design target: a Git repository holds the approved and denied MCP servers. A reviewed pull request changes it. After merge, the proposed pipeline applies the list to GitHub Enterprise managed settings and Foundry. Power Platform and Microsoft 365 admin settings are manual. Each target names where it is administered and points to the clients it governs: Copilot Studio, VS Code with GitHub Copilot, Foundry agents and Microsoft 365 Copilot. The released-only design uses the Azure API Management service and its existing AI gateway capabilities; MCP server management is listed for supported classic and v2 tiers, with capability availability varying by tier. Outbound VNet integration reaches the private backend. Plan inbound access to the gateway and developer portal separately. Azure AI Gateway is a released alternative. This diagram uses API Management for the private backend. Managed Windows clients can use Intune-administered outbound firewall rules. Cloud runtimes use their own product controls. Every client calls the gateway, which checks identity and authorization. The backend accepts calls only from the gateway. The remote MCP URL allowlist applies to managed VS Code and GitHub Copilot clients; it is separate from device egress rules. Microsoft 365 Copilot calls API Management from documented Microsoft cloud outbound addresses. A direct call from a client to the server is blocked. The baseline works without Agent 365 gateway onboarding.
 label	SOURCE OF TRUTH
 label	GIT REPOSITORY
@@ -788,12 +788,12 @@ label	3 CALL CONTENT
 label	Preview only
 label	Agent hooks (preview)
 label	4 NETWORK AND GATEWAY
-requirement	Every client, in the table below
+requirement	Every client
 requirement	Outbound rules, then API Management: check identity, authorize, limit rate, log
 label	Foundry only: hosted agents run in a VM sandbox
 label	Foundry only: Network control limits outbound traffic for hosted and Copilot-harness agents
 label	5 COMPANY MCP SERVER
-requirement	Design target: only the gateway can call it. See the table below
+requirement	Design target: only the gateway can call it
 label	response comes back
 label	6 TOOL RESPONSE
 label	Prompt attack block (XPIA)
@@ -804,7 +804,7 @@ label	inference
 label	Rollout and tests
 label	Order of work
 label	Acceptance tests
-label	Gaps
+label	What the setup cannot enforce
 label	With preview preview
 label	Added controls
 label	Approval and denial workflow

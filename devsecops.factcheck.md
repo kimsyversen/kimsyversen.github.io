@@ -39,8 +39,8 @@ Each phase link leads to the cases and their primary sources. These findings rec
 
 <!-- Begin reviewed presentation text -->
 ```text
-label	DevSecOps
-label	The delivery lifecycle
+label	How to build and release software securely
+label	From planning to retirement
 label	Plan
 label	Design
 label	Code
@@ -51,13 +51,13 @@ label	Deploy
 label	Operate
 label	Monitor
 label	Retire
-label	Risks by phase
-label	Agentic DevSecOps
-label	The agent handoffs
+label	What can go wrong at each step?
+label	How to use AI agents safely in software delivery
+label	How agents pass work to each other
 label	Review
 label	Example: fixing one bug with agents
 label	Risks and checks by theme
-label	Agentic risks by phase
+label	Where can agents make mistakes?
 label	Tags on this page
 ```
 <!-- End reviewed presentation text -->

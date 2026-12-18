@@ -509,7 +509,6 @@ requirement	Enable only tested routes. On incident, block access and verify revo
 requirement	Enable use
 label	Enforce
 label	Enter from a managed workspace
-label	Enterprise AI agent security
 label	Entra ID: MFA, Conditional Access, access reviews
 label	Entra, GitHub, Purview, Defender, Sentinel, Agent 365 inventory
 label	Evidence
@@ -529,8 +528,8 @@ label	GitHub Enterprise
 label	GitHub request
 requirement	Give agents their own identity and least privilege
 requirement	Give consultants on personal laptops a managed cloud desktop for work. Set up identity and device access.
-label	Governing AI agents and MCP servers
-label	Governing which MCP servers are allowed
+label	How to secure AI agents and MCP servers at work
+label	Which MCP servers should you allow?
 label	How the list reaches each destination recommendation
 label	How to disable it
 label	HR or finance reads
@@ -572,7 +571,7 @@ label	Microsoft Foundry
 label	Monitor
 label	Monitor and stop an agent
 requirement	Monitor calls, revoke access and verify the stop.
-label	Monitoring and inventory
+label	How to track agents and their activity
 label	Named owner
 label	Network and gateway
 label	Observe and respond
@@ -668,7 +667,7 @@ requirement	Start with read-only access. Require human approval for high-impact 
 label	Steps for each control
 requirement	Submit a pull request with the owner, data, tools and risk tier. Record the approval or rejection.
 label	Technical guide for remote MCP
-label	Technical target state
+label	How the proposed setup works
 label	tenant test
 label	Tenant tests pending
 label	test from a consultant path

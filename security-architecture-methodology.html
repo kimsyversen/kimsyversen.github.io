@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security Architecture Methodology</title>
+<title>How to design a secure system</title>
 <meta name="description" content="A five-phase security architecture lifecycle with deliverables, exit gates, governing principles and framework integration.">
 <style>
 :root{
@@ -294,14 +294,14 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </nav>
     </div>
     <div class="hero">
-      <h1>Security Architecture Methodology</h1>
+      <h1>How to design a secure system</h1>
       <p class="hero-copy">A five-phase lifecycle that is technology-agnostic, risk-driven and continuously adaptive.</p>
     </div>
   </header>
   <main id="main">
     <section class="flow" aria-labelledby="process-overview">
       <div class="flow-head">
-        <h2 id="process-overview"><a class="sec-link" href="#process-overview">Process overview</a></h2>
+        <h2 id="process-overview"><a class="sec-link" href="#process-overview">Five steps to a secure design</a></h2>
         <a href="security-architecture-methodology.flow.txt">Process as plain text</a>
       </div>
       <div class="workflow-map" id="workflow-map" tabindex="-1">
@@ -311,7 +311,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <li class="map-card">
             <header class="map-card-head">
               <span class="map-number" aria-hidden="true">01</span>
-              <h3 id="map-discover"><a class="sec-link" href="#map-discover">Discover and contextualize</a></h3>
+              <h3 id="map-discover"><a class="sec-link" href="#map-discover">Understand what needs protection</a></h3>
               <p class="map-owner">Security architect</p>
             </header>
             <div class="map-actions">
@@ -333,7 +333,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <li class="map-card">
             <header class="map-card-head">
               <span class="map-number" aria-hidden="true">02</span>
-              <h3 id="map-analyze"><a class="sec-link" href="#map-analyze">Analyze and assess</a></h3>
+              <h3 id="map-analyze"><a class="sec-link" href="#map-analyze">Assess the risks</a></h3>
               <p class="map-owner">Security architect and risk owners</p>
             </header>
             <div class="map-actions">
@@ -355,7 +355,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <li class="map-card is-core">
             <header class="map-card-head">
               <span class="map-number" aria-hidden="true">03</span>
-              <h3 id="map-design"><a class="sec-link" href="#map-design">Design and architect</a></h3>
+              <h3 id="map-design"><a class="sec-link" href="#map-design">Design the safeguards</a></h3>
               <p class="map-owner">Security architect</p>
             </header>
             <div class="map-actions">
@@ -377,7 +377,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <li class="map-card">
             <header class="map-card-head">
               <span class="map-number" aria-hidden="true">04</span>
-              <h3 id="map-implement"><a class="sec-link" href="#map-implement">Implement and integrate</a></h3>
+              <h3 id="map-implement"><a class="sec-link" href="#map-implement">Put the safeguards in place</a></h3>
               <p class="map-owner">Delivery and platform teams</p>
             </header>
             <div class="map-actions">
@@ -399,7 +399,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
           <li class="map-card">
             <header class="map-card-head">
               <span class="map-number" aria-hidden="true">05</span>
-              <h3 id="map-validate"><a class="sec-link" href="#map-validate">Validate and evolve</a></h3>
+              <h3 id="map-validate"><a class="sec-link" href="#map-validate">Test and improve the design</a></h3>
               <p class="map-owner">Security assurance and operations</p>
             </header>
             <div class="map-actions">
@@ -422,7 +422,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <div class="map-branches">
           <details class="map-route map-return" id="feedback-loop">
             <summary>05 → 01: Threat intelligence and lessons learned</summary>
-            <p>Feed new threats, incidents, failed tests and business changes from <a href="#map-validate">Validate and evolve</a> back into <a href="#map-discover">Discover and contextualize</a>. Rework only the affected assets, risks, design and controls.</p>
+            <p>Feed new threats, incidents, failed tests and business changes from <a href="#map-validate">Test and improve the design</a> back into <a href="#map-discover">Understand what needs protection</a>. Rework only the affected assets, risks, design and controls.</p>
           </details>
         </div>
       </div>
@@ -430,7 +430,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <article class="pane" id="phase-1-discover" aria-labelledby="phase-1-discover-heading">
           <div class="pane-meta">
             <span class="step-number">Phase 01</span>
-            <h3 id="phase-1-discover-heading" tabindex="-1"><a class="sec-link" href="#phase-1-discover-heading">Discover and contextualize</a></h3>
+            <h3 id="phase-1-discover-heading" tabindex="-1"><a class="sec-link" href="#phase-1-discover-heading">Understand what needs protection</a></h3>
             <dl>
               <div><dt>Lead</dt><dd>Security architect</dd></div>
               <div><dt>Move on when</dt><dd>Scope, owners and obligations agreed</dd></div>
@@ -453,7 +453,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <article class="pane" id="phase-2-analyze" aria-labelledby="phase-2-analyze-heading">
           <div class="pane-meta">
             <span class="step-number">Phase 02</span>
-            <h3 id="phase-2-analyze-heading" tabindex="-1"><a class="sec-link" href="#phase-2-analyze-heading">Analyze and assess</a></h3>
+            <h3 id="phase-2-analyze-heading" tabindex="-1"><a class="sec-link" href="#phase-2-analyze-heading">Assess the risks</a></h3>
             <dl>
               <div><dt>Lead</dt><dd>Security architect and risk owners</dd></div>
               <div><dt>Move on when</dt><dd>Treatment decided for every risk above appetite</dd></div>
@@ -476,7 +476,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <article class="pane" id="phase-3-design" aria-labelledby="phase-3-design-heading">
           <div class="pane-meta">
             <span class="step-number">Phase 03</span>
-            <h3 id="phase-3-design-heading" tabindex="-1"><a class="sec-link" href="#phase-3-design-heading">Design and architect</a></h3>
+            <h3 id="phase-3-design-heading" tabindex="-1"><a class="sec-link" href="#phase-3-design-heading">Design the safeguards</a></h3>
             <dl>
               <div><dt>Lead</dt><dd>Security architect</dd></div>
               <div><dt>Move on when</dt><dd>Design approved by architecture and risk owners</dd></div>
@@ -499,7 +499,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <article class="pane" id="phase-4-implement" aria-labelledby="phase-4-implement-heading">
           <div class="pane-meta">
             <span class="step-number">Phase 04</span>
-            <h3 id="phase-4-implement-heading" tabindex="-1"><a class="sec-link" href="#phase-4-implement-heading">Implement and integrate</a></h3>
+            <h3 id="phase-4-implement-heading" tabindex="-1"><a class="sec-link" href="#phase-4-implement-heading">Put the safeguards in place</a></h3>
             <dl>
               <div><dt>Lead</dt><dd>Delivery and platform teams</dd></div>
               <div><dt>Move on when</dt><dd>Controls running, with evidence</dd></div>
@@ -522,7 +522,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <article class="pane" id="phase-5-validate" aria-labelledby="phase-5-validate-heading">
           <div class="pane-meta">
             <span class="step-number">Phase 05</span>
-            <h3 id="phase-5-validate-heading" tabindex="-1"><a class="sec-link" href="#phase-5-validate-heading">Validate and evolve</a></h3>
+            <h3 id="phase-5-validate-heading" tabindex="-1"><a class="sec-link" href="#phase-5-validate-heading">Test and improve the design</a></h3>
             <dl>
               <div><dt>Lead</dt><dd>Security assurance and operations</dd></div>
               <div><dt>Move on when</dt><dd>Remaining risk reported and roadmap agreed</dd></div>
@@ -545,7 +545,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </div>
     </section>
     <section class="reference" aria-labelledby="governing-principles">
-      <h2 id="governing-principles"><a class="sec-link" href="#governing-principles">Governing principles</a></h2>
+      <h2 id="governing-principles"><a class="sec-link" href="#governing-principles">Principles for making design decisions</a></h2>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Principles table"><table class="principles">
         <thead><tr><th scope="col">Principle</th><th scope="col">Apply it</th></tr></thead>
         <tbody>
@@ -559,7 +559,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </table></div>
     </section>
     <section class="reference" aria-labelledby="framework-integration">
-      <h2 id="framework-integration"><a class="sec-link" href="#framework-integration">Framework integration</a></h2>
+      <h2 id="framework-integration"><a class="sec-link" href="#framework-integration">How the frameworks fit together</a></h2>
       <p>Start with the smallest set that covers your obligations and risks. Use one threat modeling method per system and one maturity model.</p>
         <div class="major">
         <h3 id="architecture-and-risk"><a class="sec-link" href="#architecture-and-risk">Architecture and risk</a></h3>
@@ -590,7 +590,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
       </table></div>
         </div>
         <div class="major">
-        <h3 id="capability-maturity"><a class="sec-link" href="#capability-maturity">Capability maturity</a></h3>
+        <h3 id="capability-maturity"><a class="sec-link" href="#capability-maturity">How well your security practices work</a></h3>
         <div class="table-scroll roomy" tabindex="0" role="region" aria-label="Capability maturity frameworks"><table class="frameworks">
         <thead><tr><th scope="col">Framework</th><th scope="col">Source says</th><th scope="col">Use it to</th><th scope="col">Phases</th></tr></thead>
         <tbody>

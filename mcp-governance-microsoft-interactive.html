@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCP Governance in a Microsoft ecosystem</title>
+<title>How to control access to MCP servers with Microsoft tools</title>
 <meta name="description" content="The MCP governance design as one interactive diagram: select a box to see its controls, and filter by objective or call layer.">
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
@@ -842,7 +842,7 @@ figure.mapfig{margin:0;gap:12px}
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="mast">
     <div class="meta"><span>Design · Microsoft stack · MCP</span><span>Documentation checked 2026-11-19</span></div>
-    <h1>MCP Governance in a Microsoft ecosystem</h1>
+    <h1>How to control access to MCP servers with Microsoft tools</h1>
     <p class="lead"><a href="mcp-governance-stride.html">Read the threat model for this design</a></p>
   </header>
 
@@ -864,7 +864,7 @@ figure.mapfig{margin:0;gap:12px}
   <main id="main-content" tabindex="-1">
 
   <section class="sec" id="design" aria-labelledby="h-design">
-    <header class="sh"><h2 id="h-design"><a class="sec-link" href="#h-design">The design</a></h2>
+    <header class="sh"><h2 id="h-design"><a class="sec-link" href="#h-design">How the proposed setup works</a></h2>
     <p class="goal"><b>In short</b>Keep the company MCP server behind the gateway and limit managed clients to approved servers. Map the approved inventory into each policy target, because visibility alone does not enforce access.</p><p class="goal"><b>Coverage</b><a href="#gaps">Gaps</a> limit Objective B; a gateway does not govern every client or external MCP server by itself.</p>
     <p class="goal view-safe"><b>Scope</b>Use Azure API Management Standard v2 or Premium v2 with outbound VNet integration to reach the private company backend <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V245">V245</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V246">V246</a>. The dedicated Azure AI Gateway is generally available <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V237">V237</a>. Its connection to a private backend remains in preview <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V239">V239</a>.</p>
     <p class="goal view-preview"><b>Scope</b>The sandbox tests Azure AI Gateway with preview private networking and optional preview tool threat protection <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V239">V239</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V241">V241</a>. Keep the API Management route until the replacement meets the same access requirements.</p>
@@ -951,7 +951,7 @@ figure.mapfig{margin:0;gap:12px}
   </section>
 
   <section class="sec" id="gaps" aria-labelledby="h-gaps">
-    <header class="sh"><h2 id="h-gaps"><a class="sec-link" href="#h-gaps">Gaps</a></h2>
+    <header class="sh"><h2 id="h-gaps"><a class="sec-link" href="#h-gaps">What the setup cannot enforce</a></h2>
     </header>
     <ol>
 <li><p><strong id="gap-github-builtin">Built-in GitHub MCP server.</strong> Allow and deny lists exempt it <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V21">V21</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V92">V92</a>.</p><p>The MCP servers in Copilot policy decides whether MCP servers can run at all <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V93">V93</a>; in Copilot CLI, disabling it also stops this one <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V330">V330</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V331">V331</a>. Registry only <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V94">V94</a> is a public preview with weaker enforcement <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V95">V95</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft-interactive.evidence.md#ev-V96">V96</a>. No design control covers either switch. Limit the built-in server through GitHub account permissions; the MCP servers in Copilot policy fits only users who need no MCP server.</p></li>

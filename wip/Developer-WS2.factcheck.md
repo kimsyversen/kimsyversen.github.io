@@ -78,7 +78,7 @@ Belongs to: [Developer-WS2.html](Developer-WS2.html)
 | label | Evidence |
 | label | Current as of 2026-11-06 |
 | label | Developer workstation page |
-| label | Intune and MCP |
+| label | How to manage MCP servers on laptops with Intune |
 | requirement | Only approved MCP servers must run on a managed developer laptop. |
 | requirement | A change from the approved state must show up and be put back. |
 | label | Scope |

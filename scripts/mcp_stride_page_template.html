@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCP governance threat model</title>
+<title>What could go wrong with this Microsoft MCP design?</title>
 <meta name="description" content="STRIDE per element and DREAD scores for a proposed MCP governance design in a Microsoft ecosystem.">
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
@@ -298,7 +298,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 <div class="page">
   <header class="mast">
     <div class="meta"><span>Threat model · STRIDE and DREAD · MCP</span><span>Public record survey <time datetime="{{ASOF}}">{{ASOFT}}</time> · Architecture updated <time datetime="2026-11-19">19 Nov 2026</time></span></div>
-    <h1>MCP governance threat model</h1>
+    <h1>What could go wrong with this Microsoft MCP design?</h1>
     <div class="intro">
       <p class="lead">STRIDE per element and DREAD scores for the <a href="{{DESIGN}}">proposed design for MCP governance in a Microsoft ecosystem</a>.</p>
       <dl class="spec">
@@ -316,7 +316,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <main>
     <section class="sec" id="model">
       <div class="sec-head">
-        <h2 id="h-model"><a class="sec-link" href="#h-model">Data flow diagram</a></h2>
+        <h2 id="h-model"><a class="sec-link" href="#h-model">Where does the data go?</a></h2>
       </div>
       <div class="filters" role="group" aria-label="Filter threats in the diagram and the register">
         <div class="fgroup" role="group" aria-label="STRIDE category"><span class="lbl" aria-hidden="true">STRIDE</span>
@@ -354,7 +354,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
     <section class="sec" id="register">
       <div class="sec-head">
-        <h2 id="h-register"><a class="sec-link" href="#h-register">DREAD register</a></h2>
+        <h2 id="h-register"><a class="sec-link" href="#h-register">Threats ranked by DREAD score</a></h2>
         <p>Threats and scores <span class="tg i">inference</span></p>
       </div>
       <figure class="spread-fig">
@@ -362,7 +362,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
         <figcaption>Threats by DREAD score.</figcaption>
       </figure>
       <table class="reg" id="reg">
-        <caption class="vh">DREAD register</caption>
+        <caption class="vh">Threats ranked by DREAD score</caption>
         <thead><tr>
           <th scope="col" aria-sort="none" data-k="id"><button type="button" class="sort" data-k="id">ID</button></th>
           <th scope="col" class="th-tx">Threat</th>
@@ -380,7 +380,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </section>
 
     <section class="sec" id="method">
-      <div class="sec-head"><h2 id="h-method"><a class="sec-link" href="#h-method">Method</a></h2></div>
+      <div class="sec-head"><h2 id="h-method"><a class="sec-link" href="#h-method">How the threats were scored</a></h2></div>
       <dl class="method">
         <dt>Scope and assets</dt><dd>This design-stage review covers MCP tool calls and the policy and audit paths that govern them. Protected assets are credentials, company data, tool and policy integrity, attribution records and service availability. The boxes aggregate products with different enforcement paths.</dd>
         <dt>STRIDE per element</dt><dd>External entities are checked for spoofing and repudiation, processes for all six categories, data stores for tampering, repudiation, information disclosure and denial of service, and data flows for tampering, information disclosure and denial of service. Store repudiation covers approval and change history in DS1 and DS2, and audit evidence in DS3. The 71 selected cells for the {{NEL}} elements have threats; this checks enumeration, not completeness or correct mitigation. Related rows can describe stages or consequences of the same attack; their scores are not additive.</dd>

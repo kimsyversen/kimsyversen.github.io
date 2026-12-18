@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Threat modeling</title>
+<title>How to find and prioritize security threats</title>
 <meta name="description" content="Four questions, one drawing and a short list of fixes. Threat modeling on a single page, explained with a fictional claims portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -325,7 +325,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 
   <header class="mast">
     <div class="meta"><span>Security by design · A method on one page</span><div class="meta-actions"><span>Last updated <time datetime="2026-12-03">3 Dec 2026</time></span><button type="button" class="present-link" id="start-presentation" aria-haspopup="dialog" hidden>Present</button></div></div>
-    <h1>Threat modeling</h1>
+    <h1>How to find and prioritize security threats</h1>
     <div class="intro">
       <div>
         <p class="lead">Think like an attacker while changes are still cheap. Four questions and one drawing take you from idea to a short list of fixes. The example all the way through is a made-up claims portal.</p>
@@ -372,7 +372,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </section>
 
     <section class="panel c5 pr" aria-labelledby="p2">
-      <div class="ph"><p class="lbl">Question 2</p><h2 id="p2"><a class="sec-link" href="#p2">STRIDE: six ways to fail</a></h2></div>
+      <div class="ph"><p class="lbl">Question 2</p><h2 id="p2"><a class="sec-link" href="#p2">Six types of threats in STRIDE</a></h2></div>
       <ul class="stride">
         <li><span class="L">S</span><span><b>Spoofing.</b> <span>Are you who you say you are?</span></span></li>
         <li><span class="L">T</span><span><b>Tampering.</b> <span>Can someone change data they should not?</span></span></li>
@@ -400,7 +400,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </section>
 
     <section class="panel c8 pl" aria-labelledby="p3">
-      <div class="ph"><p class="lbl">Questions 2 and 3</p><h2 id="p3"><a class="sec-link" href="#p3">Threat register, ranked</a></h2></div>
+      <div class="ph"><p class="lbl">Questions 2 and 3</p><h2 id="p3"><a class="sec-link" href="#p3">Threats in order of priority</a></h2></div>
       <div class="tbl-wrap" tabindex="0" role="group" aria-label="Threat register table">
         <table class="tbl" id="tt">
           <thead><tr><th>#</th><th>Threat</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Response and first control</th></tr></thead>
@@ -418,7 +418,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </section>
 
     <section class="panel c4 pr" aria-labelledby="p4">
-      <div class="ph"><p class="lbl">Question 3</p><h2 id="p4"><a class="sec-link" href="#p4">Score and rank</a></h2></div>
+      <div class="ph"><p class="lbl">Question 3</p><h2 id="p4"><a class="sec-link" href="#p4">How to score each threat</a></h2></div>
       <p class="eq">Score = likelihood <span>×</span> impact</p>
       <p class="small muted">Agree on the operating conditions and time window. Rate likelihood from 1 (unlikely) to 5 (expected) and impact on the assets from 1 (minor) to 5 (severe). Multiply the ratings to get a score from 1 to 25.</p>
       <figure>
@@ -440,7 +440,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </section>
 
     <section class="panel" aria-labelledby="p5">
-      <div class="ph"><p class="lbl">Question 3</p><h2 id="p5"><a class="sec-link" href="#p5">Choose a primary response</a></h2></div>
+      <div class="ph"><p class="lbl">Question 3</p><h2 id="p5"><a class="sec-link" href="#p5">Decide how to handle each threat</a></h2></div>
       <div class="four">
         <div class="r"><h3 id="remove"><a class="sec-link" href="#remove">Remove</a></h3><p>Take away the feature or the data that creates the threat.</p><p class="ex"><b>E</b>The portal stores and serves uploads without rendering or executing them on the server.</p></div>
         <div class="r"><h3 id="reduce"><a class="sec-link" href="#reduce">Reduce</a></h3><p>Add a control that makes it less likely or less harmful.</p><p class="ex"><b>I</b>An ownership check on every fetch.</p></div>
@@ -450,7 +450,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
     </section>
 
     <section class="panel c7 pl" aria-labelledby="p6">
-      <div class="ph"><p class="lbl">Question 3</p><h2 id="p6"><a class="sec-link" href="#p6">Make controls provable (threat I)</a></h2></div>
+      <div class="ph"><p class="lbl">Question 3</p><h2 id="p6"><a class="sec-link" href="#p6">How to test a safeguard for threat I</a></h2></div>
       <p class="small muted">Every control gets an owner and a test that shows it works. A control without a test is only a claim.</p>
       <div class="tbl-wrap" tabindex="0" role="group" aria-label="Controls for threat I table">
         <table class="tbl ctl" style="min-width:560px">

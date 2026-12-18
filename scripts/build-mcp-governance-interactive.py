@@ -1157,7 +1157,7 @@ KEY = ('<ul class="key" aria-label="Line key">'
 
 DESIGN = f"""
   <section class="sec" id="design" aria-labelledby="h-design">
-    <header class="sh"><h2 id="h-design">The design</h2>
+    <header class="sh"><h2 id="h-design">How the proposed setup works</h2>
     <p class="goal"><b>In short</b>Keep the company MCP server behind the gateway and limit managed clients to approved servers. Map the approved inventory into each policy target, because visibility alone does not enforce access.</p><p class="goal"><b>Coverage</b><a href="#gaps">Gaps</a> limit Objective B; a gateway does not govern every client or external MCP server by itself.</p>
     <p class="goal view-safe"><b>Scope</b>Use Azure API Management Standard v2 or Premium v2 with outbound VNet integration to reach the private company backend {ev('apim-private', 'apim-private-tiers')}. The dedicated Azure AI Gateway is generally available {ev('gateway-ga')}. Its connection to a private backend remains in preview {evp('gateway-network')}.</p>
     <p class="goal view-preview"><b>Scope</b>The sandbox tests Azure AI Gateway with preview private networking and optional preview tool threat protection {evp('gateway-network', 'gateway-threat')}. Keep the API Management route until the replacement meets the same access requirements.</p>
@@ -1313,7 +1313,7 @@ GAPS_LIST = [
 GAPS_OL = "\n".join(f"<li>{x}</li>" for x in GAPS_LIST)
 GAPS = f"""
   <section class="sec" id="gaps" aria-labelledby="h-gaps">
-    <header class="sh"><h2 id="h-gaps">Gaps</h2>
+    <header class="sh"><h2 id="h-gaps">What the setup cannot enforce</h2>
     </header>
     <ol>
 {GAPS_OL}

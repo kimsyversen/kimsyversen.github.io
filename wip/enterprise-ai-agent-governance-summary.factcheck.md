@@ -66,8 +66,7 @@ Text outside the evidence table (titles, headings, chips, lead, questions, answe
 
 <!-- Begin reviewed presentation text -->
 ```text
-label	Governing MCP servers summary
-label	Governing MCP servers and AI agents
+label	How to set rules for AI agents and MCP servers
 requirement	How we govern MCP servers and what to do with them. The page shows what we can do, what we cannot do and which tool does the job, then the target state. Open questions are at the end.
 label	Decision makers
 label	Platform and security owners
@@ -188,7 +187,7 @@ label	Network MCP firewall preview Global Secure Access, Entra Internet Access
 label	Intune firewall allow list Intune, Windows Firewall
 label	Direct API or data access Permissions at the API or data source
 label	Azure API Center catalog API Center
-label	The target state, as part of the governance
+label	How to apply the same rules on each platform
 requirement	The target state is the same approved list, enforced in layers. Git holds the policy. Each platform enforces it with its own control. Consultants work from a managed desktop. Agents get their own identity, start read-only and need approval for high-impact actions. Logs and revocation close the loop.
 requirement	Apply one policy through each platform's own controls
 requirement	Verify where each control applies before enabling a route. Compare the routes.

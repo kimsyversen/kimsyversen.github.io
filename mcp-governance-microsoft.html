@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCP Governance in a Microsoft ecosystem</title>
+<title>How to control access to MCP servers with Microsoft tools</title>
 <meta name="description" content="A short design to make a gateway the only way to reach a company MCP server, using API Management for a private backend, with Azure AI Gateway as a generally available alternative and optional preview controls.">
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
@@ -412,7 +412,7 @@ body[data-view="preview"] .view-safe{display:none!important}
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="mast">
     <div class="meta"><span>Design · Microsoft stack · MCP</span><span>Gateway documentation checked 19 Nov 2026</span></div>
-    <h1>MCP Governance in a Microsoft ecosystem</h1>
+    <h1>How to control access to MCP servers with Microsoft tools</h1>
     <div class="intro">
       <p class="lead">A proposed design to make a gateway the only way to reach a company MCP server and to limit each verified managed client and runtime to approved servers, across GitHub Copilot, VS Code, Foundry, Copilot Studio and Microsoft 365 Copilot.</p>
       <p><a href="mcp-governance-microsoft-interactive.html">Interactive design and controls</a></p>
@@ -437,7 +437,7 @@ body[data-view="preview"] .view-safe{display:none!important}
   <main id="main-content" tabindex="-1">
 
   <section class="sec" id="design" aria-labelledby="h-design">
-    <header class="sh"><h2 id="h-design"><a class="sec-link" href="#h-design">The design</a></h2>
+    <header class="sh"><h2 id="h-design"><a class="sec-link" href="#h-design">How the proposed setup works</a></h2>
     <p class="goal"><b>In short</b>Keep the company MCP server behind the gateway and limit managed clients to approved servers.</p>
     <p class="goal view-safe"><b>Scope</b>Use API Management Standard v2 or Premium v2 to reach the private backend <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V307">V307</a>. Standalone Azure AI Gateway is a released option for publishing MCP tools <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V300">V300</a>.</p>
     <p class="goal view-preview"><b>Scope</b>Pilot Azure AI Gateway private networking and optional Agent 365 controls in a sandbox. Keep the API Management route available for rollback.</p></header>
@@ -717,7 +717,7 @@ Design target: approved servers only in each verified managed runtime
   </section>
 
   <section class="sec" id="gaps" aria-labelledby="h-gaps">
-    <header class="sh"><h2 id="h-gaps"><a class="sec-link" href="#h-gaps">Gaps</a></h2>
+    <header class="sh"><h2 id="h-gaps"><a class="sec-link" href="#h-gaps">What the setup cannot enforce</a></h2>
     </header>
     <ol>
 <li><strong id="gap-github-builtin">Built-in GitHub MCP server.</strong> Allow and deny lists exempt it <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V21">V21</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V92">V92</a>. In Copilot CLI, disabling MCP in the account policy stops it <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V330">V330</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V331">V331</a>. Two switches are untested: the MCP servers in Copilot policy, which turns off every MCP server <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V93">V93</a>, and Registry only <span class="tg pv">preview</span> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V94">V94</a>, with weaker enforcement <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V95">V95</a> <a class="ev" href="https://github.com/kimsyversen/kimsyversen.github.io/blob/master/mcp-governance-microsoft.evidence.md#ev-V96">V96</a>. No design control covers it. Pilot both, or limit it through GitHub account permissions.</li>

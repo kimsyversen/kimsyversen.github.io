@@ -137,7 +137,7 @@ MAST = f"""
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="mast">
     <div class="meta"><span>Governance summary · Microsoft stack</span><span>Documentation checked 6 Nov 2026</span></div>
-    <h1>Governing MCP servers and AI agents</h1>
+    <h1>How to set rules for AI agents and MCP servers</h1>
     <div class="intro">
       <p class="lead">How we govern MCP servers and what to do with them. The page shows what we can do, what we cannot do and which tool does the job, then the target state. Open questions are at the end.</p>
       <dl class="spec">
@@ -403,7 +403,7 @@ CAN = f"""
 
 Q2 = f"""
   <section class="sec" id="q2" aria-labelledby="h-q2">
-    <header class="sh"><h2 id="h-q2">The target state, as part of the governance</h2>
+    <header class="sh"><h2 id="h-q2">How to apply the same rules on each platform</h2>
     <p class="goal"><b>Goal</b>Show how the pieces fit. One policy in Git, enforced by each platform, with work access from a managed desktop.&nbsp;{REC}</p></header>
     <div class="decision">
       <h3>Answer&nbsp;{REC}</h3>
@@ -559,7 +559,7 @@ FOOTER = f"""
 """
 
 # ---- assemble ------------------------------------------------------------
-HEAD = re.sub(r"<title>.*?</title>", "<title>Governing MCP servers summary</title>", HEAD, flags=re.S)
+HEAD = re.sub(r"<title>.*?</title>", "<title>How to set rules for AI agents and MCP servers</title>", HEAD, flags=re.S)
 HEAD = re.sub(r'(<meta name="description" content=")[^"]*(")',
               r"\1How to govern MCP servers and what the target state looks like, with what we can and cannot do.\2", HEAD)
 MARKERS = SRC[SRC.index("<body>") + 6:SRC.index('<div class="page" id="top">')]

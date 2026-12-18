@@ -7,7 +7,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 @media print{h2 a.sec-link::after,h3 a.sec-link::after{display:none}}
 :is(section,article,h2,h3)[id]{scroll-margin-top:64px}
 </style></head><body>
-<title>AKS security assessment</title>
+<title>How to check the security of Azure Kubernetes Service (AKS)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
@@ -312,7 +312,7 @@ figcaption{display:grid;gap:8px}
 <div class="wrap">
   <header class="top">
     <p class="eyebrow">Beginner's guide · Azure Kubernetes Service</p>
-    <h1>AKS security assessment</h1>
+    <h1>How to check the security of Azure Kubernetes Service (AKS)</h1>
     <p class="lead">What to learn first, how to do the assessment, and ten risks in priority order, for a platform team that runs Kubernetes in Azure for several app teams.</p>
     <div class="meta">
       <span><b>Framework</b> OWASP Kubernetes Top 10 (2025)</span>
@@ -385,14 +385,14 @@ figcaption{display:grid;gap:8px}
   <!-- 2 METHOD -->
   <div class="panel" role="tabpanel" id="p-method" aria-labelledby="t-method" hidden>
     <section id="six-steps">
-      <h2 id="six-steps-2"><a class="sec-link" href="#six-steps-2">Six steps</a></h2>
+      <h2 id="six-steps-2"><a class="sec-link" href="#six-steps-2">How to assess your cluster in six steps</a></h2>
       <ol class="steps">
         <li><div><h3 id="define-the-scope-and-understand-the-model"><a class="sec-link" href="#define-the-scope-and-understand-the-model">Define the scope and understand the model</a></h3><p>How many clusters and environments? AKS Automatic or Standard? Automatic comes with more controls already set up. Check the real setup in both modes. Make a simple overview of what the platform team owns and what the app teams own.</p><p class="out"><b>Result:</b> scope and split of responsibility.</p></div></li>
         <li><div><h3 id="get-read-access"><a class="sec-link" href="#get-read-access">Get read access</a></h3><p>Agree on Azure Reader, access to security findings and logs, and the read access you need in Kubernetes. With Entra ID, the Cluster User role or an equal permission lets you fetch the kubeconfig, the file kubectl uses to connect. Assign read-only permissions for the Kubernetes API separately. Without Entra integration, Cluster User gives the same access as Cluster Admin. If scoped credentials are unavailable, ask the platform team to collect the evidence and record the access limit. See <a href="https://learn.microsoft.com/en-us/azure/aks/control-kubeconfig-access" target="_blank" rel="noopener">Microsoft's role overview</a>.</p><p class="note">“Azure Kubernetes Service RBAC Reader” does not give read access to roles, bindings or Secrets. Ask the platform team to help with the RBAC check.</p><p class="out"><b>Result:</b> clear read access and documented access limits.</p></div></li>
         <li><div><h3 id="interview-the-platform-team"><a class="sec-link" href="#interview-the-platform-team">Interview the platform team</a></h3><p>Use the questions below. Ask for an architecture sketch and the infrastructure code (Terraform or Bicep). It shows how things are meant to be. Compare the sketch with the risk map under the Architecture tab.</p><p class="out"><b>Result:</b> the intended design, and where to look for differences.</p></div></li>
         <li><div><h3 id="check-the-configuration"><a class="sec-link" href="#check-the-configuration">Check the configuration</a></h3><p>Use the Top 10 to check Azure, Kubernetes, the pipeline and the registry. Include at least one app team’s namespace in detail. Record the cluster, namespaces sampled, date, evidence links and any checks you could not complete.</p><p class="out"><b>Result:</b> findings with evidence.</p></div></li>
         <li><div><h3 id="let-the-tools-work"><a class="sec-link" href="#let-the-tools-work">Let the tools work</a></h3><p>Review Defender for Cloud recommendations and Azure Policy compliance. Use a scanner such as Kubescape to supplement the configuration review. <a href="https://github.com/kubescape/kubescape#readme" target="_blank" rel="noopener">Kubescape reports workload misconfigurations and access control risks</a>. Add your own review of the model and the routines.</p><p class="out"><b>Result:</b> tool findings and documented coverage gaps.</p></div></li>
-        <li><div><h3 id="assess-and-prioritise"><a class="sec-link" href="#assess-and-prioritise">Assess and prioritise</a></h3><p>Go through the three attack paths under Top 10. Rank findings by how much damage they can do and how easy they are to exploit. Give each finding an owner, an action and a due date.</p><p class="out"><b>Result:</b> prioritised report.</p></div></li>
+        <li><div><h3 id="assess-and-prioritise"><a class="sec-link" href="#assess-and-prioritise">Decide which risks to address first</a></h3><p>Go through the three attack paths under Top 10. Rank findings by how much damage they can do and how easy they are to exploit. Give each finding an owner, an action and a due date.</p><p class="out"><b>Result:</b> prioritised report.</p></div></li>
       </ol>
     </section>
 
@@ -414,7 +414,7 @@ figcaption{display:grid;gap:8px}
     </section>
 
     <section id="commands-with-read-access">
-      <h2 id="commands-with-read-access-2"><a class="sec-link" href="#commands-with-read-access-2">Commands with read access</a></h2>
+      <h2 id="commands-with-read-access-2"><a class="sec-link" href="#commands-with-read-access-2">Commands that only read data</a></h2>
       <p class="sub">Replace <code>&lt;rg&gt;</code> and <code>&lt;cluster&gt;</code>. Check that Azure CLI points at the right subscription. <code>kubectl</code> uses the active context, which may point to a different cluster. The RBAC check needs read access to roles and bindings across the whole cluster.</p>
       <div class="cmd"><pre><code><span class="c"># Version and available upgrades</span>
 az aks get-upgrades --resource-group &lt;rg&gt; --name &lt;cluster&gt;
@@ -445,7 +445,7 @@ kubectl get clusterroles,roles -A -o yaml</code></pre><button type="button" clas
   <!-- 3 TOP 10 -->
   <div class="panel" role="tabpanel" id="p-top10" aria-labelledby="t-top10" hidden>
     <section id="ten-prioritised-kubernetes-risks">
-      <h2 id="ten-prioritised-kubernetes-risks-2"><a class="sec-link" href="#ten-prioritised-kubernetes-risks-2">Ten prioritised Kubernetes risks</a></h2>
+      <h2 id="ten-prioritised-kubernetes-risks-2"><a class="sec-link" href="#ten-prioritised-kubernetes-risks-2">Which Kubernetes risks should you check first?</a></h2>
       <p class="sub">The items follow OWASP's prioritised list from 2025, plus one extra item on the supply chain. The checks are adapted to AKS. Status is saved in this browser if it allows it.</p>
     </section>
 
@@ -668,7 +668,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
   <!-- 4 ARCHITECTURE -->
   <div class="panel" role="tabpanel" id="p-architecture" aria-labelledby="t-architecture" hidden>
     <section id="risk-map-of-the-architecture" class="wide">
-      <h2 id="risk-map-of-the-architecture-2"><a class="sec-link" href="#risk-map-of-the-architecture-2">Risk map of the architecture</a></h2>
+      <h2 id="risk-map-of-the-architecture-2"><a class="sec-link" href="#risk-map-of-the-architecture-2">Where risks arise in the cluster</a></h2>
       <p class="sub">A typical AKS platform with several app teams, from code to operations. Each marker shows where a risk arises or must be checked. The colour follows the status you set under Top 10.</p>
       <div class="rchips" id="dgChips" role="group" aria-label="Show risk in the diagram"></div>
       <p class="dg-sum" id="dgSummary" aria-live="polite"></p>
@@ -696,7 +696,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
     </figure>
 
     <section id="risk-per-part-of-the-value-chain" class="wide">
-      <h2 id="risk-per-step-from-code-to-monitoring"><a class="sec-link" href="#risk-per-step-from-code-to-monitoring">Risk per step, from code to monitoring</a></h2>
+      <h2 id="risk-per-step-from-code-to-monitoring"><a class="sec-link" href="#risk-per-step-from-code-to-monitoring">What can go wrong from coding to monitoring?</a></h2>
       <div class="mx-wrap">
         <table class="mx">
           <thead><tr><th scope="col">Risk</th><th scope="col">1 · Code and build</th><th scope="col">2 · Access and control</th><th scope="col">3 · Runtime</th><th scope="col">4 · Azure and internet</th><th scope="col">5 · Monitoring</th></tr></thead>
@@ -892,12 +892,12 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
   <!-- 7 RUNTIME -->
   <div class="panel" role="tabpanel" id="p-runtime" aria-labelledby="t-runtime" hidden>
     <section id="runtime-detection-in-brief">
-      <h2 id="runtime-detection-in-brief-2"><a class="sec-link" href="#runtime-detection-in-brief-2">Runtime detection in brief</a></h2>
+      <h2 id="runtime-detection-in-brief-2"><a class="sec-link" href="#runtime-detection-in-brief-2">How to spot threats while applications run</a></h2>
       <p class="sub">Runtime detection can spot suspicious activity in running workloads. What it catches depends on sensors, logs and rules. It adds to image scanning and admission control. It does not replace them.</p>
     </section>
 
     <section id="six-steps-to-introduce-it">
-      <h2 id="six-steps-to-introduce-it-2"><a class="sec-link" href="#six-steps-to-introduce-it-2">Six steps to introduce it</a></h2>
+      <h2 id="six-steps-to-introduce-it-2"><a class="sec-link" href="#six-steps-to-introduce-it-2">How to set up detection in six steps</a></h2>
       <ol class="steps">
         <li><div><h3 id="start-with-the-threat-scenarios"><a class="sec-link" href="#start-with-the-threat-scenarios">Start with the threat scenarios</a></h3><p>Pick scenarios such as a shell in a container, privileged pods, Secret reads and access to IMDS. Find out which events and alerts the tool actually supports.</p><p class="out"><b>Result:</b> 5-10 scenarios with signals you can observe.</p></div></li>
         <li><div><h3 id="map-a-baseline-per-workload"><a class="sec-link" href="#map-a-baseline-per-workload">Map a baseline per workload</a></h3><p>Map normal processes, outbound destinations and file paths. Use this to judge alerts. Start with the most exposed apps.</p><p class="out"><b>Result:</b> normal behaviour per workload.</p></div></li>
@@ -939,7 +939,7 @@ kubectl get ingress -A</code></pre><button type="button" class="copy">Copy</butt
     </section>
 
     <section id="check-the-static-part-first">
-      <h2 id="check-the-static-part-first-2"><a class="sec-link" href="#check-the-static-part-first-2">Check the static part first</a></h2>
+      <h2 id="check-the-static-part-first-2"><a class="sec-link" href="#check-the-static-part-first-2">Check the configuration first</a></h2>
       <p class="sub">The command checks existing pod specifications. It needs <code>jq</code> and permission to list pods in all namespaces.</p>
       <div class="cmd"><pre><code><span class="c"># Pods with hostNetwork, hostPID, hostIPC, a privileged container or hostPath</span>
 kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork==true or .spec.hostPID==true or .spec.hostIPC==true or any((.spec.containers[]?, .spec.initContainers[]?, .spec.ephemeralContainers[]?); .securityContext.privileged==true) or any(.spec.volumes[]?; .hostPath!=null)) | "\(.metadata.namespace)/\(.metadata.name)"'</code></pre><button type="button" class="copy">Copy</button></div>

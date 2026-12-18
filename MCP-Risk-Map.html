@@ -7,7 +7,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 @media print{h2 a.sec-link::after,h3 a.sec-link::after{display:none}}
 :is(section,article,h2,h3)[id]{scroll-margin-top:64px}
 </style></head><body>
-<title>MCP Risk Map</title>
+<title>What can go wrong when AI agents use MCP servers?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -311,7 +311,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
   <header class="top">
     <p class="eyebrow sc-g">Risk map · MCP servers and AI agents</p>
     <p class="eyebrow sc-m">Risk map · MCP servers and AI agents · Microsoft ecosystem</p>
-    <h1>MCP risk map</h1>
+    <h1>What can go wrong when AI agents use MCP servers?</h1>
     <p class="lead sc-g">Where the main risks sit when developers connect AI agents to MCP servers, what to check for each, and where to start. The detail is kept low on purpose. Exceptions exist.</p>
     <p class="lead sc-m">Where the main risks sit when developers connect AI agents to MCP servers through Microsoft products: VS Code, Visual Studio, GitHub Copilot, Copilot Studio, Windows, Azure and Microsoft Entra. Third-party servers used inside these clients still apply. The detail is kept low on purpose. Exceptions exist.</p>
     <div class="meta">
@@ -336,7 +336,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
   <!-- 1 MAP -->
   <div class="panel" role="tabpanel" id="p-map" aria-labelledby="t-map">
     <section id="risk-map-of-mcp">
-      <h2 id="risk-map-of-mcp-2"><a class="sec-link" href="#risk-map-of-mcp-2">Risk map of MCP</a></h2>
+      <h2 id="risk-map-of-mcp-2"><a class="sec-link" href="#risk-map-of-mcp-2">Where can problems start?</a></h2>
       <div class="rchips" id="dgChips" role="group" aria-label="Show a risk in the diagram"></div>
       <p class="dg-sum" id="dgSummary" aria-live="polite"></p>
     </section>
@@ -361,7 +361,7 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
     </figure>
 
     <section id="risk-by-zone">
-      <h2 id="risk-by-zone-2"><a class="sec-link" href="#risk-by-zone-2">Risk by zone</a></h2>
+      <h2 id="risk-by-zone-2"><a class="sec-link" href="#risk-by-zone-2">Which risks apply to each part?</a></h2>
       <p class="sub">Each populated cell names a component and its mapped finding, requirement or control. Where a source quote is available, open it below the statement. “No mapped component” means this scenario assigns none to that zone; it does not mean no control exists.</p>
       <div class="tbl-wrap" tabindex="0" role="region" aria-label="Risk, controls and evidence by zone">
         <table class="mx">
@@ -376,14 +376,14 @@ html:not([data-scope="ms"]) .sc-m{display:none!important}
   <!-- Risk details, opened from map markers or deep links -->
   <div class="panel" role="tabpanel" id="p-risks" aria-labelledby="t-risks" hidden>
     <section id="the-eight-risks">
-      <h2 id="the-fourteen-risks"><a class="sec-link" href="#the-fourteen-risks">The fourteen risks</a></h2>
+      <h2 id="the-fourteen-risks"><a class="sec-link" href="#the-fourteen-risks">14 risks and what to check</a></h2>
       <p class="sub">Grouped from the OWASP MCP Top 10, the CoSAI MCP security paper and parts of the specification's security guidance. <span class="tag">[inference]</span> OWASP's list is in beta and CoSAI's paper is marked draft, so both may change.</p>
     </section>
 
       <p class="sub">Scope: the 10 OWASP entries and 34 numbered CoSAI threats cited here. These source lists overlap. This map classifies individual control failures once using the boundaries below. An attack can contain several different failures. Coverage of these lists does not establish coverage of every possible MCP risk. <span class="tag">[inference]</span></p>
       <p class="sub">Repeated risk IDs are cross-references, not additional risks.</p>
       <section id="classification-boundaries">
-        <h3 id="classification-boundaries-heading"><a class="sec-link" href="#classification-boundaries-heading">Classification boundaries</a></h3>
+        <h3 id="classification-boundaries-heading"><a class="sec-link" href="#classification-boundaries-heading">How the risks are grouped</a></h3>
         <p>Classify the failed control, not every consequence. Use the most specific boundary below. Split a chain into separate findings only when distinct controls failed. A finding outside these definitions remains unclassified pending review. <span class="tag">[inference]</span></p>
         <ul>
           <li><a href="#risk-m01">M01</a> <b>Server admission:</b> unapproved server selection or registration. Inventory visibility belongs to M08; package identity deception to M02.</li>

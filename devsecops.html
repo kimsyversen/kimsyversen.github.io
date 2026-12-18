@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DevSecOps</title>
+<title>How to build and release software securely</title>
 <meta name="description" content="Enterprise software delivery risks, documented incidents and checks for teams working with and without AI agents.">
 <meta name="theme-color" content="#171b1e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
   padding: clamp(38px, 6vw, 84px) 0 clamp(36px, 5vw, 68px);
 }
 h1 {
-  font: 500 clamp(4rem, 10.5vw, 9rem)/.82 var(--serif);
+  font: 500 clamp(2.5rem, 5vw, 4.5rem)/1.04 var(--serif);
   letter-spacing: -.062em;
 }
 .hero p {
@@ -233,7 +233,7 @@ a.sec-link:hover::after, a.sec-link:focus-visible::after { opacity: 1; }
   html { scroll-padding-top: 14px; }
   .shell { width: calc(100% - 36px); }
   .hero { grid-template-columns: 1fr; gap: 14px; }
-  h1 { font-size: clamp(3.3rem, 13vw, 6.5rem); }
+  h1 { font-size: clamp(2.1rem, 8vw, 3.3rem); }
   .phase-col { width: 17%; }
   .governance-col, .engineering-col { width: 41.5%; }
   .risk-table th, .risk-table td { padding: 9px 7px; }
@@ -465,13 +465,13 @@ a.sec-link:hover::after, a.sec-link:focus-visible::after { opacity: 1; }
 
   <div class="view" id="view-devsecops" data-view="devsecops">
     <div class="hero">
-      <h1>DevSecOps</h1>
+      <h1>How to build and release software securely</h1>
       <p>How software delivery failures affect customers, service availability and costs.</p>
     </div>
     <main>
       <section class="map" id="lifecycle" data-prefix="" aria-labelledby="map-heading">
         <div class="map-title">
-          <h2 id="map-heading"><a class="sec-link" href="#map-heading">The delivery lifecycle</a></h2>
+          <h2 id="map-heading"><a class="sec-link" href="#map-heading">From planning to retirement</a></h2>
           <p>Phases can overlap or repeat. <span class="tag">[inference]</span> <a href="#risks-by-phase">Risks by phase</a></p>
         </div>
 
@@ -619,7 +619,7 @@ a.sec-link:hover::after, a.sec-link:focus-visible::after { opacity: 1; }
 
   <section class="risk-register" id="risks" aria-labelledby="risks-by-phase">
         <div class="map-title">
-          <h2 id="risks-by-phase"><span id="devsecops-risk-audit" aria-hidden="true"></span><span id="devsecops-risk-audit-heading" aria-hidden="true"></span><a class="sec-link" href="#risks-by-phase">Risks by phase</a></h2>
+          <h2 id="risks-by-phase"><span id="devsecops-risk-audit" aria-hidden="true"></span><span id="devsecops-risk-audit-heading" aria-hidden="true"></span><a class="sec-link" href="#risks-by-phase">What can go wrong at each step?</a></h2>
           <p>52 scenarios drawn from incident reports, regulatory findings and labelled allegations. <span class="tag">[inference]</span></p>
           <p>Start with a critical service. Check which failures remain possible with current controls and estimate their likelihood. Measure impact in blocked payments, exposed records or hours offline. Prioritise risks that exceed the service owner’s limits. If recovery took six hours in the last test and customers can wait only two, close the four-hour gap.</p>
         </div>
@@ -1084,13 +1084,13 @@ a.sec-link:hover::after, a.sec-link:focus-visible::after { opacity: 1; }
 
   <div class="view" id="view-agentic" data-view="agentic">
     <div class="hero">
-      <h1>Agentic DevSecOps</h1>
+      <h1>How to use AI agents safely in software delivery</h1>
       <p>What agents can reach, what they hand over and which decisions people should keep.</p>
     </div>
     <main>
       <section class="map" id="agentic-lifecycle" data-prefix="agentic-" aria-labelledby="agentic-map-heading">
         <div class="map-title">
-          <h2 id="agentic-map-heading"><a class="sec-link" href="#agentic-map-heading">The agent handoffs</a></h2>
+          <h2 id="agentic-map-heading"><a class="sec-link" href="#agentic-map-heading">How agents pass work to each other</a></h2>
           <p>This example includes design in Plan and separates code review from coding. Agents can draw on earlier outputs, policies and runbooks. <span class="tag">[inference]</span> <a href="#what-changes">Risks and checks by theme</a></p>
         </div>
 
@@ -1337,7 +1337,7 @@ a.sec-link:hover::after, a.sec-link:focus-visible::after { opacity: 1; }
 
       <section class="risk-register" id="agentic-risk-audit" aria-labelledby="agentic-risk-audit-heading">
         <div class="map-title">
-          <h2 id="agentic-risk-audit-heading"><a class="sec-link" href="#agentic-risk-audit-heading">Agentic risks by phase</a></h2>
+          <h2 id="agentic-risk-audit-heading"><a class="sec-link" href="#agentic-risk-audit-heading">Where can agents make mistakes?</a></h2>
           <p>8 cases involving agents or AI-assisted development. Build and Release draw on conventional incidents. <span class="tag">[inference]</span></p>
           <p>Check what the agent can do with its actual credentials, including access through connected tools. For a job that can change production, measure how many records it could change before an operator can stop it.</p>
         </div>

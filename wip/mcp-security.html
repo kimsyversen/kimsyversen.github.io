@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCP Security</title>
+<title>How to use MCP servers safely</title>
 <meta name="description" content="Why a local MCP server is software you run, how local and remote servers differ, and the principles and controls to govern them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <div class="top"><a href="index.html">Kim Syversen</a><span>Current as of <time datetime="2026-11-26">26 Nov 2026</time></span></div>
 
   <header class="hero">
-    <h1>MCP Security</h1>
+    <h1>How to use MCP servers safely</h1>
     <p class="lede" id="what-is-mcp">MCP (Model Context Protocol) is a set of rules that lets an AI app use other programs, called MCP servers. A server can give the app tools (things it can do, like search the web), resources (things it can read, like a file) and prompts (ready-made instructions). A server runs on your computer or on another one.</p>
   </header>
 
@@ -175,11 +175,11 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
   <section id="two-governance-layers">
     <h2 id="h-two-governance-layers"><a class="sec-link" href="#h-two-governance-layers">Control both which code runs and what the AI can access</a></h2>
     <figure class="layers" role="group" aria-label="Software execution governance decides which code may run on the endpoint. MCP governance decides which capabilities, tools, data and external services the AI is permitted to access. An MCP gateway can help address the second. Some gateways cover only remote servers, so they do not address the first.">
-      <div><h3 id="software-execution-governance"><a class="sec-link" href="#software-execution-governance">Software execution governance</a></h3>
+      <div><h3 id="software-execution-governance"><a class="sec-link" href="#software-execution-governance">Which software can run?</a></h3>
         <p class="q">What code is permitted to execute on the endpoint?</p>
         <ol class="flow"><li>Developer runs <code>npx</code> with any package</li><li class="hot">Local MCP server executes</li><li class="new">Some gateways cover only remote servers</li></ol>
       </div>
-      <div><h3 id="mcp-capability-governance"><a class="sec-link" href="#mcp-capability-governance">MCP governance</a></h3>
+      <div><h3 id="mcp-capability-governance"><a class="sec-link" href="#mcp-capability-governance">Which tools can the assistant use?</a></h3>
         <p class="q">What capabilities, tools, data and external services is the AI permitted to access?</p>
         <ol class="flow"><li>AI client</li><li class="hot">MCP gateway</li><li>Approved servers, tools, data and services</li></ol>
       </div>

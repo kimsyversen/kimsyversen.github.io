@@ -141,7 +141,7 @@ def intro():
     loop = disclosure("When something changes, rerun the affected checks", "", "Use the change type to decide which checks to repeat and whether the current deployment can stay in use during review.", (("Reassessment triggers", "changes"),), "loop")
     return f"""
   <header class="hero">
-    <h1>MCP server intake</h1>
+    <h1>How to review a request for an MCP server</h1>
     <p class="lede">Local packages, containers and remote endpoints</p>
   </header>
   <main>
@@ -315,7 +315,7 @@ def decide():
     decisions = "".join(f"<dt>{esc(a)}</dt><dd>{say(b)}</dd>" for a, b in D.DECISIONS)
     return f"""
   <section id="tiers">
-    <h2 id="h-tiers">Risk tiers and decisions</h2>
+    <h2 id="h-tiers">How risk affects approval</h2>
     <p>{say("Use the highest tier that fits. Adjust the names and intervals to your organisation.")}</p>
     <div class="tbl"><table><thead><tr><th scope="col">Tier</th><th scope="col">The server</th><th scope="col">Who approves</th><th scope="col">Recertify at least every</th></tr></thead><tbody>{tiers}</tbody></table></div>
     <h3 id="h-decisions">Decisions</h3>
@@ -343,7 +343,7 @@ def platform():
   </section>
 
   <section id="not-covered">
-    <h2 id="h-not-covered">Not covered</h2>
+    <h2 id="h-not-covered">What the checks leave out</h2>
     <dl class="pairs">{missing}</dl>
   </section>
 """
@@ -577,7 +577,7 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MCP server intake</title>
+<title>How to review a request for an MCP server</title>
 <meta name="description" content="Four steps to screen, assess, approve and monitor an MCP server, with detailed checks and reassessment triggers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

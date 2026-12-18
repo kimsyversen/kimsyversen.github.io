@@ -314,7 +314,7 @@ HEAD = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Intune and MCP</title>
+<title>How to manage MCP servers on laptops with Intune</title>
 <meta name="description" content="How Intune can help govern MCP servers for GitHub Copilot in VS Code on managed laptops: it delivers the VS Code policy, and VS Code, the network and Defender do the rest.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -325,7 +325,7 @@ HEAD = f"""<!doctype html>
 <div class="page">
 <header class="mast">
   <div class="meta">{L("Current as of 2026-11-06")}<a href="../Developer-WS.html">{L("Developer workstation page")}</a></div>
-  {L("Intune and MCP", tag="h1")}
+  {L("How to manage MCP servers on laptops with Intune", tag="h1")}
   <div class="intro">
     <div class="lead">{R("Only approved MCP servers must run on a managed developer laptop.", tag="p")}{R("A change from the approved state must show up and be put back.", tag="p")}</div>
     <dl class="spec">
