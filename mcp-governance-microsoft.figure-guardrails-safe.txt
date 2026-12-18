@@ -29,7 +29,7 @@ GUARDRAILS ALONG ONE MCP TOOL CALL (request goes down, response comes back)
                v                                v                                v              
 +----------------------------------------------------------------------------------------------+
 | [b]4 NETWORK AND GATEWAY[/b]                                                                        |
-| Every client, in the table below:                                                            |
+| Every client                                                                                 |
 | Outbound rules, then API Management: check identity, authorize, limit rate, log.             |
 | Foundry only: hosted agents run in a VM sandbox.                                             |
 | Foundry only: Network control limits outbound traffic for hosted and Copilot-harness agents. |
@@ -38,7 +38,7 @@ GUARDRAILS ALONG ONE MCP TOOL CALL (request goes down, response comes back)
                                                 v                                               
 +----------------------------------------------------------------------------------------------+
 | [b]5 COMPANY MCP SERVER[/b]                                                                         |
-| Design target: only the gateway can call it. See the table below.                            |
+| Design target: only the gateway can call it.                                                 |
 +----------------------------------------------------------------------------------------------+
                                                 |  response comes back                          
                                                 v                                               

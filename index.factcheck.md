@@ -64,3 +64,20 @@ Two consecutive statement reviews found no remaining issues. All 16 local
 links and 13 displayed dates passed, along with section anchors and stable
 entry IDs. Chrome at 1360 px and 390 px showed all 12 entries without page
 overflow or first-party console errors.
+
+## Count and order check, 17 Dec 2026
+
+Updated `AI agents & MCP` from `6` / `6 pages` to `5` / `5 pages` (matching the 11 Dec 2026 move of `n13` to `wip/`) and ordered its rows newest-first (`n16`, `n12`, `n11`, `n3`, `n2`) to match `Delivery & platforms` and `Security methods`. Updated the footer date to 17 Dec 2026. All 11 entry links resolve locally.
+
+## 18 Dec 2026 site review
+
+Passed. Chromium checked 11 unique destinations, both counts per section,
+descending entry IDs, rendered heading links, tab panels and both Microsoft
+design modes at 1360 and 390 px. No sideways page scroll or script errors.
+The two process tests passed. The process text files follow the phase labels
+and return paths in their respective HTML pages.
+
+The two public quote tables match the 245 and 361 local Microsoft evidence
+records. Sources were not fetched again. The interactive builder stopped at
+a pre-existing wording replacement for "Interpretation by AI: calls".
+The citation export ran against the existing HTML and ledger instead.

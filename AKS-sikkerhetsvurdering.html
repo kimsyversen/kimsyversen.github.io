@@ -12,7 +12,7 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-/* Layout: one left-aligned surface (max 1260px) under a sticky tab bar. Text is held to 48rem; the diagram and table (.wide) use the full width. Cards are used only for the risks, the rest is flat text */
+/* Layout: one left-aligned surface (max 1260px) under a sticky tab bar. Cards are used only for the risks, the rest is flat text */
 :root{
   --bg:#EDF1F2; --surface:#FFFFFF; --ink:#13212A; --muted:#55656F; --line:#CFD9DD;
   --accent:#1B5B85; --accent-ink:#FFFFFF; --accent-soft:#DDEAF2;
@@ -46,8 +46,6 @@ a.sec-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;borde
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:1rem/1.6 var(--body)}
 .wrap{max-width:calc(1260px + 32px);margin:0 auto;padding-inline:16px;padding-block:28px 72px}
-header.top,.panel>*{max-width:48rem}
-.panel>.wide{max-width:none}
 a{color:var(--accent);text-underline-offset:2px}
 a:focus-visible,button:focus-visible,input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
@@ -57,7 +55,7 @@ h3{font-size:1.12rem;font-weight:700;font-stretch:104%;line-height:1.25}
 p{margin:0}
 code,pre{font-family:var(--mono)}
 .eyebrow{font:500 0.78rem/1.4 var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
-.lead{font-size:1.08rem;max-width:62ch;color:var(--ink)}
+.lead{font-size:1.08rem;color:var(--ink)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:0.82rem/1.5 var(--mono);color:var(--muted)}
 .meta b{font-weight:500;color:var(--ink)}
 header.top{display:grid;gap:14px;padding-bottom:20px}
@@ -71,7 +69,7 @@ header.top{display:grid;gap:14px;padding-bottom:20px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .panel{display:grid;gap:34px}
 section{display:grid;gap:14px}
-.sub{color:var(--muted);max-width:64ch}
+.sub{color:var(--muted)}
 
 /* short version */
 .short{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
@@ -196,7 +194,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 .rchip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .dotst{width:0.6rem;height:0.6rem;border-radius:50%;background:var(--accent);flex:none}
 .dotst.st-ok{background:var(--ok)} .dotst.st-part{background:var(--part)} .dotst.st-miss{background:var(--miss)} .dotst.st-unk{background:var(--unk)}
-.dg-sum{font-size:0.95rem;max-width:75ch;min-height:3.2em}
+.dg-sum{font-size:0.95rem;min-height:3.2em}
 .fig-wide{margin:0;display:grid;gap:10px;scroll-margin-top:64px}
 .dg-scroll{position:relative;overflow-x:auto;background:var(--fig);border:1px solid var(--line);border-radius:10px}
 .dg{display:block;width:100%;min-width:960px;height:auto;user-select:none;-webkit-user-select:none}
@@ -230,7 +228,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 .dg .mk.on rect{stroke:var(--ink);stroke-width:2}
 .dg .mk.cur rect{stroke:var(--ink);stroke-width:3}
 figcaption{display:grid;gap:8px}
-.cap{font-size:0.9rem;color:var(--muted);max-width:95ch}
+.cap{font-size:0.9rem;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:0.82rem;color:var(--muted);align-items:center}
 .legend>span{display:inline-flex;align-items:center;gap:6px}
 .lg-mk{font:600 0.68rem/1.5 var(--mono);font-style:normal;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 4px}

@@ -404,7 +404,7 @@ Cut from the page in the third pass because no source supports them (the stop co
 
 - Per-URL block of one MCP server in Foundry or Copilot Studio ("no source shows it" remains in the gaps as a statement about the sources checked, and the design does not rely on it).
 - "An agent cannot call arbitrary external MCP servers" in Foundry, sandboxing local stdio servers, AI Gateway per-tool authorization, request rate limit and logging of every call, "No source says which endpoint telemetry to collect", "Older examples can be stale".
-- The unverified and inference tags are gone from the page. Every deduction was either reworded to what a quote says, or turned into a design requirement (recommendation, our choice, no source needed), or cut. See the fourth pass below.
+- The unverified and inference tags are gone from the page. Every deduction was either reworded to what a quote says, or turned into a design requirement (recommendation, no source needed), or cut. See the fourth pass below.
 
 ### Fourth pass, no inference left
 

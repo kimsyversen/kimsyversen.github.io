@@ -1,0 +1,14 @@
+Request -> Classify -> Assess -> Approve
+              ^          ^          |
+              |          |          +-- Reject -> Record reason, keep access off
+              |          |          |
+              |          |          +-- Approve -> Release checks
+              |          |                              |
+              |          |                            Pass
+              |          |                              v
+              |          +-- Repeat affected checks <- Enable and monitor
+              |                                        |
+              +-- Deployment or risk inputs change <---+
+
+Keep access off while evidence is missing. A material change requires a
+new decision and release checks before changed or suspended access resumes.

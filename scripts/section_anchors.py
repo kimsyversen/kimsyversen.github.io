@@ -166,7 +166,7 @@ def add_anchors(src):
 
 
 def pages():
-    skip = {"node_modules", ".git", "work"}
+    skip = {"node_modules", ".git", "work", "wip"}
     return sorted(p for p in ROOT.rglob("*.html") if not skip & set(p.relative_to(ROOT).parts))
 
 

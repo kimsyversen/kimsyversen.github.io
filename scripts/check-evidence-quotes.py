@@ -1,12 +1,12 @@
 """Confirm every evidence quote on a governance page appears word for word in its source.
 
-Usage: python3 -I scripts/check-evidence-quotes.py <cache-dir> [evidence-module page.html]
+Usage: python3 -I scripts/check-evidence-quotes.py <cache-dir|--offline> [evidence-module page.html]
 
 Default: governance_evidence and the governance summary page. Pass a module name
 and a page under wip/ to check another page, for example
   mcp_governance_evidence mcp-governance-microsoft.html
 
-Fetches each source URL once into <cache-dir> (text, quotes straightened, whitespace
+With --offline only local tables and links are checked. Otherwise fetches each source URL once into <cache-dir> (text, quotes straightened, whitespace
 collapsed), then looks for each quote. Also checks that the built page lists every quote. When the page's
 <name>.factcheck.md has a source quotes table (between the Begin and End source quotes markers),
 the table is checked instead, and every V-link on the page must point to a row in it.
@@ -60,10 +60,12 @@ def main():
         print(__doc__)
         return 2
     cache = Path(sys.argv[1])
-    cache.mkdir(parents=True, exist_ok=True)
+    offline = sys.argv[1] == "--offline"
+    if not offline:
+        cache.mkdir(parents=True, exist_ok=True)
     texts = {}
     bad = 0
-    for quote_key, key, quote in QUOTES:
+    for quote_key, key, quote in (() if offline else QUOTES):
         qid = IDS[quote_key]
         if quote_key in UNAVAILABLE:
             print(f"UNVERIFIED {qid}: {UNAVAILABLE[quote_key]}")
@@ -97,6 +99,12 @@ def main():
             print(f"FAIL {qid}: row in {notes.name} has no quote in the evidence module")
             bad += 1
         page = PAGE.read_text(encoding="utf-8")
+        evidence = PAGE.with_suffix(".evidence.md")
+        if evidence.name in page:
+            expected = "# Source quotes\n\n" + table[table.index("| Id | Quote |"):]
+            if evidence.read_text(encoding="utf-8") != expected:
+                print(f"FAIL {evidence.name}: published quotes differ from the ledger")
+                bad += 1
         for quote_key in UNAVAILABLE:
             qid = IDS[quote_key]
             if f'#ev-{qid}"' in page:

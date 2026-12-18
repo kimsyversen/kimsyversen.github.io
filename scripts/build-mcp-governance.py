@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import quote as urlquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from public_sources import public_sources
 from section_anchors import add_anchors  # noqa: E402
 from mcp_governance_evidence import CHECKED, IDS, PREVIEW_ONLY, QUOTES, SOURCES  # noqa: E402
 
@@ -242,6 +243,7 @@ MAST = f"""
     <h1>MCP Governance in a Microsoft ecosystem</h1>
     <div class="intro">
       <p class="lead">A proposed design to make a gateway the only way to reach a company MCP server and to limit each verified managed client and runtime to approved servers, across GitHub Copilot, VS Code, Foundry, Copilot Studio and Microsoft 365 Copilot.</p>
+      <p><a href="mcp-governance-microsoft-interactive.html">Interactive design and controls</a></p>
     </div>
   </header>
 
@@ -705,10 +707,6 @@ for ch in (chr(0x2014), chr(0x2013)):
     if ch in BODY:
         sys.exit("em or en dash found in output")
 
-OUT.write_text(add_anchors(BODY), encoding="utf-8")
-print(f"wrote {OUT.name}, {len(BODY.splitlines())} lines; {len(QUOTES)} quotes, {SAFE_COUNT} on the released-only design")
-
-
 # ---- quote table in the fact check file ----------------------------------
 def md_cell(text):
     text = html.escape(text, quote=False)
@@ -750,3 +748,6 @@ for m in re.finditer(r"<(p|dd|td|li)\b[^>]*>(.*?)</\1>", BODY, re.S):
 defined = set(re.findall(r'\bid="([^"]+)"', BODY))
 for t in sorted(set(re.findall(r'href="#([^"]+)"', BODY)) - defined):
     print(f"WARN dead anchor #{t}")
+
+OUT.write_text(public_sources(add_anchors(BODY), NOTES), encoding="utf-8")
+print(f"wrote {OUT.name}, {len(BODY.splitlines())} lines; {len(QUOTES)} quotes, {SAFE_COUNT} on the released-only design")

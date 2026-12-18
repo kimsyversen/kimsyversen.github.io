@@ -1,0 +1,12 @@
+Business goals, risk appetite and obligations guide all five phases.
+
+01 Discover and contextualize  -> 02 Analyze and assess
+ ^                                |
+ |                                v
+ |                             03 Design and architect
+ |                                |
+ |                                v
+05 Validate and evolve         <- 04 Implement and integrate
+
+Return new threats, incidents, failed tests and business changes to discovery.
+Revisit the affected assets, risks, design and controls.

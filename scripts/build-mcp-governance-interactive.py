@@ -38,6 +38,7 @@ import mcp_governance_interactive_evidence as interactive_evidence
 ns.update({name: getattr(interactive_evidence, name) for name in
            ("QUOTES", "IDS", "SOURCES", "PREVIEW_ONLY", "CHECKED")})
 
+from public_sources import public_sources
 from section_anchors import add_anchors  # noqa: E402
 
 HEAD, STYLE, MARKERS, AI_NOTE = ns["HEAD"], ns["STYLE"], ns["MARKERS"], ns["AI_NOTE"]
@@ -1307,8 +1308,6 @@ for ch in (chr(0x2014), chr(0x2013)):
     if ch in FINAL:
         i = FINAL.index(ch)
         sys.exit(f"em or en dash in final page near {FINAL[max(0, i - 60):i + 20]!r}")
-OUT.write_text(FINAL, encoding="utf-8")
-print(f"wrote {OUT.name}, {len(FINAL.splitlines())} lines, {len(CONTROLS)} controls on {len(NODES)} boxes")
 
 # ---- quote table in the fact check file ----------------------------------
 QUOTES_BEGIN, QUOTES_END = "<!-- Begin source quotes -->", "<!-- End source quotes -->"
@@ -1361,3 +1360,6 @@ for m in re.finditer(r"<(p|dd|td|li)\b[^>]*>(.*?)</\1>", FINAL, re.S):
 defined = set(re.findall(r'\bid="([^"]+)"', FINAL))
 for t in sorted(set(re.findall(r'href="#([^"]+)"', FINAL)) - defined):
     print(f"WARN dead anchor #{t}")
+
+OUT.write_text(public_sources(FINAL, NOTES), encoding="utf-8")
+print(f"wrote {OUT.name}, {len(FINAL.splitlines())} lines, {len(CONTROLS)} controls on {len(NODES)} boxes")

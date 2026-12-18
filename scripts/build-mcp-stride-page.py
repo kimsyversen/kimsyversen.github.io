@@ -380,7 +380,7 @@ def main():
         "risks": related_risks(ts),
         "elements": {k: [v[0], v[1], SHORT.get(k, v[1])] for k, v in ELEMENTS.items()},
         "stride": STRIDE, "kind": KIND, "factors": FACTORS, "ctrl": labels, "design": DESIGN, "applies": APPLIES,
-        "fc": REPO + "mcp-governance-microsoft-interactive.factcheck.md#ev-",
+        "fc": REPO + "mcp-governance-microsoft-interactive.evidence.md#ev-",
     }
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     tpl = (HERE / "mcp_stride_page_template.html").read_text()
